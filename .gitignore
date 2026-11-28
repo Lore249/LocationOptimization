@@ -1,0 +1,5 @@
+.venv/
+.env
+data/firma/
+data/ham/
+__pycache__/
