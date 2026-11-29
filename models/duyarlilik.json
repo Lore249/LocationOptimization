@@ -1,0 +1,345 @@
+{
+  "seed": 20261129,
+  "deneme": 1000,
+  "temel_aralik": "x U(0,8; 1,2)",
+  "duyarlilik": {
+    "indirim": {
+      "nufus_5dk": {
+        "spearman": 0.9950874732175826,
+        "ilk20_ortusme": 0.75
+      },
+      "alfa_1.5": {
+        "spearman": 0.9999982093454514,
+        "ilk20_ortusme": 1.0
+      },
+      "alfa_2.0": {
+        "spearman": 0.9999993213824995,
+        "ilk20_ortusme": 1.0
+      },
+      "pay_yerine_cekim": {
+        "spearman": 0.9314351120487494,
+        "ilk20_ortusme": 0.05,
+        "pay_benzersiz": 7961,
+        "pay_en_buyuk_bag": 11445
+      },
+      "cikar_nufus": {
+        "spearman": 0.9907952916276986,
+        "ilk20_ortusme": 0.15
+      },
+      "cikar_isik": {
+        "spearman": 0.9966647781549558,
+        "ilk20_ortusme": 0.15
+      },
+      "cikar_poi": {
+        "spearman": 0.9988439751564967,
+        "ilk20_ortusme": 0.45
+      },
+      "cikar_rakip": {
+        "spearman": 0.9972128133953347,
+        "ilk20_ortusme": 0.95
+      },
+      "cikar_cekim": {
+        "spearman": 0.9940068984302513,
+        "ilk20_ortusme": 0.45
+      },
+      "denemeler_spearman": {
+        "min": 0.9993998832952911,
+        "p5": 0.9996392091125281,
+        "ortanca": 0.9998559175400035,
+        "ortalama": 0.9998368576181166
+      },
+      "denemeler_ilk20_ortusme": {
+        "min": 0.7,
+        "p5": 0.8,
+        "ortanca": 0.85,
+        "ortalama": 0.8710999999999999
+      },
+      "ilk20_korunan_hucre": {
+        "min": 14.0,
+        "p5": 16.0,
+        "ortanca": 17.0,
+        "ortalama": 17.422
+      },
+      "ayirt_edilemez_sayisi": 19,
+      "ilk20_icinde_p_ilk20_ge_0.5": 20,
+      "eski_duyarlilik_pm50": {
+        "denemeler_spearman": {
+          "min": 0.9952186532152146,
+          "p5": 0.9974205006565572,
+          "ortanca": 0.999106594391173,
+          "ortalama": 0.9989320323592115
+        },
+        "ilk20_korunan_hucre": {
+          "min": 9.0,
+          "p5": 12.0,
+          "ortanca": 15.0,
+          "ortalama": 14.876
+        },
+        "ayirt_edilemez_sayisi": 35
+      }
+    },
+    "supermarket": {
+      "nufus_5dk": {
+        "spearman": 0.9949712756854628,
+        "ilk20_ortusme": 0.75
+      },
+      "alfa_1.5": {
+        "spearman": 0.9999956799759416,
+        "ilk20_ortusme": 1.0
+      },
+      "alfa_2.0": {
+        "spearman": 0.9999983356142494,
+        "ilk20_ortusme": 1.0
+      },
+      "pay_yerine_cekim": {
+        "spearman": 0.9219320983232159,
+        "ilk20_ortusme": 0.0,
+        "pay_benzersiz": 11175,
+        "pay_en_buyuk_bag": 8231
+      },
+      "cikar_nufus": {
+        "spearman": 0.9874168716335335,
+        "ilk20_ortusme": 0.3
+      },
+      "cikar_isik": {
+        "spearman": 0.9964715618591379,
+        "ilk20_ortusme": 0.45
+      },
+      "cikar_poi": {
+        "spearman": 0.9987545843259503,
+        "ilk20_ortusme": 0.7
+      },
+      "cikar_rakip": {
+        "spearman": 0.9948529584021943,
+        "ilk20_ortusme": 0.95
+      },
+      "cikar_cekim": {
+        "spearman": 0.9935698358688978,
+        "ilk20_ortusme": 0.55
+      },
+      "denemeler_spearman": {
+        "min": 0.9991015566118281,
+        "p5": 0.9994725101577151,
+        "ortanca": 0.9998132725142697,
+        "ortalama": 0.9997796758063152
+      },
+      "denemeler_ilk20_ortusme": {
+        "min": 0.7,
+        "p5": 0.8,
+        "ortanca": 0.9,
+        "ortalama": 0.9063499999999999
+      },
+      "ilk20_korunan_hucre": {
+        "min": 14.0,
+        "p5": 16.0,
+        "ortanca": 18.0,
+        "ortalama": 18.127
+      },
+      "ayirt_edilemez_sayisi": 18,
+      "ilk20_icinde_p_ilk20_ge_0.5": 20,
+      "eski_duyarlilik_pm50": {
+        "denemeler_spearman": {
+          "min": 0.9920461743178234,
+          "p5": 0.996210932235875,
+          "ortanca": 0.9988353151641194,
+          "ortalama": 0.9985572941413942
+        },
+        "ilk20_korunan_hucre": {
+          "min": 11.0,
+          "p5": 13.0,
+          "ortanca": 16.0,
+          "ortalama": 15.931
+        },
+        "ayirt_edilemez_sayisi": 29
+      }
+    },
+    "mahalle_market": {
+      "nufus_5dk": {
+        "spearman": 0.993854256986728,
+        "ilk20_ortusme": 0.8
+      },
+      "alfa_1.5": {
+        "spearman": 0.9996324514394553,
+        "ilk20_ortusme": 0.95
+      },
+      "alfa_2.0": {
+        "spearman": 0.9998852580365408,
+        "ilk20_ortusme": 1.0
+      },
+      "pay_yerine_cekim": {
+        "spearman": 0.9289730040303881,
+        "ilk20_ortusme": 0.2,
+        "pay_benzersiz": 17433,
+        "pay_en_buyuk_bag": 1973
+      },
+      "cikar_nufus": {
+        "spearman": 0.9520257552860565,
+        "ilk20_ortusme": 0.05
+      },
+      "cikar_isik": {
+        "spearman": 0.9931443179106368,
+        "ilk20_ortusme": 0.15
+      },
+      "cikar_poi": {
+        "spearman": 0.9964447647272469,
+        "ilk20_ortusme": 0.4
+      },
+      "cikar_rakip": {
+        "spearman": 0.9916432805876016,
+        "ilk20_ortusme": 0.35
+      },
+      "cikar_cekim": {
+        "spearman": 0.9733343769976033,
+        "ilk20_ortusme": 0.75
+      },
+      "denemeler_spearman": {
+        "min": 0.9955042082368735,
+        "p5": 0.9978816153797502,
+        "ortanca": 0.9995725010727985,
+        "ortalama": 0.9993375631107133
+      },
+      "denemeler_ilk20_ortusme": {
+        "min": 0.35,
+        "p5": 0.55,
+        "ortanca": 0.8,
+        "ortalama": 0.8085
+      },
+      "ilk20_korunan_hucre": {
+        "min": 7.0,
+        "p5": 11.0,
+        "ortanca": 16.0,
+        "ortalama": 16.17
+      },
+      "ayirt_edilemez_sayisi": 32,
+      "ilk20_icinde_p_ilk20_ge_0.5": 20,
+      "eski_duyarlilik_pm50": {
+        "denemeler_spearman": {
+          "min": 0.9656213309574356,
+          "p5": 0.9857213748456285,
+          "ortanca": 0.9973210564720516,
+          "ortalama": 0.9955876875229351
+        },
+        "ilk20_korunan_hucre": {
+          "min": 2.0,
+          "p5": 4.0,
+          "ortanca": 13.0,
+          "ortalama": 11.964
+        },
+        "ayirt_edilemez_sayisi": 57
+      }
+    }
+  },
+  "bag_analizi": {
+    "indirim": {
+      "nufus": {
+        "sutun": "nufus_10dk",
+        "benzersiz": 19319,
+        "en_buyuk_bag": 5,
+        "en_buyuk_bag_orani": 0.0002576655501159495,
+        "sifir_orani": 0.0
+      },
+      "isik": {
+        "sutun": "isik",
+        "benzersiz": 14235,
+        "en_buyuk_bag": 4,
+        "en_buyuk_bag_orani": 0.0002061324400927596,
+        "sifir_orani": 0.0
+      },
+      "poi": {
+        "sutun": "poi_10dk",
+        "benzersiz": 1671,
+        "en_buyuk_bag": 1929,
+        "en_buyuk_bag_orani": 0.09940736923473331,
+        "sifir_orani": 0.09940736923473331
+      },
+      "rakip": {
+        "sutun": "rakip_10dk_indirim",
+        "benzersiz": 8,
+        "en_buyuk_bag": 18415,
+        "en_buyuk_bag_orani": 0.948982221077042,
+        "sifir_orani": 0.948982221077042
+      },
+      "cekim": {
+        "sutun": "cekim_indirim_a18",
+        "benzersiz": 19336,
+        "en_buyuk_bag": 12,
+        "en_buyuk_bag_orani": 0.0006183973202782787,
+        "sifir_orani": 0.0
+      }
+    },
+    "supermarket": {
+      "nufus": {
+        "sutun": "nufus_10dk",
+        "benzersiz": 19319,
+        "en_buyuk_bag": 5,
+        "en_buyuk_bag_orani": 0.0002576655501159495,
+        "sifir_orani": 0.0
+      },
+      "isik": {
+        "sutun": "isik",
+        "benzersiz": 14235,
+        "en_buyuk_bag": 4,
+        "en_buyuk_bag_orani": 0.0002061324400927596,
+        "sifir_orani": 0.0
+      },
+      "poi": {
+        "sutun": "poi_10dk",
+        "benzersiz": 1671,
+        "en_buyuk_bag": 1929,
+        "en_buyuk_bag_orani": 0.09940736923473331,
+        "sifir_orani": 0.09940736923473331
+      },
+      "rakip": {
+        "sutun": "rakip_10dk_supermarket",
+        "benzersiz": 5,
+        "en_buyuk_bag": 17352,
+        "en_buyuk_bag_orani": 0.8942025251223912,
+        "sifir_orani": 0.8942025251223912
+      },
+      "cekim": {
+        "sutun": "cekim_supermarket_a18",
+        "benzersiz": 19336,
+        "en_buyuk_bag": 12,
+        "en_buyuk_bag_orani": 0.0006183973202782787,
+        "sifir_orani": 0.0
+      }
+    },
+    "mahalle_market": {
+      "nufus": {
+        "sutun": "nufus_10dk",
+        "benzersiz": 19319,
+        "en_buyuk_bag": 5,
+        "en_buyuk_bag_orani": 0.0002576655501159495,
+        "sifir_orani": 0.0
+      },
+      "isik": {
+        "sutun": "isik",
+        "benzersiz": 14235,
+        "en_buyuk_bag": 4,
+        "en_buyuk_bag_orani": 0.0002061324400927596,
+        "sifir_orani": 0.0
+      },
+      "poi": {
+        "sutun": "poi_10dk",
+        "benzersiz": 1671,
+        "en_buyuk_bag": 1929,
+        "en_buyuk_bag_orani": 0.09940736923473331,
+        "sifir_orani": 0.09940736923473331
+      },
+      "rakip": {
+        "sutun": "rakip_10dk_mahalle_market",
+        "benzersiz": 63,
+        "en_buyuk_bag": 9698,
+        "en_buyuk_bag_orani": 0.49976810100489566,
+        "sifir_orani": 0.49976810100489566
+      },
+      "cekim": {
+        "sutun": "cekim_mahalle_market_a18",
+        "benzersiz": 19363,
+        "en_buyuk_bag": 5,
+        "en_buyuk_bag_orani": 0.0002576655501159495,
+        "sifir_orani": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "kaynak": "yönetici önerisi, kullanıcı onayı 2026-11-29 (tasks/faz2-kararlar.md); uzman görüşü değildir",
+  "uyari": "Ağırlıklar uzman görüşü değildir, kalibre edilmedi. Huff alfa (1,8) kalibre edilmedi.",
+  "normalizasyon": "aday evren (aday == True) içinde yüzdelik sıra (0-1, bağlar ortalama sıra); negatif yön için 1 - yüzdelik",
+  "skor": "sum(agirlik x normalize bilesen); sira 1 = en yuksek skor",
+  "bilesenler": {
+    "nufus": {
+      "sutun": "nufus_10dk",
+      "yon": "+",
+      "agirlik": 0.35,
+      "gerekce": "Yürüme erişimindeki nüfus talebin temel ölçüsüdür; en büyük ağırlık. Hane verisi yok, nüfus vekil."
+    },
+    "isik": {
+      "sutun": "isik",
+      "yon": "+",
+      "agirlik": 0.15,
+      "gerekce": "Gece ışığı (VIIRS) refah/ekonomik faaliyet vekilidir; doğrulanmadı, yardımcı ağırlık."
+    },
+    "poi": {
+      "sutun": "poi_10dk",
+      "yon": "+",
+      "agirlik": 0.1,
+      "gerekce": "10 dk içindeki POI sayısı hareketlilik vekilidir; çok çarpık ve rakip ile aynı kaynak (Overture), bu yüzden en düşük ağırlık."
+    },
+    "rakip": {
+      "sutun": "rakip_10dk_<format>",
+      "yon": "-",
+      "agirlik": 0.15,
+      "gerekce": "Aynı formattaki rakip sayısı arz baskısıdır (negatif yön); seyrek bir sayımdır."
+    },
+    "cekim": {
+      "sutun": "cekim_<format>_a18",
+      "yon": "+",
+      "agirlik": 0.25,
+      "gerekce": "Huff beklenen çekim (nüfus birimi, alfa 1,8; kalibre edilmedi) arzı mesafe azalımıyla birlikte dikkate alır; yürüme nüfusuyla kısmen örtüşür."
+    }
+  },
+  "formatlar": [
+    "indirim",
+    "supermarket",
+    "mahalle_market"
+  ],
+  "aralik": {
+    "deneme": 1000,
+    "seed": 20261129,
+    "carpan": "U(0,8; 1,2) (±%20, temel), sonra toplam 1'e normalize",
+    "ilk_k": 20,
+    "eski_duyarlilik": "U(0,5; 1,5) (±%50), yalnızca duyarlılık"
+  },
+  "esit_agirlik": "KULLANILMADI; K9 ağırlıkları"
+}
