@@ -1,0 +1,33 @@
+Foursquare OS Places Notice
+(Source: https://opensource.foursquare.com/places-notice-txt/ — retrieved 2026-11-29)
+
+© 2026 Foursquare Labs, Inc. All rights reserved.
+The Foursquare OS Places dataset (the “Data”) is licensed under the Apache License, Version 2.0 (the “License”). You may not use, modify, or distribute the Data except in compliance with the License.
+As set forth more fully in the License, if you use, modify, or distribute the Data, you must:
+– provide recipients with a copy of the License.
+– if applicable, include prominent notices to the extent you’ve changed the Data.
+– preserve attribution to Foursquare, including preserving the full content of this NOTICE.txt file.
+To ensure appropriate attribution to Foursquare, we recommend the following:
+– if using/distributing the Data in flat file form as-is or after making changes/modifications: include this NOTICE.txt file, which may be modified to include an additional notice of your changes/modifications, if any.
+– if using/distributing the Data in API form as-is or after making changes/modifications: include a copy of the content from this NOTICE.txt file prominently in your developer documentation for such API, which may be modified to include an additional notice of your changes/modifications, if any.
+You may obtain a copy of the License at:
+http://www.apache.org/licenses/LICENSE-2.0
+. Unless required by applicable law or agreed to in writing, the Data distributed under the License is distributed on an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and limitations under the License.
+We also encourage you to join our Placemaker community where you can contribute and provide suggestions to improve the accuracy of the Data for future releases for yourself and others.
+
+-------------------------------------------------------------------------------
+Notice of changes (added by this project, as permitted above)
+
+A copy of the Apache License 2.0 is included in this repository at licenses/Apache-2.0.txt.
+
+This repository does NOT redistribute the raw Foursquare (or other Overture Places) records. Raw downloads are kept locally under data/ham/ and are excluded from version control. Foursquare-sourced places reached this project through the Overture Maps Places release 2026-11-18.0, where Overture notes that "Foursquare data was transformed to the Overture schema" (Changed: 2026-03-18).
+
+Files in this repository that are DERIVED from Overture Places (and therefore may include Foursquare-sourced records in aggregated form):
+- data/islenmis/h3_istanbul.parquet, features/*.parquet, models/*.parquet, reports/siralama_h3.csv and the reports/ that describe them.
+
+Changes made by this project to the Data before aggregation:
+- spatial filter to the bounding box 28.5, 40.8, 29.5, 41.3 (west, south, east, north; WGS84);
+- removal of records in political categories (political_organization, political_party_office) and of party-organisation names (see reports/model-araclar.md, Değişiklik 3 and 4);
+- a market subset with derived labels (chain from the brand field or an explicit name rule; format from the category field; store/wholesale flag; removal of non-store names);
+- aggregation to H3 resolution-9 cell counts and to radius-based counts (≈615 m), and use in Huff-model and opportunity-score calculations.
