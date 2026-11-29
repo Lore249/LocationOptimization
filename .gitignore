@@ -4,3 +4,9 @@ data/firma/
 data/ham/
 __pycache__/
 .pytest_cache/
+# Uzman kör değerlendirmesi: anahtar ve seçim dosyaları depoya GİRMEZ (paket körlüğü)
+reports/uzman-anahtar.md
+models/uzman-anahtar.json
+models/uzman-secim.json
+models/uzman-sizinti.json
+models/uzman-duzeltme2-tani.json
