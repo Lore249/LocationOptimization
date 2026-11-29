@@ -3,3 +3,4 @@
 data/firma/
 data/ham/
 __pycache__/
+.pytest_cache/

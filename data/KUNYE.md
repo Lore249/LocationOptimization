@@ -1,0 +1,16 @@
+
+## Faz 1 kaynak satırları (model-ajani, 2026-11-28)
+| Kaynak | Sürüm | Çekim tarihi | Çözünürlük / kapsam | Lisans notu |
+|---|---|---|---|---|
+| WorldPop Global2 nüfus, Türkiye, constrained (DOI 10.5258/SOTON/WP00840) | R2025A v1, yıl 2025 | 2026-11-28 | 100 m; bbox 28.5 40.8 29.5 41.3 kırpıldı (600x1200 hücre). BM toplamına göre DÜZELTİLMEMİŞ | CC-BY-4.0, atıf zorunlu. Ticari kullanıma izin verir (atıfla); proje şimdilik ticari değil |
+| Overture Maps Places (şema v2.0.0) | 2026-11-18.0 | 2026-11-28 | Nokta POI; bbox 28.5 40.8 29.5 41.3; places 432226 kayıt (ham 432711; siyasi kategoriler ve parti teşkilatı adları çıkarıldı: political_organization/political_party_office 460 kayıt + adı "partisi" ve teşkilat ifadesi içeren 25 kayıt, diskte tutulmaz); market alt kümesi 9615 (mağaza dışı adlar çıkarıldı, nokta_turu etiketli) | Çoğu kaynak CDLA-Permissive-2.0; Foursquare kayıtları Apache-2.0 (NOTICE gerekir); AllThePlaces CC0. Atıf: "Overture Maps Foundation, overturemaps.org". Ticari kullanıma izin verir (koşullarla; kayıt bazında kaynak lisansı `sources` alanında); proje şimdilik ticari değil |
+
+## Faz 1 VIIRS satırı (veri-ajani, 2026-11-28)
+| Kaynak | Sürüm | Çekim tarihi | Çözünürlük / kapsam | Lisans notu |
+|---|---|---|---|---|
+| NOAA/EOG VIIRS DNB Annual VNL (Earth Engine: NOAA/VIIRS/DNB/ANNUAL_V21 için 2019; NOAA/VIIRS/DNB/ANNUAL_V22 için 2023 ve 2025), bant `average` | V2.1 (2019); V2.2 (2023, 2025) | 2026-11-28 | Doğal ızgara 15 arc-sn (~463 m; GeoTIFF 241x121, 2025); PNG ve bbox ortalaması reduceRegion 500 m ölçek; bbox 28.5 40.8 29.5 41.3 | EOG verisi; lisans koşulları doğrulanmadı, ticari kullanım durumu doğrulanmadı (proje şimdilik ticari değil). Earth Engine ticari olmayan katmanda kullanıldı |
+
+## Faz 1 türetilmiş tablo satırı (veri-ajani, 2026-11-28)
+| Kaynak | Sürüm | Çekim tarihi | Çözünürlük / kapsam | Lisans notu |
+|---|---|---|---|---|
+| Türetilmiş tablo data/islenmis/h3_istanbul.parquet (WorldPop R2025A v1 2025 nüfus + Overture places 2026-11-18.0 [siyasi kategoriler çıkarılmış] + Overture market alt kümesi + VIIRS ANNUAL_V22 2025) | tools/h3_indirge.py | üretim 2026-11-28 | H3 res 9, 40132 hücre; bbox 28.5 40.8 29.5 41.3 | Girdi lisanslarının birleşimine tabidir (WorldPop CC-BY-4.0 atıf; Overture kayıt bazlı lisans, atıf; VIIRS EOG lisansı doğrulanmadı). Proje şimdilik ticari değil |
