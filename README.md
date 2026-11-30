@@ -14,8 +14,8 @@
 |---|---|---|
 | 1 | Veri | Tamamlandı — Kapı 1 onaylandı (2026-11-29) |
 | 2 | Skorlama | Tamamlandı — Kapı 2 onaylandı (2026-11-29) |
-| 3 | Vekil doğrulama | Devam ediyor |
-| 4 | Rapor ve teslim | Başlamadı |
+| 3 | Vekil doğrulama | Tamamlandı — Kapı 3 onaylandı (2026-11-30) |
+| 4 | Rapor ve teslim | Tamamlandı — Kapı 4 onaylandı (2026-11-30); uzman değerlendirmesi proje sonunda |
 
 Kapı kontrol listeleri: [tasks/kapi-kontrol-listesi.md](tasks/kapi-kontrol-listesi.md).
 

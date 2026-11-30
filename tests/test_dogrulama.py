@@ -122,3 +122,14 @@ def test_ozet_alanlari():
     assert o["ortalama"] == pytest.approx(2.0)
     assert o["min"] == 1.0 and o["maks"] == 3.0
     assert o["std"] == pytest.approx(np.std([1, 2, 3], ddof=1))
+
+
+def test_rapor_modulu_iceri_aktarilinca_rapor_yazmaz():
+    import importlib
+    import time
+    rapor = pathlib.Path(__file__).resolve().parents[1] / "reports" / "model-dogrulama.md"
+    onceki = rapor.stat().st_mtime_ns
+    time.sleep(0.05)
+    sys.modules.pop("dogrulama_rapor", None)
+    importlib.import_module("dogrulama_rapor")
+    assert rapor.stat().st_mtime_ns == onceki

@@ -36,7 +36,8 @@ def main():
     poz = f"{ev['n_pozitif']:,}".replace(",", ".")
     L.append(f"- Pozitif (zinciri bilinen en az bir market): **{poz}** hücre; taban oran **{pct(ev['taban_oran'])}**. "
              "Kalan hücreler ETİKETSİZdir (negatif değil).")
-    L.append(f"- Toptan zincirler (metro, bizim_toptan) hariç pozitif sayısı: {ev['n_pozitif_toptansiz']}.")
+    tt = f"{ev['n_pozitif_toptansiz']:,}".replace(",", ".")
+    L.append(f"- Toptan zincirler (metro, bizim_toptan) hariç pozitif sayısı: {tt}.")
     L.append("- Talep skoru (doğrulama sürümü): nufus_10dk, isik, poi_10dk_market_haric bileşenlerinin evren içi yüzdelik sıralarının "
              f"ağırlıklı toplamı; normalize ağırlıklar: {', '.join(k + ' ' + f(v) for k, v in d['tanimlar']['agirlik_normalize'].items())}. "
              "Rakip yoğunluğu ve Huff çekimi KULLANILMADI (market konumlarından türetildikleri için döngüsel).")
@@ -100,7 +101,8 @@ def main():
 
     L.append("## 3. Duyarlılık: toptan zincirler hariç pozitif tanımı\n")
     ds = d["duyarlilik_toptansiz_pozitif"]
-    L.append(f"Pozitif sayısı: {ds['n_pozitif']} (ana tanımda {ev['n_pozitif']}).\n")
+    p1, p0 = (f"{v:,}".replace(",", ".") for v in (ds["n_pozitif"], ev["n_pozitif"]))
+    L.append(f"Pozitif sayısı: {p1} (ana tanımda {p0}).\n")
     L.append(tablo(bas, [satir("Talep skoru", ds["talep_skoru"]), satir("Yalnızca nüfus", ds["yalniz_nufus"])]))
 
     L.append("## 4. Ablasyon (özellik ailesi)\n")
@@ -127,7 +129,10 @@ def main():
         "**Döngüsellik.** Pozitif etiket (zincir market konumu) ve POI bileşeni aynı kaynaktan (Overture) gelir. Market kategorileri POI sayımından "
         "çıkarılsa da kalan POI yoğunluğu ticari yoğunluğu ölçer ve market konumlarıyla birlikte değişir. Rakip ve Huff çekimi bu nedenle "
         "doğrulamada kullanılmadı. Ayrıca (değerlendirici bulgusu) market/gıda kategorisi dışında kalıp adında market, bakkal, şarküteri veya büfe "
-        "geçen 2.619 POI (kalan POI'lerin %0,62'si) talep skorunun POI bileşeninde kalıyor; döngüsellik tam kalkmıyor. Bu kayıtların etkisi ayrıca ölçülmedi.",
+        "geçen POI'ler talep skorunun POI bileşeninde kalıyor; döngüsellik tam kalkmıyor. Sayı ad eşleme desenine bağlıdır: "
+        "yaklaşık 2.100-2.700 (bağımsız sayımlar 2.074-2.731 arasında). Bir sayımda 2.619 çıktı (kalan POI'lerin %0,62'si); yöntemi: "
+        "gıda ve market kategorileri çıkarıldıktan sonra kalan POI'lerin adında market, bakkal, şarküteri veya büfe sözcüğü geçenler; "
+        "Türkçe karakterler normalize edilmiş, büyük/küçük harf duyarsız, kelime sınırlı eşleme. Bu kayıtların etkisi ayrıca ölçülmedi.",
         "**(b) kümesi.** Market dosyasında olmayıp market kategorisinde yer alan 31 kayıt kapalı değildir; operating_status boş (açık) olup "
         "mağaza dışı süzgeciyle dışarıda kalmış kayıtlardır.",
         "**Zincir stratejisi.** Zincirler konumu kendi stratejilerine göre seçer (ör. indirim zincirleri yoğun mahalle ağı kurar). Bir zincirin bir konumda "
@@ -154,4 +159,5 @@ def main():
     print("Yazıldı:", CIKTI)
 
 
-main()
+if __name__ == "__main__":
+    main()

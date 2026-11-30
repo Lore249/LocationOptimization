@@ -6,7 +6,7 @@ Bu bir **makullük testi**dir; kanıt değildir. Ciro veya satış tahmini içer
 
 - Evren: 19.405 aday hücre (nufus > 0).
 - Pozitif (zinciri bilinen en az bir market): **3.462** hücre; taban oran **17,8%**. Kalan hücreler ETİKETSİZdir (negatif değil).
-- Toptan zincirler (metro, bizim_toptan) hariç pozitif sayısı: 3454.
+- Toptan zincirler (metro, bizim_toptan) hariç pozitif sayısı: 3.454.
 - Talep skoru (doğrulama sürümü): nufus_10dk, isik, poi_10dk_market_haric bileşenlerinin evren içi yüzdelik sıralarının ağırlıklı toplamı; normalize ağırlıklar: isik 0,250, nufus 0,583, poi 0,167. Rakip yoğunluğu ve Huff çekimi KULLANILMADI (market konumlarından türetildikleri için döngüsel).
 - Spearman: skor ile hücredeki bilinen zincir market sayısı arasında.
 - Seed 20261129, rastgele temel çizgi 1000 permütasyon.
@@ -76,7 +76,7 @@ Gözlem: talep skorunun AUC değeri yalnızca-nüfus temel çizgisinin altında 
 
 ## 3. Duyarlılık: toptan zincirler hariç pozitif tanımı
 
-Pozitif sayısı: 3454 (ana tanımda 3462).
+Pozitif sayısı: 3.454 (ana tanımda 3.462).
 
 | Skor | AUC | ilk-100 isabet | ilk-100 lift | ilk-500 isabet | ilk-500 lift | ilk-1000 isabet | ilk-1000 lift | Spearman |
 |---|---|---|---|---|---|---|---|---|
@@ -116,7 +116,7 @@ Girdi dosyası md5'leri (dogrulama.json): h3_istanbul: 3f3baa9217c88ee784c00c26b
 
 ## Sınırlılıklar ve bilinmeyenler
 
-- **Döngüsellik.** Pozitif etiket (zincir market konumu) ve POI bileşeni aynı kaynaktan (Overture) gelir. Market kategorileri POI sayımından çıkarılsa da kalan POI yoğunluğu ticari yoğunluğu ölçer ve market konumlarıyla birlikte değişir. Rakip ve Huff çekimi bu nedenle doğrulamada kullanılmadı. Ayrıca (değerlendirici bulgusu) market/gıda kategorisi dışında kalıp adında market, bakkal, şarküteri veya büfe geçen 2.619 POI (kalan POI'lerin %0,62'si) talep skorunun POI bileşeninde kalıyor; döngüsellik tam kalkmıyor. Bu kayıtların etkisi ayrıca ölçülmedi.
+- **Döngüsellik.** Pozitif etiket (zincir market konumu) ve POI bileşeni aynı kaynaktan (Overture) gelir. Market kategorileri POI sayımından çıkarılsa da kalan POI yoğunluğu ticari yoğunluğu ölçer ve market konumlarıyla birlikte değişir. Rakip ve Huff çekimi bu nedenle doğrulamada kullanılmadı. Ayrıca (değerlendirici bulgusu) market/gıda kategorisi dışında kalıp adında market, bakkal, şarküteri veya büfe geçen POI'ler talep skorunun POI bileşeninde kalıyor; döngüsellik tam kalkmıyor. Sayı ad eşleme desenine bağlıdır: yaklaşık 2.100-2.700 (bağımsız sayımlar 2.074-2.731 arasında). Bir sayımda 2.619 çıktı (kalan POI'lerin %0,62'si); yöntemi: gıda ve market kategorileri çıkarıldıktan sonra kalan POI'lerin adında market, bakkal, şarküteri veya büfe sözcüğü geçenler; Türkçe karakterler normalize edilmiş, büyük/küçük harf duyarsız, kelime sınırlı eşleme. Bu kayıtların etkisi ayrıca ölçülmedi.
 - **(b) kümesi.** Market dosyasında olmayıp market kategorisinde yer alan 31 kayıt kapalı değildir; operating_status boş (açık) olup mağaza dışı süzgeciyle dışarıda kalmış kayıtlardır.
 - **Zincir stratejisi.** Zincirler konumu kendi stratejilerine göre seçer (ör. indirim zincirleri yoğun mahalle ağı kurar). Bir zincirin bir konumda bulunması o konumun yeni bir mağaza için iyi olduğu anlamına gelmez.
 - **Mevcut mağaza başarılı mağaza demek değildir.** Kapanan mağazalar görünmez (operating_status boş); hayatta kalma ve performans bilgisi yoktur.

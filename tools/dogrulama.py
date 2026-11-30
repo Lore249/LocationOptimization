@@ -1,6 +1,6 @@
 """Vekil doğrulama için saf fonksiyonlar (makullük testi; ağırlık öğrenme/kalibrasyon YOK).
 
-Pozitif = zinciri bilinen market olan hücre; diğerleri ETİKSİZ (negatif değil).
+Pozitif = zinciri bilinen market olan hücre; diğerleri ETİKETSİZ (negatif değil).
 """
 import numpy as np
 import pandas as pd
