@@ -13,8 +13,8 @@
 | Faz | Konu | Durum |
 |---|---|---|
 | 1 | Veri | Tamamlandı — Kapı 1 onaylandı (2026-11-29) |
-| 2 | Skorlama | Devam ediyor — Kapı 2 geçilmedi |
-| 3 | Vekil doğrulama | Başlamadı |
+| 2 | Skorlama | Tamamlandı — Kapı 2 onaylandı (2026-11-29) |
+| 3 | Vekil doğrulama | Devam ediyor |
 | 4 | Rapor ve teslim | Başlamadı |
 
 Kapı kontrol listeleri: [tasks/kapi-kontrol-listesi.md](tasks/kapi-kontrol-listesi.md).
