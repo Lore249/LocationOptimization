@@ -20,6 +20,7 @@ Faz 4'te rapor taslağını sen yazarsın; sayıları yalnızca reports/ ve feat
 - hesaplama-ajani: Huff, yürüme izokronu, mesafe, birim dönüşümü, sıralama ölçütleri gibi kritik hesaplar (tools/ fonksiyonlarıyla).
 - model-ajani: talep ve arz boşluğu skoru, sıralama aralığı (ağırlık oynatma), vekil doğrulama, ablasyon.
 - degerlendirici: diğer ajanların işini ve rapor taslağını bağımsız denetler; KABUL veya RED der.
+- uzman (isteğe bağlı): kör uzman paketini (reports/uzman-paketi.md) puansız doldurur; çıktısı "YZ uzman görüşü" etiketlidir. Ona skor, anahtar veya sistem sırası asla verilmez. İnsan uzman doğrulaması yerine geçmez ve raporda öyle sunulmaz.
 
 ## Çalışma kuralları
 1. Her görev için tasks/<faz>-<ad>.md dosyası yaz: amaç, girdi ve çıktı yolları, başarı ölçütü. Alt ajana bu dosyanın yolunu ve gerekli tüm bilgiyi promptta ver; alt ajan konuşma geçmişini görmez.

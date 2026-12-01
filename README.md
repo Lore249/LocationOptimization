@@ -19,6 +19,9 @@
 
 Kapı kontrol listeleri: [tasks/kapi-kontrol-listesi.md](tasks/kapi-kontrol-listesi.md).
 
+## YZ uzman paneli (yapay zekâ çıktısı)
+`reports/uzman-yz-*.md` dosyaları **yapay zekâ (Claude) tarafından üretilmiştir**: kör uzman paketi (mahalle market) üç rolle (perakende gayrimenkul danışmanı, market zinciri saha müdürü, şehir plancısı) bir YZ alt ajanına doldurtulmuş, uyum hesabı ve denetimi de YZ ajanlarınca yapılmıştır ([reports/uzman-yz-uyum.md](reports/uzman-yz-uyum.md)). Bu bir **insan uzman doğrulaması değildir** ve onun yerine geçmez; insan uzman değerlendirmesi ayrıca beklenmektedir. Sonuç: üç YZ sıralaması ile sistem sırası arasında anlamlı uyum yok (küçük n); paket haritalarındaki yürüme nüfusu gölgesi kısmi bir ipucu olarak sınırlılıklarda yazılıdır.
+
 ## Klasörler
 | Klasör | İçerik |
 |---|---|

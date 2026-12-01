@@ -21,6 +21,7 @@ Kural: Her madde için kanıt yaz (komut çıktısı, dosya yolu, sayı). Kanıt
 - Raporda "alfa kalibre edilmedi" uyarısı var.
 - En az bir sayı bağımsız olarak yeniden hesaplanmış ve eşleşiyor.
 - Uzman değerlendirme paketi puansız; anahtar ayrı dosyada.
+- YZ uzman çıktıları kullanıldıysa "YZ uzman görüşü" etiketli, kör pakete dayalı ve raporda insan uzman doğrulaması olarak sunulmamış.
 - Kullanıcının gözle bakacakları: uzman sıralamasıyla uyum; ilk 20 hücrenin harita üzerindeki mantığı; öneriler yerel bilgiyle çelişiyor mu.
 
 ## Kapı 3 — Vekil doğrulama (Faz 3)
