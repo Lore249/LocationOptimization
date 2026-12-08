@@ -9,7 +9,7 @@ Sakarya için Overture Maps Places verisini İstanbul ile **aynı sürümden (20
 
 ## Yapılacaklar
 1. `config/sehirler.json`'da `sakarya.bbox` dolu mu kontrol et; boşsa dur ("araç/ön koşul eksik").
-2. Çalıştır (proje kökünden): `.venv/Scripts/python.exe tools/poi_cek.py --sehir sakarya --overture-surum 2026-11-18.0` (argüman adlarını `--help` ile doğrula; çıktı dizini varsayılan `data/ham/overture`). bbox'ı elle verme; yapılandırmadan gelsin.
+2. Çalıştır (proje kökünden): `.venv/Scripts/python.exe tools/poi_cek.py --sehir sakarya --surum 2026-11-18.0` (çıktı dizini varsayılan `data/ham/overture`; not: görev ilk yazıldığında argüman adı yanlışlıkla `--overture-surum` yazılmıştı, araçtaki ad `--surum`). bbox'ı elle verme; yapılandırmadan gelsin.
 3. Sürüm erişilemiyorsa (silinmiş/404 vb.) **başka sürüme geçme**; dur ve hatayı raporla.
 4. Çıktılar: `data/ham/overture/places_sakarya_bbox_2026-11-18.parquet`, `data/ham/overture/marketler_sakarya_bbox_2026-11-18.parquet`. İstanbul dosyalarına dokunma (SHA-256 ile önce/sonra göster).
 5. Kontroller (komut çıktısıyla): satır sayıları; ham/süzülmüş kayıt farkı (siyasi kategoriler ve parti teşkilatı adları çıkarıldı mı — aracın özet JSON'u); `categories` sütunu olmadığı, `taxonomy`/`basic_category` boş oranı; market alt kümesi, zincir ve format dağılımı, "bilinmiyor" oranı; nokta koordinatlarının bbox içinde olduğu; dosya boyutları.

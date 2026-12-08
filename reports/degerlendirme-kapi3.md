@@ -4,7 +4,7 @@
 
 Denetim zamanı: 2026-11-30 09:13–09:19 (+0300). Denetçi: degerlendirici. Bu belge yalnızca bir öneridir. Kapıyı kullanıcı geçirir. Kontrol listesi: tasks/kapi-kontrol-listesi.md, "Kapı 3 — Vekil doğrulama (Faz 3)" (satır 26-34).
 
-Yöntem: Kritik sayıları kendi betiklerimle yeniden ürettim. Bunun için tools/dogrulama*.py ve tools/poi_market_haric*.py çağrılmadı; scipy.rankdata, mannwhitneyu, spearmanr ve h3.cell_to_parent ile kendi haversine fonksiyonum kullanıldı. Betikler ve çıktıları şu klasörde: C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\kapi3 (bagimsiz.py, bagimsiz_b.py, poi_bagimsiz.py, poi_ek.py, rapor_esle.py; *_cikti.txt). Ajan kodunu yalnızca iki iş için çalıştırdım: madde 3'teki tekrarlanabilirlik denemesi ve rapor üreticisinin çıktısını scratchpad'e alma (aşağıdaki "Bilgi" bölümüne bakın).
+Yöntem: Kritik sayıları kendi betiklerimle yeniden ürettim. Bunun için tools/dogrulama*.py ve tools/poi_market_haric*.py çağrılmadı; scipy.rankdata, mannwhitneyu, spearmanr ve h3.cell_to_parent ile kendi haversine fonksiyonum kullanıldı. Betikler ve çıktıları şu klasörde: (proje dışı geçici klasör) (bagimsiz.py, bagimsiz_b.py, poi_bagimsiz.py, poi_ek.py, rapor_esle.py; *_cikti.txt). Ajan kodunu yalnızca iki iş için çalıştırdım: madde 3'teki tekrarlanabilirlik denemesi ve rapor üreticisinin çıktısını scratchpad'e alma (aşağıdaki "Bilgi" bölümüne bakın).
 
 Önceki değerlendirmelerin ilk satırları:
 - reports/degerlendirme-faz3-poi-market-haric.md: "Karar: KABUL"

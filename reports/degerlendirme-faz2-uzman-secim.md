@@ -12,7 +12,7 @@ Karar: KABUL
 
 **Denetim kodu**
 - Ajanın tools/uzman*.py dosyalarını çağırmadım. Seçimleri numpy, scipy, sklearn, h3 ve kendi haversine fonksiyonumla yeniden ürettim.
-- Kod: C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\uzman_denetim\t2.py, t2run.py, t2b.py, t2c.py, t2d.py
+- Kod: (proje dışı geçici klasör) t2run.py, t2b.py, t2c.py, t2d.py
 - Tur 1 kodu aynı klasörde: d1.py … d4.py
 
 **Tur 1 özeti:** Tur 1'de RED verdim. Neden 500 m kuralıyla seçilen yüksek katmanın sıkı kümelenmesiydi: en yakın komşu AUC'si 0,943 / 1,000 / 0,947 çıkıyordu. Raporda ayrıca bir "175 m" tutarsızlığı vardı. İkisi de giderildi.

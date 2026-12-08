@@ -11,7 +11,7 @@ Karar: KABUL
 
 Bu bir Kapı 2 denetimi değildir.
 
-**Kendi kodum:** C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\uzman_denetim\
+**Kendi kodum:** (proje dışı geçici klasör)
 - z1.py: zip içeriği, md5, sızıntı, bağlantılar
 - z2.py: herkese açık dosyalarla eşleştirme sayımı
 

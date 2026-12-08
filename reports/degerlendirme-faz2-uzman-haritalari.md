@@ -13,7 +13,7 @@ Karar: KABUL
 
 Bu bir Kapı 2 denetimi değildir. Madde 1–3 (skor haritaları) ve zip bu denetimin kapsamı dışında.
 
-**Denetim kodu:** C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\uzman_denetim\
+**Denetim kodu:** (proje dışı geçici klasör)
 - h1.py: araçla yeniden çizim ve piksel karşılaştırması
 - h2.py: araçtan bağımsız piksel→h3 doğrulaması
 - h3c.py, h3d.py: gri ton sızıntısı

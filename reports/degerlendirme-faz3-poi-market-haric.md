@@ -3,7 +3,7 @@ Karar: KABUL
 # Değerlendirme: faz3-poi-market-haric (tur 1/2)
 
 Denetim zamanı: 2026-11-29, yaklaşık 15:40 (+0300). Görev dosyası: tasks/faz3-poi-market-haric.md (bağlam: tasks/faz3-plan.md, tasks/faz3-dogrulama.md). Ajan raporu: reports/hesaplama-poi-market-haric.md.
-Bağımsız kod: C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\kapi2\poi_market_haric_bagimsiz.py. Ajanın tools/ fonksiyonlarını çağırmadım; betiği `python -I` ile çalıştırdım. Konumları shapely WKB'den aldım, sayımı cKDTree ile yaptım (birim küre üzerinde kiriş mesafesi; haversine yarıçapına denk). Yarıçap r = 10 × 80 / 1,3 = 615,4 m, Dünya yarıçapı 6.371.008,8 m.
+Bağımsız kod: (proje dışı geçici klasör) Ajanın tools/ fonksiyonlarını çağırmadım; betiği `python -I` ile çalıştırdım. Konumları shapely WKB'den aldım, sayımı cKDTree ile yaptım (birim küre üzerinde kiriş mesafesi; haversine yarıçapına denk). Yarıçap r = 10 × 80 / 1,3 = 615,4 m, Dünya yarıçapı 6.371.008,8 m.
 
 ## Kontroller
 

@@ -5,7 +5,7 @@ Karar: KABUL
 Değerlendirici: degerlendirici (bağımsız). Tarih: 2026-11-29.
 Denetlenen: tasks/faz2-skor.md, tasks/faz2-skor-revizyon1.md, tasks/faz2-kararlar.md (ONAYLI; K9 pay→çekim revizyonu, K10 ±%20), reports/model-skor.md ve listelenen çıktılar.
 Bağlam: bu denetim Kapı 2 denetimi DEĞİLDİR. Kapı 2'yi yalnızca kullanıcı geçirir.
-Geçici kod (proje dışında, scratchpad): C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\skor_denetim\ (bagimsiz.py, mc.py, duy.py, tutarlilik.py, rapor_tablo.py, repro\).
+Geçici kod (proje dışında, scratchpad): (proje dışı geçici klasör) (bagimsiz.py, mc.py, duy.py, tutarlilik.py, rapor_tablo.py, repro\).
 
 ## 1. pytest (gerçek çıktı)
 `python -m pytest -q` → `83 passed in 5.27s`. Ajanın iddiasıyla (83 passed) aynı. tests/test_skor.py içinde negatif yön, ağırlıklı toplam, oynatma normalizasyonu (±%50 ve ±%20), bağlarda sıra, ayırt edilemez kuralı, bağ özeti, katkı toplamı = skor ve alt skor testleri var.

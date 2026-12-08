@@ -11,7 +11,7 @@ Belgenin yapısı: önce "Tur 2 (yeniden denetim)" (güncel). Altında "Tur 1 (i
 - Denetim 2026-11-29'da, 09:15:30 ile 09:18:21 (+0300) arasında yapıldı. Bu bir anlık görüntüdür; kanıtlar bu aralıkta alındı.
 - `find ... -newermt "2026-11-29 09:15:00"` 09:18:21'de boş döndü, yani denetim sırasında hiçbir dosya değişmedi. Bu dosya (reports/degerlendirme-kapi1.md) yazılmadan önceki durum budur.
 - Denetimden 47 saniye önce değişmiş bir dosya var: reports/degerlendirme-faz1-h3-tablo.md (2026-11-29 09:14:43, 11.964 bayt). Bu durumu yalnızca bilgi olarak yazıyorum.
-- Bağımsız hesap betikleri: C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\kapi1_tur2\ (h3tablo.py, poi_siyasi.py, idx.py, viirs.py). Hepsi `python -I` ile çalıştı. Proje betikleri içe aktarılmadı.
+- Bağımsız hesap betikleri: (proje dışı geçici klasör) (h3tablo.py, poi_siyasi.py, idx.py, viirs.py). Hepsi `python -I` ile çalıştı. Proje betikleri içe aktarılmadı.
 - Kanıt dosyaları (değiştirilme zamanı, bayt):
 
 | Dosya | Değiştirilme | Bayt |
@@ -85,7 +85,7 @@ Aşağıdaki metin Tur 1'deki hâliyle duruyor; sayıları ve durumları güncel
 
 Değerlendirici: degerlendirici (bağımsız). Tarih: 2026-11-28.
 Kontrol listesi: tasks/kapi-kontrol-listesi.md, "Kapı 1 — Veri (Faz 1)" bölümü. CLAUDE.md'deki "Rapor 1 / Bölüm 8" dosyası projede yok; liste bu dosyadan alındı.
-Bağımsız hesap betikleri: C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\kapi1\ (nufus.py, poi.py, poi2.py, png.py, pol.py). Hepsi `python -I` ile çalıştırıldı. Proje betikleri içe aktarılmadı.
+Bağımsız hesap betikleri: (proje dışı geçici klasör) (nufus.py, poi.py, poi2.py, png.py, pol.py). Hepsi `python -I` ile çalıştırıldı. Proje betikleri içe aktarılmadı.
 Kapıyı kullanıcı geçirir. Bu belge yalnızca bir öneridir.
 
 ## Denetim zaman damgası ve kanıt anı (anlık görüntü)

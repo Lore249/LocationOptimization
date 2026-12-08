@@ -5,7 +5,7 @@
 
 Zaman damgası: 2026-11-30 10:13 +0300
 Denetlenen: reports/rapor-taslak.md (213 satır). md5 denetimden önce ve sonra aynı; taslağı ben değiştirmedim.
-Geçici çıktılar (scratchpad, proje dışında): C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\kapi4\ (kontrol_tur2.json, tablo_kontrol_tur2b.py, cakisma.py)
+Geçici çıktılar (scratchpad, proje dışında): (proje dışı geçici klasör) (kontrol_tur2.json, tablo_kontrol_tur2b.py, cakisma.py)
 Yöntem: Tur 1 kanıtlarını tekrarlamadım. Yalnızca değişen yerleri yeniden denetledim ve tüm araç/test komutlarını yeniden çalıştırdım. Satır numaraları yeni taslağa göredir.
 
 ## Madde | durum | kanıt (tur 2)
@@ -87,7 +87,7 @@ Engelleyici madde yok. Tur 1'deki 4 engelleyici madde giderildi. Engelleyici olm
 Zaman damgası: 2026-11-30 10:04 +0300
 Denetlenen: reports/rapor-taslak.md (182 satır; md5 denetim öncesi ve sonrası aynı, dosya düzenlenmedi)
 Liste: tasks/kapi-kontrol-listesi.md, "Kapı 4 — Rapor (Faz 4)"; şablon tasks/rapor-sablonu.md; plan tasks/faz4-plan.md, tasks/faz3-plan.md (satır 25-26)
-Geçici kod ve çıktı (proje dışı, scratchpad): C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\kapi4\ (kontrol.json, tablo_kontrol.py, bagimsiz.py, bagimsiz2.py, cakisma.py)
+Geçici kod ve çıktı (proje dışı, scratchpad): (proje dışı geçici klasör) (kontrol.json, tablo_kontrol.py, bagimsiz.py, bagimsiz2.py, cakisma.py)
 
 ## Madde | durum | kanıt
 

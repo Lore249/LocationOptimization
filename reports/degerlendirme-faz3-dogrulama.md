@@ -10,7 +10,7 @@ Kesinti sonrasında dosyaların değişmediğini şöyle kontrol ettim:
 
 Görev: tasks/faz3-dogrulama.md. Ajan raporu: reports/model-dogrulama.md.
 
-Bağımsız kod şu klasörde: C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\kapi2\
+Bağımsız kod şu klasörde: (proje dışı geçici klasör)
 - dogrulama_bagimsiz.py: tools/dogrulama*.py çağrılmaz. AUC'yi Mann-Whitney ile, yüzdeliği scipy rankdata ile, Spearman'ı scipy ile hesaplar.
 - rapor_json.py: rapor ile JSON'u karşılaştırır.
 

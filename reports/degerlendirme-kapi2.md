@@ -5,7 +5,7 @@
 Denetim zamanı: 2026-11-29 15:15–15:19 (+0300). Denetçi: degerlendirici. Kapıyı yalnızca kullanıcı geçirir; bu belge yalnızca bir öneridir.
 Kontrol listesi: tasks/kapi-kontrol-listesi.md, "Kapı 2 — Skorlama (Faz 2)". Kararlar: tasks/faz2-kararlar.md (ONAYLANDI 2026-11-29) ve tasks/faz2-skor-revizyon1.md.
 Birim: H3 res 9 hücresi (K1). Listedeki "mahalle" ifadesi H3 hücresi olarak değerlendirildi.
-Bağımsız kod (tools/ çağrılmadı): C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\kapi2\ (huff_bagimsiz.py, huff_talep20.py, skor_bagimsiz.py, uzman_tara.py, anahtar_kontrol.py, bilgi.py). Hepsi `python -I` ile çalıştırıldı.
+Bağımsız kod (tools/ çağrılmadı): (proje dışı geçici klasör) (huff_bagimsiz.py, huff_talep20.py, skor_bagimsiz.py, uzman_tara.py, anahtar_kontrol.py, bilgi.py). Hepsi `python -I` ile çalıştırıldı.
 
 Faz 2 değerlendirme raporlarının ilk satırları (kanıt olarak okundu; içlerindeki sayılar iddia sayıldı):
 reports/degerlendirme-faz2-huff-izokron.md, -izokron-piksel.md, -ozellikler.md, -skor.md, -harita-arac2.md, -harita.md, -uzman-secim.md, -uzman-haritalari.md ve -uzman-zip.md raporlarının hepsinde ilk satır "Karar: KABUL".

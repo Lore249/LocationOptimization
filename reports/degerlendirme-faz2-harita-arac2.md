@@ -4,7 +4,7 @@ Karar: KABUL
 
 Değerlendirici: degerlendirici (bağımsız). Tarih: 2026-11-29.
 Denetlenen: tasks/faz2-harita-arac2-duzeltme1.md; tools/harita.py, tests/test_harita.py ve reports/hesaplama-harita-arac.md'nin "Düzeltme 1" bölümü.
-Geçici kod ve PNG'ler (proje dışında): C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\harita_denetim\ (tur2.py, png2\, mut\mutate.py). Proje dosyalarında değişiklik yapılmadı; reports/ altına PNG yazılmadı.
+Geçici kod ve PNG'ler (proje dışında): (proje dışı geçici klasör) (tur2.py, png2\, mut\mutate.py). Proje dosyalarında değişiklik yapılmadı; reports/ altına PNG yazılmadı.
 
 ## Tur 2 özeti
 Tur 1'deki iki hata düzeltilmiş. Gerçek veriyle yeniden ürettiğim PNG'ler normal boyutta, pencere dışında etiket ya da vurgu yok. Dışarıda kalan vurgular hem dönüş değerinde hem `warnings.warn` ile bildiriliyor. Yeni testler hatayı gerçekten yakalıyor: hatayı geri getiren her kopyada test düştü. Dört düzeltme maddesinin dördü de karşılandı.
@@ -75,7 +75,7 @@ Testler hatanın her bileşenini ayrı ayrı yakalıyor.
 
 Değerlendirici: degerlendirici (bağımsız). Tarih: 2026-11-29.
 Denetlenen: tasks/faz2-harita-arac2.md, reports/hesaplama-harita-arac.md, tools/harita.py, tests/test_harita.py.
-Geçici kod ve PNG'ler (proje dışında, scratchpad): C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\harita_denetim\ (denetim.py, etiket_kapsam.py, png\). reports/ altına PNG yazılmadı.
+Geçici kod ve PNG'ler (proje dışında, scratchpad): (proje dışı geçici klasör) (denetim.py, etiket_kapsam.py, png\). reports/ altına PNG yazılmadı.
 
 ## Özet
 Temel işlevler doğru çalışıyor:

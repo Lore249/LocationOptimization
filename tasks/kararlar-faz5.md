@@ -45,6 +45,13 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
 18. **İBB raylı sistem verisi:** Yalnızca 2025 yılı yolcu dosyası ve "rayli-sistem-istasyon-noktalari-verisi" istasyon konum veri seti (GeoJSON) alınır. Yolcu dosyasındaki bozuk koordinatlar kullanılmaz; konum istasyon veri setinden, istasyon numarası (veya eşdeğer kimlik) ile eşleştirilerek alınır. Yavaş ve kesintili sunucu için yeniden deneyen, boyut ve özet (SHA-256) doğrulayan bir indirme aracını hesaplama-ajani yazar. Lisans: İBB Açık Veri Lisansı (atıf zorunlu).
 19. **Overture bina ve ulaşım temaları:** ODbL lisanslı ve OSM içeriği barındırdıkları için karar 1 kapsamında kullanılmaz.
 
+## Ek kararlar (kullanıcı, 2026-12-08, üçüncü tur)
+Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam et"). Dayanak: `reports/degerlendirme-faz5-ilce-esle.md`, `reports/degerlendirme-faz5-ibb-ve-lisans.md`.
+
+20. **İBB veri seti (karar 18'i günceller):** yaş kırılımlı veri seti yerine **toplam yolcu** veri seti (`rayli-sistemler-istasyon-bazli-yolcu-ve-yolculuk-sayilari`) kullanılır; yaş kırılımlı veri seti yalnızca kişiye kayıtlı İstanbulkart yolcularını kapsar. Yıl ve istasyon konumu kuralı karar 18'deki gibidir (yalnızca 2025; konum `rayli-sistem-istasyon-noktalari-verisi`'nden).
+21. **Karar 16'nın kapsamı:** il dışı ve ilçesiz hücreler yalnızca **aday** (sıralanan, bölge oluşturan) hücrelerden çıkarılır. Bu hücrelerdeki nüfus, POI ve rakipler komşu il içi hücrelerin talep, erişim (izokron), Huff ve rekabet hesaplarında **kalır** (sınırın öbür yanındaki insanlar ve işletmeler gerçek etkidir).
+22. **Yerel yollar:** raporlarda bilgisayarın mutlak yerel yolları (`C:\Users\...`) yazılmaz; mevcut raporlardaki yollar "proje dışı geçici klasör" ifadesiyle değiştirilir (git geçmişinde önceki hâlleri kalır).
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.

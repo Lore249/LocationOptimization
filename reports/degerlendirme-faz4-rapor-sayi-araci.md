@@ -7,7 +7,7 @@ Denetim zamanı: 2026-11-30 09:51–09:54 (+0300).
 - Düzeltme görevi: tasks/faz4-rapor-sayi-araci-duzeltme2.md.
 - Ajan raporu: reports/hesaplama-rapor-araci.md ("Düzeltme 2").
 - Ürünler: tools/rapor_sayi_kontrol.py, tests/test_rapor_sayi_kontrol_duzeltme2.py (9 test fonksiyonu, parametreyle 17 test).
-- Denetçi dosyaları (taslaklar, sentetik kök, audit betiği, git karşılaştırması): C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\faz4\tur3.
+- Denetçi dosyaları (taslaklar, sentetik kök, audit betiği, git karşılaştırması): (proje dışı geçici klasör)
 - Önceki turların taslakları: scratchpad\faz4\taslak3.md ve scratchpad\faz4\tur2\ (taslak4.md, tr.md).
 - Bütün `--json` çıktıları scratchpad'e yazıldı. reports/ altına yalnızca bu değerlendirme yazıldı.
 

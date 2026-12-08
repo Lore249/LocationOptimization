@@ -5,7 +5,7 @@ Karar: KABUL
 Değerlendirici: degerlendirici (bağımsız). Tarih: 2026-11-29.
 Denetlenen: tasks/faz2-harita-duzeltme1.md; reports/harita_ilk20_<format>_paneller_istanbul_2025.png (3 adet); reports/veri-faz2-harita.md'nin "Düzeltme 1" bölümü.
 Madde 4–5 (uzman paketi haritaları) kapsam dışı ve hâlâ bekliyor.
-Geçici kod ve kopya PNG'ler (proje dışında): C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\harita_skor_denetim\ (tur2.py, png\).
+Geçici kod ve kopya PNG'ler (proje dışında): (proje dışı geçici klasör) (tur2.py, png\).
 
 ## Tur 2 özeti
 Tur 1'deki okunabilirlik sorunu giderilmiş. Üç panel PNG'sinde 1–20 numaralarının hepsi okunuyor ve her panelin merkezi doğru sıradaki h3 hücresi. Rapordaki 20 satırlık tablolar skor dosyalarıyla birebir aynı. Mevcut 12 PNG değişmemiş. Düzeltme görevinin dört maddesi karşılanmış.
@@ -87,7 +87,7 @@ Kapsam: tasks/faz2-harita.md madde 1–3 ve yöneticinin ek talimatı:
 
 Madde 4–5 (uzman paketi haritaları) kapsam dışı.
 Rapor: reports/veri-faz2-harita.md.
-Geçici kod ve kopya PNG'ler (proje dışında): C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\2f5f6ea6-545f-47f9-810f-39173bbd427e\scratchpad\harita_skor_denetim\ (kontrol.py, png\).
+Geçici kod ve kopya PNG'ler (proje dışında): (proje dışı geçici klasör) (kontrol.py, png\).
 
 ## Özet
 Sayısal ve teknik tarafta sorun yok:
