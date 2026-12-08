@@ -29,7 +29,7 @@ Kapı kontrol listeleri: [tasks/kapi-kontrol-listesi.md](tasks/kapi-kontrol-list
 | `tests/` | birim testleri (`python -m pytest -q`) |
 | `tasks/` | her görevin tanımı (amaç, girdi/çıktı, başarı ölçütü) ve kullanıcı kararları |
 | `reports/` | ajan raporları, bağımsız değerlendirmeler (`degerlendirme-*.md`), haritalar |
-| `features/` | Faz 2-4 skor özellikleri (izokron nüfusu, Huff, özellik tablosu, fırsat skoru); Faz 5 şehirli kopyaları (`*_istanbul.parquet`) depoya eklenmez |
+| `features/` | Faz 2-4 skor özellikleri (izokron nüfusu, Huff, özellik tablosu, fırsat skoru); yeni `features/*.parquet` dosyaları (Faz 5 şehirli kopyalar dahil) depoya eklenmez; eski dosyalar izlenmeye devam eder |
 | `models/` | ağırlıklar, format başına skor ve sıra aralıkları, duyarlılık |
 | `data/KUNYE.md` | veri künyesi (kaynak, sürüm, tarih, çözünürlük, lisans) |
 

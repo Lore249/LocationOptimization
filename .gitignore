@@ -12,5 +12,5 @@ models/uzman-sizinti.json
 models/uzman-duzeltme2-tani.json
 # İşlenmiş veri (türetilmiş tablolar) depoya girmez (kullanıcı kararı 2026-12-08)
 data/islenmis/
-# Faz 5 şehirli türetilmiş özellikler depoya girmez; eski features/*.parquet izlenmeye devam eder (kullanıcı kararı 2026-12-08)
-features/*_istanbul.parquet
+# Yeni features/*.parquet dosyaları (tüm şehirler) depoya girmez; zaten izlenen eski Faz 2-4 dosyaları izlenmeye devam eder (kullanıcı kararı 2026-12-08)
+features/*.parquet
