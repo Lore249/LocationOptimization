@@ -10,3 +10,5 @@ models/uzman-anahtar.json
 models/uzman-secim.json
 models/uzman-sizinti.json
 models/uzman-duzeltme2-tani.json
+# İşlenmiş veri (türetilmiş tablolar) depoya girmez (kullanıcı kararı 2026-12-08)
+data/islenmis/

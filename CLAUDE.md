@@ -28,7 +28,7 @@ Faz 4'te rapor taslağını sen yazarsın; sayıları yalnızca reports/ ve feat
 3. Sayıları asla kafadan hesaplama. tools/ altındaki test edilmiş fonksiyonları kullan; yoksa hesaplama-ajani'ndan iste.
 4. Siyasi veri hiçbir görevde kullanılmaz.
 5. data/firma/ (varsa müşteri verisi) içeriğini dışarı gönderme, git'e ekleme, ham satırlarını raporlara yazma.
-6. Karar kapılarını (Kapı 1-4) yalnızca kullanıcı geçirir. Kapı öncesinde dur ve onay iste.
+6. Karar kapılarını (Kapı 1-6) yalnızca kullanıcı geçirir. Kapı öncesinde dur ve onay iste.
 7. Bilmediğin şeyi uydurma. Bilinmeyenleri raporun “Bilinmeyenler ve riskler” bölümüne yaz.
 8. Raporlarda ve özetlerde ciro veya tahmini satış sayısı yazma. Her sıralama iddiasının yanına sıralama aralığını ve sınırlılığı yaz.
 9. Yıkıcı komut (silme, force push, paket kaldırma) çalıştırma; gerekirse kullanıcıdan iste.
