@@ -50,6 +50,8 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
 
 20. **İBB veri seti (karar 18'i günceller):** yaş kırılımlı veri seti yerine **toplam yolcu** veri seti (`rayli-sistemler-istasyon-bazli-yolcu-ve-yolculuk-sayilari`) kullanılır; yaş kırılımlı veri seti yalnızca kişiye kayıtlı İstanbulkart yolcularını kapsar. Yıl ve istasyon konumu kuralı karar 18'deki gibidir (yalnızca 2025; konum `rayli-sistem-istasyon-noktalari-verisi`'nden).
 21. **Karar 16'nın kapsamı:** il dışı ve ilçesiz hücreler yalnızca **aday** (sıralanan, bölge oluşturan) hücrelerden çıkarılır. Bu hücrelerdeki nüfus, POI ve rakipler komşu il içi hücrelerin talep, erişim (izokron), Huff ve rekabet hesaplarında **kalır** (sınırın öbür yanındaki insanlar ve işletmeler gerçek etkidir).
+23. **Sakarya BİM kapsamı (kullanıcı, 2026-12-08, dördüncü tur):** Overture 2026-11-18'de Sakarya'da BİM'in yalnızca 3 kaydı olması bilinen sınırlılık olarak kabul edilir; ücretli veya OSM kaynaklı ek veri aranmaz. Sakarya market rakip ve pozitif tanımlarında ve raporlarda sınırlılık olarak yazılır.
+24. **Faz 5 aday kuralı (kullanıcı, 2026-12-08, dördüncü tur):** aday hücre = il içi (bir `adm2_pcode`'a düşen) ve (nüfus > 0 veya POI > 0). Faz 2'nin "nüfus > 0" kuralından genişletildi; ofis ve yazılım ofisi yerleşik nüfusu az iş bölgelerinde de bulunabilir. Boş arazi ve deniz hücreleri aday değildir.
 22. **Yerel yollar:** raporlarda bilgisayarın mutlak yerel yolları (`C:\Users\...`) yazılmaz; mevcut raporlardaki yollar "proje dışı geçici klasör" ifadesiyle değiştirilir (git geçmişinde önceki hâlleri kalır).
 
 ## Değişmeyenler (hatırlatma)
