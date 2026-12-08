@@ -1,0 +1,146 @@
+{
+  "is_turu": "kafe_restoran",
+  "durum": "gecici_onay",
+  "onay_tarihi": "2026-12-08",
+  "onaylayan": "kullanıcı",
+  "ilgili_kitle": "Gündüz çalışanlar, öğrenciler, akşam yayası",
+  "bilesenler": [
+    {
+      "ad": "ofis_okul_yogunlugu",
+      "aile": "talep",
+      "tanim": "10 dk yürüme eşiğinde taxonomy.primary ∈ ['corporate_or_business_office', 'coworking_space', 'college_university', 'high_school'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.25,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Gündüz nüfusu verisi yok; ofis, okul ve üniversite POI sayısı gündüz kitlesinin vekilidir. Ağırlık için kaynak yok, varsayılan.",
+      "vekil": true,
+      "vekil_neyin_yerine": "gündüz nüfusu"
+    },
+    {
+      "ad": "nufus",
+      "aile": "talep",
+      "tanim": "nufus_10dk",
+      "veri_kaynagi": "WorldPop",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.2,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Akşam yayası ve yerleşik talep için nüfus vekil; ağırlık varsayılan.",
+      "vekil": true,
+      "vekil_neyin_yerine": "hane sayısı"
+    },
+    {
+      "ad": "isik",
+      "aile": "refah",
+      "tanim": "isik (VIIRS)",
+      "veri_kaynagi": "VIIRS",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Ekonomik faaliyet vekili, doğrulanmadı; yardımcı ağırlık.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "ulasim",
+      "aile": "ulaşım",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['bus_station', 'train_station', 'metro_station'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Ulaşım durakları yaya akışı vekili; Overture'da metro_station yalnızca 27 kayıt, kapsam eksik olabilir.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "cekim_noktalari",
+      "aile": "hareketlilik",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['park', 'beach', 'shopping_mall'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Park, sahil ve alışveriş merkezi yakınlığı rapor4 profilinde ana özellik; ağırlık varsayılan.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "kumelesme",
+      "aile": "kümeleşme",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['cafe', 'coffee_shop', 'restaurant', 'turkish_restaurant', 'fast_food_restaurant'] sayısı; eşiğe kadar doğrusal artı, eşikten sonra doğrusal eksi (form tarifi; hesaplanmadı)",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "kumelesme",
+      "agirlik": 0.25,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Kümeleşme bir noktaya kadar olumlu, doygunlukta olumsuz (rapor4.md:83). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek. rakip_huff çıkarıldı, doygunluk etkisi eşik sonrası eksi kolda (karar 10).",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    }
+  ],
+  "agirlik_toplami": 1.0,
+  "rakip_kumelesme": {
+    "tur": "kumelesme_esikli",
+    "kategoriler": [
+      "cafe",
+      "coffee_shop",
+      "restaurant",
+      "turkish_restaurant",
+      "fast_food_restaurant"
+    ],
+    "kural": "Aynı kategori sayısı eşiğe kadar artı, eşikten sonra eksi; doygunluk etkisi eşik sonrası eksi koldadır (ayrı Huff rakip bileşeni yok, karar 10).",
+    "esik": null,
+    "esik_durumu": "varsayilan",
+    "gerekce": "Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek."
+  },
+  "bekleyen_bilesenler": [
+    {
+      "ad": "gunduz_nufusu_istihdam",
+      "neden": "veri yok; ofis, okul, üniversite POI sayıları vekil olarak kullanılıyor",
+      "agirlik": null
+    },
+    {
+      "ad": "ibb_rayli_sistem_yakinligi",
+      "neden": "İBB raylı sistem verisi doğrulanmadı (Adım 5.2 madde 4); Overture ulaşım kategorileri geçici olarak kullanılıyor",
+      "agirlik": null
+    },
+    {
+      "ad": "alt_format_eslemesi",
+      "neden": "kafe ve restoran alt formatı (mutfak/format) tanımı yok",
+      "agirlik": null
+    }
+  ],
+  "dislanan_ozellikler": [
+    {
+      "ad": "yaya_yolu_yogunlugu",
+      "neden": "karar 1 (OSM): OSM yol ağına dayanır"
+    },
+    {
+      "ad": "yol_agi_ozellikleri",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "osm_bina_arazi_kullanimi",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "kira",
+      "neden": "karar 8: kira ilk sürümde yok"
+    },
+    {
+      "ad": "butce_alan",
+      "neden": "karar 8: bütçe ve alan girdisi yok"
+    },
+    {
+      "ad": "rakip_huff",
+      "neden": "karar 10: aynı kategoriler kümeleşme bileşeninde ters işaretle de kullanılıyordu; doygunluk etkisi kümeleşmenin eşik sonrası eksi kolunda; 0,10 ağırlık kümeleşmeye aktarıldı"
+    }
+  ],
+  "onay_notu": "Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme eşiği 5.3'te aday eşiklerle denenir; kullanıcı seçene kadar varsayilan (tasks/kararlar-faz5.md karar 11-12)."
+}

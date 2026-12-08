@@ -1,0 +1,139 @@
+{
+  "is_turu": "ticari_ofis",
+  "durum": "gecici_onay",
+  "onay_tarihi": "2026-12-08",
+  "onaylayan": "kullanıcı",
+  "ilgili_kitle": "Çalışanlar ve ziyaretçiler",
+  "bilesenler": [
+    {
+      "ad": "ofis_yogunlugu",
+      "aile": "kümeleşme",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['corporate_or_business_office', 'coworking_space'] sayısı; eşiğe kadar doğrusal artı, sonra doğrusal eksi (form tarifi; hesaplanmadı)",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "kumelesme",
+      "agirlik": 0.3,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Ofis yoğunluğu kümeleşme olarak olumlu (rapor4.md:84). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek.",
+      "vekil": true,
+      "vekil_neyin_yerine": "gündüz nüfusu"
+    },
+    {
+      "ad": "ulasim",
+      "aile": "ulaşım",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['bus_station', 'train_station', 'metro_station'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.2,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Metro ve metrobüs erişimi rapor4 profilinde ana özellik; Overture kapsamı eksik olabilir, ağırlık varsayılan.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "nufus",
+      "aile": "talep",
+      "tanim": "nufus_10dk",
+      "veri_kaynagi": "WorldPop",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.15,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Çalışan havuzu için yerleşik nüfus zayıf vekil; gündüz nüfusu yok.",
+      "vekil": true,
+      "vekil_neyin_yerine": "gündüz nüfusu"
+    },
+    {
+      "ad": "poi",
+      "aile": "hareketlilik",
+      "tanim": "poi_10dk",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.15,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Ziyaretçi hareketliliği vekili; ağırlık varsayılan.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "isik",
+      "aile": "refah",
+      "tanim": "isik (VIIRS)",
+      "veri_kaynagi": "VIIRS",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Ekonomik faaliyet vekili, doğrulanmadı.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "okul_universite",
+      "aile": "talep",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['college_university', 'high_school'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Nitelikli işgücü ve ziyaretçi kaynağı vekili; ağırlık varsayılan.",
+      "vekil": true,
+      "vekil_neyin_yerine": "gündüz nüfusu"
+    }
+  ],
+  "agirlik_toplami": 1.0,
+  "rakip_kumelesme": {
+    "tur": "kumelesme_esikli",
+    "kategoriler": [
+      "corporate_or_business_office",
+      "coworking_space"
+    ],
+    "kural": "Ofis sayısı eşiğe kadar artı, eşikten sonra eksi.",
+    "esik": null,
+    "esik_durumu": "varsayilan",
+    "gerekce": "Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek."
+  },
+  "bekleyen_bilesenler": [
+    {
+      "ad": "gunduz_nufusu_istihdam",
+      "neden": "veri yok; ofis, okul, üniversite POI sayıları vekil olarak kullanılıyor",
+      "agirlik": null
+    },
+    {
+      "ad": "ibb_rayli_sistem_yakinligi",
+      "neden": "İBB raylı sistem verisi doğrulanmadı (Adım 5.2 madde 4); Overture ulaşım kategorileri geçici olarak kullanılıyor",
+      "agirlik": null
+    },
+    {
+      "ad": "ofis_arz_doluluk",
+      "neden": "ofis arzı ve doluluk verisi yok",
+      "agirlik": null
+    }
+  ],
+  "dislanan_ozellikler": [
+    {
+      "ad": "yaya_yolu_yogunlugu",
+      "neden": "karar 1 (OSM): OSM yol ağına dayanır"
+    },
+    {
+      "ad": "yol_agi_ozellikleri",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "osm_bina_arazi_kullanimi",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "kira",
+      "neden": "karar 8: kira ilk sürümde yok"
+    },
+    {
+      "ad": "butce_alan",
+      "neden": "karar 8: bütçe ve alan girdisi yok"
+    }
+  ],
+  "onay_notu": "Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme eşiği 5.3'te aday eşiklerle denenir; kullanıcı seçene kadar varsayilan (tasks/kararlar-faz5.md karar 11-12)."
+}

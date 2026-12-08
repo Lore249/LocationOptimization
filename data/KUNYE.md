@@ -14,3 +14,8 @@
 | Kaynak | Sürüm | Çekim tarihi | Çözünürlük / kapsam | Lisans notu |
 |---|---|---|---|---|
 | Türetilmiş tablo data/islenmis/h3_istanbul.parquet (WorldPop R2025A v1 2025 nüfus + Overture places 2026-11-18.0 [siyasi kategoriler çıkarılmış] + Overture market alt kümesi + VIIRS ANNUAL_V22 2025) | tools/h3_indirge.py | üretim 2026-11-28 | H3 res 9, 40132 hücre; bbox 28.5 40.8 29.5 41.3 | Girdi lisanslarının birleşimine tabidir (WorldPop CC-BY-4.0 atıf; Overture kayıt bazlı lisans, atıf; VIIRS EOG lisansı doğrulanmadı). Proje şimdilik ticari değil |
+
+## Faz 5 ilçe sınırı satırı (yönetici, kullanıcı kararı 2026-12-02)
+| Kaynak | Sürüm | Çekim tarihi | Çözünürlük / kapsam | Lisans notu |
+|---|---|---|---|---|
+| HDX "Türkiye - Subnational Administrative Boundaries" (COD-AB; kaynak Harita Genel Komutanlığı, yayıncı OCHA). Dosya: data/ham/sinir/tur_admin_boundaries.shp.zip | v01 (valid_on 2022-01-01) | 2026-12-02 | Türkiye geneli; ülke, il (81), ilçe (973) poligonları + sınır çizgileri ve idari noktalar; EPSG:4326. Eşleştirme anahtarı adm2_pcode (ad değil). Kontrol: reports/sinir-kontrol.md | Lisans belirsiz (HDX sayfasında "Other"); kullanım ticari değil. Yedek kaynak GADM (yalnızca ticari olmayan kullanım, yeniden dağıtım yok) |

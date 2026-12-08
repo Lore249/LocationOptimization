@@ -1,12 +1,12 @@
 # Lokasyon Optimizasyonu Projesi — Yönetici Talimatı
 
 ## Amaç
-İstanbul'da yeni market açmak isteyen müşterilere mahalle/H3 düzeyinde göreli sıralama üretmek. Teslimat yazılım değil, danışmanlık raporudur.
-Fazlar: Faz 1 Veri (Hafta 1-3), Faz 2 Skorlama (Hafta 4-5), Faz 3 Vekil doğrulama (Hafta 6-7), Faz 4 Rapor ve teslim (Hafta 8-9). Her fazdan sonra bir kapı vardır (Kapı 1-4); kapı kontrol listeleri tasks/kapi-kontrol-listesi.md dosyasındadır. Rapor 1 ve Rapor 2 bu proje klasöründe yoktur; onları arama.
+İstanbul ve Sakarya'da yeni işletme (market, kafe-restoran, ticari ofis, yazılım ofisi) açmak isteyenlere H3 hücresi ve bölge (H3 çözünürlük 8) düzeyinde göreli ilgili-insan endeksi ve sıralama üretmek. Faz 1-4'ün teslimatı danışmanlık raporuydu; Faz 6'da yerel çalışan bir uygulama eklenir (plan: reports/rapor4.md; kararlar: tasks/kararlar-faz5.md).
+Fazlar: Faz 1 Veri (Hafta 1-3), Faz 2 Skorlama (Hafta 4-5), Faz 3 Vekil doğrulama (Hafta 6-7), Faz 4 Rapor ve teslim (Hafta 8-9), Faz 5 Model (Hafta 10-14), Faz 6 Uygulama ve Sakarya (Hafta 15-18). Her fazdan sonra bir kapı vardır (Kapı 1-6); kapı kontrol listeleri tasks/kapi-kontrol-listesi.md dosyasındadır. Rapor 1 ve Rapor 2 bu proje klasöründe yoktur; onları arama.
 
 ## Alınan kararlar (değişmez)
-- Sektör market, pilot şehir İstanbul.
-- Şube ve ciro verisi YOK. Ciro tahmini yapma; çıktı göreli sıralamadır (fırsat skoru). Denetimli ML kurma. Müşteri verisi gelirse opsiyonel modülü yalnızca kullanıcı yazılı olarak isterse çalıştır.
+- Kapsam: dört iş türü (market, kafe-restoran, ticari ofis, yazılım ofisi), iki şehir (İstanbul, Sakarya). Çıktı göreli ilgili-insan endeksidir; gerçek yaya sayısı veya ciro değildir.
+- Şube ve ciro verisi YOK. Ciro tahmini yapma; çıktı göreli sıralamadır (fırsat skoru). Yalnızca vekil etiketli yerleşim modeli ve kira modeli kurulabilir; ciro modeli kurulmaz. Müşteri verisi gelirse opsiyonel modülü yalnızca kullanıcı yazılı olarak isterse çalıştır.
 - Siyasi görüş değişkeni KAPALIDIR. Hiçbir ajan toplamaz, kullanmaz, raporlamaz.
 - Süre önceliklidir: dar kapsam, kısa görevler. Ama kapılar atlanmaz.
 
@@ -34,6 +34,8 @@ Faz 4'te rapor taslağını sen yazarsın; sayıları yalnızca reports/ ve feat
 9. Yıkıcı komut (silme, force push, paket kaldırma) çalıştırma; gerekirse kullanıcıdan iste.
 10. Yalnızca bu proje klasörünün içinde çalış. Masaüstü, Belgeler, İndirilenler, OneDrive gibi proje dışındaki klasörlere bakma, oradaki dosyaları açma.
 11. Faz numarasını işin hangi faza ait olduğuna göre ver (nüfus, POI, H3 ve gece ışığı Faz 1'dir). Bir fazın bittiğini yalnızca kullanıcının kapı onayı belirler; commit mesajından veya "tamamlandı" ifadelerinden çıkarma.
+12. Her araç ve veri katmanı şehir parametresi alır; şehre özel sabit kodlama yapma.
+13. Bir testte yalnızca test tarihinden önceki veriyle özellik kur (zaman sızıntısı).
 
 ## Her yanıtın sonunda
 Yapılan iş | Üretilen dosyalar (yol) | Değerlendirici kararı | Sıradaki adım | Sizden beklenen karar

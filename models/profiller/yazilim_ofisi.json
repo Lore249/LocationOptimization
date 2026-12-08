@@ -1,0 +1,152 @@
+{
+  "is_turu": "yazilim_ofisi",
+  "durum": "gecici_onay",
+  "onay_tarihi": "2026-12-08",
+  "onaylayan": "kullanıcı",
+  "ilgili_kitle": "Nitelikli işgücü, öğrenciler, teknoloji kümesi",
+  "bilesenler": [
+    {
+      "ad": "sektor_kumesi",
+      "aile": "kümeleşme",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['software_development', 'information_technology_company'] sayısı; eşiğe kadar doğrusal artı, sonra doğrusal eksi (form tarifi; hesaplanmadı)",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "kumelesme",
+      "agirlik": 0.25,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Sektör kümesi olumlu (rapor4.md:85). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "universite",
+      "aile": "talep",
+      "tanim": "10 dk eşiğinde taxonomy.primary = college_university sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.15,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Üniversite yakınlığı nitelikli işgücü ve öğrenci vekili; teknopark verisi yok.",
+      "vekil": true,
+      "vekil_neyin_yerine": "nitelikli işgücü havuzu"
+    },
+    {
+      "ad": "diger_ofisler",
+      "aile": "talep",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['corporate_or_business_office', 'coworking_space'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.15,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Diğer ofisler rapor4 profilinde ana özellik; ağırlık varsayılan.",
+      "vekil": true,
+      "vekil_neyin_yerine": "gündüz nüfusu"
+    },
+    {
+      "ad": "ulasim",
+      "aile": "ulaşım",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['bus_station', 'train_station', 'metro_station'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.15,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Raylı sistem erişimi rapor4 profilinde ana özellik; Overture kapsamı eksik olabilir.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "kafe_ortak_calisma",
+      "aile": "hareketlilik",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['cafe', 'coffee_shop', 'coworking_space'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Kafe ve ortak çalışma alanı yakınlığı rapor4 profilinde sayılıyor; ağırlık varsayılan.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "nufus",
+      "aile": "talep",
+      "tanim": "nufus_10dk",
+      "veri_kaynagi": "WorldPop",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Yerleşik nüfus zayıf vekil.",
+      "vekil": true,
+      "vekil_neyin_yerine": "işgücü havuzu"
+    },
+    {
+      "ad": "isik",
+      "aile": "refah",
+      "tanim": "isik (VIIRS)",
+      "veri_kaynagi": "VIIRS",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Ekonomik faaliyet vekili, doğrulanmadı.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    }
+  ],
+  "agirlik_toplami": 1.0,
+  "rakip_kumelesme": {
+    "tur": "kumelesme_esikli",
+    "kategoriler": [
+      "software_development",
+      "information_technology_company"
+    ],
+    "kural": "Sektör sayısı eşiğe kadar artı, eşikten sonra eksi.",
+    "esik": null,
+    "esik_durumu": "varsayilan",
+    "gerekce": "Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek."
+  },
+  "bekleyen_bilesenler": [
+    {
+      "ad": "teknopark_yakinligi",
+      "neden": "Overture taxonomy.primary içinde teknopark kategorisi doğrulanmadı; ücretsiz kaynak seçilmedi",
+      "agirlik": null
+    },
+    {
+      "ad": "ibb_rayli_sistem_yakinligi",
+      "neden": "İBB raylı sistem verisi doğrulanmadı (Adım 5.2 madde 4); Overture ulaşım kategorileri geçici olarak kullanılıyor",
+      "agirlik": null
+    },
+    {
+      "ad": "gunduz_nufusu_istihdam",
+      "neden": "veri yok; ofis, okul, üniversite POI sayıları vekil olarak kullanılıyor",
+      "agirlik": null
+    }
+  ],
+  "dislanan_ozellikler": [
+    {
+      "ad": "yaya_yolu_yogunlugu",
+      "neden": "karar 1 (OSM): OSM yol ağına dayanır"
+    },
+    {
+      "ad": "yol_agi_ozellikleri",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "osm_bina_arazi_kullanimi",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "kira",
+      "neden": "karar 8: kira ilk sürümde yok"
+    },
+    {
+      "ad": "butce_alan",
+      "neden": "karar 8: bütçe ve alan girdisi yok"
+    }
+  ],
+  "onay_notu": "Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme eşiği 5.3'te aday eşiklerle denenir; kullanıcı seçene kadar varsayilan (tasks/kararlar-faz5.md karar 11-12)."
+}

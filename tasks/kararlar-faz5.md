@@ -1,0 +1,49 @@
+# Faz 5 kararları (kullanıcı, 2026-12-02)
+
+Kaynak: kullanıcının 2 Aralık 2026 tarihli yazılı kararları. Bu dosya `reports/rapor4.md` planının belirsiz noktalarını kapatır. Kararlar, değiştirilmedikçe bağlayıcıdır; değişiklik yalnızca kullanıcıdan gelir.
+
+## Kararlar
+
+1. **OSM verisi kullanılmaz.** OSMnx, OSM binaları, ohsome (OSM geçmişi) ve OSM kaynaklı sınır dosyaları dahil hiçbir OSM türevi veri girdi olarak alınmaz. Önceki karar korunuyor (`tasks/faz1-araclar.md:29`, `ATTRIBUTION.md:31`, `tools/poi_cek.py:4`).
+   - Sonuç: `rapor4.md`'de OSM'e dayanan işler (yol ağı, bina/arazi kullanımı, OSM geçmişiyle zamansal test) bu karar altında yeniden düşünülmelidir; alternatif kaynak bu dosyada belirlenmedi.
+2. **İlçe sınırı kaynağı:** HDX "Türkiye - Subnational Administrative Boundaries" (COD-AB; kaynak Harita Genel Komutanlığı, yayıncı OCHA). Dosya `data/ham/sinir/` altında (`tur_admin_boundaries.shp.zip`).
+   - Lisans alanı belirsiz ("Other"; bir ayna sayfa CC BY-IGO gösteriyor). `data/KUNYE.md`'ye "lisans belirsiz, kullanım ticari değil" diye yazıldı (kullanıcı onayı 2026-12-02; sürüm v01, 2022-01-01; indirme 2026-12-02).
+   - Yedek kaynak: GADM (yalnızca ticari olmayan kullanım, yeniden dağıtım yok).
+3. **Çözünürlük:** hesap H3 çözünürlük 9; bölge = çözünürlük 8 ebeveyn hücresi.
+4. **Ücretli kaynak:** ilk sürümde yok; yalnızca ücretsiz ve herkese açık kaynaklar.
+5. **Ağırlıklar:** ajan önerir, kullanıcı onaylar.
+6. **Analiz alanı.** Mevcut İstanbul dikdörtgeni (28,5 40,8 29,5 41,3) 39 ilçeden 32'sini tamamen kapsıyor; Silivri hiç kesişmiyor; Arnavutköy, Büyükçekmece, Çatalca, Eyüpsultan, Pendik ve Şile kısmen dışarıda (`reports/sinir-kontrol.md`).
+   - İlk sürümde alan genişletilmez.
+   - Adım 5.2'de her ilçe için kapsama oranı hesaplanır.
+   - Uygulama kısmi kapsamlı ilçelerde "kısmi kapsam" uyarısı verir; hiç kapsanmayan ilçeyi seçtirmez.
+   - Sakarya ve sonraki şehirlerde analiz alanı dikdörtgen yerine ilçe poligonlarının birleşiminden türetilir.
+7. **İlçe eşleştirme anahtarı:** eşleştirmede ilçe adı değil `adm2_pcode` kullanılır (ad yazımları tutarsız: `reports/sinir-kontrol.md` "Dikkat edilecekler" 1).
+8. **Bütçe ve kira ilk sürümde yok.** Sonuçları:
+   - Kira modeli (eski Adım 5.5), `tools/kira_dogrula.py`, kira ilanı toplama ve geriye dönük test 6 (kira testi) ilk sürümde yapılmaz.
+   - Uygulama girdileri: şehir, ilçe (isteğe bağlı), iş türü, rakip toleransı. Bütçe ve alan girdisi yok.
+   - Bölge birleştirici bütçe filtresi uygulamaz ve "bütçe aşımı" bayrağı üretmez; bölgeleri endeks ve yerleşim skoruna göre sıralar.
+   - Çıktı kartlarında kira bandı ve bütçe durumu yok; sınırlılık notuna "kira ve bütçe bilgisi içermez" eklenir.
+   - Sonraki Kapı 5 ve Kapı 6 kontrol listelerine kira ve bütçe maddeleri yazılmaz.
+   - Kira verisi ikinci sürüme ertelendi; `data/ham/kira/` yapısı korunur (not: bu klasör şu an diskte yok; yol `reports/rapor4.md`'deki planlanan yoldur).
+
+## Ek kararlar (kullanıcı, 2026-12-08)
+Kaynak: kullanıcının 2026-12-08 yazılı onayı ("hepsinde önerilerini uygulayıp devam edebilirsin"); yöneticinin önerileri olduğu gibi kabul edildi.
+
+9. **Harita zemini:** Uygulama haritasındaki OSM karoları (zemin görüntüsü) karar 1'in kapsamı dışındadır; veri olarak okunmaz, hücreye indirgenmez, modele girmez. Kullanılırsa harita altında "© OpenStreetMap contributors" atfı yazılır.
+10. **Kafe-restoran profili:** kümeleşme bileşeni kalır, `rakip_huff` bileşeni çıkarılır (aynı kategoriler iki bileşende ters işaretle kullanılıyordu; doygunluk etkisi kümeleşmenin eşik sonrası eksi kolunda). `rakip_huff`'ın 0,10 ağırlığı kümeleşme bileşenine aktarılır (0,15 → 0,25; "varsayilan").
+11. **Profil ağırlıklarının onayı:** Market profili (Faz 2'de onaylı ağırlıklar) onaylıdır. Kafe-restoran, ticari ofis ve yazılım ofisi profillerindeki "varsayilan" ağırlıklar **geçici onaylıdır**: Adım 5.3'e geçilebilir, ancak 5.3'te bu ağırlıklar duyarlılık taramasıyla sınanır ve sonuç kullanıcıya gösterilir.
+12. **Kümeleşme eşiği:** Adım 5.3'te birkaç aday eşik denenir, sıralamaya etkisi raporlanır; eşik kullanıcı seçene kadar "varsayilan" kalır.
+13. **Vekil etiketleri:** "nitelikli işgücü havuzu" ve "işgücü havuzu" etiketleri olduğu gibi kalır.
+14. **Kira modeli notu:** `model-ajani.md:18`'e "kira modeli ilk sürümde kurulmaz (karar 8)" notu eklenir. `CLAUDE.md:9` değiştirilmez (kullanıcı talimatı).
+15. **`CLAUDE.md` amaç ve faz satırları (4-5):** yeni kapsama (dört iş türü, iki şehir, Faz 5-6, Kapı 5-6) göre güncellenir.
+
+## Değişmeyenler (hatırlatma)
+- Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
+- Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
+
+## Bu kararlardan doğan açık işler (karar değil, kayıt)
+- Karar 1: OSM'siz yol/bina/zaman verisi için kaynak seçilmedi (bilmiyorum).
+- Karar 2: sınır dosyası okundu ve kontrol edildi: `reports/sinir-kontrol.md`.
+- Karar 3: res 9 → res 8 toplama kuralı (ör. ebeveyn hücre içinde toplama/ortalama) henüz tanımlı değil.
+- `CLAUDE.md` (satır 8, 9, kural 12-13) ve ajan tanımlarındaki değişiklikler (`model-ajani.md` satır 13, 15, 18; `veri-ajani.md` satır 14) kullanıcı onayıyla 2026-12-02'de uygulandı. `uzman.md` değiştirilmedi.
+- Karar 6: ilçe kapsama oranı Adım 5.2'de hesaplanacak (henüz hesaplanmadı).
