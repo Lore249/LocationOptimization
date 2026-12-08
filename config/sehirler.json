@@ -10,7 +10,7 @@
     "ad": "Sakarya",
     "adm1_pcode": "TUR054",
     "alan_turu": "ilce_birlesimi",
-    "bbox": null,
-    "bbox_kaynagi": "Adım 5.2b'de sınır dosyasından kodla üretilecek"
+    "bbox": [29.99231228000008, 40.2924069660001, 31.010803923000026, 41.18428960000011],
+    "bbox_kaynagi": "HDX COD-AB tur_admin2, TUR054 ilçe birleşiminin sınırları (16 ilçe, yuvarlama yok), Adım 5.2b, 2026-12-08"
   }
 }

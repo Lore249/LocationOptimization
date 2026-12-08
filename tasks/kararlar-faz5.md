@@ -37,6 +37,14 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("hepsinde önerilerini uygul
 14. **Kira modeli notu:** `model-ajani.md:18`'e "kira modeli ilk sürümde kurulmaz (karar 8)" notu eklenir. `CLAUDE.md:9` değiştirilmez (kullanıcı talimatı).
 15. **`CLAUDE.md` amaç ve faz satırları (4-5):** yeni kapsama (dört iş türü, iki şehir, Faz 5-6, Kapı 5-6) göre güncellenir.
 
+## Ek kararlar (kullanıcı, 2026-12-08, ikinci tur)
+Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam et"); yöneticinin önerileri olduğu gibi kabul edildi. Sayısal dayanak: `reports/hesaplama-faz5-ilce-esle.md` (Adım 5.2b), `reports/veri-faz5-ibb-ve-lisans.md` (Adım 5.2d).
+
+16. **İl dışı ve ilçesiz hücreler:** Faz 5'te bir şehrin endeksi, yerleşim modeli ve bölgeleri yalnızca o ilin ilçelerine (`adm1_pcode` eşleşen `adm2_pcode`) düşen H3 hücrelerinden hesaplanır. İstanbul dikdörtgenindeki Kocaeli hücreleri (Gebze, Çayırova, Darıca) ve hiçbir ilçeye düşmeyen nüfuslu kıyı hücreleri dışarıda bırakılır; en yakın ilçeye atama yapılmaz. Karar 6'daki "alan genişletilmez" kuralı korunur. Faz 2-4 çıktıları ve raporları değiştirilmez; bu hücrelerin o çıktılarda yer aldığı sınırlılık olarak kaydedilir (README ve Faz 5 raporları).
+17. **Kısmi kapsamlı ilçeler:** Eşik konmaz. Uygulama kısmi kapsamlı her ilçede "kısmi kapsam" uyarısını kapsama oranıyla birlikte gösterir (ör. Çatalca, Şile); hiç kapsanmayan ilçe (Silivri) seçtirilmez (karar 6).
+18. **İBB raylı sistem verisi:** Yalnızca 2025 yılı yolcu dosyası ve "rayli-sistem-istasyon-noktalari-verisi" istasyon konum veri seti (GeoJSON) alınır. Yolcu dosyasındaki bozuk koordinatlar kullanılmaz; konum istasyon veri setinden, istasyon numarası (veya eşdeğer kimlik) ile eşleştirilerek alınır. Yavaş ve kesintili sunucu için yeniden deneyen, boyut ve özet (SHA-256) doğrulayan bir indirme aracını hesaplama-ajani yazar. Lisans: İBB Açık Veri Lisansı (atıf zorunlu).
+19. **Overture bina ve ulaşım temaları:** ODbL lisanslı ve OSM içeriği barındırdıkları için karar 1 kapsamında kullanılmaz.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
