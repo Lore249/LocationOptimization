@@ -19,3 +19,9 @@
 | Kaynak | Sürüm | Çekim tarihi | Çözünürlük / kapsam | Lisans notu |
 |---|---|---|---|---|
 | HDX "Türkiye - Subnational Administrative Boundaries" (COD-AB; kaynak Harita Genel Komutanlığı, yayıncı OCHA). Dosya: data/ham/sinir/tur_admin_boundaries.shp.zip | v01 (valid_on 2022-01-01) | 2026-12-02 | Türkiye geneli; ülke, il (81), ilçe (973) poligonları + sınır çizgileri ve idari noktalar; EPSG:4326. Eşleştirme anahtarı adm2_pcode (ad değil). Kontrol: reports/sinir-kontrol.md | Lisans belirsiz (HDX sayfasında "Other"); kullanım ticari değil. Yedek kaynak GADM (yalnızca ticari olmayan kullanım, yeniden dağıtım yok) |
+
+## Faz 5 Sakarya POI satırı (veri-ajani, 2026-12-08)
+
+| Kaynak | Sürüm | Çekim tarihi | Çözünürlük / kapsam | Lisans notu |
+|---|---|---|---|---|
+| Overture Maps Places (şema v2.0.0), Sakarya; dosyalar data/ham/overture/places_sakarya_bbox_2026-11-18.parquet ve marketler_sakarya_bbox_2026-11-18.parquet (araç: tools/poi_cek.py --sehir sakarya) | 2026-11-18.0 (İstanbul ile aynı sürüm) | 2026-12-08 | Nokta POI; bbox 29.9923 40.2924 31.0108 41.1843 (config/sehirler.json, HDX COD-AB TUR054 16 ilçe birleşimi); places 35067 kayıt (ham 35123; siyasi kategoriler ve parti teşkilatı adları çıkarıldı: 56 kayıt, diskte tutulmaz); market alt kümesi 1159 (mağaza dışı adlar çıkarıldı, nokta_turu etiketli). Dosya adındaki `_bbox`, ilçe birleşiminin sınırlayıcı dikdörtgenidir; analiz alanı ilçe birleşimidir (karar 6), kırpma Faz 6.3'te. | İstanbul Overture satırıyla aynı: çoğu kaynak CDLA-Permissive-2.0; Foursquare kayıtları Apache-2.0 (NOTICE gerekir); AllThePlaces CC0. Atıf: "Overture Maps Foundation, overturemaps.org". Ticari kullanıma izin verir (koşullarla; kayıt bazında kaynak lisansı `sources` alanında); proje şimdilik ticari değil |

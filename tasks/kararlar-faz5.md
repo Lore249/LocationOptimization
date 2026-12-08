@@ -61,4 +61,6 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
 - Karar 2: sınır dosyası okundu ve kontrol edildi: `reports/sinir-kontrol.md`.
 - Karar 3: res 9 → res 8 toplama kuralı (ör. ebeveyn hücre içinde toplama/ortalama) henüz tanımlı değil.
 - `CLAUDE.md` (satır 8, 9, kural 12-13) ve ajan tanımlarındaki değişiklikler (`model-ajani.md` satır 13, 15, 18; `veri-ajani.md` satır 14) kullanıcı onayıyla 2026-12-02'de uygulandı. `uzman.md` değiştirilmedi.
-- Karar 6: ilçe kapsama oranı Adım 5.2'de hesaplanacak (henüz hesaplanmadı).
+- Karar 6: ilçe kapsama oranı Adım 5.2b'de hesaplandı (`reports/hesaplama-faz5-ilce-esle.md`, KABUL).
+- Faz 6.3 (Sakarya hattı): ham Sakarya POI dosyaları ilçe birleşimiyle (`data/islenmis/alan_sakarya.gpkg`) **zorunlu olarak** kırpılacak; kontrol değerleri places 29.078, market 931 (`reports/degerlendirme-faz5-sakarya-poi.md`). `h3_indirge` için ilçe birleşimi poligonuyla evren süzgeci de bu adımda yazılacak.
+- Bilinen veri sınırlılığı (Sakarya, Overture 2026-11-18): BİM yalnızca 3 market kaydı; zinciri bilinmeyen market oranı %47,2 (İstanbul %37,7). Overture kapsam eksikliği; ad eşleme kuralı kaynaklı değil (`reports/degerlendirme-faz5-sakarya-poi.md`). Sakarya market rakip ve pozitif tanımlarında sınırlılık olarak yazılacak.
