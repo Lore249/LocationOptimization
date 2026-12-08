@@ -29,12 +29,11 @@ Kapı kontrol listeleri: [tasks/kapi-kontrol-listesi.md](tasks/kapi-kontrol-list
 | `tests/` | birim testleri (`python -m pytest -q`) |
 | `tasks/` | her görevin tanımı (amaç, girdi/çıktı, başarı ölçütü) ve kullanıcı kararları |
 | `reports/` | ajan raporları, bağımsız değerlendirmeler (`degerlendirme-*.md`), haritalar |
-| `data/islenmis/` | H3 res-9 birleşik tablo |
-| `features/` | skor özellikleri (izokron nüfusu, Huff, özellik tablosu, fırsat skoru) |
+| `features/` | Faz 2-4 skor özellikleri (izokron nüfusu, Huff, özellik tablosu, fırsat skoru); Faz 5 şehirli kopyaları (`*_istanbul.parquet`) depoya eklenmez |
 | `models/` | ağırlıklar, format başına skor ve sıra aralıkları, duyarlılık |
 | `data/KUNYE.md` | veri künyesi (kaynak, sürüm, tarih, çözünürlük, lisans) |
 
-`data/ham/` (ham indirmeler) ve `data/firma/` (varsa müşteri verisi) depoya **eklenmez**.
+`data/ham/` (ham indirmeler), `data/islenmis/` (H3 res-9 birleşik tablo ve ilçe eşlemesi gibi türetilmiş tablolar; 2026-12-08 itibarıyla) ve `data/firma/` (varsa müşteri verisi) depoya **eklenmez**. Bu dosyalar `tools/` araçlarıyla yeniden üretilir.
 
 ## Çalıştırma
 Python 3 ve başlıca paketler: numpy, pandas, pyarrow, geopandas, shapely, rasterio, h3, scikit-learn, matplotlib, requests, overturemaps, earthengine-api, pytest. (Sürüm sabitlenmiş bir bağımlılık dosyası henüz yok.)
