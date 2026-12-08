@@ -1,9 +1,13 @@
 """H3 indirgeme: nüfus (toplam), POI (sayım, market zincir/format kırılımı), gece ışığı (merkez örnekleme).
 Piksel merkezi hücreye atanır; nüfus toplanır (toplam korunur); ışık için hücre merkezinin düştüğü pikselin değeri alınır (sütun `isik`).
 Kullanım:
-  python tools/h3_indirge.py --nufus NUFUS.tif --poi POI.parquet --market MARKET.parquet \
-      --cikti CIKTI.parquet [--isik ISIK.tif] [--bbox 28.5 40.8 29.5 41.3] [--res 9]
-bbox sırası: batı güney doğu kuzey (derece). Yol ve sütun adları argümandır.
+  python tools/h3_indirge.py --sehir istanbul [--nufus NUFUS.tif] [--poi POI.parquet] [--market MARKET.parquet] \
+      [--cikti CIKTI.parquet] [--isik ISIK.tif] [--bbox 28.5 40.8 29.5 41.3] [--res 9] \
+      [--worldpop-yil 2025] [--overture-surum 2026-11-18.0]
+--sehir zorunlu; --bbox verilmezse config/sehirler.json'daki bbox okunur (null ise çıkış kodu 2).
+Verilmeyen --nufus/--poi/--market yolları sehir.py'nin standart şehirli adlarından gelir (--worldpop-yil, --overture-surum).
+--cikti verilmezse data/islenmis/h3_<sehir>.parquet; bu dosya zaten varsa --ustune-yaz olmadan durur (çıkış kodu 2).
+bbox sırası: batı güney doğu kuzey (derece). Sütun adları argümandır.
 """
 import argparse
 import json
@@ -16,6 +20,8 @@ import h3
 import numpy as np
 import pandas as pd
 import rasterio
+
+import sehir as sh
 
 _TR = str.maketrans({"ı": "i", "İ": "i", "I": "i", "ş": "s", "Ş": "s", "ğ": "g", "Ğ": "g",
                      "ü": "u", "Ü": "u", "ö": "o", "Ö": "o", "ç": "c", "Ç": "c"})
@@ -144,24 +150,45 @@ def tablo_olustur(bbox, nufus_tif, poi_pq, market_pq, isik_tif=None, res=9,
     return df, ozet
 
 
-if __name__ == "__main__":
+def cli(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--nufus", required=True)
-    p.add_argument("--poi", required=True)
-    p.add_argument("--market", required=True)
+    sh.arg_ekle(p)
+    p.add_argument("--nufus", default=None)
+    p.add_argument("--poi", default=None)
+    p.add_argument("--market", default=None)
     p.add_argument("--isik", default=None)
-    p.add_argument("--cikti", required=True)
-    p.add_argument("--bbox", nargs=4, type=float, default=[28.5, 40.8, 29.5, 41.3])
+    p.add_argument("--cikti", default=None)
+    p.add_argument("--ustune-yaz", action="store_true", help="varsayılan çıktı yolu varsa üzerine yazmaya izin ver")
+    p.add_argument("--worldpop-yil", type=int, default=sh.VARSAYILAN_WORLDPOP_YIL)
+    p.add_argument("--overture-surum", default=sh.VARSAYILAN_OVERTURE_SURUM)
+    p.add_argument("--bbox", nargs=4, type=float, default=None, help="verilmezse şehir yapılandırmasından")
     p.add_argument("--res", type=int, default=9)
     p.add_argument("--poi-geom-sutun", default="geometry")
     p.add_argument("--market-geom-sutun", default="geometry")
     p.add_argument("--zincir-sutun", default="zincir")
     p.add_argument("--format-sutun", default="format")
-    a = p.parse_args()
-    df, ozet = tablo_olustur(a.bbox, a.nufus, a.poi, a.market, a.isik, a.res,
+    a = p.parse_args(argv)
+    try:
+        bbox = sh.bbox_coz(a.sehir, a.bbox, yol=a.yapilandirma)
+    except sh.SehirHatasi as e:
+        sh.hata_cik(e)
+    nufus = a.nufus or sh.nufus_tif(a.sehir, a.worldpop_yil, a.kok)
+    poi = a.poi or sh.places_parquet(a.sehir, a.overture_surum, a.kok)
+    market = a.market or sh.marketler_parquet(a.sehir, a.overture_surum, a.kok)
+    if a.cikti:
+        yol = pathlib.Path(a.cikti)
+    else:
+        yol = sh.h3_tablo(a.sehir, a.kok)
+        if yol.exists() and not a.ustune_yaz:
+            sh.hata_cik(f"{yol} zaten var; üzerine yazmak için --ustune-yaz verin veya --cikti ile başka yol seçin")
+    df, ozet = tablo_olustur(bbox, nufus, poi, market, a.isik, a.res,
                              a.poi_geom_sutun, a.market_geom_sutun, a.zincir_sutun, a.format_sutun)
-    yol = pathlib.Path(a.cikti)
     yol.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(yol, index=False)
     ozet["cikti"] = str(yol)
     print(json.dumps(ozet, ensure_ascii=False))
+    return ozet
+
+
+if __name__ == "__main__":
+    cli()

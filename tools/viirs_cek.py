@@ -1,6 +1,8 @@
 """VIIRS yıllık gece ışığı: bbox ortalaması ve PNG önizleme.
 ISKELET: Earth Engine hesabıyla ilk kez çalıştırılırken test edin.
-Kullanım: python tools/viirs_cek.py --bbox 28.5 40.8 29.5 41.3 --yil 2023 --cikti reports/viirs_istanbul_2023.png [--tif yol.tif]
+Kullanım: python tools/viirs_cek.py --sehir istanbul --yil 2023 --cikti reports/viirs_istanbul_2023.png [--tif yol.tif | --tif-otomatik] [--bbox 28.5 40.8 29.5 41.3]
+--sehir zorunlu; --bbox verilmezse config/sehirler.json'daki bbox okunur (null ise çıkış kodu 2).
+--tif-otomatik: GeoTIFF yolu data/ham/viirs/viirs_<yil>_<sehir>_bbox.tif (ad sehir.py'de üretilir).
 bbox sırası: batı güney doğu kuzey (derece)
 """
 import argparse
@@ -11,6 +13,8 @@ import pathlib
 
 import ee
 import requests
+
+import sehir as sh
 
 
 def koleksiyon_sec(yil):
@@ -40,6 +44,11 @@ def tif_parametreleri(bbox, x0, y0, res, crs="EPSG:4326"):
     crs ve crs_transform birlikte verilince region yok sayılır; kırpma dimensions ile yapılır."""
     tr, w, h = hizali_pencere(bbox, x0, y0, res)
     return {"crs": crs, "crs_transform": tr, "dimensions": f"{w}x{h}", "format": "GEO_TIFF"}
+
+
+def tif_yolu(sehir, yil, kok=None):
+    """Varsayılan GeoTIFF yolu (ağ yok)."""
+    return sh.viirs_tif(sehir, yil, kok)
 
 
 def calistir(bbox, yil, cikti, tif=None):
@@ -86,11 +95,22 @@ def calistir(bbox, yil, cikti, tif=None):
     print(json.dumps(ozet, ensure_ascii=False))
 
 
-if __name__ == "__main__":
+def cli(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--bbox", nargs=4, type=float, required=True)
+    sh.arg_ekle(p)
+    p.add_argument("--bbox", nargs=4, type=float, default=None, help="verilmezse şehir yapılandırmasından")
     p.add_argument("--yil", type=int, required=True)
     p.add_argument("--cikti", required=True)
     p.add_argument("--tif", default=None, help="opsiyonel: average bandını GeoTIFF olarak kaydet")
-    a = p.parse_args()
-    calistir(a.bbox, a.yil, a.cikti, a.tif)
+    p.add_argument("--tif-otomatik", action="store_true", help="GeoTIFF'i şehirli standart yola yaz")
+    a = p.parse_args(argv)
+    try:
+        bbox = sh.bbox_coz(a.sehir, a.bbox, yol=a.yapilandirma)
+    except sh.SehirHatasi as e:
+        sh.hata_cik(e)
+    tif = a.tif if not a.tif_otomatik else str(tif_yolu(a.sehir, a.yil, a.kok))
+    return calistir(bbox, a.yil, a.cikti, tif)
+
+
+if __name__ == "__main__":
+    cli()

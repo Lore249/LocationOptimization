@@ -1,5 +1,7 @@
 """Gerçek veri: izokron nüfusu ve format x alfa Huff beklenen payı -> features/*.parquet.
-Kullanım: python tools/huff_calistir.py [--ozet ozet.json]  (proje kökünden)
+Kullanım: python tools/huff_calistir.py --sehir istanbul --ozet ozet.json [--overture-surum 2026-11-18.0]
+Okur: data/islenmis/h3_<sehir>.parquet, data/ham/overture/marketler_<sehir>_bbox_<surum>.parquet.
+Yazar: features/izokron_nufus_<sehir>.parquet (hücre tabanlı), features/huff_<sehir>.parquet.
 Çıktı tabloları ve sağlama değerleri özet JSON'una yazılır; rapor bu özetten üretilir."""
 import argparse
 import json
@@ -9,6 +11,7 @@ import time
 import numpy as np
 import pandas as pd
 
+import sehir as sh
 from huff_aday import aday_huff
 from izokron import yaricap_toplami, yurume_esigi_m
 from siralama import ilk_k_ortusme, spearman
@@ -18,11 +21,14 @@ ALFALAR = {"a15": 1.5, "a18": 1.8, "a20": 2.0}
 D_MAX, D_MIN, CEKICILIK, K = 1500.0, 50.0, 1.0, 20
 
 
-def main(ozet_yol):
-    kok = pathlib.Path(__file__).resolve().parents[1]
-    h = pd.read_parquet(kok / "data/islenmis/h3_istanbul.parquet", columns=["h3", "lat", "lng", "nufus"])
-    m = pd.read_parquet(kok / "data/ham/overture/marketler_istanbul_bbox_2026-11-18.parquet",
-                         columns=["format", "nokta_turu", "lat", "lon"])
+def main(ozet_yol, sehir, overture_surum=sh.VARSAYILAN_OVERTURE_SURUM, kok=None, yapilandirma=None):
+    sh.sehir_bilgi(sehir, yol=yapilandirma)
+    kok = pathlib.Path(kok) if kok else sh.KOK
+    h3_yol = sh.h3_tablo(sehir, kok)
+    mk_yol = sh.marketler_parquet(sehir, overture_surum, kok)
+    sh.girdi_denetle(h3_yol, mk_yol)
+    h = pd.read_parquet(h3_yol, columns=["h3", "lat", "lng", "nufus"])
+    m = pd.read_parquet(mk_yol, columns=["format", "nokta_turu", "lat", "lon"])
     (kok / "features").mkdir(exist_ok=True)
     ozet = {"hucre_sayisi": int(len(h)), "nufus_toplam": float(h["nufus"].sum())}
 
@@ -33,7 +39,7 @@ def main(ozet_yol):
         r = yurume_esigi_m(dk)
         esik[dk] = r
         iz[f"nufus_{dk}dk"] = yaricap_toplami(h["lat"], h["lng"], h["lat"], h["lng"], h["nufus"], r)
-    iz.to_parquet(kok / "features/izokron_nufus.parquet", index=False)
+    iz.to_parquet(sh.ozellik("izokron_nufus", sehir, kok), index=False)
     ozet["esik_m"] = {str(k): v for k, v in esik.items()}
     n5, n10 = iz["nufus_5dk"].to_numpy(), iz["nufus_10dk"].to_numpy()
     ozet["izokron"] = {
@@ -65,7 +71,7 @@ def main(ozet_yol):
             maks_sapma = max(maks_sapma, o["maks_satir_sapma"])
             sure[f"{fk}_{ak}"] = round(time.time() - t0, 1)
         out[f"rakip_{fk}"] = o["rakip_sayisi"]
-    out.to_parquet(kok / "features/huff.parquet", index=False)
+    out.to_parquet(sh.ozellik("huff", sehir, kok), index=False)
     ozet["maks_satir_sapma"] = maks_sapma
     ozet["sure_sn"] = sure
     pay_cols = [c for c in out.columns if c.startswith(("pay_", "cekim_"))]
@@ -94,7 +100,18 @@ def main(ozet_yol):
     print("bitti", json.dumps({"maks_satir_sapma": maks_sapma, "sure": sure}))
 
 
-if __name__ == "__main__":
+def cli(argv=None):
     ap = argparse.ArgumentParser()
+    sh.arg_ekle(ap)
     ap.add_argument("--ozet", required=True)
-    main(ap.parse_args().ozet)
+    ap.add_argument("--overture-surum", default=sh.VARSAYILAN_OVERTURE_SURUM)
+    a = ap.parse_args(argv)
+    try:
+        sh.sehir_bilgi(a.sehir, yol=a.yapilandirma)
+    except sh.SehirHatasi as e:
+        sh.hata_cik(e)
+    main(a.ozet, a.sehir, a.overture_surum, a.kok, a.yapilandirma)
+
+
+if __name__ == "__main__":
+    cli()

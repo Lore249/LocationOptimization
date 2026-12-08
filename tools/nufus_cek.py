@@ -1,7 +1,8 @@
 """WorldPop R2025A (Global2) nüfus rasteri: indir ve bbox'a kırp.
 Kaynak: WorldPop Global2, R2025A v1, constrained, 100 m. Lisans CC-BY-4.0, DOI 10.5258/SOTON/WP00840.
 UYARI: 100 m dosyası BM toplamına göre DÜZELTİLMEMİŞTİR.
-Kullanım: python tools/nufus_cek.py --bbox 28.5 40.8 29.5 41.3 --yil 2025
+Kullanım: python tools/nufus_cek.py --sehir istanbul --yil 2025 [--bbox 28.5 40.8 29.5 41.3]
+--sehir zorunlu; --bbox verilmezse config/sehirler.json'daki bbox okunur (null ise çıkış kodu 2).
 bbox sırası: batı güney doğu kuzey (derece)
 """
 import argparse
@@ -10,11 +11,13 @@ import pathlib
 
 import numpy as np
 
+import sehir as sh
+
 URL_SABLON = ("https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/{yil}/TUR/v1/"
               "100m/constrained/tur_pop_{yil}_CN_100m_R2025A_v1.tif")
 
 
-def url_olustur(yil=2025):
+def url_olustur(yil=sh.VARSAYILAN_WORLDPOP_YIL):
     return URL_SABLON.format(yil=yil)
 
 
@@ -75,23 +78,37 @@ def ozet(veri, nodata):
     }
 
 
-def calistir(bbox, yil, dizin):
+def hedef_yolu(sehir, yil, dizin):
+    """Kırpılmış çıktı yolu (ad sehir.py'de üretilir; ağ yok)."""
+    return pathlib.Path(dizin) / sh.nufus_dosya_adi(sehir, yil)
+
+
+def calistir(bbox, yil, dizin, sehir):
     d = pathlib.Path(dizin)
     url = url_olustur(yil)
     tam = d / url.rsplit("/", 1)[1]
     indir(url, tam)
-    hedef = d / f"tur_pop_{yil}_100m_istanbul_bbox.tif"
+    hedef = hedef_yolu(sehir, yil, d)
     s = kirp(tam, hedef, bbox)
-    s.update({"url": url, "tam_dosya_bayt": tam.stat().st_size, "cikti": str(hedef),
+    s.update({"sehir": sehir, "url": url, "tam_dosya_bayt": tam.stat().st_size, "cikti": str(hedef),
               "cikti_bayt": hedef.stat().st_size, "bbox": list(bbox), "yil": yil})
     print(json.dumps(s, ensure_ascii=False, indent=2))
     return s
 
 
-if __name__ == "__main__":
+def cli(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--bbox", nargs=4, type=float, required=True)
-    p.add_argument("--yil", type=int, default=2025)
+    sh.arg_ekle(p)
+    p.add_argument("--bbox", nargs=4, type=float, default=None, help="verilmezse şehir yapılandırmasından")
+    p.add_argument("--yil", type=int, default=sh.VARSAYILAN_WORLDPOP_YIL)
     p.add_argument("--dizin", default="data/ham/worldpop")
-    a = p.parse_args()
-    calistir(a.bbox, a.yil, a.dizin)
+    a = p.parse_args(argv)
+    try:
+        bbox = sh.bbox_coz(a.sehir, a.bbox, yol=a.yapilandirma)
+    except sh.SehirHatasi as e:
+        sh.hata_cik(e)
+    return calistir(bbox, a.yil, a.dizin, a.sehir)
+
+
+if __name__ == "__main__":
+    cli()

@@ -1,6 +1,7 @@
 """Piksel tabanlı yürüme nüfusu: 100 m nüfus piksellerini hücre merkezi yarıçapında topla.
-Kullanım: cd tools && python izokron_piksel_calistir.py --ozet ozet.json
-Yazar: features/izokron_nufus.parquet (h3, lat, lng, nufus_5dk, nufus_10dk [piksel], *_hucre [eski])."""
+Kullanım: python tools/izokron_piksel_calistir.py --sehir istanbul --ozet ozet.json [--worldpop-yil 2025]
+Okur: features/izokron_nufus_<sehir>.parquet (huff_calistir çıktısı, hücre tabanlı) ve data/islenmis/h3_<sehir>.parquet.
+Yazar: features/izokron_nufus_<sehir>.parquet (h3, lat, lng, nufus_5dk, nufus_10dk [piksel], *_hucre [eski])."""
 import argparse
 import json
 import pathlib
@@ -10,15 +11,19 @@ import pandas as pd
 import rasterio
 
 from izokron import raster_noktalari, yaricap_toplami, yurume_esigi_m
+import sehir as sh
 from mesafe import haversine_m
 from siralama import ilk_k_ortusme, spearman
 
 
-def main(ozet_yol):
-    kok = pathlib.Path(__file__).resolve().parents[1]
-    tif = kok / "data/ham/worldpop/tur_pop_2025_100m_istanbul_bbox.tif"
-    yol = kok / "features/izokron_nufus.parquet"
-    h = pd.read_parquet(kok / "data/islenmis/h3_istanbul.parquet", columns=["h3", "lat", "lng", "nufus"])
+def main(ozet_yol, sehir, worldpop_yil=sh.VARSAYILAN_WORLDPOP_YIL, kok=None, yapilandirma=None):
+    sh.sehir_bilgi(sehir, yol=yapilandirma)
+    kok = pathlib.Path(kok) if kok else sh.KOK
+    tif = sh.nufus_tif(sehir, worldpop_yil, kok)
+    yol = sh.ozellik("izokron_nufus", sehir, kok)
+    h3_yol = sh.h3_tablo(sehir, kok)
+    sh.girdi_denetle(tif, yol, h3_yol)
+    h = pd.read_parquet(h3_yol, columns=["h3", "lat", "lng", "nufus"])
     eski = pd.read_parquet(yol)
     if "nufus_5dk_hucre" in eski.columns:   # yeniden çalıştırma: eskiyi koru
         eski = eski.rename(columns={})
@@ -68,7 +73,18 @@ def main(ozet_yol):
     print("bitti")
 
 
-if __name__ == "__main__":
+def cli(argv=None):
     ap = argparse.ArgumentParser()
+    sh.arg_ekle(ap)
     ap.add_argument("--ozet", required=True)
-    main(ap.parse_args().ozet)
+    ap.add_argument("--worldpop-yil", type=int, default=sh.VARSAYILAN_WORLDPOP_YIL)
+    a = ap.parse_args(argv)
+    try:
+        sh.sehir_bilgi(a.sehir, yol=a.yapilandirma)
+    except sh.SehirHatasi as e:
+        sh.hata_cik(e)
+    main(a.ozet, a.sehir, a.worldpop_yil, a.kok, a.yapilandirma)
+
+
+if __name__ == "__main__":
+    cli()

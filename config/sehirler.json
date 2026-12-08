@@ -1,0 +1,16 @@
+{
+  "istanbul": {
+    "ad": "İstanbul",
+    "adm1_pcode": "TUR034",
+    "alan_turu": "dikdortgen",
+    "bbox": [28.5, 40.8, 29.5, 41.3],
+    "bbox_kaynagi": "Faz 1 (tools/h3_indirge.py:154, data/KUNYE.md)"
+  },
+  "sakarya": {
+    "ad": "Sakarya",
+    "adm1_pcode": "TUR054",
+    "alan_turu": "ilce_birlesimi",
+    "bbox": null,
+    "bbox_kaynagi": "Adım 5.2b'de sınır dosyasından kodla üretilecek"
+  }
+}

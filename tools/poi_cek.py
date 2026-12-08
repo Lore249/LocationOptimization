@@ -6,7 +6,8 @@ Etiket kuralları: format yalnızca kaynağın kategori alanından (taxonomy.pri
 Zincir: (1) brand alanı doluysa yalnızca brand (tabloda yoksa "bilinmiyor"; isim kuralı uygulanmaz);
 (2) brand BOŞSA açık isim kuralı: normalize ad, tablodaki bir takma adla tam kelime sınırında BAŞLIYORSA o zincir.
 Sütun zincir_kaynak: brand | isim_kurali | bilinmiyor.
-Kullanım: python tools/poi_cek.py --bbox 28.5 40.8 29.5 41.3 --surum 2026-11-18.0 --cikti-dizin data/ham/overture
+Kullanım: python tools/poi_cek.py --sehir istanbul --surum 2026-11-18.0 --cikti-dizin data/ham/overture [--bbox 28.5 40.8 29.5 41.3]
+--sehir zorunlu; --bbox verilmezse config/sehirler.json'daki bbox okunur (null ise çıkış kodu 2).
 bbox sırası: batı güney doğu kuzey (derece)
 """
 import argparse
@@ -15,6 +16,8 @@ import pathlib
 import unicodedata
 
 import pandas as pd
+
+import sehir as sh
 
 BILINMIYOR = "bilinmiyor"
 
@@ -304,12 +307,16 @@ def indir_ham(bbox, surum, hedef):
     return tablo.num_rows
 
 
-def calistir(bbox, surum, cikti_dizin):
+def cikti_yollari(sehir, surum, cikti_dizin):
+    """(ham places, market) yolları; adlar sehir.py'de üretilir (ağ yok)."""
+    d = pathlib.Path(cikti_dizin)
+    return d / sh.places_dosya_adi(sehir, surum), d / sh.marketler_dosya_adi(sehir, surum)
+
+
+def calistir(bbox, surum, cikti_dizin, sehir):
     import geopandas as gpd
 
-    d = pathlib.Path(cikti_dizin)
-    ham = d / f"places_istanbul_bbox_{surum.split(".")[0]}.parquet"
-    mkt = d / f"marketler_istanbul_bbox_{surum.split(".")[0]}.parquet"
+    ham, mkt = cikti_yollari(sehir, surum, cikti_dizin)
     if ham.exists() and ham.stat().st_size > 0:
         print(f"Ham dosya var, tekrar indirilmiyor: {ham}")
     else:
@@ -322,17 +329,26 @@ def calistir(bbox, surum, cikti_dizin):
     market["lon"] = market.geometry.x
     market["lat"] = market.geometry.y
     market.to_parquet(mkt)
-    ozet.update({"surum": surum, "bbox": list(bbox), "ham_dosya": str(ham),
+    ozet.update({"sehir": sehir, "surum": surum, "bbox": list(bbox), "ham_dosya": str(ham),
                  "ham_bayt": ham.stat().st_size, "market_dosya": str(mkt),
                  "market_bayt": mkt.stat().st_size})
     print(json.dumps({k: v for k, v in ozet.items() if k != "magaza_disi_kayitlar"}, ensure_ascii=False, indent=2))
     return ozet
 
 
-if __name__ == "__main__":
+def cli(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("--bbox", nargs=4, type=float, required=True)
-    p.add_argument("--surum", default="2026-11-18.0")
+    sh.arg_ekle(p)
+    p.add_argument("--bbox", nargs=4, type=float, default=None, help="verilmezse şehir yapılandırmasından")
+    p.add_argument("--surum", default=sh.VARSAYILAN_OVERTURE_SURUM)
     p.add_argument("--cikti-dizin", default="data/ham/overture")
-    a = p.parse_args()
-    calistir(a.bbox, a.surum, a.cikti_dizin)
+    a = p.parse_args(argv)
+    try:
+        bbox = sh.bbox_coz(a.sehir, a.bbox, yol=a.yapilandirma)
+    except sh.SehirHatasi as e:
+        sh.hata_cik(e)
+    return calistir(bbox, a.surum, a.cikti_dizin, a.sehir)
+
+
+if __name__ == "__main__":
+    cli()

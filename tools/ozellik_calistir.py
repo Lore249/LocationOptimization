@@ -1,5 +1,6 @@
-"""features/h3_ozellikler.parquet üretimi + sağlamalar (özet JSON).
-Kullanım: cd tools && python ozellik_calistir.py --ozet ozet.json"""
+"""features/h3_ozellikler_<sehir>.parquet üretimi + sağlamalar (özet JSON).
+Kullanım: python tools/ozellik_calistir.py --sehir istanbul --ozet ozet.json [--overture-surum 2026-11-18.0]
+Okur: h3_<sehir>.parquet, features/izokron_nufus_<sehir>.parquet, features/huff_<sehir>.parquet, places/marketler_<sehir>_bbox_<surum>.parquet."""
 import argparse
 import json
 import pathlib
@@ -8,21 +9,25 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
+import sehir as sh
 from izokron import yaricap_toplami, yurume_esigi_m
 from mesafe import haversine_m
 
 FORMATLAR = {"indirim": "indirim", "supermarket": "süpermarket", "mahalle_market": "mahalle market"}
 
 
-def main(ozet_yol, tohum=0):
-    kok = pathlib.Path(__file__).resolve().parents[1]
-    h = pd.read_parquet(kok / "data/islenmis/h3_istanbul.parquet", columns=["h3", "lat", "lng", "nufus", "isik"])
-    iz = pd.read_parquet(kok / "features/izokron_nufus.parquet", columns=["h3", "nufus_5dk", "nufus_10dk"])
+def main(ozet_yol, sehir, overture_surum=sh.VARSAYILAN_OVERTURE_SURUM, kok=None, yapilandirma=None, tohum=0):
+    sh.sehir_bilgi(sehir, yol=yapilandirma)
+    kok = pathlib.Path(kok) if kok else sh.KOK
+    yollar = [sh.h3_tablo(sehir, kok), sh.ozellik("izokron_nufus", sehir, kok), sh.ozellik("huff", sehir, kok),
+              sh.places_parquet(sehir, overture_surum, kok), sh.marketler_parquet(sehir, overture_surum, kok)]
+    sh.girdi_denetle(*yollar)
+    h = pd.read_parquet(yollar[0], columns=["h3", "lat", "lng", "nufus", "isik"])
+    iz = pd.read_parquet(yollar[1], columns=["h3", "nufus_5dk", "nufus_10dk"])
     hf_cols = ["h3"] + [f"cekim_{f}_{a}" for f in FORMATLAR for a in ("a18", "a15", "a20")]
-    hf = pd.read_parquet(kok / "features/huff.parquet", columns=hf_cols)
-    pl = gpd.read_parquet(kok / "data/ham/overture/places_istanbul_bbox_2026-11-18.parquet", columns=["geometry"])
-    m = pd.read_parquet(kok / "data/ham/overture/marketler_istanbul_bbox_2026-11-18.parquet",
-                        columns=["format", "nokta_turu", "lat", "lon"])
+    hf = pd.read_parquet(yollar[2], columns=hf_cols)
+    pl = gpd.read_parquet(yollar[3], columns=["geometry"])
+    m = pd.read_parquet(yollar[4], columns=["format", "nokta_turu", "lat", "lon"])
     r10 = yurume_esigi_m(10)
     pla, plo = pl.geometry.y.to_numpy(), pl.geometry.x.to_numpy()
 
@@ -39,7 +44,7 @@ def main(ozet_yol, tohum=0):
                                                   np.ones(len(mk)), r10).astype("int64")
     sira = [f"cekim_{f}_a18" for f in FORMATLAR] + [f"cekim_{f}_a15" for f in FORMATLAR] + [f"cekim_{f}_a20" for f in FORMATLAR]
     t = t.merge(hf[["h3"] + sira], on="h3", how="left", validate="1:1")
-    t.to_parquet(kok / "features/h3_ozellikler.parquet", index=False)
+    t.to_parquet(sh.ozellik("h3_ozellikler", sehir, kok), index=False)
 
     # --- sağlamalar
     sayisal = t.drop(columns=["h3", "aday"])
@@ -78,7 +83,18 @@ def main(ozet_yol, tohum=0):
     print("bitti")
 
 
-if __name__ == "__main__":
+def cli(argv=None):
     ap = argparse.ArgumentParser()
+    sh.arg_ekle(ap)
     ap.add_argument("--ozet", required=True)
-    main(ap.parse_args().ozet)
+    ap.add_argument("--overture-surum", default=sh.VARSAYILAN_OVERTURE_SURUM)
+    a = ap.parse_args(argv)
+    try:
+        sh.sehir_bilgi(a.sehir, yol=a.yapilandirma)
+    except sh.SehirHatasi as e:
+        sh.hata_cik(e)
+    main(a.ozet, a.sehir, a.overture_surum, a.kok, a.yapilandirma)
+
+
+if __name__ == "__main__":
+    cli()
