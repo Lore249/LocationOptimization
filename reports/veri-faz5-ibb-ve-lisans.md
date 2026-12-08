@@ -21,7 +21,7 @@ Yerel girdi yok. Uzak kaynaklar:
 ## Çıktı dosyaları
 - `reports/veri-faz5-ibb-ve-lisans.md` (bu rapor).
 - `data/ham/ibb/`: boş.
-- Not (proje dışı geçici alan, doğrulanmadı): indirme denemelerinin ara çıktıları oturum geçici klasöründe duruyor: `C:\Users\Kerem\AppData\Local\Temp\claude\e92a373263f37143\ee538032-8b17-4158-9fb9-c3d341c16b53\scratchpad\chunks\` altında 2025 için 7 parça (2025_000 ... 2025_006) ve 2024 için 4 parça (2024_000 ... 2024_003) CSV. Parçaları birleştirmedim, satır sayısını ve değer aralığını kontrol etmedim; proje klasörüne taşımadım. Eksiksiz olup olmadıklarını bilmiyorum. Yarım kalmış önceki doğrudan indirme denemeleri de `scratchpad\partial\` altında duruyor ve kullanılamaz (2024: 8.634.368 bayt, 2025: 6.406.144 bayt kısmi dosya).
+- Not (proje dışı geçici alan, doğrulanmadı): indirme denemelerinin ara çıktıları oturum geçici klasöründe duruyor: (proje dışı, `scratchpad/chunks/`) altında 2025 için 7 parça (2025_000 ... 2025_006) ve 2024 için 4 parça (2024_000 ... 2024_003) CSV. Parçaları birleştirmedim, satır sayısını ve değer aralığını kontrol etmedim; proje klasörüne taşımadım. Eksiksiz olup olmadıklarını bilmiyorum. Yarım kalmış önceki doğrudan indirme denemeleri de `scratchpad\partial\` altında duruyor ve kullanılamaz (2024: 8.634.368 bayt, 2025: 6.406.144 bayt kısmi dosya).
 
 ## Ne yapıldı
 ### 1) İBB veri seti (CKAN API ile)
