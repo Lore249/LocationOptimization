@@ -2,8 +2,10 @@
 Kullanım: python tools/endeks_calistir.py --sehir istanbul [--is-turu market] [--ozet models/endeks_ozet_istanbul.json]
 Okur: features/h3_ozellikler_<sehir>.parquet, features/kategori_10dk_<sehir>.parquet, models/profiller/*.json,
 data/islenmis/ilce_kapsam_<sehir>.csv, (isteğe bağlı) data/ham/sinir/*.zip ilçe Türkçe adları, models/skor_<format>.parquet (Faz 2 sağlaması).
-Yazar (yalnızca yeni dosyalar): features/endeks_<sehir>_<is_turu>[_<format>].parquet, models/endeks_ozet_<sehir>.json,
-reports/endeks_hist_<sehir>_<is_turu>[_<format>].png. Mevcut dosyaların üzerine yazmaz. Ağırlık ve eşik KESİNLEŞTİRMEZ."""
+Yazar: features/endeks_<sehir>_<is_turu>[_<format>].parquet, models/endeks_ozet_<sehir>.json,
+reports/endeks_hist_<sehir>_<is_turu>[_<format>].png (aynı adlı önceki endeks çıktılarının üzerine yazar; korumalı Faz 2 dosyalarına yazmaz).
+Kümeleşme formu profilden okunur (kumelesme_form, karar 28; alan yoksa hata). Ağırlık ve eşik KESİNLEŞTİRMEZ.
+Eşikli formlarda (kafe: C_plato) T duyarlılığı (pozitif sayımlarda p60/p75/p90) özet JSON'da profiller.<ad>.T_adaylari altındadır."""
 import argparse
 import json
 import pathlib
@@ -23,7 +25,8 @@ from skor import bag_ozeti, katkilar
 SEED, N_DENEME, K = 20261208, 1000, 20
 ARALIK_ANA = (0.8, 1.2)
 ARALIK_GENIS = (0.5, 1.5)
-ANA_YUZDELIK = 75
+ANA_YUZDELIK = 75  # yalnızca eski A formu karşılaştırması (form_karsilastir) için; ana çalıştırma formu ve yüzdeliği profilden okur
+ESIK_YUZDELIKLERI = (60, 75, 90)  # eşikli forma (C_plato) sahip profillerin duyarlılık tablosu: pozitif sayımlarda
 KORUMALI_DESEN = ("skor_", "firsat_skoru", "h3_ozellikler", "kategori_10dk", "huff", "izokron")
 
 
@@ -97,14 +100,12 @@ def calistir_profil(profil, fmt, ozel, ctx):
     d = ctx["aday"]
     ham = np.column_stack([d[e["sutun"]].to_numpy(dtype=float) for e in esleme])
     n = len(d)
-    kj = [j for j, s in enumerate(isaret) if s == "kumelesme"]
-    if len(kj) > 1:
-        raise en.EndeksHatasi(f"{ad}: birden çok kümeleşme bileşeni; eşik tanımı tek bileşen için yazıldı")
+    jk, ayar = en.kumelesme_ayari(profil)  # form profilden; alan yoksa/bilinmiyorsa EndeksHatasi
+    kj = [] if jk is None else [jk]
 
-    # --- eşik adayları ve ana çalıştırma
-    tad = en.t_adaylari(ham[:, kj[0]]) if kj else {}
-    T_ana = tad.get(ANA_YUZDELIK) if kj else None
-    B = en.bilesen_matrisi(ham, isaret, T=T_ana)
+    # --- eşik ve ana çalıştırma (T yalnızca eşikli formlarda; D_log1p'te yok)
+    T_ana = en.kumelesme_esik(ham[:, jk], ayar) if kj else None
+    B = en.bilesen_matrisi_formlu(ham, isaret, jk, ayar, T_ana)
     skor, endeks_, sira = en.endeks_hesapla(B, w0)
     ar = en.sira_araligi(B, w0, N_DENEME, SEED, *ARALIK_ANA, k=K)
     assert np.array_equal(ar["sira"], sira)
@@ -136,17 +137,20 @@ def calistir_profil(profil, fmt, ozel, ctx):
                       "lat": float(p["lat"]), "lng": float(p["lng"]), "ust3_katki": top3[r],
                       "ham": {a: float(ham[i, j]) for j, a in enumerate(adlar)}})
 
-    # --- T adayları
+    # --- T duyarlılığı (yalnızca eşikli formlar; ana = profildeki yüzdelik)
     t_tablo = []
-    if kj:
+    if kj and ayar["T_kaynagi"] is not None:
         ilk_ana = set(np.argsort(-skor, kind="stable")[:K].tolist())
-        for q, T in tad.items():
-            Bq = en.bilesen_matrisi(ham, isaret, T=T)
+        xk = ham[:, jk]
+        for q in sorted(set(ESIK_YUZDELIKLERI) | {ayar["yuzdelik"]}):
+            T = en.kumelesme_esik(xk, ayar, q)
+            Bq = en.bilesen_matrisi_formlu(ham, isaret, jk, ayar, T)
             hq, _, sq = en.endeks_hesapla(Bq, w0)
             iq = np.argsort(-hq, kind="stable")[:K]
-            t_tablo.append({"yuzdelik": q, "T": T, "ana": q == ANA_YUZDELIK,
+            t_tablo.append({"yuzdelik": q, "T": T, "ana": q == ayar["yuzdelik"],
                             "T_sifir": bool(T == 0.0),
-                            "aday_orani_x_le_T": float((ham[:, kj[0]] <= T).mean()),
+                            "aday_orani_x_le_T": float((xk <= T).mean()),
+                            "T_ustu_bag_grubu_x_ge_T": int((xk >= T).sum()),
                             "ilk20_ortusme": len(ilk_ana & set(iq.tolist())) / K,
                             "spearman": spearman(skor, hq),
                             "ilk20_ilce": ilce_dagilimi(out["adm2_pcode"].to_numpy()[iq], ctx["ilce"]),
@@ -184,7 +188,12 @@ def calistir_profil(profil, fmt, ozel, ctx):
             "agirliklar": {a: float(w) for a, w in zip(adlar, w0)},
             "agirlik_durumu": {b["ad"]: b["agirlik_durumu"] for b in bil},
             "esleme": esleme,
-            "ana_T": None if not kj else {"yuzdelik": ANA_YUZDELIK, "T": T_ana, "durum": "varsayilan_baslangic"},
+            "kumelesme": None if not kj else {
+                "bilesen": adlar[jk], "form": ayar["form"], "esik_tanimi": ayar["esik_tanimi"],
+                "esik_durumu": bil[jk].get("esik_durumu"), "T": T_ana},
+            "ana_T": None if (not kj or ayar["T_kaynagi"] is None) else {
+                "yuzdelik": ayar["yuzdelik"], "T": T_ana, "T_kaynagi": ayar["T_kaynagi"],
+                "durum": bil[jk].get("esik_durumu")},
             "T_adaylari": t_tablo,
             "endeks_dagilim": _dagilim(endeks_), "ham_skor_dagilim": _dagilim(skor),
             "ham_skor_benzersiz": nb, "ham_skor_en_buyuk_bag": eb,
@@ -245,8 +254,9 @@ def main(sehir, is_turu=None, ozet_yol=None, kok=None, yapilandirma=None, histog
                   "genis_sp_ort", round(oz["duyarlilik_genis"]["spearman"]["ortanca"], 3),
                   "faz2_sp", None if not f else round(f["spearman_ham_skor_vs_faz2_skor"], 3), flush=True)
     meta = {"sehir": sehir, "seed": SEED, "deneme": N_DENEME, "k": K, "aralik_ana": list(ARALIK_ANA),
-            "aralik_genis": list(ARALIK_GENIS), "ana_T_yuzdelik": ANA_YUZDELIK, "aday_kurali": "aday_f5 (karar 24)",
-            "uyari": "Göreli endeks; ciro/satış/yaya sayısı değildir. Ağırlıklar kalibre edilmedi; geçici onaylı profiller; eşik T kullanıcı seçene kadar varsayilan."}
+            "aralik_genis": list(ARALIK_GENIS), "esik_duyarlilik_yuzdelikleri": list(ESIK_YUZDELIKLERI),
+            "kumelesme_formu": "profilden okunur (kumelesme_form; karar 28)", "aday_kurali": "aday_f5 (karar 24)",
+            "uyari": "Göreli endeks; ciro/satış/yaya sayısı değildir. Ağırlıklar kalibre edilmedi; üç profil geçici onaylı. Kümeleşme formu kullanıcı kararıdır (karar 28); kafe eşiği T 'varsayilan' durumundadır."}
     ozet_yol.write_text(json.dumps({"meta": meta, "profiller": ozet}, ensure_ascii=False, indent=1), encoding="utf-8")
     return ozet
 

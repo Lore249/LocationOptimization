@@ -8,10 +8,12 @@
     {
       "ad": "ofis_yogunlugu",
       "aile": "kümeleşme",
-      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['corporate_or_business_office', 'coworking_space'] sayısı; eşiğe kadar doğrusal artı, sonra doğrusal eksi (form tarifi; hesaplanmadı)",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['corporate_or_business_office', 'coworking_space'] sayısı; g(x) = log(1 + x), monoton artan, doygunluk ve eşik yok (karar 28)",
       "veri_kaynagi": "Overture places",
       "veri_durumu": "uretilecek",
       "isaret": "kumelesme",
+      "kumelesme_form": "D_log1p",
+      "esik_tanimi": null,
       "agirlik": 0.3,
       "agirlik_durumu": "varsayilan",
       "gerekce": "Ofis yoğunluğu kümeleşme olarak olumlu (rapor4.md:84). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek.",
@@ -87,11 +89,13 @@
   "agirlik_toplami": 1.0,
   "rakip_kumelesme": {
     "tur": "kumelesme_esikli",
+    "kumelesme_form": "D_log1p",
+    "esik_tanimi": null,
     "kategoriler": [
       "corporate_or_business_office",
       "coworking_space"
     ],
-    "kural": "Ofis sayısı eşiğe kadar artı, eşikten sonra eksi.",
+    "kural": "Ofis sayısı g(x) = log(1 + x) ile monoton artar; doygunluk ve eşik yoktur (karar 28).",
     "esik": null,
     "esik_durumu": "varsayilan",
     "gerekce": "Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek."

@@ -111,6 +111,75 @@ def bilesen_matrisi(ham, isaretler, T=None):
     return np.column_stack([bilesen_normalize_isaretli(ham[:, j], s, T) for j, s in enumerate(isaretler)])
 
 
+# ---------------- kümeleşme formu: profilden okunur (karar 28) ----------------
+# Profil değeri -> form kodu (kumelesme_form fonksiyonu). A_tepe yalnızca karşılaştırma/eski davranış içindir (karar 28 A'yı seçmedi).
+PROFIL_FORMLARI = {"A_tepe": "A", "C_plato": "C", "D_log1p": "D"}
+_ESIK_POZITIF = re.compile(r"^\s*sayımı\s*>\s*0\s+olan\s+aday\s+hücrelerde\s+(\d{1,2})\.\s*yüzdelik\s*$")
+_ESIK_ADAY = re.compile(r"^\s*aday\s+hücrelerde\s+(\d{1,2})\.\s*yüzdelik\s*$")
+
+
+def kumelesme_ayari(profil):
+    """Profildeki kümeleşme bileşeninin formu: (bileşen indeksi, ayar sözlüğü) veya kümeleşme bileşeni yoksa (None, None).
+    Ayar: {'form': profil adı, 'kod': A/C/D, 'T_kaynagi': 'pozitif'|'aday'|None, 'yuzdelik': q|None, 'esik_tanimi': metin|None}.
+    kumelesme_form alanı yoksa, bilinmiyorsa veya esik_tanimi formla uyumsuzsa EndeksHatasi (varsayılan form ATANMAZ)."""
+    ad = profil.get("is_turu")
+    idx = [j for j, b in enumerate(profil["bilesenler"]) if b.get("isaret") == "kumelesme"]
+    if not idx:
+        return None, None
+    if len(idx) > 1:
+        raise EndeksHatasi(f"{ad}: birden çok kümeleşme bileşeni; form ve eşik tek bileşen için tanımlıdır")
+    j = idx[0]
+    b = profil["bilesenler"][j]
+    form = b.get("kumelesme_form")
+    if form is None:
+        raise EndeksHatasi(f"{ad}/{b['ad']}: kümeleşme bileşeninde 'kumelesme_form' alanı yok (karar 28); varsayılan form atanmaz")
+    if form not in PROFIL_FORMLARI:
+        raise EndeksHatasi(f"{ad}/{b['ad']}: kumelesme_form {form!r} bilinmiyor {tuple(PROFIL_FORMLARI)}")
+    rk = profil.get("rakip_kumelesme") or {}
+    if "kumelesme_form" in rk and rk["kumelesme_form"] != form:
+        raise EndeksHatasi(f"{ad}: bileşen formu {form!r} ile rakip_kumelesme formu {rk['kumelesme_form']!r} çelişiyor")
+    tanim = b.get("esik_tanimi")
+    kod = PROFIL_FORMLARI[form]
+    if kod == "D":
+        if tanim is not None:
+            raise EndeksHatasi(f"{ad}/{b['ad']}: {form} formu eşik kullanmaz; esik_tanimi null olmalı, gelen {tanim!r}")
+        return j, {"form": form, "kod": kod, "T_kaynagi": None, "yuzdelik": None, "esik_tanimi": None}
+    if not tanim:
+        raise EndeksHatasi(f"{ad}/{b['ad']}: {form} formu için 'esik_tanimi' gerekli")
+    for desen, kaynak in ((_ESIK_POZITIF, "pozitif"), (_ESIK_ADAY, "aday")):
+        m = desen.match(tanim)
+        if m:
+            if kod == "C" and kaynak != "pozitif":
+                raise EndeksHatasi(f"{ad}/{b['ad']}: C_plato eşiği 'sayımı > 0 olan aday hücrelerde q. yüzdelik' olmalı, gelen {tanim!r}")
+            return j, {"form": form, "kod": kod, "T_kaynagi": kaynak, "yuzdelik": int(m.group(1)), "esik_tanimi": tanim}
+    raise EndeksHatasi(f"{ad}/{b['ad']}: esik_tanimi çözülemedi: {tanim!r}")
+
+
+def kumelesme_esik(x, ayar, yuzdelik=None):
+    """Ayara göre T (D formunda None). yuzdelik verilirse profildeki yüzdelik yerine o kullanılır (yalnızca duyarlılık için)."""
+    if ayar["T_kaynagi"] is None:
+        return None
+    q = ayar["yuzdelik"] if yuzdelik is None else yuzdelik
+    x = np.asarray(x, dtype=float)
+    if ayar["T_kaynagi"] == "pozitif":
+        return t_pozitif(x, q)
+    return float(np.percentile(x, q))
+
+
+def bilesen_matrisi_formlu(ham, isaretler, kj=None, ayar=None, T=None):
+    """bilesen_matrisi ile aynı; kümeleşme sütunu (kj) profil formuyla dönüştürülür: yüzdelik(kumelesme_form(x, kod, T))."""
+    ham = np.asarray(ham, dtype=float)
+    cols = []
+    for j, s in enumerate(isaretler):
+        if s == "kumelesme":
+            if j != kj or ayar is None:
+                raise EndeksHatasi("kümeleşme bileşeni için form ayarı gerekli")
+            cols.append(yuzdelik_sira(kumelesme_form(ham[:, j], ayar["kod"], T)))
+        else:
+            cols.append(bilesen_normalize_isaretli(ham[:, j], s))
+    return np.column_stack(cols)
+
+
 # ---------------- endeks ----------------
 def endeks_hesapla(B, w):
     """(ham ağırlıklı toplam, endeks 0-100, sıra). endeks = 100 x yuzdelik(ham); sıra 1 = en yüksek."""

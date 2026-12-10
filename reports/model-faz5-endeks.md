@@ -4,14 +4,16 @@ Ajan: model-ajani. Görev: `tasks/faz5-endeks.md`. Denetim: degerlendirici (bekl
 
 **Ne değildir:** endeks göreli bir sıralama ölçüsüdür (aday hücreler içinde yüzdelik, 0-100). Ciro, satış veya gerçek yaya sayısı değildir. Ağırlıklar kalibre edilmemiştir; Kafe-restoran, ticari ofis ve yazılım ofisi ağırlıkları kullanıcının **geçici onayındadır** (karar 11), market ağırlıkları onaylıdır. Kümeleşme eşiği T kullanıcı seçene kadar **kesinleşmemiştir**; ana çalıştırmadaki 75. yüzdelik yalnızca "varsayılan başlangıç" değeridir (karar 12). Ağırlıklar ve eşik bu adımda değiştirilmedi.
 
+**Karar 28 güncellemesi (2026-12-10, Adım 5.3c; görev `tasks/faz5-endeks-form.md`):** kullanıcı kümeleşme formunu seçti: ticari ofis ve yazılım ofisi D (log(1 + x)), kafe-restoran C (plato, T = sayımı > 0 olan aday hücrelerde p75, "varsayılan eşik"). Endeks bu formlarla yeniden üretildi; ağırlıklar ve market çıktıları değişmedi. **Güncel sonuçlar Bölüm 9'dadır.** Bölüm 2 (tanı ve form karşılaştırması) karar öncesi durumu anlatır; Bölüm 3, 4, 5 ve 8'deki kafe-restoran, ticari ofis ve yazılım ofisi sayıları A formuna (karar 28 öncesi) aittir ve Bölüm 9 ile yer değiştirmiştir. Kullanıcı inceleme raporları: `reports/endeks-kafe-esik-duyarlilik-istanbul.md`, `reports/endeks-ilk20-ilceler-istanbul.md`.
+
 ## Girdi, çıktı, yöntem özeti
 
 - Aday = `aday_f5` (18.071 hücre, karar 24); yüzdelik normalizasyon aday kümesi içinde. Özellik değerleri il dışı hücrelerin nüfus/POI'sini de içerir (karar 21).
 - Girdiler: `models/profiller/*.json` (durum: market `onayli`, diğer üçü `gecici_onay`; başka durumda araç hata verir), `features/h3_ozellikler_istanbul.parquet`, `features/kategori_10dk_istanbul.parquet`, `data/islenmis/ilce_kapsam_istanbul.csv`; ilçe Türkçe adları HDX COD-AB `adm2_name1` alanından (kaynaktaki i/ı kodlama kusuru `tools/endeks_calistir.py` içinde düzeltilir; 39 ad elle denetlendi; `Gazi Osmanpaşa` kaynak yazımıdır).
-- İşaret: `+` yüzdelik; `-` 1 − yüzdelik; `kumelesme` önce g(x) = x (x ≤ T), g(x) = 2T − x (x > T), sonra yüzdelik. Endeks = 100 × yüzdelik(ağırlıklı toplam). Sıra 1 = en yüksek endeks; bağlarda en küçük sıra.
+- İşaret: `+` yüzdelik; `-` 1 − yüzdelik; `kumelesme` profildeki `kumelesme_form`'a göre dönüştürülür, sonra yüzdelik (karar 28: kafe C_plato g(x) = min(x, T); ofis ve yazılım D_log1p g(x) = log(1 + x)). Bölüm 2'deki tanı A formu içindir: g(x) = x (x ≤ T), g(x) = 2T − x (x > T). Endeks = 100 × yüzdelik(ağırlıklı toplam). Sıra 1 = en yüksek endeks; bağlarda en küçük sıra.
 - Sıra aralığı: `agirlik_oynat`, 1000 deneme, çarpan U(0,8; 1,2), seed 20261208; her hücre için sıra p5/p50/p95, `p_ilk10`, `p_ilk20`, `ayirt_edilemez` (ilk 20 için).
-- Araçlar: `tools/endeks.py`, `tools/endeks_calistir.py` (`--sehir` zorunlu), testler `tests/test_endeks.py` (30 test). Komutlar: `python tools/endeks_calistir.py --sehir istanbul` (ana endeks); `python tools/endeks_calistir.py --sehir istanbul --form-karsilastir` (yalnızca tanı ve form karşılaştırması; ana çıktılara yazmaz, çıktı `models/endeks_form_karsilastirma_istanbul.json`). Tam test paketi: 308 geçti (önceki 278 + 30).
-- Çıktılar (git dışı özellik dosyaları): `features/endeks_istanbul_<is_turu>.parquet` (market: `endeks_istanbul_market_<format>.parquet`), `models/endeks_ozet_istanbul.json`, `reports/endeks_hist_istanbul_*.png`. Mevcut veri/özellik/model dosyalarının (Faz 2 `models/skor_*`, `features/firsat_skoru.parquet` dahil) üzerine yazılmadı.
+- Araçlar: `tools/endeks.py`, `tools/endeks_calistir.py` (`--sehir` zorunlu), testler `tests/test_endeks.py` (44 test; Bölüm 9.2). Komutlar: `python tools/endeks_calistir.py --sehir istanbul` (ana endeks); `python tools/endeks_calistir.py --sehir istanbul --form-karsilastir` (yalnızca tanı ve form karşılaştırması; ana çıktılara yazmaz, çıktı `models/endeks_form_karsilastirma_istanbul.json`). Tam test paketi: 322 geçti (karar 28 adımından önce 308: önceki 278 + 30; bu adımda +14).
+- Çıktılar (git dışı özellik dosyaları): `features/endeks_istanbul_<is_turu>.parquet` (market: `endeks_istanbul_market_<format>.parquet`), `models/endeks_ozet_istanbul.json`, `reports/endeks_hist_istanbul_*.png`. Faz 2 `models/skor_*` ve `features/firsat_skoru.parquet` dahil mevcut veri/özellik/model dosyalarının üzerine yazılmadı. Karar 28 adımında kafe, ofis ve yazılım endeks parquet'leri, özet JSON ve ilgili PNG'ler yeni formlarla yeniden yazıldı (market parquet'leri birebir aynı kaldı: Bölüm 9.3).
 
 ## 1. Bileşen ve sütun eşlemesi (profilden kodla çözüldü)
 
@@ -81,7 +83,9 @@ Ajan: model-ajani. Görev: `tasks/faz5-endeks.md`. Denetim: degerlendirici (bekl
 | nufus | `nufus_10dk` | mevcut | + | 0,10 | varsayilan |
 | isik | `isik` | mevcut | + | 0,10 | varsayilan |
 
-## 2. Kümeleşme bileşeni: T adayları, tanı ve form karşılaştırması (karar 12)
+## 2. Kümeleşme bileşeni: T adayları, tanı ve form karşılaştırması (karar 12; karar öncesi tanı, A formu)
+
+> Karar 28 ile kapandı: kafe C, ofis ve yazılım D seçildi. Bu bölüm seçimden önceki ölçümleri (A formu) olduğu gibi korur; güncel sonuçlar Bölüm 9'dadır.
 
 ### 2.1 T adayları
 
@@ -310,9 +314,11 @@ Sayım → normalize (form başına):
 
 C formunda sayımı T'ye eşit veya büyük olan tüm hücreler aynı bileşen değerini alır (bağ grubu): Kafe-restoran T = 36: sayımı ≥ 36 olan 2.839 hücre; Ticari ofis T = 4: sayımı ≥ 4 olan 1.449 hücre; Yazılım ofisi T = 6: sayımı ≥ 6 olan 1.391 hücre. D formunda böyle bir bağ yoktur (sayım ne kadar yüksekse değer o kadar yüksektir).
 
-**Değerlendirme (gözlem; seçim değildir):** Dört form tüm adaylarda benzer genel sıra üretir (A ile Spearman 0,95-0,97, B/C/D) ama ilk 20 listeleri A ile örtüşmez (kafe B: 0,20; diğer tüm B/C/D hücreleri 0,00). Dolayısıyla ilk 20 listesi, kümeleşme formu ve T seçimiyle büyük ölçüde belirleniyor. A ve B kalabalık kümeleri bileşende aşağı iter (en yoğun %1'in sıra ortancası aşağıdaki tablolarda binlerce sıra), C ve D ise onları üst yüzlere taşır (sıra ortancası 144-494) ve ilk 20 Fatih/Şişli/Beyoğlu'na kayar. C ve D kafe-restoran profilinin "doygunlukta olumsuz" gerekçesini uygulamaz; A ve B ofis/yazılım profillerinin "kümeleşme olumlu" gerekçesiyle çelişir. Bu gözlemlerden hangisinin amaca uyduğu kullanıcı kararıdır.
+**Değerlendirme (gözlem; seçim değildir):** Dört form tüm adaylarda benzer genel sıra üretir (A ile Spearman 0,95-0,97, B/C/D) ama ilk 20 listeleri A ile örtüşmez (kafe B: 0,20; diğer tüm B/C/D hücreleri 0,00). Dolayısıyla ilk 20 listesi, kümeleşme formu ve T seçimiyle büyük ölçüde belirleniyor. A ve B kalabalık kümeleri bileşende aşağı iter (en yoğun %1'in sıra ortancası, yukarıdaki form tablolarında ve Bölüm 2.2 tanı tablosunda binlerce sıra), C ve D ise onları üst yüzlere taşır (sıra ortancası 144-494) ve ilk 20 Fatih/Şişli/Beyoğlu'na kayar. C ve D kafe-restoran profilinin "doygunlukta olumsuz" gerekçesini uygulamaz; A ve B ofis/yazılım profillerinin "kümeleşme olumlu" gerekçesiyle çelişir. Bu gözlemlerden hangisinin amaca uyduğu kullanıcı kararıdır.
 
 ## 3. Dağılım, histogram ve yoğunlaşma ölçüsü
+
+> Kafe-restoran, ticari ofis ve yazılım ofisi satırları A formudur (karar 28 öncesi); güncel değerler Bölüm 9.4'tedir. Market satırları güncel.
 
 Endeks aday içi yüzdelik olduğu için tanım gereği düzdür (0-100); asıl bilgi ham ağırlıklı toplamın dağılımındadır. Her PNG iki panel içerir: ham ağırlıklı toplam (20. sıra çizgisiyle) ve endeks. Ölçüler yorumsuzdur (ham toplam 0-1 ölçeğindedir).
 
@@ -334,6 +340,8 @@ Endeks aday içi yüzdelik olduğu için tanım gereği düzdür (0-100); asıl 
 
 ## 4. Sıra aralığı özeti
 
+> Kafe-restoran, ticari ofis ve yazılım ofisi satırları A formudur (karar 28 öncesi); güncel değerler Bölüm 9.5'tedir. Market satırları güncel.
+
 | Profil | Aday | Ayırt edilemez hücre (ilk 20 ve ±%20 oynatma) | İlk 20'den p_ilk20 ≥ 0,5 olan | İlk 20'de sıra aralığı (p95 − p5) ortanca / maks |
 |---|---|---|---|---|
 | Market, indirim formatı | 18.071 | 19 | 20/20 | 12,00 / 18,00 |
@@ -344,6 +352,8 @@ Endeks aday içi yüzdelik olduğu için tanım gereği düzdür (0-100); asıl 
 | Yazılım ofisi | 18.071 | 6 | 20/20 | 3,00 / 7,00 |
 
 ## 5. Duyarlılık taraması (karar 11: geçici onaylı üç profil için zorunlu; market bilgi)
+
+> Kafe-restoran, ticari ofis ve yazılım ofisi tabloları A formudur (karar 28 öncesi); güncel değerler Bölüm 9.6'dadır. Market tabloları güncel.
 
 (a) Geniş oynatma: her ağırlık U(0,5; 1,5) ile çarpılıp toplam 1'e normalize, 1.000 deneme, seed 20261208; her denemede ana ham skorla Spearman ve ilk 20 örtüşmesi (ana T = p75 varsayılan başlangıç). (b) Bileşen-çıkar: her bileşen tek tek çıkarılır, kalan ağırlıklar 1'e normalize edilir.
 
@@ -516,7 +526,7 @@ Faz 2 `models/skor_<format>.parquet` (19.405 aday, kural: nüfus > 0) ile bu ad�
 
 İki ilk 20 listesi de diğerinin aday kümesinde yer alıyor (20/20).
 
-**Mahalle market ilk 20 farkı (örtüşme 0,85) hücre düzeyinde.** Çıkan (Faz 2'de aday, yeni adayda yok) hücre sayısı: 1.582 (hepsi ilçesiz, nüfusu > 0; karar 16/21/24); giren (yeni adayda, Faz 2'de yok): 248 (nüfussuz, POI > 0). Bu hücrelerin hiçbiri iki sıralamanın ilk 100'ünde yoktur (çıkanların Faz 2 sırası ≥ 529; girenlerin yeni sırası ≥ 7.335). Yani fark, listeden çıkan/giren hücrelerden değil, normalizasyon kümesinin değişmesinden gelir. Yüzdelik değer hücrenin değerinin altında kalan hücre sayısına bağlıdır: yeni yüzdelik ≈ (Faz 2 sırası − hücrenin altında kalan çıkan + hücrenin altında kalan giren) / (18.071 − 1). Çıkanların ortanca değeri aday ortancasının üstünde, girenlerinki altındadır: nüfus medyanı çıkanlarda 2227, girenlerde 14, tüm yeni adaylarda 1808; POI medyanı çıkanlarda 37, girenlerde 2, tüm yeni adaylarda 27.
+**Mahalle market ilk 20 farkı (örtüşme 0,85) hücre düzeyinde.** Çıkan (Faz 2'de aday, yeni adayda yok) hücre sayısı: 1.582 (hepsi il dışı veya ilçesiz, yani `adm2_pcode` boş; nüfusu > 0; karar 16/21/24); giren (yeni adayda, Faz 2'de yok): 248 (nüfussuz, POI > 0). Bu hücrelerin hiçbiri iki sıralamanın ilk 100'ünde yoktur (çıkanların Faz 2 sırası ≥ 529; girenlerin yeni sırası ≥ 7.335). Yani fark, listeden çıkan/giren hücrelerden değil, normalizasyon kümesinin değişmesinden gelir. Yüzdelik değer hücrenin değerinin altında kalan hücre sayısına bağlıdır: yeni yüzdelik ≈ (Faz 2 sırası − hücrenin altında kalan çıkan + hücrenin altında kalan giren) / (18.071 − 1). Çıkanların ortanca değeri aday ortancasının üstünde, girenlerinki altındadır: nüfus medyanı çıkanlarda 2227, girenlerde 14, tüm yeni adaylarda 1808; POI medyanı çıkanlarda 37, girenlerde 2, tüm yeni adaylarda 27.
 
 Ortak 17.823 hücrede bileşen yüzdeliğinin ortalama kayması (yeni − Faz 2; normalize bileşen değeri, rakip için 1 − yüzdelik): nufus 0,0029 (min -0,0133, maks 0,0167); isik 0,0034 (min -0,0089, maks 0,0119); poi 0,0026 (min -0,0092, maks 0,0149); rakip 0,0034 (min 0,0000, maks 0,0083); cekim 0,0086 (min 0,0001, maks 0,0129).
 
@@ -544,9 +554,11 @@ Bu 6 hücrenin ham değerinin altında kalan çıkan / giren hücre sayısı (ç
 
 Not: rakip sütununda 0 / 0 gören hücrelerin mahalle market rakip sayısı 0'dır (aday hücrelerin %49,8'i aynı değerde, bağ grubu); bu grubun ortalama sırası çıkan/giren hücrelerin grup içindeki payına göre çok az kayar (ilgili kayma +0,0007).
 
-Yeni sıralamada 16.-24. sıranın ham skor aralığı 0,0025; 20. ve 21. sıra arasındaki ham fark 0,00008. Altı hücrenin ham skoru Faz 2'ye göre -0,0054 ile 0,0033 arasında değişmiştir. Yani aday kümesinin değişmesiyle bileşen yüzdeliklerinde oluşan binde bir ile yüzde bir düzeyindeki kayma, ilk 20 sınırındaki hücreler arasındaki ham farktan büyüktür; ilk 20 sınırı bu formatta ağırlık oynatmasından önce de ince bir kenardır (aynı formatın `ayirt_edilemez` sayısı 26). Faz 2 sırası 6 olan hücre (16283) yeni listede 21'e inmiş, Faz 2 sırası 12 olan hücre (7305) 24'e, 20 olan hücre (16281) 44'e inmiştir; Faz 2'de 22, 21 ve 24. sıradaki üç hücre ilk 20'ye girmiştir.
+Yeni sıralamada 16.-24. sıranın ham skor aralığı 0,0025; 20. ve 21. sıra arasındaki ham fark 0,00008. Altı hücrenin ham skoru Faz 2'ye göre -0,0054 ile 0,0033 arasında değişmiştir. Yani aday kümesinin değişmesiyle bileşen yüzdeliklerinde oluşan binde bir ile yüzde bir düzeyindeki kayma, ilk 20 sınırındaki hücreler arasındaki ham farktan büyüktür; ilk 20 sınırı bu formatta ağırlık oynatmasından önce de ince bir kenardır (aynı formatın `ayirt_edilemez` sayısı 26). Faz 2 sırası 6 olan hücre (`891ec9c53bbffff`) yeni listede 21'e inmiş, Faz 2 sırası 12 olan hücre (`891ec91b677ffff`) 24'e, 20 olan hücre (`891ec9c53b3ffff`) 44'e inmiştir; Faz 2'de 22, 21 ve 24. sıradaki üç hücre ilk 20'ye girmiştir.
 
 ## 8. İlk 20 tabloları
+
+> Üç market tablosu güncel. Kafe-restoran, ticari ofis ve yazılım ofisi tabloları A formudur (karar 28 öncesi, eski ilk 20); güncel listeler `reports/endeks-ilk20-ilceler-istanbul.md` dosyasındadır (özet: Bölüm 9.8). Bu üç eski tablonun altındaki "T = 1,0 / 18,0 varsayılan başlangıç" ifadeleri A formu içindir.
 
 Sütunlar: sıra aralığı = ±%20 ağırlık oynatmada p5–p95 sırası; en büyük üç katkı = ağırlık × normalize bileşen (rakip için ağırlık × (1 − yüzdelik)). `kısmi` = ilçe analiz dikdörtgeninde kısmen kapsanıyor (karar 17). Endeks ve sıra göreli; hücre = H3 çözünürlük 9.
 
@@ -730,10 +742,210 @@ Sınırlılık: (1) vekil zayıflığı: nüfus yerleşik nüfus vekilidir, gün
 
 Sınırlılık: (1) vekil zayıflığı: nüfus yerleşik nüfus vekilidir, gündüz nüfusu/hane/gelir verisi yoktur; ofis, okul, ulaşım ve kümeleşme sayıları Overture POI kapsamına bağlıdır; (2) ağırlıklar yalnızca geçici onaylıdır (varsayılan, kalibre edilmemiş); (3) sayımlar ve Huff kuş uçuşu mesafe ve 10 dk yürüme eşiğidir, yol ağı yoktur; (4) Overture kapsamı eksik olabilir (taxonomy'si boş POI'ler kategorilere girmez); (5) kümeleşme eşiği T kullanıcı seçene kadar varsayılandır, T seçimine göre ilk 20 listesi değişmektedir (Bölüm 2); (6) bu bir sıralama aralığı içeren göreli endekstir; ciro veya yaya sayısı değildir; kira ve bütçe bilgisi içermez.
 
+## 9. Seçilen formlar (karar 28)
+
+Kullanıcı kararı (2026-12-10, `tasks/kararlar-faz5.md` karar 28; karar 12'yi kapatır): ticari ofis ve yazılım ofisi için **D: g(x) = log(1 + x)**; kafe-restoran için **C: plato g(x) = min(x, T)**, T = sayımı sıfırdan büyük aday hücrelerde 75. yüzdelik ("varsayılan eşik"). A (tepe) ve B formları kullanılmaz. Görev: `tasks/faz5-endeks-form.md`. **Ağırlıklar, işaretler, kategoriler ve onay alanları değişmedi.** Bölüm 2.1-2.3 karar öncesi tanıdır (A formu); Bölüm 3, 4, 5 ve 8'deki kafe-restoran, ticari ofis ve yazılım ofisi satırları/tabloları **A formu (karar 28 öncesi)** sonuçlarıdır ve bu bölümle yer değiştirmiştir. Market satırları güncel ve değişmemiştir.
+
+### 9.1 Profil kaydı: önce / sonra
+
+Profil JSON'larında yalnızca aşağıdaki alanlar eklendi veya güncellendi (satır satır `diff`; market profili değişmedi). Kümeleşme bileşenine ve `rakip_kumelesme` bölümüne `kumelesme_form` / `esik_tanimi` eklendi; `tanim` ve `rakip_kumelesme.kural` metinlerindeki eski "eşiğe kadar artı, sonra eksi" form tarifi karar 28'e göre yeniden yazıldı. `esik_durumu` kafe bileşenine `varsayilan` olarak eklendi (`rakip_kumelesme.esik_durumu` zaten `varsayilan` idi).
+
+| Profil | Alan | Önce | Sonra |
+|---|---|---|---|
+| kafe_restoran | `bilesenler[5].tanim` | eşiğe kadar doğrusal artı, eşikten sonra doğrusal eksi (form tarifi; hesaplanmadı) | plato dönüşümü g(x) = min(x, T), T = sayımı > 0 olan aday hücrelerde 75. yüzdelik (karar 28; eşiğe kadar artar, eşikten sonra artış durur, düşmez) |
+| kafe_restoran | `bilesenler[5].kumelesme_form` | (yok) | `"C_plato"` |
+| kafe_restoran | `bilesenler[5].esik_tanimi` | (yok) | `"sayımı > 0 olan aday hücrelerde 75. yüzdelik"` |
+| kafe_restoran | `bilesenler[5].esik_durumu` | (yok) | `"varsayilan"` |
+| kafe_restoran | `rakip_kumelesme.kumelesme_form` | (yok) | `"C_plato"` |
+| kafe_restoran | `rakip_kumelesme.esik_tanimi` | (yok) | `"sayımı > 0 olan aday hücrelerde 75. yüzdelik"` |
+| kafe_restoran | `rakip_kumelesme.kural` | Aynı kategori sayısı eşiğe kadar artı, eşikten sonra eksi; doygunluk etkisi eşik sonrası eksi koldadır (ayrı Huff rakip bileşeni yok, karar 10). | Aynı kategori sayısı plato dönüşümüyle eşiğe kadar artar, eşikten sonra sabit kalır (karar 28); doygunluğa ceza uygulanmaz; doygunluk etkisi ayrı Huff rakip bileşeni olarak da yoktur (karar 10). |
+| ticari_ofis | `bilesenler[0].tanim` | eşiğe kadar doğrusal artı, sonra doğrusal eksi (form tarifi; hesaplanmadı) | g(x) = log(1 + x), monoton artan, doygunluk ve eşik yok (karar 28) |
+| ticari_ofis | `bilesenler[0].kumelesme_form` | (yok) | `"D_log1p"` |
+| ticari_ofis | `bilesenler[0].esik_tanimi` | (yok) | `null` |
+| ticari_ofis | `rakip_kumelesme.kumelesme_form` | (yok) | `"D_log1p"` |
+| ticari_ofis | `rakip_kumelesme.esik_tanimi` | (yok) | `null` |
+| ticari_ofis | `rakip_kumelesme.kural` | Ofis sayısı eşiğe kadar artı, eşikten sonra eksi. | Ofis sayısı g(x) = log(1 + x) ile monoton artar; doygunluk ve eşik yoktur (karar 28). |
+| yazilim_ofisi | `bilesenler[0].tanim` | eşiğe kadar doğrusal artı, sonra doğrusal eksi (form tarifi; hesaplanmadı) | g(x) = log(1 + x), monoton artan, doygunluk ve eşik yok (karar 28) |
+| yazilim_ofisi | `bilesenler[0].kumelesme_form` | (yok) | `"D_log1p"` |
+| yazilim_ofisi | `bilesenler[0].esik_tanimi` | (yok) | `null` |
+| yazilim_ofisi | `rakip_kumelesme.kumelesme_form` | (yok) | `"D_log1p"` |
+| yazilim_ofisi | `rakip_kumelesme.esik_tanimi` | (yok) | `null` |
+| yazilim_ofisi | `rakip_kumelesme.kural` | Sektör sayısı eşiğe kadar artı, eşikten sonra eksi. | Sektör sayısı g(x) = log(1 + x) ile monoton artar; doygunluk ve eşik yoktur (karar 28). |
+
+Kodla denetlendi (`models/profiller/<is_turu>.json` önce/sonra): bileşen ve üst düzey alanlardan değişen yalnızca yukarıdaki satırlardır; `agirlik`, `isaret`, `agirlik_durumu`, `durum`, `onay_*`, `kategoriler` aynıdır; ağırlık toplamı 1'dir. Market profili birebir aynıdır (SHA-256 aşağıda).
+
+Profillerde tam eski form tarifi dışında kalan ve **güncellenmemiş** metinler (görev kapsamı gereği dokunulmadı): kümeleşme bileşenlerinin `gerekce` alanları ("eşik için kaynak yok...", kafede "eşik sonrası eksi kol"), `onay_notu` ("eşik 5.3'te aday eşiklerle denenir") ve `rakip_kumelesme.esik`/`esik_durumu`. Bunlar karar 28 öncesi durumu anlatır; güncelleme kullanıcı onayı gerektiren onay alanlarına yakın olduğundan ayrı bir adımda yapılmalıdır.
+
+### 9.2 Kod
+
+- `tools/endeks.py`: `kumelesme_ayari(profil)` kümeleşme bileşeninin `kumelesme_form` alanını okur (`C_plato`, `D_log1p`; karşılaştırma için `A_tepe` de tanımlıdır ama hiçbir profil kullanmaz). **Alan yoksa, form bilinmiyorsa, `esik_tanimi` formla uyumsuzsa veya bileşen ile `rakip_kumelesme` formu çelişiyorsa `EndeksHatasi`** verir; varsayılan form atanmaz. `kumelesme_esik` T'yi `esik_tanimi`'ndaki yüzdelikten üretir (C_plato: yalnızca sayımı > 0 olan hücrelerde; D_log1p: T yok). `bilesen_matrisi_formlu` kümeleşme sütununu profil formuyla dönüştürür.
+- `tools/endeks_calistir.py`: `calistir_profil` formu profilden okur; kümeleşme bileşenli ama formsuz profilde durur. Eski A davranışı (`kumelesme_donusum`, `bilesen_matrisi`, `form_karsilastir`) yalnızca karşılaştırma için kalır; ana çalıştırma kullanmaz. T duyarlılığı eşikli formda pozitif sayımlarda p60/p75/p90 olarak özet JSON'a yazılır (`T_adaylari`; ana = profildeki yüzdelik).
+- `tools/endeks_rapor.py` (yeni): `reports/endeks-kafe-esik-duyarlilik-istanbul.md` ve `reports/endeks-ilk20-ilceler-istanbul.md` dosyalarını çıktı dosyalarından üretir (elle sayı yok).
+- Testler: `tests/test_endeks.py` 44 test (önceki 30 + yeni 14: formun profilden okunması, formsuz/bilinmeyen/uyumsuz form hataları, eşik yüzdeliği, C/D normalizasyonu, gerçek profillerin form ve ağırlık denetimi, `main` ile uçtan uca sentetik çalıştırma ve form alanı yoksa hata, rapor yardımcıları). Tam paket: 322 geçti.
+
+### 9.3 Yeniden üretim: market birebir aynı, kafe / ofis / yazılım yeni
+
+Komut: `python tools/endeks_calistir.py --sehir istanbul` (seed 20261208, 1000 deneme, çarpan U(0,8; 1,2); geniş oynatma U(0,5; 1,5)). Dört iş türü aynı çalıştırmada yeniden üretildi; önceki çıktılar çalıştırmadan önce yedeklendi ve karşılaştırıldı.
+
+| Dosya | SHA-256 önce (ilk 16 hane) | SHA-256 sonra | `DataFrame.equals` | Durum |
+|---|---|---|---|---|
+| `features/endeks_istanbul_market_indirim.parquet` | 339a9efcb83840d5 | 339a9efcb83840d5 | True | birebir aynı |
+| `features/endeks_istanbul_market_supermarket.parquet` | b0e9e24d9ca6586b | b0e9e24d9ca6586b | True | birebir aynı |
+| `features/endeks_istanbul_market_mahalle_market.parquet` | 54497aa14fd2a4b0 | 54497aa14fd2a4b0 | True | birebir aynı |
+| `features/endeks_istanbul_kafe_restoran.parquet` | 82f77f8d26079b28 | 3a7dfc2612367ff6 | False | değişti (beklenen) |
+| `features/endeks_istanbul_ticari_ofis.parquet` | fee2bfc37f0be0e5 | 4b680f9aeeadb28a | False | değişti (beklenen) |
+| `features/endeks_istanbul_yazilim_ofisi.parquet` | d2a7f7f2534f738c | ba1b3869cb7aa093 | False | değişti (beklenen) |
+
+Market için `models/endeks_ozet_istanbul.json` girdileri de önceki dosyayla eşittir (üç market formatında tek fark yeni `kumelesme: null` anahtarıdır). `models/agirliklar.json` SHA-256 563d9a0167231121 (önce) / 563d9a0167231121 (sonra); `models/profiller/market.json` 0da5f982b1050c84 / 0da5f982b1050c84. Üç iş türünün özet JSON'daki `agirliklar` ve `agirlik_durumu` alanları eski ve yeni özette birebir eşittir.
+
+Kafe / ofis / yazılım: eski (A) çıktıya göre değişim. Yalnızca kümeleşme bileşeni değişti; diğer bileşenlerin ham ve normalize sütunları birebir aynıdır (kodla kontrol edildi). Aşağıdaki Spearman tüm 18.071 aday üzerindedir ve `models/endeks_form_karsilastirma_istanbul.json` içindeki C ve D satırlarıyla birebir uyuşur.
+
+| Profil | Form (önce → sonra) | Spearman (ham skor, eski vs yeni) | İlk 20 örtüşmesi (eski vs yeni) | Kümeleşme normalize sütunu: en büyük mutlak fark |
+|---|---|---|---|---|
+| Kafe-restoran | A (tepe, T aday p75) → C_plato | 0,9486 | 0,00 (0/20) | 0,9214 |
+| Ticari ofis | A (tepe, T aday p75) → D_log1p | 0,9554 | 0,00 (0/20) | 1,0000 |
+| Yazılım ofisi | A (tepe, T aday p75) → D_log1p | 0,9682 | 0,00 (0/20) | 1,0000 |
+
+### 9.4 Dağılım, histogram ve yoğunlaşma (yeni formlar)
+
+Histogramlar aynı adlarla yeniden üretildi (`reports/endeks_hist_istanbul_kafe_restoran.png`, `reports/endeks_hist_istanbul_ticari_ofis.png`, `reports/endeks_hist_istanbul_yazilim_ofisi.png`; market PNG'leri de aynı çalıştırmada yeniden yazıldı; `git status` yalnızca bu üç PNG'nin değiştiğini gösterir, yani market PNG'leri bayt düzeyinde aynıdır). Ölçüler yorumsuzdur (ham toplam 0-1 ölçeğinde); parantez içi önceki (A) değerdir.
+
+| Profil | Ham toplam p5 | p50 | p95 | p95 − p5 | İlk 20 aralığı (1. − 20. sıra) | İlk 20 aralığı / (p95 − p5) | 20. − 200. sıra farkı | Benzersiz ham değer | En büyük bağ grubu |
+|---|---|---|---|---|---|---|---|---|---|
+| Kafe-restoran | 0,2078 (0,2466) | 0,4372 (0,4765) | 0,9018 (0,8117) | 0,6940 (0,5650) | 0,0028 (0,0362) | 0,0041 (0,0641) | 0,0194 (0,0397) | 17.599 (17.553) | 3 (3) |
+| Ticari ofis | 0,2571 (0,2960) | 0,4371 (0,4732) | 0,9001 (0,7891) | 0,6430 (0,4931) | 0,0061 (0,0235) | 0,0095 (0,0477) | 0,0286 (0,0503) | 17.818 (17.782) | 3 (3) |
+| Yazılım ofisi | 0,2979 (0,3405) | 0,4163 (0,4567) | 0,8927 (0,7474) | 0,5948 (0,4069) | 0,0066 (0,0273) | 0,0111 (0,0671) | 0,0309 (0,0927) | 17.148 (17.112) | 5 (5) |
+
+Kümeleşme sayımının sıraya yansıması ("en yoğun %1" = kümeleşme sayımı en yüksek 181 hücre; sıra = yeni endeks sırası; toplam 18.071):
+
+| Profil (form) | En yoğun %1: sıra ortancası (en iyi sıra) | Önceki (A): sıra ortancası (en iyi) | İlk 20'de sayım ortanca (min–maks) | En yüksek sayımlı 10 hücrenin sırası (min–maks) | Sayımı > 0 olan hücre |
+|---|---|---|---|---|---|
+| Kafe-restoran (C_plato) | 208 (1) | 3.001 (2244) | 310,5 (190–751) | 5–471 | 11.126 |
+| Ticari ofis (D_log1p) | 193 (1) | 3.367 (2344) | 26,5 (10–43) | 4–1.286 | 4.569 |
+| Yazılım ofisi (D_log1p) | 396 (1) | 2.403 (965) | 54,0 (22–108) | 1–816 | 5.159 |
+
+Sayım → normalize kümeleşme bileşeni (yeni form; sütun başlığı = sayım; hücre sayısı parantezde):
+
+**Kafe-restoran (C_plato)**
+
+| Sayım | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 204 | 873 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hücre | 6.945 | 1.802 | 984 | 626 | 452 | 301 | 317 | 239 | 252 | 234 | 2 | 2 |
+| Normalize | 0,192 | 0,434 | 0,511 | 0,556 | 0,586 | 0,606 | 0,624 | 0,639 | 0,653 | 0,666 | 0,921 | 0,921 |
+
+**Ticari ofis (D_log1p)**
+
+| Sayım | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 15 | 45 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hücre | 13.502 | 1.814 | 830 | 476 | 337 | 210 | 185 | 163 | 91 | 71 | 23 | 1 |
+| Normalize | 0,374 | 0,797 | 0,871 | 0,907 | 0,929 | 0,944 | 0,955 | 0,965 | 0,972 | 0,976 | 0,990 | 1,000 |
+
+**Yazılım ofisi (D_log1p)**
+
+| Sayım | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 28 | 108 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hücre | 12.912 | 1.639 | 889 | 580 | 396 | 264 | 182 | 135 | 118 | 97 | 20 | 1 |
+| Normalize | 0,357 | 0,760 | 0,830 | 0,870 | 0,897 | 0,916 | 0,928 | 0,937 | 0,944 | 0,950 | 0,990 | 1,000 |
+
+Gözlem (seçim değil): C ve D'de sayım arttıkça normalize değer azalmaz; kafede sayımı ≥ 36 olan 2.839 hücre aynı değeri (0,921) alır (bağ grubu), D'de bağ grubu yoktur. Önceki A formunda en yoğun %1 hücrelerin sıra ortancası 2.403-3.367 iken yeni formlarda 193-396'dır; en yüksek sayımlı 10 hücrenin sıraları yukarıdaki tablodadır.
+
+### 9.5 Sıra aralığı (yeni formlar; ağırlık U(0,8; 1,2), 1000 deneme, seed 20261208)
+
+| Profil | Aday | Ayırt edilemez hücre (önceki) | İlk 20'den p_ilk20 ≥ 0,5 olan (önceki) | İlk 20'de sıra aralığı (p95 − p5) ortanca / maks (önceki) |
+|---|---|---|---|---|
+| Kafe-restoran | 18.071 | 11 (19) | 20/20 (20/20) | 5,50 / 14,00 (7,00 / 25,00) |
+| Ticari ofis | 18.071 | 6 (6) | 19/20 (20/20) | 4,50 / 6,00 (3,00 / 8,00) |
+| Yazılım ofisi | 18.071 | 5 (6) | 20/20 (20/20) | 3,00 / 6,00 (3,00 / 7,00) |
+
+Bu aralıklar yalnızca ±%20 ağırlık belirsizliğini içerir; kümeleşme formu/eşiği (karar 28 ile sabitlendi) ve onaysız ağırlıkların kesinleşmesi aralığa dahil değildir.
+
+### 9.6 Duyarlılık taraması (yeni formlar; karar 11: geçici onaylı üç profil için zorunlu)
+
+**(a) Geniş oynatma** (U(0,5; 1,5), 1000 deneme, seed 20261208; ana ham skorla Spearman ve ilk 20 örtüşmesi; parantez içi önceki A sonucu)
+
+| Profil | Spearman min | p5 | ortanca | İlk 20 korunan hücre min | p5 | ortanca | ortalama | maks |
+|---|---|---|---|---|---|---|---|---|
+| Kafe-restoran | 0,9954 (0,9463) | 0,9969 (0,9808) | 0,9986 (0,9951) | 8 (10) | 13 (12) | 17 (15) | 16,85 (15,18) | 20 (20) |
+| Ticari ofis | 0,9955 (0,9534) | 0,9972 (0,9864) | 0,9988 (0,9961) | 14 (15) | 16 (17) | 18 (18) | 18,02 (18,32) | 20 (20) |
+| Yazılım ofisi | 0,9959 (0,9584) | 0,9970 (0,9865) | 0,9984 (0,9953) | 17 (14) | 18 (16) | 19 (18) | 18,96 (18,04) | 20 (20) |
+
+**(b) Bileşen-çıkar** (hücre: Spearman / ilk 20 örtüşmesi; parantez içi önceki A sonucu)
+
+Kafe-restoran
+
+| Çıkarılan bileşen | Spearman | İlk 20 örtüşmesi |
+|---|---|---|
+| ofis_okul_yogunlugu | 0,9928 (0,9736) | 0,55 (0,30) |
+| nufus | 0,9902 (0,9854) | 0,30 (0,50) |
+| isik | 0,9967 (0,9954) | 0,75 (0,70) |
+| ulasim | 0,9984 (0,9959) | 0,40 (0,40) |
+| cekim_noktalari | 0,9978 (0,9952) | 0,70 (0,70) |
+| kumelesme | 0,9875 (0,9440) | 1,00 (0,00) |
+
+Ticari ofis
+
+| Çıkarılan bileşen | Spearman | İlk 20 örtüşmesi |
+|---|---|---|
+| ofis_yogunlugu | 0,9886 (0,9618) | 0,65 (0,00) |
+| ulasim | 0,9955 (0,9859) | 0,45 (0,70) |
+| nufus | 0,9950 (0,9915) | 0,50 (0,70) |
+| poi | 0,9943 (0,9886) | 1,00 (0,90) |
+| isik | 0,9961 (0,9944) | 0,90 (0,80) |
+| okul_universite | 0,9978 (0,9947) | 0,90 (0,85) |
+
+Yazılım ofisi
+
+| Çıkarılan bileşen | Spearman | İlk 20 örtüşmesi |
+|---|---|---|
+| sektor_kumesi | 0,9928 (0,9731) | 0,70 (0,00) |
+| universite | 0,9946 (0,9874) | 0,95 (0,75) |
+| diger_ofisler | 0,9970 (0,9891) | 0,95 (0,75) |
+| ulasim | 0,9974 (0,9926) | 0,70 (0,70) |
+| kafe_ortak_calisma | 0,9947 (0,9923) | 1,00 (0,90) |
+| nufus | 0,9929 (0,9909) | 0,65 (0,90) |
+| isik | 0,9904 (0,9879) | 0,95 (0,85) |
+
+Bileşenler arası Spearman matrisi (Bölüm 6) ham sütunlardan hesaplanır; ham sütunlar değişmediği için Bölüm 6 olduğu gibi geçerlidir.
+
+### 9.7 Kafe-restoran eşik duyarlılığı (T = sayımı > 0 olan aday hücrelerde p60 / p75 / p90)
+
+Ayrıntı ve sade açıklama: `reports/endeks-kafe-esik-duyarlilik-istanbul.md`. **p75 = "varsayılan eşik"**.
+
+| Yüzdelik | T | İlk 20 örtüşmesi (75'e göre) | Spearman (75'e göre) | Eşik üstü bağ grubu (sayım ≥ T) | İlk 20 ilçe dağılımı |
+|---|---|---|---|---|---|
+| p60 | 18 | 1,00 | 0,9996 | 4.573 | Fatih 8, Şişli 8, Beyoğlu 4 |
+| p75 (varsayılan eşik) | 36 | 1,00 | 1,0000 | 2.839 | Fatih 8, Şişli 8, Beyoğlu 4 |
+| p90 | 77 | 1,00 | 0,9999 | 1.120 | Fatih 8, Şişli 8, Beyoğlu 4 |
+
+Üç eşikte de ilk 20 aynı hücrelerdir; bu hücrelerin sayımı 190-751'dir, yani üç eşiğin de çok üstündedir. Eşik, ilk 20'yi değil daha alttaki sıraları değiştirir (p90'da ilk 500 örtüşmesi 0,88). Bu, eşiğin doğru seçildiği anlamına gelmez; yalnızca ilk 20'nin bu aralıkta eşiğe duyarsız olduğunu gösterir.
+
+### 9.8 İlk 20 ilçe dağılımı (sıra aralığı ve sınırlılıkla birlikte: `reports/endeks-ilk20-ilceler-istanbul.md`)
+
+| İş türü | İlk 20 ilçe dağılımı (yeni) | Önceki (A) |
+|---|---|---|
+| Market, indirim formatı | Esenler 6, Bağcılar 5, Zeytinburnu 4, Bahçelievler 3, Esenyurt 2 | (değişmedi) |
+| Market, süpermarket formatı | Kağıthane 8, Esenler 6, Güngören 4, Bahçelievler 2 | (değişmedi) |
+| Market, mahalle market formatı | Güngören 10, Bağcılar 3, Bahçelievler 2, Bayrampaşa 2, Zeytinburnu 2, Esenyurt 1 | (değişmedi) |
+| Kafe-restoran | Fatih 8, Şişli 8, Beyoğlu 4 | Güngören 4, Bağcılar 3, Eyüpsultan 3, Maltepe 2, Zeytinburnu 2, Bahçelievler 1, Bayrampaşa 1, Esenler 1, Kağıthane 1, Küçükçekmece 1, Üsküdar 1 |
+| Ticari ofis | Beyoğlu 8, Şişli 8, Fatih 4 | Esenler 6, Bağcılar 5, Pendik 4, Fatih 2, Küçükçekmece 2, Zeytinburnu 1 |
+| Yazılım ofisi | Şişli 12, Beyoğlu 7, Beşiktaş 1 | Fatih 6, Zeytinburnu 4, Bayrampaşa 3, Pendik 3, Bahçelievler 1, Beyoğlu 1, Eyüpsultan 1, Güngören 1 |
+
+Üç iş türü arası (yeni): Kafe-restoran – Ticari ofis: ilk 20'de ortak hücre 13/20, ham skor Spearman 0,980; Kafe-restoran – Yazılım ofisi: ilk 20'de ortak hücre 11/20, ham skor Spearman 0,976; Ticari ofis – Yazılım ofisi: ilk 20'de ortak hücre 15/20, ham skor Spearman 0,982. Üç listenin hücreleri Fatih, Beyoğlu ve Şişli'de toplanır (yazılım ofisi listesinde 1 hücre Beşiktaş'tadır).
+
+### 9.9 Bilinmeyenler ve riskler (karar 28 sonrası güncelleme)
+
+- **Form artık seçildi, doğrulanmadı.** C ve D, kullanıcı kararıdır; formun amaca uyduğuna dair etiket, ciro veya saha doğrulaması yoktur. Adım 5.4 vekil doğrulaması yalnızca makullük testi sağlar.
+- **Kafede "doygunlukta olumsuz" gerekçesi uygulanmıyor** (karar 28 sınırlılığı): sayımı ≥ T olan 2.839 hücre aynı değeri alır (bağ grubu); bu grup içindeki sıra diğer bileşenlerle belirlenir.
+- **İş türlerinin ayrışması zayıf.** Yeni formlarda kafe, ofis ve yazılım ilk 20 listeleri büyük ölçüde ortaktır (ikişerli ortak hücre 11-15/20; ham skor Spearman 0,976-0,982) ve Fatih-Beyoğlu-Şişli çevresinde toplanır. Olası nedenler (test edilmedi): profiller arası özdeş sütunlar (aşağıdaki Bilinmeyenler bölümü) ve C/D formlarının yoğun POI bölgelerini üste taşıması; bu iş türleri için profil düzeyinde ayrışma sınırlı kalabilir.
+- **Overture kapsamı:** ofis ve yazılım sayımlarının merkezi iş bölgelerinde (Maslak, Levent, Kozyatağı vb.) tamlığı doğrulanmadı; ilk 20'nin Maslak/Levent yerine Fatih-Beyoğlu-Şişli'ye düşmesi POI kapsamından, kategori tanımından veya gerçek yoğunluktan kaynaklanabilir; ayrım yapılamadı. Yerel bilgiyle harita karşılaştırması gerekir.
+- **Sıra aralığı** yalnızca ağırlık belirsizliğini içerir; form, T ve onaysız ağırlıklar dahil değildir. İlk 20'nin ham skor aralığı çok dar (kafe 0,0028; Bölüm 9.4); bu nedenle ilk 20 içindeki sıra farkları ağırlık değişimine açıktır (p95 − p5 ortanca 3-5,5).
+- **Zaman sızıntısı ve döngüsellik** değişmedi: endeks etiket kullanmaz; vekil doğrulamada (5.4) kendi kategori sayımı özellikten çıkarılmalıdır (Bilinmeyenler bölümü).
+- **Profil metinleri:** `gerekce` ve `onay_notu` alanlarında eski form/eşik anlatımı kaldı (9.1).
+
 ## Bilinmeyenler ve riskler
 
 - **Ağırlıklar kalibre edilmedi.** Market ağırlıkları onaylı, diğer üç profilin ağırlıkları yalnızca geçici onaylıdır; duyarlılık sonuçları Bölüm 5'tedir. Onaylanmamış ağırlıklar kesin sayılmamalıdır.
-- **Eşik T ve kümeleşme formu seçilmedi.** Seyrek tam sayı sayımlarında p50/p75 yüzdelikleri küçük tam sayılara çöker (ticari ofis ve yazılım ofisinde p50 = 0, p75 = 1). Bölüm 2.2 tanı tablosu bunun sonucunu sayılarla gösterir: T = 1 iken 2 sayımlı hücre ile 0 sayımlı hücre aynı bileşen değerini alır, en yoğun kümeler binlerce sıra aşağıdadır ve (ticari ofis ile yazılım ofisinde) ilk 20 hücrenin tamamı tam T sayımlıdır; T büyütüldüğünde çelişki kaybolmaz, kayar. Bölüm 2.3 dört form için (A mevcut, B pozitif sayımlarda p75, C plato, D log) ilk 20'nin, tüm sıranın ve en yoğun %1'in nasıl değiştiğini verir. Hangi T/formun amaca uyduğunu belirleyen bir ölçüt (etiket, doğrulama) yoktur; Adım 5.4 vekil doğrulaması yalnızca makullük testi sağlar. Karar kullanıcıdadır.
+- **Kümeleşme formu ve T karar 28 ile seçildi (Bölüm 9.9'a bakın); aşağıdaki madde karar öncesi tanıyı korur.** Karar öncesi tanı: Seyrek tam sayı sayımlarında p50/p75 yüzdelikleri küçük tam sayılara çöker (ticari ofis ve yazılım ofisinde p50 = 0, p75 = 1). Bölüm 2.2 tanı tablosu bunun sonucunu sayılarla gösterir: T = 1 iken 2 sayımlı hücre ile 0 sayımlı hücre aynı bileşen değerini alır, en yoğun kümeler binlerce sıra aşağıdadır ve (ticari ofis ile yazılım ofisinde) ilk 20 hücrenin tamamı tam T sayımlıdır; T büyütüldüğünde çelişki kaybolmaz, kayar. Bölüm 2.3 dört form için (A mevcut, B pozitif sayımlarda p75, C plato, D log) ilk 20'nin, tüm sıranın ve en yoğun %1'in nasıl değiştiğini verir. Hangi T/formun amaca uyduğunu belirleyen bir ölçüt (etiket, doğrulama) yoktur; Adım 5.4 vekil doğrulaması yalnızca makullük testi sağlar. Karar kullanıcıdadır.
 - **Vekil doğrulaması henüz yok.** Endeks etiket kullanmaz; vekil etiketli yerleşim modeli ve ablasyon Adım 5.4'tedir. Endeksin gerçek ilgili-insan yoğunluğunu yansıttığına dair kanıt bu raporda yoktur.
 - **Kendi hücre POI sızıntısı (Adım 5.4'e not).** Kategori sayımları hücrenin kendi POI'lerini içerir; vekil etiket aynı kategoriden üretilirse etiket özelliğin içinde sayılır. 5.4'te kendi hücre çıkarılmalı veya halka sayımı kullanılmalı ve ablasyonla raporlanmalıdır. Aday kuralı "POI > 0" içerdiğinden POI'ye dayalı etiketin pozitifleri otomatik aday olur (seçim etkisi).
 - **Bileşenler arası bilgi tekrarı.** Bölüm 6'da `nufus_10dk` ile `isik` (0,90) ile; market profillerinde `nufus_10dk` – `poi_10dk` (0,94) ve indirim ile süpermarket formatlarında `nufus_10dk` – `cekim_*` (0,93-0,94) ile ticari ofiste `nufus_10dk` – `poi_10dk` (0,94) 0,9'u aşıyor; bu bileşenler büyük ölçüde aynı sıralamayı taşıyor ve pratikte tek bileşenin ağırlığı bu ağırlıkların toplamına yakın davranabilir. Yazılım profilinde `coworking_space` hem `diger_ofisler` hem `kafe_ortak_calisma` bileşeninde sayılır (kısmi örtüşme).
@@ -749,10 +961,12 @@ Sınırlılık: (1) vekil zayıflığı: nüfus yerleşik nüfus vekilidir, gün
 
 ## Kullanıcıdan beklenen kararlar
 
-Ajan seçim yapmaz; aşağıdakiler seçenektir. Karar vermeden önce Bölüm 2.2 (tanı) ve 2.3 (form karşılaştırması) okunmalıdır.
+Ajan seçim yapmaz. Madde 1 ve 2 karar 28 ile kapandı (kafe C_plato, p75 "varsayılan eşik"; ofis ve yazılım D_log1p); kalan açık kararlar madde 3-4 ve aşağıdaki "Karar 28 sonrası" notudur. Karar öncesi seçenek metni korunmuştur.
 
-1. **Kümeleşme formu** (ticari ofis, yazılım ofisi, kafe-restoran için ayrı ayrı verilebilir): A (mevcut tepe, doygunlukta düşen kol), B (tepe, T pozitif sayımlarda), C (plato; doygunlukta düz), D (log(1 + x), doygunluk yok). Profilin olumlu kümeleşme tarifi A/B'nin düşen koluyla, kafe-restoranın doygunluk olumsuzluğu C/D ile çelişir (Bölüm 2.2-2.3). Ek seçenekler (denenmedi): eşikten sonra yavaş azalan kol; ofis/yazılımda kümeleşmeyi monoton artı yapıp doygunluğu ayrı bileşen yapmak (profil değişikliği, kullanıcı onayı gerekir).
-2. **T tanımı** (A/B/C için): aday hücrelerde yüzdelik (p50/p75/p90/p95), yalnızca sayımı > 0 olan hücrelerde yüzdelik, ya da elle değer; ilk 20 listesi seçime göre değişir.
+Karar 28 sonrası kullanıcıya bırakılanlar: (i) kafe eşik yüzdeliği (p75) kesinleştirilsin mi ("varsayilan" durumu duruyor; `reports/endeks-kafe-esik-duyarlilik-istanbul.md`); (ii) ilk 20 listelerinin yerel bilgiyle harita karşılaştırması (Bölüm 9.8-9.9: üç iş türünde liste Fatih-Beyoğlu-Şişli'de toplanıyor, listeler arası ortak hücre 11-15/20); (iii) profillerdeki eski `gerekce`/`onay_notu` metinlerinin güncellenmesi (Bölüm 9.1).
+
+1. **(Karar 28 ile kapandı) Kümeleşme formu** (ticari ofis, yazılım ofisi, kafe-restoran için ayrı ayrı verilebilir): A (mevcut tepe, doygunlukta düşen kol), B (tepe, T pozitif sayımlarda), C (plato; doygunlukta düz), D (log(1 + x), doygunluk yok). Profilin olumlu kümeleşme tarifi A/B'nin düşen koluyla, kafe-restoranın doygunluk olumsuzluğu C/D ile çelişir (Bölüm 2.2-2.3). Ek seçenekler (denenmedi): eşikten sonra yavaş azalan kol; ofis/yazılımda kümeleşmeyi monoton artı yapıp doygunluğu ayrı bileşen yapmak (profil değişikliği, kullanıcı onayı gerekir).
+2. **(Karar 28 ile kapandı) T tanımı** (A/B/C için): aday hücrelerde yüzdelik (p50/p75/p90/p95), yalnızca sayımı > 0 olan hücrelerde yüzdelik, ya da elle değer; ilk 20 listesi seçime göre değişir.
 3. Geçici onaylı ağırlıkların (Bölüm 5) kesinleştirilip kesinleştirilmeyeceği.
 4. `nufus` / `isik` / `poi` / `cekim` bilgi tekrarı (Bölüm 6) için ağırlık değişikliği isteği olup olmadığı (bu adımda değiştirilmedi).
 

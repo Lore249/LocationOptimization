@@ -73,10 +73,13 @@
     {
       "ad": "kumelesme",
       "aile": "kümeleşme",
-      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['cafe', 'coffee_shop', 'restaurant', 'turkish_restaurant', 'fast_food_restaurant'] sayısı; eşiğe kadar doğrusal artı, eşikten sonra doğrusal eksi (form tarifi; hesaplanmadı)",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['cafe', 'coffee_shop', 'restaurant', 'turkish_restaurant', 'fast_food_restaurant'] sayısı; plato dönüşümü g(x) = min(x, T), T = sayımı > 0 olan aday hücrelerde 75. yüzdelik (karar 28; eşiğe kadar artar, eşikten sonra artış durur, düşmez)",
       "veri_kaynagi": "Overture places",
       "veri_durumu": "uretilecek",
       "isaret": "kumelesme",
+      "kumelesme_form": "C_plato",
+      "esik_tanimi": "sayımı > 0 olan aday hücrelerde 75. yüzdelik",
+      "esik_durumu": "varsayilan",
       "agirlik": 0.25,
       "agirlik_durumu": "varsayilan",
       "gerekce": "Kümeleşme bir noktaya kadar olumlu, doygunlukta olumsuz (rapor4.md:83). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek. rakip_huff çıkarıldı, doygunluk etkisi eşik sonrası eksi kolda (karar 10).",
@@ -87,6 +90,8 @@
   "agirlik_toplami": 1.0,
   "rakip_kumelesme": {
     "tur": "kumelesme_esikli",
+    "kumelesme_form": "C_plato",
+    "esik_tanimi": "sayımı > 0 olan aday hücrelerde 75. yüzdelik",
     "kategoriler": [
       "cafe",
       "coffee_shop",
@@ -94,7 +99,7 @@
       "turkish_restaurant",
       "fast_food_restaurant"
     ],
-    "kural": "Aynı kategori sayısı eşiğe kadar artı, eşikten sonra eksi; doygunluk etkisi eşik sonrası eksi koldadır (ayrı Huff rakip bileşeni yok, karar 10).",
+    "kural": "Aynı kategori sayısı plato dönüşümüyle eşiğe kadar artar, eşikten sonra sabit kalır (karar 28); doygunluğa ceza uygulanmaz; doygunluk etkisi ayrı Huff rakip bileşeni olarak da yoktur (karar 10).",
     "esik": null,
     "esik_durumu": "varsayilan",
     "gerekce": "Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek."

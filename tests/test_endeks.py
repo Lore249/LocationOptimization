@@ -281,3 +281,186 @@ def test_form_karsilastir_sentetik(tmp_path):
     assert r["form"]["deneme"]["A"]["spearman_ana"] == pytest.approx(1.0)
     assert r["form"]["deneme"]["A"]["ilk20_ortusme_ana"] == 1.0
     assert r["form"]["deneme"]["D"]["T"] is None
+
+
+# ---- kümeleşme formu profilden okunur (karar 28)
+def _kprofil(form="C_plato", esik="sayımı > 0 olan aday hücrelerde 75. yüzdelik", rk_form=None, alan=True):
+    p = _profil(isaret=("+", "+", "kumelesme"), w=(0.5, 0.2, 0.3))
+    k = p["bilesenler"][2]
+    k["ad"] = "kume"
+    for x in p["bilesenler"]:
+        x["agirlik_durumu"] = "varsayilan"
+    if alan:
+        k["kumelesme_form"] = form
+        k["esik_tanimi"] = esik
+    if rk_form:
+        p["rakip_kumelesme"] = {"kumelesme_form": rk_form}
+    return p
+
+
+def test_kumelesme_ayari_c_plato_profilden():
+    j, a = e.kumelesme_ayari(_kprofil())
+    assert j == 2
+    assert a == {"form": "C_plato", "kod": "C", "T_kaynagi": "pozitif", "yuzdelik": 75,
+                 "esik_tanimi": "sayımı > 0 olan aday hücrelerde 75. yüzdelik"}
+
+
+def test_kumelesme_ayari_d_log1p_esik_yok():
+    j, a = e.kumelesme_ayari(_kprofil(form="D_log1p", esik=None))
+    assert a["kod"] == "D" and a["T_kaynagi"] is None and a["yuzdelik"] is None
+    assert e.kumelesme_esik(np.array([0.0, 3.0]), a) is None
+
+
+def test_kumelesme_ayari_a_tepe_yalniz_karsilastirma_ama_okunur():
+    _, a = e.kumelesme_ayari(_kprofil(form="A_tepe", esik="aday hücrelerde 75. yüzdelik"))
+    assert a["kod"] == "A" and a["T_kaynagi"] == "aday"
+    x = np.array([0.0] * 6 + [1.0, 2.0, 3.0, 4.0])
+    assert e.kumelesme_esik(x, a) == pytest.approx(float(np.percentile(x, 75)))
+
+
+def test_kumelesme_ayari_form_alani_yok_acik_hata():
+    with pytest.raises(e.EndeksHatasi, match="kumelesme_form"):
+        e.kumelesme_ayari(_kprofil(alan=False))
+
+
+def test_kumelesme_ayari_bilinmeyen_form_hata():
+    with pytest.raises(e.EndeksHatasi, match="bilinmiyor"):
+        e.kumelesme_ayari(_kprofil(form="B_tepe_poz"))
+    with pytest.raises(e.EndeksHatasi, match="bilinmiyor"):
+        e.kumelesme_ayari(_kprofil(form="c_plato"))
+
+
+def test_kumelesme_ayari_tutarsizliklar_hata():
+    with pytest.raises(e.EndeksHatasi, match="eşik kullanmaz"):
+        e.kumelesme_ayari(_kprofil(form="D_log1p", esik="aday hücrelerde 75. yüzdelik"))
+    with pytest.raises(e.EndeksHatasi, match="esik_tanimi"):
+        e.kumelesme_ayari(_kprofil(form="C_plato", esik=None))
+    with pytest.raises(e.EndeksHatasi, match="çözülemedi"):
+        e.kumelesme_ayari(_kprofil(form="C_plato", esik="75. yüzdelik"))
+    with pytest.raises(e.EndeksHatasi, match="C_plato eşiği"):
+        e.kumelesme_ayari(_kprofil(form="C_plato", esik="aday hücrelerde 75. yüzdelik"))
+    with pytest.raises(e.EndeksHatasi, match="çelişiyor"):
+        e.kumelesme_ayari(_kprofil(rk_form="D_log1p"))
+
+
+def test_kumelesme_ayari_kumelesmesiz_profil():
+    p = _profil(isaret=("+", "-", "+"))
+    assert e.kumelesme_ayari(p) == (None, None)
+
+
+def test_kumelesme_esik_pozitiflerde_yuzdelik_ve_override():
+    x = np.array([0] * 10 + [1, 2, 3, 4], dtype=float)
+    _, a = e.kumelesme_ayari(_kprofil())
+    assert e.kumelesme_esik(x, a) == pytest.approx(3.25)        # profildeki 75
+    assert e.kumelesme_esik(x, a, 60) == pytest.approx(float(np.percentile([1, 2, 3, 4], 60)))
+    assert e.kumelesme_esik(x, a, 90) > e.kumelesme_esik(x, a, 60)
+
+
+def test_bilesen_matrisi_formlu_c_plato_ve_d():
+    x = np.array([0.0, 1.0, 2.0, 5.0, 10.0])
+    ham = np.column_stack([np.arange(5.0), x])
+    _, ac = e.kumelesme_ayari(_kprofil())
+    B = e.bilesen_matrisi_formlu(ham, ("+", "kumelesme"), 1, ac, T=2.0)
+    assert B[2, 1] == pytest.approx(B[3, 1]) == pytest.approx(B[4, 1])   # T ve üstü bağ grubu, düşmez
+    assert B[0, 1] < B[1, 1] < B[2, 1]
+    _, ad = e.kumelesme_ayari(_kprofil(form="D_log1p", esik=None))
+    Bd = e.bilesen_matrisi_formlu(ham, ("+", "kumelesme"), 1, ad)
+    assert np.all(np.diff(Bd[:, 1]) > 0)                                # monoton, bağ yok
+    with pytest.raises(e.EndeksHatasi, match="form ayarı"):
+        e.bilesen_matrisi_formlu(ham, ("+", "kumelesme"), 1, None)
+
+
+def test_gercek_profillerde_form_alanlari_ve_agirlik_toplami():
+    beklenen = {"kafe_restoran": ("C_plato", "sayımı > 0 olan aday hücrelerde 75. yüzdelik"),
+                "ticari_ofis": ("D_log1p", None), "yazilim_ofisi": ("D_log1p", None)}
+    for ad, (form, esik) in beklenen.items():
+        p = e.profil_oku(KOK / f"models/profiller/{ad}.json")
+        j, a = e.kumelesme_ayari(p)
+        b = p["bilesenler"][j]
+        assert b["kumelesme_form"] == form and b["esik_tanimi"] == esik
+        assert p["rakip_kumelesme"]["kumelesme_form"] == form
+        assert "karar 28" in b["tanim"] and "doğrusal eksi" not in b["tanim"]
+        assert sum(x["agirlik"] for x in p["bilesenler"]) == pytest.approx(1.0)
+    kafe = e.profil_oku(KOK / "models/profiller/kafe_restoran.json")
+    assert kafe["bilesenler"][5]["esik_durumu"] == "varsayilan"
+    assert e.kumelesme_ayari(e.profil_oku(KOK / "models/profiller/market.json")) == (None, None)
+
+
+def _sentetik_kok(tmp_path, profil):
+    rng = np.random.default_rng(0)
+    n = 400
+    h3 = [f"h{i}" for i in range(n)]
+    (tmp_path / "features").mkdir()
+    (tmp_path / "models/profiller").mkdir(parents=True)
+    (tmp_path / "data/islenmis").mkdir(parents=True)
+    pd.DataFrame({"h3": h3, "lat": 41.0 + rng.random(n), "lng": 29.0 + rng.random(n),
+                  "nufus_10dk": rng.random(n) * 100}).to_parquet(tmp_path / "features/h3_ozellikler_istanbul.parquet")
+    pd.DataFrame({"h3": h3, "adm2_pcode": ["P1", "P2"] * (n // 2), "aday_f5": True,
+                  "kat10_deneme_kume": rng.poisson(2.0, n)}).to_parquet(tmp_path / "features/kategori_10dk_istanbul.parquet")
+    pd.DataFrame({"adm2_pcode": ["P1", "P2"], "adm2_name": ["Bir", "Iki"], "durum": ["tam", "tam"]}).to_csv(
+        tmp_path / "data/islenmis/ilce_kapsam_istanbul.csv", index=False)
+    (tmp_path / "models/profiller/deneme.json").write_text(json.dumps(profil), encoding="utf-8")
+
+
+def test_main_formu_profilden_okur_ve_yazar(tmp_path):
+    sys.path.insert(0, str(KOK / "tools"))
+    import endeks_calistir as c
+    pr = _kprofil(form="C_plato")
+    pr["bilesenler"] = pr["bilesenler"][:1] + pr["bilesenler"][2:]  # nufus + kume
+    pr["bilesenler"][0]["agirlik"], pr["bilesenler"][1]["agirlik"] = 0.6, 0.4
+    pr["bilesenler"][0]["isaret"] = "+"
+    _sentetik_kok(tmp_path, pr)
+    oz = c.main("istanbul", kok=tmp_path, histogram_yaz=False)["deneme"]
+    assert oz["kumelesme"]["form"] == "C_plato" and oz["kumelesme"]["T"] is not None
+    assert [x["yuzdelik"] for x in oz["T_adaylari"]] == [60, 75, 90]
+    assert [x["yuzdelik"] for x in oz["T_adaylari"] if x["ana"]] == [75]
+    assert all(x["T_ustu_bag_grubu_x_ge_T"] > 0 for x in oz["T_adaylari"])
+    # D formu: eşik yok, T tablosu yok
+    pr["bilesenler"][1]["kumelesme_form"], pr["bilesenler"][1]["esik_tanimi"] = "D_log1p", None
+    (tmp_path / "models/profiller/deneme.json").write_text(json.dumps(pr), encoding="utf-8")
+    oz = c.main("istanbul", kok=tmp_path, histogram_yaz=False)["deneme"]
+    assert oz["kumelesme"]["form"] == "D_log1p" and oz["kumelesme"]["T"] is None
+    assert oz["T_adaylari"] == [] and oz["ana_T"] is None
+
+
+def test_main_form_alani_yoksa_hata(tmp_path):
+    sys.path.insert(0, str(KOK / "tools"))
+    import endeks_calistir as c
+    pr = _kprofil(alan=False)
+    pr["bilesenler"] = pr["bilesenler"][:1] + pr["bilesenler"][2:]
+    pr["bilesenler"][0]["agirlik"], pr["bilesenler"][1]["agirlik"] = 0.6, 0.4
+    pr["bilesenler"][0]["isaret"] = "+"
+    _sentetik_kok(tmp_path, pr)
+    with pytest.raises(e.EndeksHatasi, match="kumelesme_form"):
+        c.main("istanbul", kok=tmp_path, histogram_yaz=False)
+
+
+# ---- inceleme raporları (tools/endeks_rapor.py)
+def test_rapor_yardimcilari():
+    sys.path.insert(0, str(KOK / "tools"))
+    import endeks_rapor as r
+    assert r.tr(0.9996, 4) == "0,9996" and r.bin_(18071) == "18.071"
+    assert r.tr_ad(36.0) == "36" and r.tr_ad(22.5) == "22,50"
+    assert r.aralik_metni(2.95, 11.15) == "2–12"   # p5 aşağı, p95 yukarı yuvarlanır
+    ilk = [{"ilce": "Fatih", "ilce_kapsam": "tam"}, {"ilce": "Pendik", "ilce_kapsam": "kismi"},
+           {"ilce": "Fatih", "ilce_kapsam": "tam"}]
+    assert r.ilce_ozeti(ilk) == "Fatih 2, Pendik (kısmi) 1"
+    assert r.ilce_etiket(ilk[1]) == "Pendik (kısmi)"
+
+
+def test_rapor_kafe_esik_gercek_dosyalar():
+    sys.path.insert(0, str(KOK / "tools"))
+    import endeks_rapor as r
+    ozet_yol = KOK / "models/endeks_ozet_istanbul.json"
+    parquet = KOK / "features/endeks_istanbul_kafe_restoran.parquet"
+    if not (ozet_yol.exists() and parquet.exists()):
+        pytest.skip("endeks çıktıları yok")
+    ozet = json.loads(ozet_yol.read_text(encoding="utf-8"))
+    olc, ayar, n, npoz = r.esik_olcutleri(KOK, "istanbul", "kafe_restoran", ozet["profiller"]["kafe_restoran"],
+                                          e.profil_oku(KOK / "models/profiller/kafe_restoran.json"))
+    assert ayar["form"] == "C_plato" and [x["q"] for x in olc] == [60, 75, 90]
+    ana = [x for x in olc if x["ana"]][0]
+    assert ana["q"] == 75 and ana["ortusme20"] == 1.0 and ana["spearman"] == pytest.approx(1.0)
+    assert olc[0]["bag_grubu"] > olc[1]["bag_grubu"] > olc[2]["bag_grubu"]   # T büyüdükçe bağ grubu küçülür
+    md = r.kafe_esik_rapor(KOK, "istanbul", ozet, "İstanbul")
+    assert "varsayılan eşik" in md and "ciro" in md and "Users" not in md
