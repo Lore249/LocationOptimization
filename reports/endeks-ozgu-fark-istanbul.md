@@ -52,11 +52,11 @@ Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde ortak kentsel yoğun
 
 ## 2. Özet
 
-| Profil | Özgü ağırlık payı | Özgü alt skor – endeks Spearman (tüm aday) | Özgü ilk 20 ∩ endeks ilk 20 | Özgü ilk 20: endeksteki sıra ortanca (min–maks) | Fark – endeks Spearman | Fark ilk 20 ∩ endeks ilk 20 | Fark ilk 20: endeksteki sıra ortanca (min–maks) | Özgü ilk 20 ilçe özeti | Fark ilk 20 ilçe özeti |
-|---|---|---|---|---|---|---|---|---|---|
-| Kafe-restoran | 0,60 | 0,964 | 6/20 | 112 (8–924) | 0,146 | 0/20 | 11.264 (8.677–12.980) | Şişli 7, Fatih 6, Kadıköy 6, Beyoğlu 1 | Şile (kısmi) 15, Beykoz 5 |
-| Ticari ofis | 0,25 | 0,963 | 6/20 | 83 (1–1.267) | 0,123 | 0/20 | 4.415 (1.780–12.469) | Şişli 7, Beyoğlu 5, Fatih 4, Kadıköy 4 | Esenyurt 6, Tuzla 5, Arnavutköy (kısmi) 3, Ataşehir 1, Başakşehir 1, Beykoz 1, Esenler 1, Eyüpsultan (kısmi) 1, Ümraniye 1 |
-| Yazılım ofisi | 0,50 | 0,925 | 12/20 | 18 (1–816) | 0,100 | 0/20 | 7.908 (7.180–8.782) | Şişli 16, Beyoğlu 2, Beşiktaş 1, Kadıköy 1 | Eyüpsultan (kısmi) 13, Pendik (kısmi) 2, Çatalca (kısmi) 2, Arnavutköy (kısmi) 1, Büyükçekmece (kısmi) 1, Tuzla 1 |
+| Profil | Özgü ağırlık payı | Özgü alt skor – endeks Spearman (tüm aday) | Özgü ilk 20 ∩ endeks ilk 20 | Özgü ilk 20: endeksteki sıra ortanca (min–maks) | Fark – endeks Spearman | Fark ilk 20 ∩ endeks ilk 20 | Fark ilk 20: endeksteki sıra ortanca (min–maks) | Özgü ilk 20 ilçe özeti |
+|---|---|---|---|---|---|---|---|---|
+| Kafe-restoran | 0,60 | 0,964 | 6/20 | 112 (8–924) | 0,146 | 0/20 | 11.264 (8.677–12.980) | Şişli 7, Fatih 6, Kadıköy 6, Beyoğlu 1 |
+| Ticari ofis | 0,25 | 0,963 | 6/20 | 83 (1–1.267) | 0,123 | 0/20 | 4.415 (1.780–12.469) | Şişli 7, Beyoğlu 5, Fatih 4, Kadıköy 4 |
+| Yazılım ofisi | 0,50 | 0,925 | 12/20 | 18 (1–816) | 0,100 | 0/20 | 7.908 (7.180–8.782) | Şişli 16, Beyoğlu 2, Beşiktaş 1, Kadıköy 1 |
 
 **Profiller arası örtüşme** (iki profilin ilk 20 listesinde ortak hücre sayısı):
 

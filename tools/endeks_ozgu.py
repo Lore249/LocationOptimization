@@ -314,8 +314,8 @@ def rapor(s, ad_tr):
                      f"{', '.join(b['ayni_sutun']) if b['ayni_sutun'] else '-'} | {'-' if b['ozgu_alt_kume_agirligi'] is None else er.tr(b['ozgu_alt_kume_agirligi'], 3)} |")
         L.append(f"\nÖzgü bileşenler: {', '.join(z['ozgu_bilesenler'])}; profil ağırlığının özgü payı {er.tr(z['ozgu_agirlik_payi'])}.\n")
     L.append("## 2. Özet\n")
-    L.append("| Profil | Özgü ağırlık payı | Özgü alt skor – endeks Spearman (tüm aday) | Özgü ilk 20 ∩ endeks ilk 20 | Özgü ilk 20: endeksteki sıra ortanca (min–maks) | Fark – endeks Spearman | Fark ilk 20 ∩ endeks ilk 20 | Fark ilk 20: endeksteki sıra ortanca (min–maks) | Özgü ilk 20 ilçe özeti | Fark ilk 20 ilçe özeti |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|")
+    L.append("| Profil | Özgü ağırlık payı | Özgü alt skor – endeks Spearman (tüm aday) | Özgü ilk 20 ∩ endeks ilk 20 | Özgü ilk 20: endeksteki sıra ortanca (min–maks) | Fark – endeks Spearman | Fark ilk 20 ∩ endeks ilk 20 | Fark ilk 20: endeksteki sıra ortanca (min–maks) | Özgü ilk 20 ilçe özeti |")
+    L.append("|---|---|---|---|---|---|---|---|---|")
     for ad in prof:
         z, f = s["ozgu"][ad], s["fark"][ad]
         sz = [r["endeks_sirasi"] for r in z["ilk20"]]
@@ -323,7 +323,7 @@ def rapor(s, ad_tr):
         L.append(f"| {ISIM[ad]} | {er.tr(z['ozgu_agirlik_payi'])} | {er.tr(z['spearman_endeks'], 3)} | {z['ilk20_endeks_ortusme']}/20 | "
                  f"{er.bin_(np.median(sz))} ({er.bin_(min(sz))}–{er.bin_(max(sz))}) | "
                  f"{er.tr(f['spearman_endeks'], 3)} | {f['ilk20_endeks_ortusme']}/20 | {er.bin_(np.median(sf))} ({er.bin_(min(sf))}–{er.bin_(max(sf))}) | "
-                 f"{er.ilce_ozeti(z['ilk20'])} | {er.ilce_ozeti(f['ilk20'])} |")
+                 f"{er.ilce_ozeti(z['ilk20'])} |")
     L.append("")
     L.append("**Profiller arası örtüşme** (iki profilin ilk 20 listesinde ortak hücre sayısı):\n")
     L.append("| Liste türü | " + " | ".join(f"{ISIM[a]} – {ISIM[b]}" for a, b in [(prof[0], prof[1]), (prof[0], prof[2]), (prof[1], prof[2])]) + " | Üçünde ortak | Birleşim (farklı hücre) |")

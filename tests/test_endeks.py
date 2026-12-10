@@ -612,6 +612,9 @@ def test_ozgu_rapor_gercek_dosyalarla_fark_hucre_tablosu_kaldirildi():
     assert "### 3.1" in md and "### 4.1" in md and "### 5.1" in md and "## 2. Özet" in md
     assert "(örnek: 20 \u2192 52)" in md and "90 \u2192 97" in md and "sayımı 0 \u2192 1" in md
     assert " içerir (" in md and "içerebilir" not in md and "'den" not in md.split("## 2. Özet")[1].split("**Sıra aralığı yöntemi:**")[0]
+    assert "Fark ilk 20 ilçe özeti" not in md and "Özgü ilk 20 ilçe özeti" in md
+    ozet = [l for l in md.split("## 2. Özet")[1].splitlines() if l.startswith("|")][:5]
+    assert len({l.count("|") for l in ozet}) == 1 and ozet[0].count("|") == 10   # başlık, ayraç, 3 profil satırı: 9 sütun
     assert o.KARAR29_CUMLE in md and "Users" not in md
 
 
