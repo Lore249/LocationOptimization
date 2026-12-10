@@ -557,3 +557,73 @@ def test_ozgu_gercek_dosyalar_ve_rapor():
         import endeks_rapor as r
         ilk = r.ilk20_rapor(json.loads(ozet_yol.read_text(encoding="utf-8")), "istanbul", "İstanbul")
         assert o.KARAR29_CUMLE in ilk
+
+
+def test_tek_poi_sicramasi_sentetik():
+    o = _ozgu()
+    # 100 hücre: bileşen sayımı 0 (60 hücre), 1 (30 hücre), 2 (10 hücre); normalize değer yüzdelik (tek değer / sayım)
+    sayim = np.array([0.0] * 60 + [1.0] * 30 + [2.0] * 10)
+    from siralama import yuzdelik_sira
+    p = yuzdelik_sira(sayim)
+    diger = np.linspace(0.0, 1.0, 100)[np.random.RandomState(1).permutation(100)]
+    w = 0.25
+    ham = w * p + 0.75 * diger
+    r = o.tek_poi_sicramasi(ham, p, sayim, w, 20)
+    d = w * (p[sayim == 1][0] - p[sayim == 0][0])
+    assert r["ham_artis"] == pytest.approx(d) and d > 0
+    assert r["once"] == pytest.approx(20.0, abs=1.0)
+    assert r["sonra"] > r["once"]
+    # el ile: referans hücre eklenmiş dağılımda sıra
+    v = np.percentile(ham, 20)
+    elle = 100.0 * (np.sum(ham < v + d)) / 100.0   # n=100, eklenen hücre 101. eleman: (rank-1)/(n_toplam-1)
+    assert r["sonra"] == pytest.approx(elle, abs=1.0)
+    assert 0.0 <= r["gercek_hucre_once"] <= 100.0 and r["gercek_hucre_sonra"] > r["gercek_hucre_once"]
+    assert o.yuvarla_tam(52.18) == 52 and o.yuvarla_tam(96.5) == 97 and o.yuvarla_tam(19.49) == 19
+    with pytest.raises(e.EndeksHatasi, match="sayımı 0 ve 1"):
+        o.tek_poi_sicramasi(ham, p, np.zeros(100), w, 20)
+    with pytest.raises(e.EndeksHatasi, match="yüzdelik"):
+        o.tek_poi_sicramasi(ham, p, sayim, w, 120)
+    with pytest.raises(e.EndeksHatasi, match="monoton"):
+        o.tek_poi_sicramasi(ham, np.linspace(0, 1, 100), sayim, w, 20)
+
+
+def test_tek_poi_cumle_ve_rapor_hucre_tablosu_yok():
+    o = _ozgu()
+    ornek = {"agirlik": 0.25, "yuzdelikler": {
+        "20": {"once": 20.0, "sonra": 52.18, "ham_artis": 0.1, "gercek_hucre_once": 20.0, "gercek_hucre_sonra": 52.2},
+        "90": {"once": 90.0, "sonra": 97.44, "ham_artis": 0.1, "gercek_hucre_once": 88.75, "gercek_hucre_sonra": 96.49}}}
+    c = o.tek_poi_cumle(ornek)
+    assert "tek bir POI'nin endeks puanını bu kadar değiştirebildiği hücreler" in c and "(örnek: 20 \u2192 52)" in c
+    assert "90. yüzdeliğinde 90 \u2192 97" in c and "sayımı 0 \u2192 1" in c and " içerir (" in c and "tablo yer önerisi değildir" in c and "89 → 96" in c
+    assert "yer önerisi değildir" in o.tek_poi_cumle(None) and "\u2192" not in o.tek_poi_cumle(None)
+
+
+def test_ozgu_rapor_gercek_dosyalarla_fark_hucre_tablosu_kaldirildi():
+    o = _ozgu()
+    if not all((KOK / f"features/endeks_istanbul_{a}.parquet").exists() for a in o.UC):
+        pytest.skip("endeks çıktıları yok")
+    s = o.hesapla(KOK, "istanbul", n=5)
+    t = s["tek_poi_ornek"]["yuzdelikler"]
+    assert o.yuvarla_tam(t["20"]["once"]) == 20 and o.yuvarla_tam(t["20"]["sonra"]) == 52
+    assert o.yuvarla_tam(t["90"]["once"]) == 90 and o.yuvarla_tam(t["90"]["sonra"]) == 97
+    md = o.rapor(s, "İstanbul")
+    assert "Göreli fark (endeks − diğer ikisinin ortalaması), ilk 20" not in md
+    assert "### 3.2" not in md and "### 4.2" not in md and "### 5.2" not in md
+    assert "### 3.1" in md and "### 4.1" in md and "### 5.1" in md and "## 2. Özet" in md
+    assert "(örnek: 20 \u2192 52)" in md and "90 \u2192 97" in md and "sayımı 0 \u2192 1" in md
+    assert " içerir (" in md and "içerebilir" not in md and "'den" not in md.split("## 2. Özet")[1].split("**Sıra aralığı yöntemi:**")[0]
+    assert o.KARAR29_CUMLE in md and "Users" not in md
+
+
+def test_ozgu_rapor_diskteki_dosya_kod_ciktisiyla_ayni():
+    """Diskteki rapor ve JSON, güncel üretici kodun (varsayılan parametreler) çıktısıyla birebir aynı olmalı."""
+    o = _ozgu()
+    rapor_yol = KOK / "reports/endeks-ozgu-fark-istanbul.md"
+    json_yol = KOK / "models/endeks_ozgu_fark_istanbul.json"
+    eksik = [a for a in o.UC if not (KOK / f"features/endeks_istanbul_{a}.parquet").exists()]
+    if eksik or not rapor_yol.exists() or not json_yol.exists():
+        pytest.skip("atlandı: endeks parquet dosyaları (features/, git dışı) veya diskteki özgü fark raporu/JSON'u bu makinede yok; "
+                    "karşılaştırılacak girdi olmadan rapor-kod eşleşmesi denetlenemez")
+    s = o.hesapla(KOK, "istanbul")
+    assert rapor_yol.read_text(encoding="utf-8") == o.rapor(s, "İstanbul"), "disk raporu güncel koddan farklı; yeniden üretin"
+    assert json.loads(json_yol.read_text(encoding="utf-8")) == json.loads(json.dumps(s, ensure_ascii=False))

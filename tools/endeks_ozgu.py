@@ -28,6 +28,7 @@ KARAR29_CUMLE = ("Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde or
                  "iş türüne özgü ayrışma Adım 5.4 yerleşim modelinden gelecek.")
 UC = ["kafe_restoran", "ticari_ofis", "yazilim_ofisi"]
 K = 20
+TEK_POI_YUZDELIKLER = (20, 90)
 SEED, N_DENEME, ARALIK = 20261208, 1000, (0.8, 1.2)
 
 
@@ -70,6 +71,42 @@ def goreli_fark(E, i):
     E = np.asarray(E, dtype=float)
     diger = np.delete(E, i, axis=0)
     return E[i] - diger.mean(axis=0)
+
+
+def tek_poi_sicramasi(ham_skor, p_bilesen, sayim, w_bilesen, q):
+    """Tek bir bileşenin ham sayımı 0'dan 1'e çıkınca endeksin önce/sonra değeri (açıklayıcı ölçü; endeksi değiştirmez).
+    ham_skor: (n) ham ağırlıklı toplam; p_bilesen: (n) o bileşenin normalize değeri; sayim: (n) bileşenin ham sayımı;
+    w_bilesen: bileşen ağırlığı; q: ham skor dağılımının yüzdeliği (0-100).
+    Sayım 0 ve 1 olan hücrelerde normalize değer tek olmalıdır (monoton dönüşüm). Ham skor artışı = w * (p1 - p0).
+    Referans hücre: ham skoru dağılımın q. yüzdeliğine (np.percentile) eşit, dağılıma eklenen bir hücredir; önce/sonra endeks
+    100 x yuzdelik_sira ile bu eklenmiş dağılımda hesaplanır. Gerçek hücre çapraz kontrolü: sayımı 0 olan hücrelerden endeksi
+    q'ya en yakın olan (bağda ilk indeks); diğer hücrelerin normalize değerlerinin tek hücre kaymasıyla değişmesi yok sayılır."""
+    h = np.asarray(ham_skor, dtype=float)
+    p = np.asarray(p_bilesen, dtype=float)
+    x = np.asarray(sayim, dtype=float)
+    if not (0.0 <= q <= 100.0):
+        raise en.EndeksHatasi(f"yüzdelik 0-100 aralığında olmalı: {q}")
+    p0, p1 = p[x == 0], p[x == 1]
+    if len(p0) == 0 or len(p1) == 0:
+        raise en.EndeksHatasi("sayımı 0 ve 1 olan hücre bulunamadı")
+    if not (np.allclose(p0, p0[0]) and np.allclose(p1, p1[0])):
+        raise en.EndeksHatasi("aynı sayımda normalize değer tek değil (dönüşüm monoton değil)")
+    delta = float(w_bilesen) * float(p1[0] - p0[0])
+    v = float(np.percentile(h, q))
+    once = float(100.0 * yuzdelik_sira(np.append(h, v))[-1])
+    sonra = float(100.0 * yuzdelik_sira(np.append(h, v + delta))[-1])
+    e = 100.0 * yuzdelik_sira(h)
+    aday = np.where(x == 0)[0]
+    c = int(aday[np.argmin(np.abs(e[aday] - q))])
+    h2 = h.copy()
+    h2[c] += delta
+    return {"yuzdelik": float(q), "ham_artis": delta, "once": once, "sonra": sonra,
+            "gercek_hucre_once": float(e[c]), "gercek_hucre_sonra": float(100.0 * yuzdelik_sira(h2)[c])}
+
+
+def yuvarla_tam(x):
+    """Yarım yukarı tam sayıya yuvarlama (rapor metni için)."""
+    return int(np.floor(float(x) + 0.5))
 
 
 def ilk_k(skor, k=K):
@@ -204,6 +241,15 @@ def hesapla(kok, sehir, profiller=UC, n=N_DENEME, seed=SEED, aralik=ARALIK, k=K)
             sp["endeks"][key] = spearman(D[profiller[a]]["ham_skor"], D[profiller[b]]["ham_skor"])
             sp["ozgu"][key] = spearman(ozgu_tum[profiller[a]], ozgu_tum[profiller[b]])
     sonuc["spearman_profiller_arasi"] = sp
+    # tek POI sıçraması örneği (yazılım ofisi, sektor_kumesi 0 -> 1); endeksi değiştirmez, açıklayıcıdır
+    sonuc["tek_poi_ornek"] = None
+    if "yazilim_ofisi" in profiller and "sektor_kumesi" in adlar["yazilim_ofisi"]:
+        ad = "yazilim_ofisi"
+        j = adlar[ad].index("sektor_kumesi")
+        sonuc["tek_poi_ornek"] = {
+            "profil": ad, "bilesen": "sektor_kumesi", "agirlik": float(W[ad][j]),
+            "yuzdelikler": {str(q): tek_poi_sicramasi(D[ad]["ham_skor"].to_numpy(dtype=float), P[ad][:, j], ham[ad]["sektor_kumesi"], W[ad][j], q)
+                            for q in TEK_POI_YUZDELIKLER}}
     return sonuc
 
 
@@ -219,6 +265,28 @@ def _tablo_ilk20(er, rows, deger_baslik, deger_ondalik):
         L.append(f"| {r['sira']} | {er.aralik_metni(r['sira_p5'], r['sira_p95'])} | {er.ilce_etiket(r)} | {er.tr(r['lat'], 5)} | {er.tr(r['lng'], 5)} | "
                  f"{er.bin_(r['endeks_sirasi'])} | {er.tr(r['deger'], deger_ondalik)} | {k['bilesen']} {er.tr(k['deger'], 3)} | {er.tr(r['ilk20_kalma'])} |")
     return L
+
+
+def tek_poi_cumle(ornek):
+    """Bölüm 2 örnek cümlesi (kullanıcı kararı 2026-12-10); sayılar tek_poi_sicramasi çıktısından gelir. ornek None ise sayısız cümle."""
+    kul = "tek bir POI'nin endeks puanını bu kadar değiştirebildiği hücreler"
+    if not ornek:
+        return (f"Göreli fark ilk 20 listeleri, {kul} içerebilir; bu yüzden hücre tablosu verilmedi ve fark listesi yer önerisi değildir.")
+    y = ornek["yuzdelikler"]
+    a, b = y[str(TEK_POI_YUZDELIKLER[0])], y[str(TEK_POI_YUZDELIKLER[1])]
+    r = yuvarla_tam
+    ok = "\u2192"
+    return (f"Göreli fark ilk 20 listeleri, {kul} içerir (örnek: {r(a['once'])} {ok} {r(a['sonra'])}); bu yüzden hücre tablosu verilmedi "
+            f"ve tablo yer önerisi değildir. Örnek hesabı: yazılım ofisi profilinde `sektor_kumesi` sayımı 0 {ok} 1 olan bir hücrenin endeksi (önce {ok} sonra), ham skor dağılımının "
+            f"{TEK_POI_YUZDELIKLER[0]}. yüzdeliğinde {r(a['once'])} {ok} {r(a['sonra'])} ({TEK_POI_YUZDELIKLER[1]}. yüzdeliğinde {r(b['once'])} {ok} {r(b['sonra'])}) olarak ölçülür "
+            f"(ağırlık {str(ornek['agirlik']).replace('.', ',')}; ham skor artışı yaklaşık {str(round(a['ham_artis'], 3)).replace('.', ',')}). Sayılar tam sayıya yuvarlanmıştır; "
+            f"yüzdelik referans hücresi dağılıma eklenmiş sanal bir hücredir, sayımı 0 olan en yakın gerçek hücreyle çapraz kontrol (önce {ok} sonra, o hücrenin kendi endeksi): "
+            f"{TEK_POI_YUZDELIKLER[0]}. yüzdelikte {r(a['gercek_hucre_once'])} {ok} {r(a['gercek_hucre_sonra'])}, "
+            f"{TEK_POI_YUZDELIKLER[1]}. yüzdelikte {r(b['gercek_hucre_once'])} {ok} {r(b['gercek_hucre_sonra'])}.")
+
+
+def _tek_poi_paragraf(er, ornek):
+    return tek_poi_cumle(ornek) + "\n"
 
 
 def rapor(s, ad_tr):
@@ -276,24 +344,20 @@ def rapor(s, ad_tr):
              + ("; ortak bileşenler çıkarılınca listeler birbirinden daha çok ayrışmaktadır. " if max(oo[k] for k in pairs) < min(eo[k] for k in pairs) else ". ")
              + "Göreli fark, bir profilin endeksinin diğer ikisinin ortalamasından sapmasıdır; küçük ağırlık ve normalize farklarının toplamıdır; "
              "endeksin kendisiyle ilişkisi (Spearman) ve endeks ilk 20 ile örtüşmesi yukarıdaki tabloda verilmiştir; doğrudan 'iyi yer' anlamına gelmez.\n")
+    L.append(_tek_poi_paragraf(er, s.get("tek_poi_ornek")))
     L.append("**Sıra aralığı yöntemi:** özgü alt skor için alt kümedeki ağırlıklar çarpan "
              f"U({er.tr(s['meta']['aralik'][0], 1)}; {er.tr(s['meta']['aralik'][1], 1)}) ile {er.bin_(s['meta']['deneme'])} kez oynatıldı (seed = {s['meta']['seed']} + profil sırası: 0 kafe, 1 ofis, 2 yazılım); "
-             "göreli fark için üç profilin ağırlıklarının hepsi aynı anda oynatıldı (her profil kendi çarpan akışıyla, aynı seed kuralı) ve fark her denemede yeniden hesaplandı. "
-             "p5 aşağı, p95 yukarı tam sayıya yuvarlandı. İlk 20'de kalma = oynatmalarda hücrenin ilgili listenin ilk 20'sinde kalma oranı. "
+             "p5 aşağı, p95 yukarı tam sayıya yuvarlandı. İlk 20'de kalma = oynatmalarda hücrenin özgü alt skor ilk 20'sinde kalma oranı. "
+             f"Göreli fark hücre tablosu kullanıcı kararıyla (2026-12-10) rapordan kaldırıldığı için göreli fark sıra aralıkları bu raporda gösterilmez (ham değerler `models/endeks_ozgu_fark_{sehir}.json` içinde durur). "
              "Aralık yalnızca ağırlık belirsizliğini içerir; ortak/özgü ayrımı, kümeleşme formu ve ağırlıkların kendisi (geçici onaylı) dahil değildir.\n")
     n = 3
     for ad in prof:
-        z, f = s["ozgu"][ad], s["fark"][ad]
+        z = s["ozgu"][ad]
         L.append(f"## {n}. {ISIM[ad]}\n")
         L.append(f"### {n}.1 Özgü alt skor, ilk 20 (özgü bileşenler: {', '.join(z['ozgu_bilesenler'])})\n")
         L += _tablo_ilk20(er, z["ilk20"], "Özgü skor (0-100)", 2)
         L.append("")
         L.append("İlçe sayım özeti (ilçe → hücre): " + er.ilce_ozeti(z["ilk20"]) + f". Ayırt edilemez bayraklı hücre (tüm aday, özgü alt skor, ilk 20 ve ±%20 oynatma): {z['ayirt_edilemez_sayisi']}.\n")
-        L.append(f"### {n}.2 Göreli fark (endeks − diğer ikisinin ortalaması), ilk 20\n")
-        L += _tablo_ilk20(er, f["ilk20"], "Fark (endeks puanı)", 2)
-        L.append("")
-        L.append("İlçe sayım özeti (ilçe → hücre): " + er.ilce_ozeti(f["ilk20"]) +
-                 f". İlk 20'de fark {er.tr(f['fark_min_maks_ilk20'][0], 1)} ile {er.tr(f['fark_min_maks_ilk20'][1], 1)} puan arasındadır; endeksteki sıraları tabloda.\n")
         n += 1
     L.append("## Sınırlılık\n")
     L.append("- " + KARAR29_CUMLE)

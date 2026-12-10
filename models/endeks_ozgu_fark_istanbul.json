@@ -2349,5 +2349,28 @@
    "kafe_restoran|yazilim_ofisi": 0.9209598298960543,
    "ticari_ofis|yazilim_ofisi": 0.8999371248004252
   }
+ },
+ "tek_poi_ornek": {
+  "profil": "yazilim_ofisi",
+  "bilesen": "sektor_kumesi",
+  "agirlik": 0.25,
+  "yuzdelikler": {
+   "20": {
+    "yuzdelik": 20.0,
+    "ham_artis": 0.10065716657443276,
+    "once": 20.00166011842178,
+    "sonra": 52.18305572464169,
+    "gercek_hucre_once": 20.0,
+    "gercek_hucre_sonra": 52.180409518539015
+   },
+   "90": {
+    "yuzdelik": 90.0,
+    "ham_artis": 0.10065716657443276,
+    "once": 89.99778650877096,
+    "sonra": 97.43788390238504,
+    "gercek_hucre_once": 88.75484228002215,
+    "gercek_hucre_sonra": 96.48588821250692
+   }
+  }
  }
 }
