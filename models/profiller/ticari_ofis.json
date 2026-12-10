@@ -16,7 +16,7 @@
       "esik_tanimi": null,
       "agirlik": 0.3,
       "agirlik_durumu": "varsayilan",
-      "gerekce": "Ofis yoğunluğu kümeleşme olarak olumlu (rapor4.md:84). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek.",
+      "gerekce": "Ofis yoğunluğu kümeleşme olarak olumlu (rapor4.md:84). Karar 28 ile D formu (g(x) = log(1 + x); monoton artan, doygunluk ve eşik yok) seçildi; ağırlık kalibre edilmedi.",
       "vekil": true,
       "vekil_neyin_yerine": "gündüz nüfusu"
     },
@@ -88,7 +88,7 @@
   ],
   "agirlik_toplami": 1.0,
   "rakip_kumelesme": {
-    "tur": "kumelesme_esikli",
+    "tur": "kumelesme_log1p",
     "kumelesme_form": "D_log1p",
     "esik_tanimi": null,
     "kategoriler": [
@@ -97,8 +97,8 @@
     ],
     "kural": "Ofis sayısı g(x) = log(1 + x) ile monoton artar; doygunluk ve eşik yoktur (karar 28).",
     "esik": null,
-    "esik_durumu": "varsayilan",
-    "gerekce": "Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek."
+    "esik_durumu": "esik_yok",
+    "gerekce": "D_log1p formu eşik kullanmaz (karar 28); esik_tanimi null."
   },
   "bekleyen_bilesenler": [
     {
@@ -139,5 +139,5 @@
       "neden": "karar 8: bütçe ve alan girdisi yok"
     }
   ],
-  "onay_notu": "Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme eşiği 5.3'te aday eşiklerle denenir; kullanıcı seçene kadar varsayilan (tasks/kararlar-faz5.md karar 11-12)."
+  "onay_notu": "Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme formu karar 28 ile seçildi (D_log1p; eşik yok; tasks/kararlar-faz5.md karar 11, 12, 28)."
 }

@@ -114,6 +114,7 @@ def bilesen_matrisi(ham, isaretler, T=None):
 # ---------------- kümeleşme formu: profilden okunur (karar 28) ----------------
 # Profil değeri -> form kodu (kumelesme_form fonksiyonu). A_tepe yalnızca karşılaştırma/eski davranış içindir (karar 28 A'yı seçmedi).
 PROFIL_FORMLARI = {"A_tepe": "A", "C_plato": "C", "D_log1p": "D"}
+PROFIL_TUR = {"A_tepe": "kumelesme_tepe", "C_plato": "kumelesme_plato", "D_log1p": "kumelesme_log1p"}  # rakip_kumelesme.tur
 _ESIK_POZITIF = re.compile(r"^\s*sayımı\s*>\s*0\s+olan\s+aday\s+hücrelerde\s+(\d{1,2})\.\s*yüzdelik\s*$")
 _ESIK_ADAY = re.compile(r"^\s*aday\s+hücrelerde\s+(\d{1,2})\.\s*yüzdelik\s*$")
 
@@ -138,6 +139,8 @@ def kumelesme_ayari(profil):
     rk = profil.get("rakip_kumelesme") or {}
     if "kumelesme_form" in rk and rk["kumelesme_form"] != form:
         raise EndeksHatasi(f"{ad}: bileşen formu {form!r} ile rakip_kumelesme formu {rk['kumelesme_form']!r} çelişiyor")
+    if "tur" in rk and rk["tur"] != PROFIL_TUR[form]:
+        raise EndeksHatasi(f"{ad}: rakip_kumelesme.tur {rk['tur']!r} {form!r} formuyla uyumsuz (beklenen {PROFIL_TUR[form]!r})")
     tanim = b.get("esik_tanimi")
     kod = PROFIL_FORMLARI[form]
     if kod == "D":

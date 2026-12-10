@@ -464,3 +464,96 @@ def test_rapor_kafe_esik_gercek_dosyalar():
     assert olc[0]["bag_grubu"] > olc[1]["bag_grubu"] > olc[2]["bag_grubu"]   # T büyüdükçe bağ grubu küçülür
     md = r.kafe_esik_rapor(KOK, "istanbul", ozet, "İstanbul")
     assert "varsayılan eşik" in md and "ciro" in md and "Users" not in md
+
+
+# ---- profil metin temizliği (karar 30) ve rakip_kumelesme.tur
+def test_kumelesme_ayari_tur_uyumu():
+    p = _kprofil(form="C_plato")
+    p["rakip_kumelesme"] = {"tur": "kumelesme_plato"}
+    assert e.kumelesme_ayari(p)[1]["kod"] == "C"
+    p["rakip_kumelesme"] = {"tur": "kumelesme_esikli"}
+    with pytest.raises(e.EndeksHatasi, match="rakip_kumelesme.tur"):
+        e.kumelesme_ayari(p)
+    d = _kprofil(form="D_log1p", esik=None)
+    d["rakip_kumelesme"] = {"tur": "kumelesme_plato"}
+    with pytest.raises(e.EndeksHatasi, match="rakip_kumelesme.tur"):
+        e.kumelesme_ayari(d)
+
+
+def test_gercek_profillerde_eski_form_anlatimi_yok():
+    tur = {"kafe_restoran": "kumelesme_plato", "ticari_ofis": "kumelesme_log1p", "yazilim_ofisi": "kumelesme_log1p"}
+    eski = ["kumelesme_esikli", "eşikten sonra eksi", "eşiğe kadar doğrusal", "sayı uydurulmadı", "aday eşiklerle", "eşik sonrası eksi", "doygunlukta olumsuz"]
+    for ad, t in tur.items():
+        yol = KOK / f"models/profiller/{ad}.json"
+        p = e.profil_oku(yol)
+        assert p["rakip_kumelesme"]["tur"] == t
+        e.kumelesme_ayari(p)  # tür-form uyumu denetimi
+        metin = yol.read_text(encoding="utf-8")
+        for s in eski:
+            assert s not in metin, (ad, s)
+    assert e.profil_oku(KOK / "models/profiller/yazilim_ofisi.json")["rakip_kumelesme"]["esik_durumu"] == "esik_yok"
+    assert e.profil_oku(KOK / "models/profiller/kafe_restoran.json")["rakip_kumelesme"]["esik_durumu"] == "varsayilan"
+
+
+# ---- iş türüne özgü fark (tools/endeks_ozgu.py)
+def _ozgu():
+    sys.path.insert(0, str(KOK / "tools"))
+    import endeks_ozgu
+    return endeks_ozgu
+
+
+def test_ortak_ozgu_ayrimi_deger_esitligi():
+    o = _ozgu()
+    x = np.array([0.0, 1.0, 2.0, 5.0])
+    ham = {"a": {"nufus": x, "ozel": np.array([1.0, 1.0, 0.0, 0.0])},
+           "b": {"kisi": x.copy(), "baska": np.array([3.0, 1.0, 0.0, 0.0])},   # farklı ad, aynı değer
+           "c": {"yalniz": np.array([9.0, 8.0, 7.0, 6.0])}}
+    r = o.ortak_ozgu_ayrimi(ham)
+    assert r["a"]["nufus"] == [("b", "kisi")] and r["b"]["kisi"] == [("a", "nufus")]
+    assert r["a"]["ozel"] == [] and r["b"]["baska"] == [] and r["c"]["yalniz"] == []
+
+
+def test_ozgu_alt_skor_normalize_agirlik_ve_hata():
+    o = _ozgu()
+    P = np.array([[0.1, 0.9, 0.5], [0.8, 0.2, 0.5], [0.4, 0.4, 0.5], [0.9, 0.9, 0.5]])
+    w = np.array([0.5, 0.3, 0.2])
+    ws, ham, skor, sira = o.ozgu_alt_skor(P, w, [0, 1])
+    assert ws == pytest.approx([0.625, 0.375]) and ws.sum() == pytest.approx(1.0)
+    assert ham == pytest.approx(P[:, :2] @ ws)
+    assert skor.min() == pytest.approx(0.0) and skor.max() == pytest.approx(100.0)
+    assert sira[3] == 1
+    with pytest.raises(e.EndeksHatasi, match="özgü bileşen yok"):
+        o.ozgu_alt_skor(P, w, [])
+
+
+def test_goreli_fark_ve_ortusme():
+    o = _ozgu()
+    E = np.array([[10.0, 20.0, 30.0], [20.0, 20.0, 20.0], [0.0, 10.0, 50.0]])
+    assert o.goreli_fark(E, 0) == pytest.approx([10 - 10, 20 - 15, 30 - 35])
+    assert o.goreli_fark(E, 2) == pytest.approx([0 - 15, 10 - 20, 50 - 25])
+    assert o.ortusme([1, 2, 3], [3, 4]) == 1
+    assert list(o.ilk_k(np.array([1.0, 5.0, 3.0]), 2)) == [1, 2]
+
+
+def test_ozgu_gercek_dosyalar_ve_rapor():
+    o = _ozgu()
+    ozet_yol = KOK / "models/endeks_ozet_istanbul.json"
+    if not all((KOK / f"features/endeks_istanbul_{a}.parquet").exists() for a in o.UC):
+        pytest.skip("endeks çıktıları yok")
+    onceki = {a: (KOK / f"features/endeks_istanbul_{a}.parquet").read_bytes() for a in o.UC}
+    s = o.hesapla(KOK, "istanbul", n=20)
+    assert {a: (KOK / f"features/endeks_istanbul_{a}.parquet").read_bytes() for a in o.UC} == onceki  # endeks dosyaları değişmez
+    siniflar = {a: {b["bilesen"]: b["sinif"] for b in s["ayrim"][a]} for a in o.UC}
+    assert siniflar["ticari_ofis"]["ofis_yogunlugu"] == "ortak" and siniflar["yazilim_ofisi"]["diger_ofisler"] == "ortak"
+    assert siniflar["kafe_restoran"]["nufus"] == "ortak" and siniflar["kafe_restoran"]["kumelesme"] == "ozgu"
+    for a in o.UC:
+        norm = [b["ozgu_alt_kume_agirligi"] for b in s["ayrim"][a] if b["sinif"] == "ozgu"]
+        assert sum(norm) == pytest.approx(1.0)
+        assert len(s["ozgu"][a]["ilk20"]) == 20 and len(s["fark"][a]["ilk20"]) == 20
+    md = o.rapor(s, "İstanbul")
+    assert o.KARAR29_CUMLE in md and "yerine geçmez" in md and "Users" not in md
+    if ozet_yol.exists():
+        sys.path.insert(0, str(KOK / "tools"))
+        import endeks_rapor as r
+        ilk = r.ilk20_rapor(json.loads(ozet_yol.read_text(encoding="utf-8")), "istanbul", "İstanbul")
+        assert o.KARAR29_CUMLE in ilk

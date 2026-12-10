@@ -1,0 +1,2353 @@
+{
+ "meta": {
+  "sehir": "istanbul",
+  "seed": 20261208,
+  "deneme": 1000,
+  "aralik": [
+   0.8,
+   1.2
+  ],
+  "k": 20,
+  "aday": 18071,
+  "uyari": "Endeksin yerine geçmez; ağırlıklar ve endeks değişmedi; açıklayıcı ayrıştırmadır, kanıt veya doğrulama değildir. Ciro/satış/yaya sayısı değildir.",
+  "karar29": "Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma Adım 5.4 yerleşim modelinden gelecek."
+ },
+ "ayrim": {
+  "kafe_restoran": [
+   {
+    "bilesen": "ofis_okul_yogunlugu",
+    "sutun": "ham_ofis_okul_yogunlugu",
+    "agirlik": 0.25,
+    "sinif": "ozgu",
+    "ayni_sutun": [],
+    "ozgu_alt_kume_agirligi": 0.4166666666666667
+   },
+   {
+    "bilesen": "nufus",
+    "sutun": "ham_nufus",
+    "agirlik": 0.2,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "ticari_ofis.nufus",
+     "yazilim_ofisi.nufus"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "isik",
+    "sutun": "ham_isik",
+    "agirlik": 0.1,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "ticari_ofis.isik",
+     "yazilim_ofisi.isik"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "ulasim",
+    "sutun": "ham_ulasim",
+    "agirlik": 0.1,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "ticari_ofis.ulasim",
+     "yazilim_ofisi.ulasim"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "cekim_noktalari",
+    "sutun": "ham_cekim_noktalari",
+    "agirlik": 0.1,
+    "sinif": "ozgu",
+    "ayni_sutun": [],
+    "ozgu_alt_kume_agirligi": 0.16666666666666669
+   },
+   {
+    "bilesen": "kumelesme",
+    "sutun": "ham_kumelesme",
+    "agirlik": 0.25,
+    "sinif": "ozgu",
+    "ayni_sutun": [],
+    "ozgu_alt_kume_agirligi": 0.4166666666666667
+   }
+  ],
+  "ticari_ofis": [
+   {
+    "bilesen": "ofis_yogunlugu",
+    "sutun": "ham_ofis_yogunlugu",
+    "agirlik": 0.3,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "yazilim_ofisi.diger_ofisler"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "ulasim",
+    "sutun": "ham_ulasim",
+    "agirlik": 0.2,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "kafe_restoran.ulasim",
+     "yazilim_ofisi.ulasim"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "nufus",
+    "sutun": "ham_nufus",
+    "agirlik": 0.15,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "kafe_restoran.nufus",
+     "yazilim_ofisi.nufus"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "poi",
+    "sutun": "ham_poi",
+    "agirlik": 0.15,
+    "sinif": "ozgu",
+    "ayni_sutun": [],
+    "ozgu_alt_kume_agirligi": 0.6
+   },
+   {
+    "bilesen": "isik",
+    "sutun": "ham_isik",
+    "agirlik": 0.1,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "kafe_restoran.isik",
+     "yazilim_ofisi.isik"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "okul_universite",
+    "sutun": "ham_okul_universite",
+    "agirlik": 0.1,
+    "sinif": "ozgu",
+    "ayni_sutun": [],
+    "ozgu_alt_kume_agirligi": 0.4
+   }
+  ],
+  "yazilim_ofisi": [
+   {
+    "bilesen": "sektor_kumesi",
+    "sutun": "ham_sektor_kumesi",
+    "agirlik": 0.25,
+    "sinif": "ozgu",
+    "ayni_sutun": [],
+    "ozgu_alt_kume_agirligi": 0.5
+   },
+   {
+    "bilesen": "universite",
+    "sutun": "ham_universite",
+    "agirlik": 0.15,
+    "sinif": "ozgu",
+    "ayni_sutun": [],
+    "ozgu_alt_kume_agirligi": 0.3
+   },
+   {
+    "bilesen": "diger_ofisler",
+    "sutun": "ham_diger_ofisler",
+    "agirlik": 0.15,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "ticari_ofis.ofis_yogunlugu"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "ulasim",
+    "sutun": "ham_ulasim",
+    "agirlik": 0.15,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "kafe_restoran.ulasim",
+     "ticari_ofis.ulasim"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "kafe_ortak_calisma",
+    "sutun": "ham_kafe_ortak_calisma",
+    "agirlik": 0.1,
+    "sinif": "ozgu",
+    "ayni_sutun": [],
+    "ozgu_alt_kume_agirligi": 0.2
+   },
+   {
+    "bilesen": "nufus",
+    "sutun": "ham_nufus",
+    "agirlik": 0.1,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "kafe_restoran.nufus",
+     "ticari_ofis.nufus"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   },
+   {
+    "bilesen": "isik",
+    "sutun": "ham_isik",
+    "agirlik": 0.1,
+    "sinif": "ortak",
+    "ayni_sutun": [
+     "kafe_restoran.isik",
+     "ticari_ofis.isik"
+    ],
+    "ozgu_alt_kume_agirligi": null
+   }
+  ]
+ },
+ "ozgu": {
+  "kafe_restoran": {
+   "ozgu_agirlik_payi": 0.6,
+   "ozgu_bilesenler": [
+    "ofis_okul_yogunlugu",
+    "cekim_noktalari",
+    "kumelesme"
+   ],
+   "spearman_endeks": 0.9642299004125278,
+   "ilk20_endeks_ortusme": 6,
+   "ayirt_edilemez_sayisi": 6,
+   "ilk20": [
+    {
+     "h3": "891ec902443ffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.01282522158795,
+     "lng": 28.96470517109686,
+     "endeks_sirasi": 145,
+     "deger": 100.0,
+     "sira_p5": 1.0,
+     "sira_p95": 1.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4161478509500092
+     },
+     "sira": 1
+    },
+    {
+     "h3": "891ec90244bffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.0101873677914,
+     "lng": 28.96217557642032,
+     "endeks_sirasi": 111,
+     "deger": 99.99446596568899,
+     "sira_p5": 2.0,
+     "sira_p95": 3.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4161478509500092
+     },
+     "sira": 2
+    },
+    {
+     "h3": "891ec90245bffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.01317315570096,
+     "lng": 28.9603046792395,
+     "endeks_sirasi": 131,
+     "deger": 99.98893193137798,
+     "sira_p5": 2.0,
+     "sira_p95": 3.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41634384799852425
+     },
+     "sira": 3
+    },
+    {
+     "h3": "891ec902453ffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.01581098515014,
+     "lng": 28.962834315031742,
+     "endeks_sirasi": 924,
+     "deger": 99.98339789706696,
+     "sira_p5": 4.0,
+     "sira_p95": 5.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4161478509500092
+     },
+     "sira": 4
+    },
+    {
+     "h3": "891ec902123ffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.9907163082546,
+     "lng": 29.02871432816806,
+     "endeks_sirasi": 113,
+     "deger": 99.97786386275594,
+     "sira_p5": 5.0,
+     "sira_p95": 6.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4161478509500092
+     },
+     "sira": 5
+    },
+    {
+     "h3": "891ec910d63ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06695462535192,
+     "lng": 28.99771534913064,
+     "endeks_sirasi": 8,
+     "deger": 99.97232982844494,
+     "sira_p5": 4.0,
+     "sira_p95": 6.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4164937280944475
+     },
+     "sira": 6
+    },
+    {
+     "h3": "891ec910d7bffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06730394704544,
+     "lng": 28.99331266648356,
+     "endeks_sirasi": 11,
+     "deger": 99.96679579413393,
+     "sira_p5": 7.0,
+     "sira_p95": 7.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41643608190370784
+     },
+     "sira": 7
+    },
+    {
+     "h3": "891ec9108b7ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06466811639063,
+     "lng": 28.990780851840615,
+     "endeks_sirasi": 15,
+     "deger": 99.9612617598229,
+     "sira_p5": 8.0,
+     "sira_p95": 11.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4166666666666667
+     },
+     "sira": 8
+    },
+    {
+     "h3": "891ec90212fffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.98772919357774,
+     "lng": 29.030582139671687,
+     "endeks_sirasi": 227,
+     "deger": 99.9557277255119,
+     "sira_p5": 8.0,
+     "sira_p95": 10.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4159403246633463
+     },
+     "sira": 9
+    },
+    {
+     "h3": "891ec902697ffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.01053519968841,
+     "lng": 28.957775177680045,
+     "endeks_sirasi": 835,
+     "deger": 99.95019369120088,
+     "sira_p5": 8.0,
+     "sira_p95": 12.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4158250322818668
+     },
+     "sira": 10
+    },
+    {
+     "h3": "891ec91192fffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.01352092528482,
+     "lng": 28.955904105163416,
+     "endeks_sirasi": 79,
+     "deger": 99.94465965688988,
+     "sira_p5": 9.0,
+     "sira_p95": 12.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41640149418926403
+     },
+     "sira": 11
+    },
+    {
+     "h3": "891ec902127ffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.99036586401804,
+     "lng": 29.03311269339603,
+     "endeks_sirasi": 163,
+     "deger": 99.93912562257886,
+     "sira_p5": 10.0,
+     "sira_p95": 12.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41604408780667773
+     },
+     "sira": 12
+    },
+    {
+     "h3": "891ec910d4fffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06765310402318,
+     "lng": 28.988909901140264,
+     "endeks_sirasi": 10,
+     "deger": 99.93359158826784,
+     "sira_p5": 13.0,
+     "sira_p95": 16.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41634384799852425
+     },
+     "sira": 13
+    },
+    {
+     "h3": "891ec90212bffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.98807953551781,
+     "lng": 29.026183867000245,
+     "endeks_sirasi": 210,
+     "deger": 99.92805755395683,
+     "sira_p5": 13.0,
+     "sira_p95": 17.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41545609666113265
+     },
+     "sira": 14
+    },
+    {
+     "h3": "891ec910d6bffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.064318897076426,
+     "lng": 28.995183441505315,
+     "endeks_sirasi": 27,
+     "deger": 99.92252351964582,
+     "sira_p5": 13.0,
+     "sira_p95": 21.0,
+     "ilk20_kalma": 0.918,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41660902047592696
+     },
+     "sira": 15
+    },
+    {
+     "h3": "891ec9108b3ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06501717099634,
+     "lng": 28.986378179513554,
+     "endeks_sirasi": 42,
+     "deger": 99.91698948533481,
+     "sira_p5": 15.0,
+     "sira_p95": 20.0,
+     "ilk20_kalma": 0.994,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41640149418926403
+     },
+     "sira": 16
+    },
+    {
+     "h3": "891ec902497ffff",
+     "ilce": "Beyoğlu",
+     "ilce_kapsam": "tam",
+     "lat": 41.02899823327228,
+     "lng": 28.975484507513666,
+     "endeks_sirasi": 19,
+     "deger": 99.9114554510238,
+     "sira_p5": 15.0,
+     "sira_p95": 22.0,
+     "ilk20_kalma": 0.861,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4165629035233352
+     },
+     "sira": 17
+    },
+    {
+     "h3": "891ec91082bffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.0507894803667,
+     "lng": 28.986927959700044,
+     "endeks_sirasi": 12,
+     "deger": 99.90592141671279,
+     "sira_p5": 14.0,
+     "sira_p95": 18.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.4156059767570559
+     },
+     "sira": 18
+    },
+    {
+     "h3": "891ec90213bffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.99106658820075,
+     "lng": 29.02431587998249,
+     "endeks_sirasi": 263,
+     "deger": 99.90038738240176,
+     "sira_p5": 15.0,
+     "sira_p95": 19.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41545609666113265
+     },
+     "sira": 19
+    },
+    {
+     "h3": "891ec902137ffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.993352954360645,
+     "lng": 29.031244923307508,
+     "endeks_sirasi": 143,
+     "deger": 99.89485334809076,
+     "sira_p5": 19.0,
+     "sira_p95": 22.0,
+     "ilk20_kalma": 0.558,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.41545609666113265
+     },
+     "sira": 20
+    }
+   ]
+  },
+  "ticari_ofis": {
+   "ozgu_agirlik_payi": 0.25,
+   "ozgu_bilesenler": [
+    "poi",
+    "okul_universite"
+   ],
+   "spearman_endeks": 0.9632250277512394,
+   "ilk20_endeks_ortusme": 6,
+   "ayirt_edilemez_sayisi": 9,
+   "ilk20": [
+    {
+     "h3": "891ec9108b7ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06466811639063,
+     "lng": 28.990780851840615,
+     "endeks_sirasi": 4,
+     "deger": 100.0,
+     "sira_p5": 1.0,
+     "sira_p95": 1.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5999667957941339
+     },
+     "sira": 1
+    },
+    {
+     "h3": "891ec902447ffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.01247712295602,
+     "lng": 28.96910558068592,
+     "endeks_sirasi": 85,
+     "deger": 99.99446596568899,
+     "sira_p5": 2.0,
+     "sira_p95": 4.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5997011621472053
+     },
+     "sira": 2
+    },
+    {
+     "h3": "891ec902123ffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.9907163082546,
+     "lng": 29.02871432816806,
+     "endeks_sirasi": 41,
+     "deger": 99.98893193137798,
+     "sira_p5": 2.0,
+     "sira_p95": 3.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.599568345323741
+     },
+     "sira": 3
+    },
+    {
+     "h3": "891ec910b53ffff",
+     "ilce": "Beyoğlu",
+     "ilce_kapsam": "tam",
+     "lat": 41.034272245904525,
+     "lng": 28.98054552416467,
+     "endeks_sirasi": 5,
+     "deger": 99.98339789706696,
+     "sira_p5": 2.0,
+     "sira_p95": 4.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5994023242944105
+     },
+     "sira": 4
+    },
+    {
+     "h3": "891ec910b5bffff",
+     "ilce": "Beyoğlu",
+     "ilce_kapsam": "tam",
+     "lat": 41.03163530293739,
+     "lng": 28.978014948719903,
+     "endeks_sirasi": 87,
+     "deger": 99.97786386275594,
+     "sira_p5": 5.0,
+     "sira_p95": 5.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5995019369120088
+     },
+     "sira": 5
+    },
+    {
+     "h3": "891ec9108afffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.05904705984618,
+     "lng": 28.99012002911991,
+     "endeks_sirasi": 101,
+     "deger": 99.97232982844494,
+     "sira_p5": 6.0,
+     "sira_p95": 9.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5998339789706696
+     },
+     "sira": 6
+    },
+    {
+     "h3": "891ec9108abffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.0593960744306,
+     "lng": 28.985717625460545,
+     "endeks_sirasi": 1267,
+     "deger": 99.96679579413393,
+     "sira_p5": 7.0,
+     "sira_p95": 11.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5997675705589374
+     },
+     "sira": 7
+    },
+    {
+     "h3": "891ec910b43ffff",
+     "ilce": "Beyoğlu",
+     "ilce_kapsam": "tam",
+     "lat": 41.031286653042685,
+     "lng": 28.982416092019538,
+     "endeks_sirasi": 107,
+     "deger": 99.9612617598229,
+     "sira_p5": 7.0,
+     "sira_p95": 10.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5989706696181516
+     },
+     "sira": 8
+    },
+    {
+     "h3": "891ec902443ffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.01282522158795,
+     "lng": 28.96470517109686,
+     "endeks_sirasi": 431,
+     "deger": 99.9557277255119,
+     "sira_p5": 6.0,
+     "sira_p95": 12.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5986054233536248
+     },
+     "sira": 9
+    },
+    {
+     "h3": "891ec90244fffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.00983937138277,
+     "lng": 28.96657589292607,
+     "endeks_sirasi": 391,
+     "deger": 99.95019369120088,
+     "sira_p5": 8.0,
+     "sira_p95": 13.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.598705035971223
+     },
+     "sira": 10
+    },
+    {
+     "h3": "891ec90212bffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.98807953551781,
+     "lng": 29.026183867000245,
+     "endeks_sirasi": 90,
+     "deger": 99.94465965688988,
+     "sira_p5": 9.0,
+     "sira_p95": 12.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5993691200885446
+     },
+     "sira": 11
+    },
+    {
+     "h3": "891ec910b57ffff",
+     "ilce": "Beyoğlu",
+     "ilce_kapsam": "tam",
+     "lat": 41.03392349371679,
+     "lng": 28.984946760473527,
+     "endeks_sirasi": 3,
+     "deger": 99.93912562257886,
+     "sira_p5": 10.0,
+     "sira_p95": 14.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5989042612064195
+     },
+     "sira": 12
+    },
+    {
+     "h3": "891ec9108a3ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.062032158845966,
+     "lng": 28.98824917149988,
+     "endeks_sirasi": 15,
+     "deger": 99.93359158826784,
+     "sira_p5": 9.0,
+     "sira_p95": 16.049999999999955,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5996347537354731
+     },
+     "sira": 13
+    },
+    {
+     "h3": "891ec910833ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.056410950929774,
+     "lng": 28.987588524358237,
+     "endeks_sirasi": 31,
+     "deger": 99.92805755395683,
+     "sira_p5": 8.0,
+     "sira_p95": 22.0,
+     "ilk20_kalma": 0.896,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.6
+     },
+     "sira": 14
+    },
+    {
+     "h3": "891ec910bcfffff",
+     "ilce": "Beyoğlu",
+     "ilce_kapsam": "tam",
+     "lat": 41.03690906215449,
+     "lng": 28.98307623384874,
+     "endeks_sirasi": 1,
+     "deger": 99.92252351964582,
+     "sira_p5": 14.0,
+     "sira_p95": 17.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5991034864416159
+     },
+     "sira": 15
+    },
+    {
+     "h3": "891ec90213bffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.99106658820075,
+     "lng": 29.02431587998249,
+     "endeks_sirasi": 96,
+     "deger": 99.91698948533481,
+     "sira_p5": 15.0,
+     "sira_p95": 18.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5989374654122855
+     },
+     "sira": 16
+    },
+    {
+     "h3": "891ec9108b3ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06501717099634,
+     "lng": 28.986378179513554,
+     "endeks_sirasi": 24,
+     "deger": 99.9114554510238,
+     "sira_p5": 15.0,
+     "sira_p95": 21.0,
+     "ilk20_kalma": 0.932,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5994687327061428
+     },
+     "sira": 17
+    },
+    {
+     "h3": "891ec902133ffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.993703336605634,
+     "lng": 29.02684638254517,
+     "endeks_sirasi": 82,
+     "deger": 99.90592141671279,
+     "sira_p5": 16.950000000000003,
+     "sira_p95": 21.0,
+     "ilk20_kalma": 0.948,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5987382401770891
+     },
+     "sira": 18
+    },
+    {
+     "h3": "891ec9108a7ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06168304190145,
+     "lng": 28.992651668168683,
+     "endeks_sirasi": 2,
+     "deger": 99.90038738240176,
+     "sira_p5": 16.0,
+     "sira_p95": 24.0,
+     "ilk20_kalma": 0.523,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5996015495296071
+     },
+     "sira": 19
+    },
+    {
+     "h3": "891ec90244bffff",
+     "ilce": "Fatih",
+     "ilce_kapsam": "tam",
+     "lat": 41.0101873677914,
+     "lng": 28.96217557642032,
+     "endeks_sirasi": 268,
+     "deger": 99.89208633093524,
+     "sira_p5": 13.0,
+     "sira_p95": 24.0,
+     "ilk20_kalma": 0.528,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5982401770890979
+     },
+     "sira": 20
+    }
+   ]
+  },
+  "yazilim_ofisi": {
+   "ozgu_agirlik_payi": 0.5,
+   "ozgu_bilesenler": [
+    "sektor_kumesi",
+    "universite",
+    "kafe_ortak_calisma"
+   ],
+   "spearman_endeks": 0.9252889858771738,
+   "ilk20_endeks_ortusme": 12,
+   "ayirt_edilemez_sayisi": 8,
+   "ilk20": [
+    {
+     "h3": "891ec9108b7ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06466811639063,
+     "lng": 28.990780851840615,
+     "endeks_sirasi": 1,
+     "deger": 100.0,
+     "sira_p5": 1.0,
+     "sira_p95": 1.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.5
+     },
+     "sira": 1
+    },
+    {
+     "h3": "891ec910d6bffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.064318897076426,
+     "lng": 28.995183441505315,
+     "endeks_sirasi": 9,
+     "deger": 99.99446596568899,
+     "sira_p5": 2.0,
+     "sira_p95": 2.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4998893193137797
+     },
+     "sira": 2
+    },
+    {
+     "h3": "891ec910d63ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06695462535192,
+     "lng": 28.99771534913064,
+     "endeks_sirasi": 5,
+     "deger": 99.98893193137798,
+     "sira_p5": 3.0,
+     "sira_p95": 3.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4999723298284449
+     },
+     "sira": 3
+    },
+    {
+     "h3": "891ec910d7bffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06730394704544,
+     "lng": 28.99331266648356,
+     "endeks_sirasi": 4,
+     "deger": 99.98339789706696,
+     "sira_p5": 4.0,
+     "sira_p95": 4.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4998616491422247
+     },
+     "sira": 4
+    },
+    {
+     "h3": "891ec910d73ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06993965079117,
+     "lng": 28.995844615429476,
+     "endeks_sirasi": 78,
+     "deger": 99.97786386275594,
+     "sira_p5": 5.0,
+     "sira_p95": 5.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4998339789706696
+     },
+     "sira": 5
+    },
+    {
+     "h3": "891ec9108a7ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06168304190145,
+     "lng": 28.992651668168683,
+     "endeks_sirasi": 2,
+     "deger": 99.97232982844494,
+     "sira_p5": 6.0,
+     "sira_p95": 7.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4993082457111234
+     },
+     "sira": 6
+    },
+    {
+     "h3": "891ec9108afffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.05904705984618,
+     "lng": 28.99012002911991,
+     "endeks_sirasi": 66,
+     "deger": 99.96679579413393,
+     "sira_p5": 6.0,
+     "sira_p95": 7.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.49911455451023795
+     },
+     "sira": 7
+    },
+    {
+     "h3": "891ec9108a3ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.062032158845966,
+     "lng": 28.98824917149988,
+     "endeks_sirasi": 11,
+     "deger": 99.9612617598229,
+     "sira_p5": 8.0,
+     "sira_p95": 9.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4994327614831212
+     },
+     "sira": 8
+    },
+    {
+     "h3": "891ec9108abffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.0593960744306,
+     "lng": 28.985717625460545,
+     "endeks_sirasi": 779,
+     "deger": 99.9557277255119,
+     "sira_p5": 8.0,
+     "sira_p95": 10.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.49911455451023795
+     },
+     "sira": 9
+    },
+    {
+     "h3": "891ec9108b3ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06501717099634,
+     "lng": 28.986378179513554,
+     "endeks_sirasi": 17,
+     "deger": 99.95019369120088,
+     "sira_p5": 9.0,
+     "sira_p95": 10.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.49962645268400663
+     },
+     "sira": 10
+    },
+    {
+     "h3": "891ec910d6fffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06396951306399,
+     "lng": 28.99958594845802,
+     "endeks_sirasi": 15,
+     "deger": 99.94465965688988,
+     "sira_p5": 11.0,
+     "sira_p95": 13.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.49962645268400663
+     },
+     "sira": 11
+    },
+    {
+     "h3": "891ec910833ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.056410950929774,
+     "lng": 28.987588524358237,
+     "endeks_sirasi": 20,
+     "deger": 99.93912562257886,
+     "sira_p5": 12.0,
+     "sira_p95": 13.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4979800774764804
+     },
+     "sira": 12
+    },
+    {
+     "h3": "891ec910d67ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06660513895292,
+     "lng": 29.00211794903187,
+     "endeks_sirasi": 775,
+     "deger": 99.93359158826784,
+     "sira_p5": 12.0,
+     "sira_p95": 19.0,
+     "ilk20_kalma": 0.997,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4999446596568899
+     },
+     "sira": 13
+    },
+    {
+     "h3": "891ec902123ffff",
+     "ilce": "Kadıköy",
+     "ilce_kapsam": "tam",
+     "lat": 40.9907163082546,
+     "lng": 29.02871432816806,
+     "endeks_sirasi": 24,
+     "deger": 99.92805755395683,
+     "sira_p5": 12.950000000000003,
+     "sira_p95": 19.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.49687327061427783
+     },
+     "sira": 14
+    },
+    {
+     "h3": "891ec910b57ffff",
+     "ilce": "Beyoğlu",
+     "ilce_kapsam": "tam",
+     "lat": 41.03392349371679,
+     "lng": 28.984946760473527,
+     "endeks_sirasi": 3,
+     "deger": 99.92252351964582,
+     "sira_p5": 13.0,
+     "sira_p95": 18.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.49687327061427783
+     },
+     "sira": 15
+    },
+    {
+     "h3": "891ec9108bbffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06238111108923,
+     "lng": 28.983846592202568,
+     "endeks_sirasi": 64,
+     "deger": 99.91698948533481,
+     "sira_p5": 14.0,
+     "sira_p95": 20.0,
+     "ilk20_kalma": 0.983,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4993082457111234
+     },
+     "sira": 16
+    },
+    {
+     "h3": "891ec910b5bffff",
+     "ilce": "Beyoğlu",
+     "ilce_kapsam": "tam",
+     "lat": 41.03163530293739,
+     "lng": 28.978014948719903,
+     "endeks_sirasi": 56,
+     "deger": 99.9114554510238,
+     "sira_p5": 15.0,
+     "sira_p95": 21.0,
+     "ilk20_kalma": 0.827,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.49651355838406197
+     },
+     "sira": 17
+    },
+    {
+     "h3": "891ec910d4fffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.06765310402318,
+     "lng": 28.988909901140264,
+     "endeks_sirasi": 6,
+     "deger": 99.90592141671279,
+     "sira_p5": 17.0,
+     "sira_p95": 21.0,
+     "ilk20_kalma": 0.768,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4987410071942446
+     },
+     "sira": 18
+    },
+    {
+     "h3": "891ec910d77ffff",
+     "ilce": "Şişli",
+     "ilce_kapsam": "tam",
+     "lat": 41.069590226708755,
+     "lng": 29.000247391045427,
+     "endeks_sirasi": 816,
+     "deger": 99.90038738240176,
+     "sira_p5": 15.0,
+     "sira_p95": 24.0,
+     "ilk20_kalma": 0.553,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.4999169894853348
+     },
+     "sira": 19
+    },
+    {
+     "h3": "891ec910993ffff",
+     "ilce": "Beşiktaş",
+     "ilce_kapsam": "tam",
+     "lat": 41.06625548785873,
+     "lng": 29.006520466137612,
+     "endeks_sirasi": 19,
+     "deger": 99.89485334809076,
+     "sira_p5": 16.0,
+     "sira_p95": 23.0,
+     "ilk20_kalma": 0.512,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.49922523519645823
+     },
+     "sira": 20
+    }
+   ]
+  }
+ },
+ "fark": {
+  "kafe_restoran": {
+   "spearman_endeks": 0.14597009062385907,
+   "ilk20_endeks_ortusme": 0,
+   "fark_min_maks_ilk20": [
+    22.039291643608188,
+    27.565024903154402
+   ],
+   "ilk20": [
+    {
+     "h3": "891ec9aadd7ffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.107111789917944,
+     "lng": 29.411326289337257,
+     "endeks_sirasi": 10675,
+     "deger": 27.565024903154402,
+     "sira_p5": 1.0,
+     "sira_p95": 2.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.2598229109020476
+     },
+     "sira": 1
+    },
+    {
+     "h3": "891ec9b987bffff",
+     "ilce": "Beykoz",
+     "ilce_kapsam": "tam",
+     "lat": 41.12612167235746,
+     "lng": 29.249207162402836,
+     "endeks_sirasi": 8677,
+     "deger": 25.90758162700609,
+     "sira_p5": 1.0,
+     "sira_p95": 14.0,
+     "ilk20_kalma": 0.998,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.2633739162516141
+     },
+     "sira": 2
+    },
+    {
+     "h3": "891ec9a1e4bffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.11162912273886,
+     "lng": 29.42520867786975,
+     "endeks_sirasi": 11451,
+     "deger": 24.925290536801327,
+     "sira_p5": 2.0,
+     "sira_p95": 16.0,
+     "ilk20_kalma": 0.98,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.29552896144622764
+     },
+     "sira": 3
+    },
+    {
+     "h3": "891ec9aad87ffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.109005293347444,
+     "lng": 29.42266562193714,
+     "endeks_sirasi": 11073,
+     "deger": 24.883785279468732,
+     "sira_p5": 3.0,
+     "sira_p95": 12.0,
+     "ilk20_kalma": 0.998,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.30620503597122306
+     },
+     "sira": 4
+    },
+    {
+     "h3": "891ec9a1e4fffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.11126344316775,
+     "lng": 29.429606931016664,
+     "endeks_sirasi": 11311,
+     "deger": 24.755118981737688,
+     "sira_p5": 3.0,
+     "sira_p95": 14.0,
+     "ilk20_kalma": 0.986,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.29552896144622764
+     },
+     "sira": 5
+    },
+    {
+     "h3": "891ec9aad83ffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.1093707056562,
+     "lng": 29.418267370936974,
+     "endeks_sirasi": 11531,
+     "deger": 24.48256779192031,
+     "sira_p5": 4.0,
+     "sira_p95": 27.0,
+     "ilk20_kalma": 0.908,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.29126314333148867
+     },
+     "sira": 6
+    },
+    {
+     "h3": "891ec9aad8fffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.10638133575736,
+     "lng": 29.420122699197826,
+     "endeks_sirasi": 11334,
+     "deger": 24.38572219147759,
+     "sira_p5": 6.0,
+     "sira_p95": 22.0,
+     "ilk20_kalma": 0.944,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.29552896144622764
+     },
+     "sira": 7
+    },
+    {
+     "h3": "891ec9aadc7ffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.10412245589211,
+     "lng": 29.413181838388645,
+     "endeks_sirasi": 10296,
+     "deger": 24.38018815716657,
+     "sira_p5": 2.0,
+     "sira_p95": 14.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.2598229109020476
+     },
+     "sira": 8
+    },
+    {
+     "h3": "891ec9b98b3ffff",
+     "ilce": "Beykoz",
+     "ilce_kapsam": "tam",
+     "lat": 41.142246265480466,
+     "lng": 29.260044228526926,
+     "endeks_sirasi": 11757,
+     "deger": 24.18926397343664,
+     "sira_p5": 4.0,
+     "sira_p95": 14.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.2130257332595462
+     },
+     "sira": 9
+    },
+    {
+     "h3": "891ec9b9d43ffff",
+     "ilce": "Beykoz",
+     "ilce_kapsam": "tam",
+     "lat": 41.14786006233018,
+     "lng": 29.260722299919067,
+     "endeks_sirasi": 11074,
+     "deger": 24.014941892639733,
+     "sira_p5": 4.0,
+     "sira_p95": 15.0,
+     "ilk20_kalma": 0.999,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.23158780667773476
+     },
+     "sira": 10
+    },
+    {
+     "h3": "891ec9aadbbffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.10601586262271,
+     "lng": 29.424520772703325,
+     "endeks_sirasi": 11041,
+     "deger": 23.99833978970669,
+     "sira_p5": 8.0,
+     "sira_p95": 22.0,
+     "ilk20_kalma": 0.938,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.3028615569083195
+     },
+     "sira": 11
+    },
+    {
+     "h3": "891ec9aadb3ffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.10863971699922,
+     "lng": 29.42706378527031,
+     "endeks_sirasi": 11218,
+     "deger": 23.99003873824018,
+     "sira_p5": 7.0,
+     "sira_p95": 25.0,
+     "ilk20_kalma": 0.909,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.29552896144622764
+     },
+     "sira": 12
+    },
+    {
+     "h3": "891ec9aadb7ffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.1082739766224,
+     "lng": 29.431461860887303,
+     "endeks_sirasi": 11046,
+     "deger": 23.887659103486442,
+     "sira_p5": 8.0,
+     "sira_p95": 21.0,
+     "ilk20_kalma": 0.94,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.29552896144622764
+     },
+     "sira": 13
+    },
+    {
+     "h3": "891ec9b986fffff",
+     "ilce": "Beykoz",
+     "ilce_kapsam": "tam",
+     "lat": 41.122775542548766,
+     "lng": 29.255470904320134,
+     "endeks_sirasi": 10305,
+     "deger": 23.267847260653014,
+     "sira_p5": 4.0,
+     "sira_p95": 20.0,
+     "ilk20_kalma": 0.952,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.23158780667773476
+     },
+     "sira": 14
+    },
+    {
+     "h3": "891ec9b9847ffff",
+     "ilce": "Beykoz",
+     "ilce_kapsam": "tam",
+     "lat": 41.12910854492616,
+     "lng": 29.24734483195768,
+     "endeks_sirasi": 9891,
+     "deger": 23.140564471499722,
+     "sira_p5": 3.0,
+     "sira_p95": 47.0,
+     "ilk20_kalma": 0.647,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "ofis_okul_yogunlugu",
+      "deger": 0.2985611510791367
+     },
+     "sira": 15
+    },
+    {
+     "h3": "891ec9a368bffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.21132124086263,
+     "lng": 29.350701942746113,
+     "endeks_sirasi": 12524,
+     "deger": 23.038184836745987,
+     "sira_p5": 8.0,
+     "sira_p95": 19.0,
+     "ilk20_kalma": 0.975,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.18090527577937648
+     },
+     "sira": 16
+    },
+    {
+     "h3": "891ec9a036bffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.14462567084545,
+     "lng": 29.471478519517593,
+     "endeks_sirasi": 12980,
+     "deger": 22.977310459324848,
+     "sira_p5": 6.0,
+     "sira_p95": 23.0,
+     "ilk20_kalma": 0.869,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.18090527577937648
+     },
+     "sira": 17
+    },
+    {
+     "h3": "891ec9a368fffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.210958070373614,
+     "lng": 29.35510631859884,
+     "endeks_sirasi": 11839,
+     "deger": 22.789153292750413,
+     "sira_p5": 8.0,
+     "sira_p95": 21.0,
+     "ilk20_kalma": 0.93,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.18090527577937648
+     },
+     "sira": 18
+    },
+    {
+     "h3": "891ec9a3613ffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.208334862904636,
+     "lng": 29.35256201587496,
+     "endeks_sirasi": 11880,
+     "deger": 22.480630879911452,
+     "sira_p5": 11.0,
+     "sira_p95": 23.0,
+     "ilk20_kalma": 0.77,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.18090527577937648
+     },
+     "sira": 19
+    },
+    {
+     "h3": "891ec9a1dd3ffff",
+     "ilce": "Şile",
+     "ilce_kapsam": "kismi",
+     "lat": 41.14163640851657,
+     "lng": 29.473332528435108,
+     "endeks_sirasi": 12907,
+     "deger": 22.039291643608188,
+     "sira_p5": 14.0,
+     "sira_p95": 37.0,
+     "ilk20_kalma": 0.467,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "kumelesme",
+      "deger": 0.18090527577937648
+     },
+     "sira": 20
+    }
+   ]
+  },
+  "ticari_ofis": {
+   "spearman_endeks": 0.12269550967761653,
+   "ilk20_endeks_ortusme": 0,
+   "fark_min_maks_ilk20": [
+    13.909795240730503,
+    16.913392363032642
+   ],
+   "ilk20": [
+    {
+     "h3": "891ec931507ffff",
+     "ilce": "Tuzla",
+     "ilce_kapsam": "tam",
+     "lat": 40.88535450016777,
+     "lng": 29.382060191695544,
+     "endeks_sirasi": 2810,
+     "deger": 16.913392363032642,
+     "sira_p5": 1.0,
+     "sira_p95": 15.0,
+     "ilk20_kalma": 0.966,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.38262866629773107
+     },
+     "sira": 1
+    },
+    {
+     "h3": "891ec9311b3ffff",
+     "ilce": "Tuzla",
+     "ilce_kapsam": "tam",
+     "lat": 40.87265199186867,
+     "lng": 29.398241622971245,
+     "endeks_sirasi": 3711,
+     "deger": 16.377974543442164,
+     "sira_p5": 1.0,
+     "sira_p95": 8.049999999999955,
+     "ilk20_kalma": 0.992,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.3299501936912009
+     },
+     "sira": 2
+    },
+    {
+     "h3": "891ec90644fffff",
+     "ilce": "Ümraniye",
+     "ilce_kapsam": "tam",
+     "lat": 40.99258623513465,
+     "lng": 29.182089632879748,
+     "endeks_sirasi": 1780,
+     "deger": 16.292197011621482,
+     "sira_p5": 1.0,
+     "sira_p95": 26.049999999999955,
+     "ilk20_kalma": 0.928,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.48972883231876035
+     },
+     "sira": 3
+    },
+    {
+     "h3": "891ec9c514fffff",
+     "ilce": "Esenyurt",
+     "ilce_kapsam": "tam",
+     "lat": 41.05466955860283,
+     "lng": 28.645174331705544,
+     "endeks_sirasi": 4299,
+     "deger": 15.621195351411188,
+     "sira_p5": 1.0,
+     "sira_p95": 18.049999999999955,
+     "ilk20_kalma": 0.957,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.41721084670724956
+     },
+     "sira": 4
+    },
+    {
+     "h3": "891ec911583ffff",
+     "ilce": "Esenler",
+     "ilce_kapsam": "tam",
+     "lat": 41.07541216897038,
+     "lng": 28.85425981825305,
+     "endeks_sirasi": 5897,
+     "deger": 14.762036524626453,
+     "sira_p5": 2.0,
+     "sira_p95": 35.0,
+     "ilk20_kalma": 0.875,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.350868843386829
+     },
+     "sira": 5
+    },
+    {
+     "h3": "891ec9c5173ffff",
+     "ilce": "Esenyurt",
+     "ilce_kapsam": "tam",
+     "lat": 41.056978000160264,
+     "lng": 28.652104889351143,
+     "endeks_sirasi": 4222,
+     "deger": 14.586330935251802,
+     "sira_p5": 5.0,
+     "sira_p95": 43.049999999999955,
+     "ilk20_kalma": 0.745,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.4225235196458218
+     },
+     "sira": 6
+    },
+    {
+     "h3": "891ec9128c3ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.12101997105096,
+     "lng": 28.959615727240212,
+     "endeks_sirasi": 6621,
+     "deger": 14.3027116768124,
+     "sira_p5": 2.0,
+     "sira_p95": 88.0,
+     "ilk20_kalma": 0.627,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.29289429994465965
+     },
+     "sira": 7
+    },
+    {
+     "h3": "891ec9c5147ffff",
+     "ilce": "Esenyurt",
+     "ilce_kapsam": "tam",
+     "lat": 41.05731427849562,
+     "lng": 28.64769770000826,
+     "endeks_sirasi": 4300,
+     "deger": 14.275041505257335,
+     "sira_p5": 6.0,
+     "sira_p95": 60.0,
+     "ilk20_kalma": 0.561,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.4131433314886552
+     },
+     "sira": 8
+    },
+    {
+     "h3": "891ec930673ffff",
+     "ilce": "Tuzla",
+     "ilce_kapsam": "tam",
+     "lat": 40.89850437519749,
+     "lng": 29.394740235872955,
+     "endeks_sirasi": 5620,
+     "deger": 14.272274488101829,
+     "sira_p5": 7.0,
+     "sira_p95": 42.049999999999955,
+     "ilk20_kalma": 0.684,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.3544050913115661
+     },
+     "sira": 9
+    },
+    {
+     "h3": "891ec9c536bffff",
+     "ilce": "Esenyurt",
+     "ilce_kapsam": "tam",
+     "lat": 41.03283637537241,
+     "lng": 28.63380483307537,
+     "endeks_sirasi": 2904,
+     "deger": 14.258439402324285,
+     "sira_p5": 5.0,
+     "sira_p95": 103.0,
+     "ilk20_kalma": 0.525,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.3901826231322634
+     },
+     "sira": 10
+    },
+    {
+     "h3": "891ec9c752bffff",
+     "ilce": "Arnavutköy",
+     "ilce_kapsam": "kismi",
+     "lat": 41.137391256055736,
+     "lng": 28.63901587950855,
+     "endeks_sirasi": 5828,
+     "deger": 14.251521859435535,
+     "sira_p5": 8.0,
+     "sira_p95": 53.0,
+     "ilk20_kalma": 0.669,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.3367736579966796
+     },
+     "sira": 11
+    },
+    {
+     "h3": "891ec9c5363ffff",
+     "ilce": "Esenyurt",
+     "ilce_kapsam": "tam",
+     "lat": 41.035481899010215,
+     "lng": 28.636327310788747,
+     "endeks_sirasi": 2391,
+     "deger": 14.250138350857767,
+     "sira_p5": 4.0,
+     "sira_p95": 105.0,
+     "ilk20_kalma": 0.547,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.42325401217487546
+     },
+     "sira": 12
+    },
+    {
+     "h3": "891ec9c7567ffff",
+     "ilce": "Arnavutköy",
+     "ilce_kapsam": "kismi",
+     "lat": 41.13474823585343,
+     "lng": 28.63649044317188,
+     "endeks_sirasi": 5755,
+     "deger": 14.236303265080245,
+     "sira_p5": 8.0,
+     "sira_p95": 46.049999999999955,
+     "ilk20_kalma": 0.709,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.3438295517432208
+     },
+     "sira": 13
+    },
+    {
+     "h3": "891ec9c752fffff",
+     "ilce": "Arnavutköy",
+     "ilce_kapsam": "kismi",
+     "lat": 41.1370551066889,
+     "lng": 28.64342716521479,
+     "endeks_sirasi": 5418,
+     "deger": 14.20309905921416,
+     "sira_p5": 6.0,
+     "sira_p95": 50.0,
+     "ilk20_kalma": 0.703,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.3414554510237964
+     },
+     "sira": 14
+    },
+    {
+     "h3": "891ec9b9a53ffff",
+     "ilce": "Beykoz",
+     "ilce_kapsam": "tam",
+     "lat": 41.1140554284219,
+     "lng": 29.223307009207623,
+     "endeks_sirasi": 12469,
+     "deger": 14.194798007747647,
+     "sira_p5": 2.0,
+     "sira_p95": 132.0,
+     "ilk20_kalma": 0.55,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.2950857775318207
+     },
+     "sira": 15
+    },
+    {
+     "h3": "891ec9c4d23ffff",
+     "ilce": "Başakşehir",
+     "ilce_kapsam": "tam",
+     "lat": 41.088816979721805,
+     "lng": 28.79134937837293,
+     "endeks_sirasi": 2264,
+     "deger": 14.120088544548963,
+     "sira_p5": 6.0,
+     "sira_p95": 102.04999999999995,
+     "ilk20_kalma": 0.518,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.5273325954620919
+     },
+     "sira": 16
+    },
+    {
+     "h3": "891ec9060cfffff",
+     "ilce": "Ataşehir",
+     "ilce_kapsam": "tam",
+     "lat": 40.980273397555536,
+     "lng": 29.193932171490246,
+     "endeks_sirasi": 5031,
+     "deger": 14.031543995572775,
+     "sira_p5": 11.0,
+     "sira_p95": 50.0,
+     "ilk20_kalma": 0.457,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.40062534587714443
+     },
+     "sira": 17
+    },
+    {
+     "h3": "891ec931187ffff",
+     "ilce": "Tuzla",
+     "ilce_kapsam": "tam",
+     "lat": 40.87301578637144,
+     "lng": 29.393854660162006,
+     "endeks_sirasi": 3207,
+     "deger": 14.017708909795232,
+     "sira_p5": 5.0,
+     "sira_p95": 84.0,
+     "ilk20_kalma": 0.461,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.3838738240177089
+     },
+     "sira": 18
+    },
+    {
+     "h3": "891ec9c5163ffff",
+     "ilce": "Esenyurt",
+     "ilce_kapsam": "tam",
+     "lat": 41.05399704006987,
+     "lng": 28.653988440551686,
+     "endeks_sirasi": 4530,
+     "deger": 13.912562257886009,
+     "sira_p5": 10.0,
+     "sira_p95": 64.0,
+     "ilk20_kalma": 0.353,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.39126175982291084
+     },
+     "sira": 19
+    },
+    {
+     "h3": "891ec93150fffff",
+     "ilce": "Tuzla",
+     "ilce_kapsam": "tam",
+     "lat": 40.882724144012556,
+     "lng": 29.379524580790868,
+     "endeks_sirasi": 5103,
+     "deger": 13.909795240730503,
+     "sira_p5": 9.0,
+     "sira_p95": 55.049999999999955,
+     "ilk20_kalma": 0.374,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "poi",
+      "deger": 0.3671887105700055
+     },
+     "sira": 20
+    }
+   ]
+  },
+  "yazilim_ofisi": {
+   "spearman_endeks": 0.10013420118065657,
+   "ilk20_endeks_ortusme": 0,
+   "fark_min_maks_ilk20": [
+    23.15993359158827,
+    30.608743774211405
+   ],
+   "ilk20": [
+    {
+     "h3": "891ec98a857ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.261144847760825,
+     "lng": 28.87142356841941,
+     "endeks_sirasi": 8782,
+     "deger": 30.608743774211405,
+     "sira_p5": 1.0,
+     "sira_p95": 1.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 1
+    },
+    {
+     "h3": "891ec98a8cfffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.26412411672863,
+     "lng": 28.86954390191578,
+     "endeks_sirasi": 8690,
+     "deger": 29.178195904814615,
+     "sira_p5": 2.0,
+     "sira_p95": 4.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 2
+    },
+    {
+     "h3": "891ec98a80bffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.260799609357214,
+     "lng": 28.87583768077527,
+     "endeks_sirasi": 8546,
+     "deger": 29.111787493082456,
+     "sira_p5": 2.0,
+     "sira_p95": 4.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 3
+    },
+    {
+     "h3": "891ec988e03ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.2056860588923,
+     "lng": 28.856055047307517,
+     "endeks_sirasi": 7972,
+     "deger": 29.08135030437189,
+     "sira_p5": 2.0,
+     "sira_p95": 5.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 4
+    },
+    {
+     "h3": "891ec98a8d7ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.269737341228556,
+     "lng": 28.870198804016557,
+     "endeks_sirasi": 8503,
+     "deger": 28.693967902600996,
+     "sira_p5": 4.0,
+     "sira_p95": 5.0499999999999545,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 5
+    },
+    {
+     "h3": "891ec988ec3ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.209354738805125,
+     "lng": 28.845352227072556,
+     "endeks_sirasi": 7845,
+     "deger": 27.719977863862752,
+     "sira_p5": 5.0,
+     "sira_p95": 6.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 6
+    },
+    {
+     "h3": "891ec988ecfffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.20637459181953,
+     "lng": 28.847231655264647,
+     "endeks_sirasi": 7817,
+     "deger": 26.992252351964574,
+     "sira_p5": 7.0,
+     "sira_p95": 8.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 7
+    },
+    {
+     "h3": "891ec9ce403ffff",
+     "ilce": "Büyükçekmece",
+     "ilce_kapsam": "kismi",
+     "lat": 41.051102387476746,
+     "lng": 28.542523202708868,
+     "endeks_sirasi": 8220,
+     "deger": 25.81627006087438,
+     "sira_p5": 7.0,
+     "sira_p95": 10.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 8
+    },
+    {
+     "h3": "891ec988e17ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.20832188070363,
+     "lng": 28.85858772016494,
+     "endeks_sirasi": 7349,
+     "deger": 24.798007747648036,
+     "sira_p5": 8.0,
+     "sira_p95": 17.0,
+     "ilk20_kalma": 0.985,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 9
+    },
+    {
+     "h3": "891ec9c4473ffff",
+     "ilce": "Arnavutköy",
+     "ilce_kapsam": "kismi",
+     "lat": 41.1148512932679,
+     "lng": 28.67426285260964,
+     "endeks_sirasi": 7576,
+     "deger": 24.78693967902602,
+     "sira_p5": 9.0,
+     "sira_p95": 15.0,
+     "ilk20_kalma": 1.0,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 10
+    },
+    {
+     "h3": "891ec9d533bffff",
+     "ilce": "Çatalca",
+     "ilce_kapsam": "kismi",
+     "lat": 41.186741887880636,
+     "lng": 28.548910500852976,
+     "endeks_sirasi": 8185,
+     "deger": 24.5655783065855,
+     "sira_p5": 9.0,
+     "sira_p95": 16.0,
+     "ilk20_kalma": 0.999,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 11
+    },
+    {
+     "h3": "891ec989b07ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.1475608768351,
+     "lng": 28.83817458916408,
+     "endeks_sirasi": 7623,
+     "deger": 24.225235196458215,
+     "sira_p5": 11.0,
+     "sira_p95": 20.0,
+     "ilk20_kalma": 0.955,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 12
+    },
+    {
+     "h3": "891ec9d532bffff",
+     "ilce": "Çatalca",
+     "ilce_kapsam": "kismi",
+     "lat": 41.18376504605892,
+     "lng": 28.550800721388978,
+     "endeks_sirasi": 8330,
+     "deger": 24.15882678472606,
+     "sira_p5": 10.0,
+     "sira_p95": 22.0,
+     "ilk20_kalma": 0.93,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 13
+    },
+    {
+     "h3": "891ec988e13ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.20866633238416,
+     "lng": 28.854175970480544,
+     "endeks_sirasi": 7260,
+     "deger": 24.122855561704483,
+     "sira_p5": 9.0,
+     "sira_p95": 23.0,
+     "ilk20_kalma": 0.907,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 14
+    },
+    {
+     "h3": "891ec93a53bffff",
+     "ilce": "Tuzla",
+     "ilce_kapsam": "tam",
+     "lat": 40.84805351015735,
+     "lng": 29.317719692594313,
+     "endeks_sirasi": 7298,
+     "deger": 23.83231876037631,
+     "sira_p5": 10.0,
+     "sira_p95": 26.0,
+     "ilk20_kalma": 0.817,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 15
+    },
+    {
+     "h3": "891ec98a88fffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.269046746756125,
+     "lng": 28.879027839652295,
+     "endeks_sirasi": 8236,
+     "deger": 23.786662977310456,
+     "sira_p5": 11.0,
+     "sira_p95": 23.0,
+     "ilk20_kalma": 0.875,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 16
+    },
+    {
+     "h3": "891ec988ec7ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.20901061842137,
+     "lng": 28.849764139433063,
+     "endeks_sirasi": 7231,
+     "deger": 23.51687880464859,
+     "sira_p5": 11.0,
+     "sira_p95": 29.0,
+     "ilk20_kalma": 0.681,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 17
+    },
+    {
+     "h3": "891ec9335a3ffff",
+     "ilce": "Pendik",
+     "ilce_kapsam": "kismi",
+     "lat": 40.95092102397722,
+     "lng": 29.378949281019516,
+     "endeks_sirasi": 7671,
+     "deger": 23.38267847260653,
+     "sira_p5": 17.0,
+     "sira_p95": 25.0,
+     "ilk20_kalma": 0.511,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 18
+    },
+    {
+     "h3": "891ec98a803ffff",
+     "ilce": "Eyüpsultan",
+     "ilce_kapsam": "kismi",
+     "lat": 41.26343360070095,
+     "lng": 28.878372396911185,
+     "endeks_sirasi": 8432,
+     "deger": 23.35639180962922,
+     "sira_p5": 12.0,
+     "sira_p95": 28.0,
+     "ilk20_kalma": 0.678,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 19
+    },
+    {
+     "h3": "891ec93366fffff",
+     "ilce": "Pendik",
+     "ilce_kapsam": "kismi",
+     "lat": 40.91854400094979,
+     "lng": 29.324022721502253,
+     "endeks_sirasi": 7180,
+     "deger": 23.15993359158827,
+     "sira_p5": 11.0,
+     "sira_p95": 37.0,
+     "ilk20_kalma": 0.478,
+     "en_buyuk_ozgu_katki": {
+      "bilesen": "sektor_kumesi",
+      "deger": 0.37993912562257887
+     },
+     "sira": 20
+    }
+   ]
+  }
+ },
+ "ortusme": {
+  "endeks": {
+   "kafe_restoran|ticari_ofis": 13,
+   "kafe_restoran|yazilim_ofisi": 11,
+   "ticari_ofis|yazilim_ofisi": 15,
+   "uc_ortak": 10,
+   "birlesim": 31
+  },
+  "ozgu": {
+   "kafe_restoran|ticari_ofis": 7,
+   "kafe_restoran|yazilim_ofisi": 7,
+   "ticari_ofis|yazilim_ofisi": 10,
+   "uc_ortak": 3,
+   "birlesim": 39
+  },
+  "fark": {
+   "kafe_restoran|ticari_ofis": 0,
+   "kafe_restoran|yazilim_ofisi": 0,
+   "ticari_ofis|yazilim_ofisi": 0,
+   "uc_ortak": 0,
+   "birlesim": 60
+  }
+ },
+ "spearman_profiller_arasi": {
+  "endeks": {
+   "kafe_restoran|ticari_ofis": 0.9804935051891407,
+   "kafe_restoran|yazilim_ofisi": 0.9757983081657144,
+   "ticari_ofis|yazilim_ofisi": 0.9819273415079205
+  },
+  "ozgu": {
+   "kafe_restoran|ticari_ofis": 0.9481508889999369,
+   "kafe_restoran|yazilim_ofisi": 0.9209598298960543,
+   "ticari_ofis|yazilim_ofisi": 0.8999371248004252
+  }
+ }
+}

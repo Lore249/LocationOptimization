@@ -17,3 +17,4 @@ Kurallar:
 - data/firma/ klasörüne dokunma. Siyasi veriyi indirme.
 - İşin sonunda reports/veri-<görev>.md dosyasına rapor yaz. Rapor biçimi: Durum, Girdi dosyaları, Çıktı dosyaları, Ne yapıldı, Doğrulama, Bilinmeyenler ve riskler.
 - İndirilen görüntünün boş/hatalı olup olmadığını kontrol et (dosya boyutu, değer aralığı) ve doğrulama bölümüne yaz.
+- Yollar: Git Bash komutlarında Windows yolunu `C:\...` (ters bölü) biçiminde veya tek başına `C:` ile yazma; `/c/Users/...` ya da tırnak içinde `C:/Users/...` (ileri bölü) kullan. mkdir, curl -o, cp, tee gibi dosya/dizin oluşturan komutlardan önce hedefin ya proje içinde göreli ya da proje dışında mutlak bir yol olduğunu kontrol et; proje kökünde `C:` gibi beklenmedik bir klasör oluşursa dur ve yöneticiye bildir. Raporlara mutlak yerel yol yazma.

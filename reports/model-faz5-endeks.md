@@ -12,7 +12,7 @@ Ajan: model-ajani. Görev: `tasks/faz5-endeks.md`. Denetim: degerlendirici (bekl
 - Girdiler: `models/profiller/*.json` (durum: market `onayli`, diğer üçü `gecici_onay`; başka durumda araç hata verir), `features/h3_ozellikler_istanbul.parquet`, `features/kategori_10dk_istanbul.parquet`, `data/islenmis/ilce_kapsam_istanbul.csv`; ilçe Türkçe adları HDX COD-AB `adm2_name1` alanından (kaynaktaki i/ı kodlama kusuru `tools/endeks_calistir.py` içinde düzeltilir; 39 ad elle denetlendi; `Gazi Osmanpaşa` kaynak yazımıdır).
 - İşaret: `+` yüzdelik; `-` 1 − yüzdelik; `kumelesme` profildeki `kumelesme_form`'a göre dönüştürülür, sonra yüzdelik (karar 28: kafe C_plato g(x) = min(x, T); ofis ve yazılım D_log1p g(x) = log(1 + x)). Bölüm 2'deki tanı A formu içindir: g(x) = x (x ≤ T), g(x) = 2T − x (x > T). Endeks = 100 × yüzdelik(ağırlıklı toplam). Sıra 1 = en yüksek endeks; bağlarda en küçük sıra.
 - Sıra aralığı: `agirlik_oynat`, 1000 deneme, çarpan U(0,8; 1,2), seed 20261208; her hücre için sıra p5/p50/p95, `p_ilk10`, `p_ilk20`, `ayirt_edilemez` (ilk 20 için).
-- Araçlar: `tools/endeks.py`, `tools/endeks_calistir.py` (`--sehir` zorunlu), testler `tests/test_endeks.py` (44 test; Bölüm 9.2). Komutlar: `python tools/endeks_calistir.py --sehir istanbul` (ana endeks); `python tools/endeks_calistir.py --sehir istanbul --form-karsilastir` (yalnızca tanı ve form karşılaştırması; ana çıktılara yazmaz, çıktı `models/endeks_form_karsilastirma_istanbul.json`). Tam test paketi: 322 geçti (karar 28 adımından önce 308: önceki 278 + 30; bu adımda +14).
+- Araçlar: `tools/endeks.py`, `tools/endeks_calistir.py` (`--sehir` zorunlu), testler `tests/test_endeks.py` (50 test; Bölüm 9.2 ve 9.10). Komutlar: `python tools/endeks_calistir.py --sehir istanbul` (ana endeks); `python tools/endeks_calistir.py --sehir istanbul --form-karsilastir` (yalnızca tanı ve form karşılaştırması; ana çıktılara yazmaz, çıktı `models/endeks_form_karsilastirma_istanbul.json`). Tam test paketi: 328 geçti (karar 28 adımından önce 308: önceki 278 + 30; karar 28 adımında +14 = 322; Adım 5.3d'de +6 = 328).
 - Çıktılar (git dışı özellik dosyaları): `features/endeks_istanbul_<is_turu>.parquet` (market: `endeks_istanbul_market_<format>.parquet`), `models/endeks_ozet_istanbul.json`, `reports/endeks_hist_istanbul_*.png`. Faz 2 `models/skor_*` ve `features/firsat_skoru.parquet` dahil mevcut veri/özellik/model dosyalarının üzerine yazılmadı. Karar 28 adımında kafe, ofis ve yazılım endeks parquet'leri, özet JSON ve ilgili PNG'ler yeni formlarla yeniden yazıldı (market parquet'leri birebir aynı kaldı: Bölüm 9.3).
 
 ## 1. Bileşen ve sütun eşlemesi (profilden kodla çözüldü)
@@ -744,7 +744,7 @@ Sınırlılık: (1) vekil zayıflığı: nüfus yerleşik nüfus vekilidir, gün
 
 ## 9. Seçilen formlar (karar 28)
 
-Kullanıcı kararı (2026-12-10, `tasks/kararlar-faz5.md` karar 28; karar 12'yi kapatır): ticari ofis ve yazılım ofisi için **D: g(x) = log(1 + x)**; kafe-restoran için **C: plato g(x) = min(x, T)**, T = sayımı sıfırdan büyük aday hücrelerde 75. yüzdelik ("varsayılan eşik"). A (tepe) ve B formları kullanılmaz. Görev: `tasks/faz5-endeks-form.md`. **Ağırlıklar, işaretler, kategoriler ve onay alanları değişmedi.** Bölüm 2.1-2.3 karar öncesi tanıdır (A formu); Bölüm 3, 4, 5 ve 8'deki kafe-restoran, ticari ofis ve yazılım ofisi satırları/tabloları **A formu (karar 28 öncesi)** sonuçlarıdır ve bu bölümle yer değiştirmiştir. Market satırları güncel ve değişmemiştir.
+Kullanıcı kararı (2026-12-10, `tasks/kararlar-faz5.md` karar 28; karar 12'yi kapatır): ticari ofis ve yazılım ofisi için **D: g(x) = log(1 + x)**; kafe-restoran için **C: plato g(x) = min(x, T)**, T = sayımı sıfırdan büyük aday hücrelerde 75. yüzdelik ("varsayılan eşik"). A (tepe) ve B formları kullanılmaz. Görev: `tasks/faz5-endeks-form.md`. **Ağırlıklar, işaretler, kategoriler ve onay alanları değişmedi.** Bölüm 2.1-2.3 karar öncesi tanıdır (A formu); Bölüm 3, 4, 5 ve 8'deki kafe-restoran, ticari ofis ve yazılım ofisi satırları/tabloları **A formu (karar 28 öncesi)** sonuçlarıdır ve bu bölümle yer değiştirmiştir. Market satırları güncel ve değişmemiştir. Karar 29 ve 30 (Adım 5.3d): iş türüne özgü fark ayrıca gösterilir, profil metinleri temizlendi (Bölüm 9.10).
 
 ### 9.1 Profil kaydı: önce / sonra
 
@@ -774,7 +774,7 @@ Profil JSON'larında yalnızca aşağıdaki alanlar eklendi veya güncellendi (s
 
 Kodla denetlendi (`models/profiller/<is_turu>.json` önce/sonra): bileşen ve üst düzey alanlardan değişen yalnızca yukarıdaki satırlardır; `agirlik`, `isaret`, `agirlik_durumu`, `durum`, `onay_*`, `kategoriler` aynıdır; ağırlık toplamı 1'dir. Market profili birebir aynıdır (SHA-256 aşağıda).
 
-Profillerde tam eski form tarifi dışında kalan ve **güncellenmemiş** metinler (görev kapsamı gereği dokunulmadı): kümeleşme bileşenlerinin `gerekce` alanları ("eşik için kaynak yok...", kafede "eşik sonrası eksi kol"), `onay_notu` ("eşik 5.3'te aday eşiklerle denenir") ve `rakip_kumelesme.esik`/`esik_durumu`. Bunlar karar 28 öncesi durumu anlatır; güncelleme kullanıcı onayı gerektiren onay alanlarına yakın olduğundan ayrı bir adımda yapılmalıdır.
+Profillerde tam eski form tarifi dışında kalan ve **güncellenmemiş** metinler (görev kapsamı gereği dokunulmadı): kümeleşme bileşenlerinin `gerekce` alanları ("eşik için kaynak yok...", kafede "eşik sonrası eksi kol"), `onay_notu` ("eşik 5.3'te aday eşiklerle denenir") ve `rakip_kumelesme.esik`/`esik_durumu`. Bunlar karar 28 öncesi durumu anlatır; güncelleme kullanıcı onayı gerektiren onay alanlarına yakın olduğundan ayrı bir adımda yapılmalıdır. **(Adım 5.3d'de, karar 30 ile giderildi: Bölüm 9.10; bu paragraf o adımdan önceki durumu anlatır.)**
 
 ### 9.2 Kod
 
@@ -936,11 +936,87 @@ Ayrıntı ve sade açıklama: `reports/endeks-kafe-esik-duyarlilik-istanbul.md`.
 
 - **Form artık seçildi, doğrulanmadı.** C ve D, kullanıcı kararıdır; formun amaca uyduğuna dair etiket, ciro veya saha doğrulaması yoktur. Adım 5.4 vekil doğrulaması yalnızca makullük testi sağlar.
 - **Kafede "doygunlukta olumsuz" gerekçesi uygulanmıyor** (karar 28 sınırlılığı): sayımı ≥ T olan 2.839 hücre aynı değeri alır (bağ grubu); bu grup içindeki sıra diğer bileşenlerle belirlenir.
-- **İş türlerinin ayrışması zayıf.** Yeni formlarda kafe, ofis ve yazılım ilk 20 listeleri büyük ölçüde ortaktır (ikişerli ortak hücre 11-15/20; ham skor Spearman 0,976-0,982) ve Fatih-Beyoğlu-Şişli çevresinde toplanır. Olası nedenler (test edilmedi): profiller arası özdeş sütunlar (aşağıdaki Bilinmeyenler bölümü) ve C/D formlarının yoğun POI bölgelerini üste taşıması; bu iş türleri için profil düzeyinde ayrışma sınırlı kalabilir.
+- **İş türlerinin ayrışması zayıf (karar 29 sınırlılık cümlesi).** Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma Adım 5.4 yerleşim modelinden gelecek. Yeni formlarda kafe, ofis ve yazılım ilk 20 listeleri büyük ölçüde ortaktır (ikişerli ortak hücre 11-15/20; ham skor Spearman 0,976-0,982) ve Fatih-Beyoğlu-Şişli'de toplanır. Nedenler `reports/degerlendirme-faz5-endeks-form.md` yöntem gözleminde ölçülmüştür (kümeleşme bileşeni çıkarılsa da ortaklık 13-14/20 kalır; birebir aynı ham sütunlar ve profil içinde tek baskın eksen); özgü fark gösterimi Bölüm 9.10 ve `reports/endeks-ozgu-fark-istanbul.md` dosyasındadır.
 - **Overture kapsamı:** ofis ve yazılım sayımlarının merkezi iş bölgelerinde (Maslak, Levent, Kozyatağı vb.) tamlığı doğrulanmadı; ilk 20'nin Maslak/Levent yerine Fatih-Beyoğlu-Şişli'ye düşmesi POI kapsamından, kategori tanımından veya gerçek yoğunluktan kaynaklanabilir; ayrım yapılamadı. Yerel bilgiyle harita karşılaştırması gerekir.
 - **Sıra aralığı** yalnızca ağırlık belirsizliğini içerir; form, T ve onaysız ağırlıklar dahil değildir. İlk 20'nin ham skor aralığı çok dar (kafe 0,0028; Bölüm 9.4); bu nedenle ilk 20 içindeki sıra farkları ağırlık değişimine açıktır (p95 − p5 ortanca 3-5,5).
 - **Zaman sızıntısı ve döngüsellik** değişmedi: endeks etiket kullanmaz; vekil doğrulamada (5.4) kendi kategori sayımı özellikten çıkarılmalıdır (Bilinmeyenler bölümü).
-- **Profil metinleri:** `gerekce` ve `onay_notu` alanlarında eski form/eşik anlatımı kaldı (9.1).
+- **Profil metinleri:** eski form/eşik anlatımı Adım 5.3d'de karar 30 ile temizlendi (Bölüm 9.10); ağırlık, işaret, kategori ve onay alanları değişmedi.
+
+### 9.10 Adım 5.3d: profil metin temizliği (karar 30) ve iş türüne özgü fark (karar 29)
+
+Görev: `tasks/faz5-endeks-ozgu-fark.md`. Endeks, ağırlıklar, sıralar ve market çıktıları değişmedi.
+
+**Karar 29 sınırlılık cümlesi:** Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma Adım 5.4 yerleşim modelinden gelecek.
+
+#### Profil alan farkı (önce = önceki commit, sonra = çalışma kopyası; kodla çıkarıldı)
+
+| Profil | Alan | Önce | Sonra |
+|---|---|---|---|
+| kafe_restoran | `bilesenler[5].gerekce` | Kümeleşme bir noktaya kadar olumlu, doygunlukta olumsuz (rapor4.md:83). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlen… | Kümeleşme bir noktaya kadar olumlu (rapor4.md:83). Karar 28 ile plato formu seçildi: sayım T'ye kadar artar, sonra artış durur ve düşmez; doygunluğa ceza uygulanmaz (bili… |
+| kafe_restoran | `dislanan_ozellikler[5].neden` | karar 10: aynı kategoriler kümeleşme bileşeninde ters işaretle de kullanılıyordu; doygunluk etkisi kümeleşmenin eşik sonrası eksi kolunda; 0,10 ağırlık kümeleşmeye aktarı… | karar 10: aynı kategoriler kümeleşme bileşeninde ters işaretle de kullanılıyordu; ayrı Huff rakip bileşeni kaldırıldı, doygunluk etkisi ayrı bileşen değildir (kümeleşme f… |
+| kafe_restoran | `onay_notu` | Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme eşiği 5.3'te aday eşiklerle denenir; kullanıcı seçene kadar varsayilan (task… | Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme formu karar 28 ile seçildi (C_plato; T = sayımı > 0 olan aday hücrelerde 75.… |
+| kafe_restoran | `rakip_kumelesme.gerekce` | Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek. | T sabit sayı olarak profilde tutulmaz; esik_tanimi ile aday hücrelerdeki pozitif sayımların 75. yüzdeliğinden hesaplanır (karar 28). Yüzdelik kalibre edilmedi; esik_durum… |
+| kafe_restoran | `rakip_kumelesme.tur` | kumelesme_esikli | kumelesme_plato |
+| ticari_ofis | `bilesenler[0].gerekce` | Ofis yoğunluğu kümeleşme olarak olumlu (rapor4.md:84). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek. | Ofis yoğunluğu kümeleşme olarak olumlu (rapor4.md:84). Karar 28 ile D formu (g(x) = log(1 + x); monoton artan, doygunluk ve eşik yok) seçildi; ağırlık kalibre edilmedi. |
+| ticari_ofis | `onay_notu` | Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme eşiği 5.3'te aday eşiklerle denenir; kullanıcı seçene kadar varsayilan (task… | Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme formu karar 28 ile seçildi (D_log1p; eşik yok; tasks/kararlar-faz5.md karar … |
+| ticari_ofis | `rakip_kumelesme.esik_durumu` | varsayilan | esik_yok |
+| ticari_ofis | `rakip_kumelesme.gerekce` | Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek. | D_log1p formu eşik kullanmaz (karar 28); esik_tanimi null. |
+| ticari_ofis | `rakip_kumelesme.tur` | kumelesme_esikli | kumelesme_log1p |
+| yazilim_ofisi | `bilesenler[0].gerekce` | Sektör kümesi olumlu (rapor4.md:85). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek. | Sektör kümesi olumlu (rapor4.md:85). Karar 28 ile D formu (g(x) = log(1 + x); monoton artan, doygunluk ve eşik yok) seçildi; ağırlık kalibre edilmedi. |
+| yazilim_ofisi | `onay_notu` | Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme eşiği 5.3'te aday eşiklerle denenir; kullanıcı seçene kadar varsayilan (task… | Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme formu karar 28 ile seçildi (D_log1p; eşik yok; tasks/kararlar-faz5.md karar … |
+| yazilim_ofisi | `rakip_kumelesme.esik_durumu` | varsayilan | esik_yok |
+| yazilim_ofisi | `rakip_kumelesme.gerekce` | Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek. | D_log1p formu eşik kullanmaz (karar 28); esik_tanimi null. |
+| yazilim_ofisi | `rakip_kumelesme.tur` | kumelesme_esikli | kumelesme_log1p |
+
+Kodla denetlendi: değişen alanların tamamı yukarıdaki metin/tür alanlarıdır. `agirlik`, `isaret`, `agirlik_durumu`, `aile`, `veri_*`, `vekil*`, kategori listeleri, `durum`, `onay_tarihi`, `onaylayan`, `kumelesme_form`, `esik_tanimi` ve `agirlik_toplami` birebir aynıdır. `rakip_kumelesme.tur` forma uygun hale getirildi (kafe `kumelesme_plato`, ofis ve yazılım `kumelesme_log1p`); kod bu alanı yalnızca `kumelesme_ayari` içinde form uyumu için okur (uyumsuzsa `EndeksHatasi`; testli). Ofis ve yazılımda `rakip_kumelesme.esik_durumu` `esik_yok` oldu (D formunda eşik yok); kafede `varsayilan` kaldı.
+
+Eski form anlatımı taraması (üç profil dosyasında, büyük/küçük harf duyarsız): `kumelesme_esikli`, `eşikten sonra eksi`, `eşiğe kadar doğrusal`, `sayı uydurulmadı`, `aday eşiklerle`, `eşik sonrası eksi`, `doygunlukta olumsuz` için eşleşme: **0** (ayrıca `grep -i tepe` de 0) (`tests/test_endeks.py::test_gercek_profillerde_eski_form_anlatimi_yok`). Kalan "eşiğe kadar artar, eşikten sonra sabit kalır" cümlesi yalnızca kafedeki güncel plato tarifidir.
+
+Bu bölüm profil metnini temizler; 9.1'deki "güncellenmemiş metinler" notu bu adımda giderildi.
+
+#### Endeksin birebir aynı kaldığı (yeniden çalıştırma sonrası)
+
+Profil temizliğinden sonra `python tools/endeks_calistir.py --sehir istanbul` yeniden çalıştırıldı (seed 20261208, 1000 deneme).
+
+| Dosya | SHA-256 önce (ilk 16 hane) | SHA-256 sonra | `DataFrame.equals` |
+|---|---|---|---|
+| `features/endeks_istanbul_market_indirim.parquet` | 339a9efcb83840d5 | 339a9efcb83840d5 | True |
+| `features/endeks_istanbul_market_supermarket.parquet` | b0e9e24d9ca6586b | b0e9e24d9ca6586b | True |
+| `features/endeks_istanbul_market_mahalle_market.parquet` | 54497aa14fd2a4b0 | 54497aa14fd2a4b0 | True |
+| `features/endeks_istanbul_kafe_restoran.parquet` | 3a7dfc2612367ff6 | 3a7dfc2612367ff6 | True |
+| `features/endeks_istanbul_ticari_ofis.parquet` | 4b680f9aeeadb28a | 4b680f9aeeadb28a | True |
+| `features/endeks_istanbul_yazilim_ofisi.parquet` | ba1b3869cb7aa093 | ba1b3869cb7aa093 | True |
+| `models/endeks_ozet_istanbul.json` | 051d670b87210923 | 051d670b87210923 | (JSON eşit) |
+
+`reports/endeks_hist_istanbul_*.png` dosyaları da değişmedi (`git status` farkı yok).
+
+#### İş türüne özgü fark (ek gösterim; endeksin yerine geçmez)
+
+Ayrıntı: `reports/endeks-ozgu-fark-istanbul.md` (araçla üretildi: `tools/endeks_ozgu.py`, `tools/endeks_rapor.py`; veri `models/endeks_ozgu_fark_istanbul.json`). Ortak/özgü bileşen ayrımı ham sütun değeri eşitliğiyle kodla yapıldı. Özgü alt skor = yalnızca özgü bileşenler, profil ağırlıkları alt kümede 1'e normalize; göreli fark = endeks_i − diğer ikisinin ortalaması. Açıklayıcı bir ayrıştırmadır; kanıt veya doğrulama değildir.
+
+| Profil | Özgü bileşenler (ağırlık payı) | Ortak bileşenler |
+|---|---|---|
+| Kafe-restoran | ofis_okul_yogunlugu, cekim_noktalari, kumelesme (0,60) | nufus, isik, ulasim |
+| Ticari ofis | poi, okul_universite (0,25) | ofis_yogunlugu, ulasim, nufus, isik |
+| Yazılım ofisi | sektor_kumesi, universite, kafe_ortak_calisma (0,50) | diger_ofisler, ulasim, nufus, isik |
+
+| Liste türü | Kafe–Ofis ortak ilk 20 | Kafe–Yazılım | Ofis–Yazılım | Üçünde ortak | Birleşim |
+|---|---|---|---|---|---|
+| Endeks ilk 20 | 13/20 | 11/20 | 15/20 | 10 | 31 |
+| Özgü alt skor ilk 20 | 7/20 | 7/20 | 10/20 | 3 | 39 |
+| Göreli fark ilk 20 | 0/20 | 0/20 | 0/20 | 0 | 60 |
+
+| Profil | Özgü ilk 20 ilçe | Özgü ilk 20 ∩ endeks ilk 20 | Fark ilk 20: endeksteki sıra ortanca (min–maks) |
+|---|---|---|---|
+| Kafe-restoran | Şişli 7, Fatih 6, Kadıköy 6, Beyoğlu 1 | 6/20 | 11.264 (8.677–12.980) |
+| Ticari ofis | Şişli 7, Beyoğlu 5, Fatih 4, Kadıköy 4 | 6/20 | 4.415 (1.780–12.469) |
+| Yazılım ofisi | Şişli 16, Beyoğlu 2, Beşiktaş 1, Kadıköy 1 | 12/20 | 7.908 (7.180–8.782) |
+
+Testler: Adım 5.3d'de 6 test eklendi (`rakip_kumelesme.tur` form uyumu, profillerde eski anlatımın olmaması, ortak/özgü ayrımı, özgü alt skor normalizasyonu, göreli fark ve örtüşme, gerçek dosyalarla özgü fark ve rapor; endeks parquet'lerinin okuma sırasında değişmediği bayt düzeyinde denetlenir). Tam paket: 328 geçti.
+
+Gözlem (ölçü, seçim değil): ortak bileşenler çıkarılınca profiller arası ilk 20 ortaklığı düşer (ikişerli 7–10/20; endekste 11–15/20), özgü alt skor listeleri kendi ilçelerinde toplanır. Göreli fark listeleri ise endekste üst sırada olmayan, çevre ve çoğunlukla kısmi kapsamlı ilçelerdeki hücrelere yönelir (endeksteki sıra ortancaları yukarıdaki tabloda; kısmi kapsamlı ilçe hücresi sayısı rapor Sınırlılık bölümünde); nedeni incelenmedi, bu liste tek başına aday göstermek için kullanılmamalıdır. Sıra aralıkları yalnızca ±%20 ağırlık belirsizliğini içerir.
+
+Karar 29 sınırlılığı: Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma Adım 5.4 yerleşim modelinden gelecek.
 
 ## Bilinmeyenler ve riskler
 
@@ -963,7 +1039,7 @@ Ayrıntı ve sade açıklama: `reports/endeks-kafe-esik-duyarlilik-istanbul.md`.
 
 Ajan seçim yapmaz. Madde 1 ve 2 karar 28 ile kapandı (kafe C_plato, p75 "varsayılan eşik"; ofis ve yazılım D_log1p); kalan açık kararlar madde 3-4 ve aşağıdaki "Karar 28 sonrası" notudur. Karar öncesi seçenek metni korunmuştur.
 
-Karar 28 sonrası kullanıcıya bırakılanlar: (i) kafe eşik yüzdeliği (p75) kesinleştirilsin mi ("varsayilan" durumu duruyor; `reports/endeks-kafe-esik-duyarlilik-istanbul.md`); (ii) ilk 20 listelerinin yerel bilgiyle harita karşılaştırması (Bölüm 9.8-9.9: üç iş türünde liste Fatih-Beyoğlu-Şişli'de toplanıyor, listeler arası ortak hücre 11-15/20); (iii) profillerdeki eski `gerekce`/`onay_notu` metinlerinin güncellenmesi (Bölüm 9.1).
+Karar 28 sonrası kullanıcıya bırakılanlar: (i) kafe eşik yüzdeliği (p75) kesinleştirilsin mi ("varsayilan" durumu duruyor; `reports/endeks-kafe-esik-duyarlilik-istanbul.md`); (ii) ilk 20 listelerinin yerel bilgiyle harita karşılaştırması (Bölüm 9.8-9.9: üç iş türünde liste Fatih-Beyoğlu-Şişli'de toplanıyor, listeler arası ortak hücre 11-15/20); (iii) profil metin temizliği karar 30 ile yapıldı (Bölüm 9.10).
 
 1. **(Karar 28 ile kapandı) Kümeleşme formu** (ticari ofis, yazılım ofisi, kafe-restoran için ayrı ayrı verilebilir): A (mevcut tepe, doygunlukta düşen kol), B (tepe, T pozitif sayımlarda), C (plato; doygunlukta düz), D (log(1 + x), doygunluk yok). Profilin olumlu kümeleşme tarifi A/B'nin düşen koluyla, kafe-restoranın doygunluk olumsuzluğu C/D ile çelişir (Bölüm 2.2-2.3). Ek seçenekler (denenmedi): eşikten sonra yavaş azalan kol; ofis/yazılımda kümeleşmeyi monoton artı yapıp doygunluğu ayrı bileşen yapmak (profil değişikliği, kullanıcı onayı gerekir).
 2. **(Karar 28 ile kapandı) T tanımı** (A/B/C için): aday hücrelerde yüzdelik (p50/p75/p90/p95), yalnızca sayımı > 0 olan hücrelerde yüzdelik, ya da elle değer; ilk 20 listesi seçime göre değişir.
@@ -971,6 +1047,8 @@ Karar 28 sonrası kullanıcıya bırakılanlar: (i) kafe eşik yüzdeliği (p75)
 4. `nufus` / `isik` / `poi` / `cekim` bilgi tekrarı (Bölüm 6) için ağırlık değişikliği isteği olup olmadığı (bu adımda değiştirilmedi).
 
 ## Değişmezlik kanıtı (SHA-256, düzeltme 1 öncesi / sonrası)
+
+> Not: Bu tablo tarihsel olup yalnızca **Adım 5.3b düzeltme 1** (karar 28 öncesi, A formu) için geçerlidir. Karar 28 (Adım 5.3c) kafe, ofis, yazılım parquet'lerini ve özet JSON'u bilerek değiştirmiştir; Adım 5.3d profil metin temizliği sonrası güncel SHA-256 ve eşitlik kanıtı Bölüm 9.3 ve 9.10'dadır. Aşağıdaki "Aynı" sütunu bu nedenle güncel durumu göstermez.
 
 Ana endeks parquet'leri, profiller, `models/agirliklar.json`, Faz 2 skor dosyaları ve `features/firsat_skoru.parquet` bu düzeltmede değiştirilmedi.
 

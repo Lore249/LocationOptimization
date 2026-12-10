@@ -1,7 +1,8 @@
 """Faz 5 Adım 5.3c: kullanıcı inceleme raporları (göreli endeks; ciro/satış/yaya sayısı değildir).
 Kullanım: python tools/endeks_rapor.py --sehir istanbul
 Okur: models/endeks_ozet_<sehir>.json, features/endeks_<sehir>_<ad>.parquet, models/profiller/<is_turu>.json.
-Yazar: reports/endeks-kafe-esik-duyarlilik-<sehir>.md, reports/endeks-ilk20-ilceler-<sehir>.md.
+Yazar: reports/endeks-kafe-esik-duyarlilik-<sehir>.md, reports/endeks-ilk20-ilceler-<sehir>.md,
+reports/endeks-ozgu-fark-<sehir>.md ve models/endeks_ozgu_fark_<sehir>.json (özgü fark: tools/endeks_ozgu.py; karar 29).
 Hiçbir sayı elle yazılmaz; hepsi çıktı dosyalarından üretilir. Eşik duyarlılığı parquet'teki ham sayım ve bileşen
 değerlerinden yeniden kurulur ve T = profil yüzdeliği için parquet'teki ham skorla birebir doğrulanır."""
 import argparse
@@ -15,6 +16,8 @@ import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import endeks as en
+import endeks_ozgu
+from endeks_ozgu import KARAR29_CUMLE
 import sehir as sh
 from skor import sira_min
 from siralama import spearman
@@ -198,6 +201,7 @@ def ilk20_rapor(ozet, sehir, ad_tr):
         L.append(f"İlk 20'de sıra aralığı genişliği (p95 − p5) ortanca {tr(p['ilk20_p5_p95_genislik']['ortanca'])}, en büyük {tr(p['ilk20_p5_p95_genislik']['maks'])}; "
                  f"ağırlık oynatmasında ilk 20'ye girme olasılığı ≥ 0,5 olan hücre {p['ilk20_p_ilk20_ge_0.5']}/20; ayırt edilemez bayraklı hücre sayısı (tüm aday) {p['ayirt_edilemez_sayisi']}.\n")
     L.append("## Sınırlılık (tüm tablolar için)\n")
+    L.append("- " + KARAR29_CUMLE + " İş türüne özgü fark ayrıca gösterilir: `reports/endeks-ozgu-fark-" + sehir + ".md` (endeksin yerine geçmez).\n")
     L.append("- **Sıra aralığı yalnızca ağırlık belirsizliğini içerir** (±%20). Kümeleşme formunun veya eşiğin seçimi (karar 28) ve geçici onaylı ağırlıkların kesinleşmesi sıra aralığına dahil değildir; form/eşik değişirse ilk 20 listesi büyük ölçüde değişebilir (`reports/model-faz5-endeks.md` Bölüm 2.3, `reports/endeks-kafe-esik-duyarlilik-" + sehir + ".md`).\n"
              "- **Vekil sınırlılığı:** nüfus yerleşik nüfus vekilidir; gündüz nüfusu, hane ve gelir verisi yoktur. Ofis, okul, ulaşım ve kümeleşme sayıları Overture POI kapsamına bağlıdır; kapsam doğrulanmadı (Maslak, Levent gibi bilinen iş bölgeleri kontrol edilmedi). Hücreler kuş uçuşu 10 dk yürüme eşiğiyle sayılır; yol ağı yoktur.\n"
              "- **Kalibrasyon yok:** ağırlıklar ve Huff alfa'sı kalibre edilmedi; vekil doğrulaması (Adım 5.4) henüz yapılmadı. Endeksin gerçek ilgili-insan yoğunluğunu yansıttığına dair kanıt bu raporda yoktur.\n"
@@ -215,7 +219,11 @@ def main(sehir, kok=None):
     y2 = kok / "reports" / f"endeks-ilk20-ilceler-{sehir}.md"
     y1.write_text(kafe_esik_rapor(kok, sehir, ozet, ad_tr), encoding="utf-8")
     y2.write_text(ilk20_rapor(ozet, sehir, ad_tr), encoding="utf-8")
-    return y1, y2
+    y3 = kok / "reports" / f"endeks-ozgu-fark-{sehir}.md"
+    ozgu = endeks_ozgu.hesapla(kok, sehir)
+    (kok / "models" / f"endeks_ozgu_fark_{sehir}.json").write_text(json.dumps(ozgu, ensure_ascii=False, indent=1), encoding="utf-8")
+    y3.write_text(endeks_ozgu.rapor(ozgu, ad_tr), encoding="utf-8")
+    return y1, y2, y3
 
 
 if __name__ == "__main__":

@@ -21,3 +21,4 @@ Kurallar:
 - Raporda veya taslakta ciro tahmini, sıralama aralığı olmayan kesin sıralama iddiası ya da siyasi veri kullanımı varsa RED yaz.
 - Rapor sonunda “Kullanıcıya bakılacaklar” diye en fazla 3 maddelik kısa bir liste ver (insanın gözüyle kontrol etmesi gerekenler).
 - data/firma/ ham satırlarını rapora yazma.
+- Yollar: Git Bash komutlarında Windows yolunu `C:\...` (ters bölü) biçiminde veya tek başına `C:` ile yazma; `/c/Users/...` ya da tırnak içinde `C:/Users/...` (ileri bölü) kullan. mkdir, curl -o, cp, tee gibi dosya/dizin oluşturan komutlardan önce hedefin ya proje içinde göreli ya da proje dışında mutlak bir yol olduğunu kontrol et; proje kökünde `C:` gibi beklenmedik bir klasör oluşursa dur ve yöneticiye bildir. Raporlara mutlak yerel yol yazma.

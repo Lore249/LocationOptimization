@@ -82,14 +82,14 @@
       "esik_durumu": "varsayilan",
       "agirlik": 0.25,
       "agirlik_durumu": "varsayilan",
-      "gerekce": "Kümeleşme bir noktaya kadar olumlu, doygunlukta olumsuz (rapor4.md:83). Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek. rakip_huff çıkarıldı, doygunluk etkisi eşik sonrası eksi kolda (karar 10).",
+      "gerekce": "Kümeleşme bir noktaya kadar olumlu (rapor4.md:83). Karar 28 ile plato formu seçildi: sayım T'ye kadar artar, sonra artış durur ve düşmez; doygunluğa ceza uygulanmaz (bilinen sınırlılık). T = sayımı > 0 olan aday hücrelerde 75. yüzdelik; kalibre edilmedi (durum varsayilan). rakip_huff çıkarıldı (karar 10); doygunluk ayrı bileşen olarak da yoktur.",
       "vekil": false,
       "vekil_neyin_yerine": null
     }
   ],
   "agirlik_toplami": 1.0,
   "rakip_kumelesme": {
-    "tur": "kumelesme_esikli",
+    "tur": "kumelesme_plato",
     "kumelesme_form": "C_plato",
     "esik_tanimi": "sayımı > 0 olan aday hücrelerde 75. yüzdelik",
     "kategoriler": [
@@ -102,7 +102,7 @@
     "kural": "Aynı kategori sayısı plato dönüşümüyle eşiğe kadar artar, eşikten sonra sabit kalır (karar 28); doygunluğa ceza uygulanmaz; doygunluk etkisi ayrı Huff rakip bileşeni olarak da yoktur (karar 10).",
     "esik": null,
     "esik_durumu": "varsayilan",
-    "gerekce": "Eşik için kaynak veya gerekçe yok; sayı uydurulmadı, değer onay ve kalibrasyon aşamasında belirlenecek."
+    "gerekce": "T sabit sayı olarak profilde tutulmaz; esik_tanimi ile aday hücrelerdeki pozitif sayımların 75. yüzdeliğinden hesaplanır (karar 28). Yüzdelik kalibre edilmedi; esik_durumu varsayilan."
   },
   "bekleyen_bilesenler": [
     {
@@ -144,8 +144,8 @@
     },
     {
       "ad": "rakip_huff",
-      "neden": "karar 10: aynı kategoriler kümeleşme bileşeninde ters işaretle de kullanılıyordu; doygunluk etkisi kümeleşmenin eşik sonrası eksi kolunda; 0,10 ağırlık kümeleşmeye aktarıldı"
+      "neden": "karar 10: aynı kategoriler kümeleşme bileşeninde ters işaretle de kullanılıyordu; ayrı Huff rakip bileşeni kaldırıldı, doygunluk etkisi ayrı bileşen değildir (kümeleşme formu karar 28: C_plato, doygunluğa ceza uygulanmaz); 0,10 ağırlık kümeleşmeye aktarıldı"
     }
   ],
-  "onay_notu": "Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme eşiği 5.3'te aday eşiklerle denenir; kullanıcı seçene kadar varsayilan (tasks/kararlar-faz5.md karar 11-12)."
+  "onay_notu": "Varsayılan ağırlıklar geçici onaylıdır; Adım 5.3'te duyarlılık taramasıyla sınanır. Kümeleşme formu karar 28 ile seçildi (C_plato; T = sayımı > 0 olan aday hücrelerde 75. yüzdelik, durum varsayilan; tasks/kararlar-faz5.md karar 11, 12, 28)."
 }

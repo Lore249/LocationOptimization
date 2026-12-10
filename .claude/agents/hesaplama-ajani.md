@@ -15,3 +15,4 @@ Kurallar:
 - Parametre seçimini (örn. Huff mesafe üssü alfa, yürüme izokronu süresi) gerekçesiyle raporla. Varsayılan bir değer kullandıysan “kalibre edilmedi” diye yaz.
 - data/firma/ içeriğinden (varsa) yalnızca görevin istediği sütunları oku; ham satırları rapora yazma.
 - İşin sonunda reports/hesaplama-<görev>.md dosyasına rapor yaz (rapor sözleşmesi: Durum, Girdi, Çıktı, Ne yapıldı, Doğrulama, Bilinmeyenler).
+- Yollar: Git Bash komutlarında Windows yolunu `C:\...` (ters bölü) biçiminde veya tek başına `C:` ile yazma; `/c/Users/...` ya da tırnak içinde `C:/Users/...` (ileri bölü) kullan. mkdir, curl -o, cp, tee gibi dosya/dizin oluşturan komutlardan önce hedefin ya proje içinde göreli ya da proje dışında mutlak bir yol olduğunu kontrol et; proje kökünde `C:` gibi beklenmedik bir klasör oluşursa dur ve yöneticiye bildir. Raporlara mutlak yerel yol yazma.

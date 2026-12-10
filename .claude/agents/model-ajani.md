@@ -18,3 +18,4 @@ Kurallar:
 - Denetimli model yalnızca vekil etiketli yerleşim modeli ve kira modelidir (kira modeli ilk sürümde kurulmaz: tasks/kararlar-faz5.md karar 8); ciro modeli kurulmaz. Müşteri şube veya ciro verisi yoksa başka denetimli model kurma.
 - Sonuç iyi göründü diye “başarılı” deme. Başarıyı karar verecek olan degerlendirici ve kullanıcıdır.
 - İşin sonunda reports/model-<görev>.md dosyasına rapor yaz (rapor sözleşmesi).
+- Yollar: Git Bash komutlarında Windows yolunu `C:\...` (ters bölü) biçiminde veya tek başına `C:` ile yazma; `/c/Users/...` ya da tırnak içinde `C:/Users/...` (ileri bölü) kullan. mkdir, curl -o, cp, tee gibi dosya/dizin oluşturan komutlardan önce hedefin ya proje içinde göreli ya da proje dışında mutlak bir yol olduğunu kontrol et; proje kökünde `C:` gibi beklenmedik bir klasör oluşursa dur ve yöneticiye bildir. Raporlara mutlak yerel yol yazma.
