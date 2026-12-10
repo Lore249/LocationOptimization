@@ -41,3 +41,16 @@ Kural: Her madde için kanıt yaz (komut çıktısı, dosya yolu, sayı). Kanıt
 - Sınırlılıklar bölümü var; kaynaklar ve veri künyesi ekte.
 - Müşteri verisi (varsa) raporlara sızmıyor.
 - Kullanıcının gözle bakacakları: dilin müşteri brifine uygunluğu; gerçek bir mağaza kararında işe yarayıp yaramayacağı.
+
+## Kapı 5 — Model (Faz 5)
+Kaynak: reports/rapor4.md Kapı 5 önerisi; tasks/kararlar-faz5.md karar 8 gereği kira maddesi çıkarıldı (kullanıcı onayı 2026-12-10).
+- python -m pytest -q geçiyor.
+- Dört iş türü için profil dosyası var; gerekçesiz ağırlıklar "varsayılan" işaretli.
+- Mekânsal blok çapraz doğrulama kullanılmış; hücrenin kendi işletmesi özelliklerde yok (sızıntı kontrolü yazılı).
+- Rastgele ve yalnızca-nüfus temel çizgisi ve ablasyon tablosu var.
+- Zamansal test ya T0 tarihli özelliklerle yapılmış ve açılış tarihi vekilinin sınırlılığı yazılı, ya da T0 verisi olmadığı için "yapılamadı" diye gerekçelendirilmiş ve ileriye dönük kayıt başlamış.
+- Eşikler (tasks/faz5-esikler.md) sonuçlardan önce yazılmış; eşik dosyasının git commit'i sonuç dosyalarından önce (git log ile gösterilir).
+- Skor histogramı raporlanmış; skorlar dar bir aralıkta toplanmıyor.
+- Kararlar tasks/kararlar-faz5.md içinde yazılı (OSM, ilçe sınırı, çözünürlük, ücretli kaynak, ağırlık onayı); mevcut 174 test geçmeye devam ediyor.
+- Ciro tahmini yok; siyasi veri yok; data/firma kullanılmamış.
+- Kullanıcının gözle bakacakları: her iş türünde ilk 10 hücrenin harita üzerinde mantığı; iki skorun ayrıştığı hücreler.
