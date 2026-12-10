@@ -1,0 +1,2680 @@
+{
+ "meta": {
+  "sehir": "istanbul",
+  "seed": 20261208,
+  "k": 20,
+  "aday": 18071,
+  "formlar": {
+   "A": "mevcut: eşikte tepe, g(x)=x (x<=T), 2T-x (x>T); T = aday hücrelerde p75",
+   "B": "tepe (A ile aynı form); T = yalnızca sayımı > 0 olan aday hücrelerde p75",
+   "C": "plato: g(x)=min(x, T); T = sayımı > 0 olanlarda p75; doygunluktan sonra artış durur, düşmez",
+   "D": "monoton yumuşak: g(x)=log(1+x); doygunluk yok, T kullanılmaz"
+  },
+  "uyari": "Karşılaştırmadır; form ve T seçilmedi (kullanıcı kararı). Ağırlıklar profildedir, değiştirilmedi.",
+  "yogun_yuzde1_tanimi": "sayımı en yüksek ceil(0,01 x aday) hücre (bağlarda hücre sırası); sıra = ilgili formun sırası"
+ },
+ "tani": {
+  "kafe_restoran": {
+   "sutun": "kat10_kafe_restoran_kumelesme",
+   "aday": 18071,
+   "sayim_dagilimi": {
+    "sifir_hucre": 6945,
+    "sifir_payi": 0.3843174146422445,
+    "pay_x": {
+     "0": 0.3843174146422445,
+     "1": 0.09971777986829727,
+     "2": 0.05445188423440872,
+     "3": 0.03464113773449173,
+     "4": 0.025012450888163354,
+     "5": 0.016656521498533562,
+     "6": 0.017541917990149963,
+     "7": 0.013225610093520005,
+     "8": 0.01394499474295833,
+     "9": 0.012948923689889879
+    },
+    "yuzdelik": {
+     "p50": 2.0,
+     "p75": 18.0,
+     "p90": 55.0,
+     "p95": 87.0,
+     "p99": 204.0
+    },
+    "maks": 873.0,
+    "pozitif_hucre": 11126,
+    "pozitif_p75": 36.0
+   },
+   "T": [
+    {
+     "yuzdelik": 50,
+     "T": 2.0,
+     "ana": false,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 6945,
+       "normalize": 0.606530160486995
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1802,
+       "normalize": 0.8783895960154953
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 984,
+       "normalize": 0.9728002213613725
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 626,
+       "normalize": 0.8783895960154953
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 452,
+       "normalize": 0.606530160486995
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 301,
+       "normalize": 0.3935251798561151
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 317,
+       "normalize": 0.37642501383508575
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 239,
+       "normalize": 0.36104039845047037
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 252,
+       "normalize": 0.34745434421693416
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 234,
+       "normalize": 0.3340066408411732
+      },
+      {
+       "sayim": 204.0,
+       "hucre": 2,
+       "normalize": 0.009988931931377974
+      },
+      {
+       "sayim": 873.0,
+       "hucre": 2,
+       "normalize": 2.767017155506364e-05
+      }
+     ],
+     "x_eq_T_hucre": 984,
+     "x_eq_T_payi": 0.05445188423440872,
+     "ilk20_x_eq_T": 9,
+     "ilk100_x_eq_T": 30,
+     "ilk500_x_eq_T": 51,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 629.0,
+      "en_iyi_sira": 102,
+      "sira_ortanca_oran": 0.034807149576669805
+     },
+     "en_yuksek10_sayim": [
+      873,
+      873,
+      813,
+      791,
+      773,
+      773,
+      771,
+      751,
+      694,
+      674
+     ],
+     "en_yuksek10_sira": [
+      453,
+      691,
+      341,
+      740,
+      407,
+      517,
+      821,
+      131,
+      162,
+      1228
+     ],
+     "g0_normalize": 0.606530160486995,
+     "x_eq_2T_hucre": 452,
+     "x_eq_2T_normalize": 0.606530160486995,
+     "x_gt_2T_hucre": 7262,
+     "x_gt_2T_normalize_maks": 0.3935251798561151,
+     "x_gt_2T_sira_ortanca": 4316.5,
+     "x_le_T_pozitif_sira_ortanca": 8451.5
+    },
+    {
+     "yuzdelik": 75,
+     "T": 18.0,
+     "ana": true,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 6945,
+       "normalize": 0.34737133370226897
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1802,
+       "normalize": 0.5932484781405645
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 984,
+       "normalize": 0.673907028223575
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 626,
+       "normalize": 0.7219424460431655
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 452,
+       "normalize": 0.7559767570558937
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 301,
+       "normalize": 0.7812672938572219
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 317,
+       "normalize": 0.8024903154399557
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 239,
+       "normalize": 0.822163807415606
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 252,
+       "normalize": 0.8407304925290536
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 234,
+       "normalize": 0.8596292197011621
+      },
+      {
+       "sayim": 36.0,
+       "hucre": 68,
+       "normalize": 0.34737133370226897
+      },
+      {
+       "sayim": 204.0,
+       "hucre": 2,
+       "normalize": 0.009988931931377974
+      },
+      {
+       "sayim": 873.0,
+       "hucre": 2,
+       "normalize": 2.767017155506364e-05
+      }
+     ],
+     "x_eq_T_hucre": 132,
+     "x_eq_T_payi": 0.007304521055835316,
+     "ilk20_x_eq_T": 3,
+     "ilk100_x_eq_T": 8,
+     "ilk500_x_eq_T": 28,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 3001.0,
+      "en_iyi_sira": 2244,
+      "sira_ortanca_oran": 0.1660671794588014
+     },
+     "en_yuksek10_sayim": [
+      873,
+      873,
+      813,
+      791,
+      773,
+      773,
+      771,
+      751,
+      694,
+      674
+     ],
+     "en_yuksek10_sira": [
+      2771,
+      3073,
+      2619,
+      3137,
+      2695,
+      2842,
+      3232,
+      2298,
+      2364,
+      3676
+     ],
+     "g0_normalize": 0.34737133370226897,
+     "x_eq_2T_hucre": 68,
+     "x_eq_2T_normalize": 0.34737133370226897,
+     "x_gt_2T_hucre": 2771,
+     "x_gt_2T_normalize_maks": 0.15163254012174876,
+     "x_gt_2T_sira_ortanca": 4757.0,
+     "x_le_T_pozitif_sira_ortanca": 7623.0
+    },
+    {
+     "yuzdelik": 90,
+     "T": 55.0,
+     "ana": false,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 6945,
+       "normalize": 0.22293857221914776
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1802,
+       "normalize": 0.4656889872717211
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 984,
+       "normalize": 0.54344216934145
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 626,
+       "normalize": 0.5884892086330935
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 452,
+       "normalize": 0.6189817376867737
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 301,
+       "normalize": 0.6405368013281683
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 317,
+       "normalize": 0.6584670724958495
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 239,
+       "normalize": 0.6746817930271167
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 252,
+       "normalize": 0.6889042612064195
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 234,
+       "normalize": 0.703043718871057
+      },
+      {
+       "sayim": 110.0,
+       "hucre": 11,
+       "normalize": 0.22293857221914776
+      },
+      {
+       "sayim": 204.0,
+       "hucre": 2,
+       "normalize": 0.009988931931377974
+      },
+      {
+       "sayim": 873.0,
+       "hucre": 2,
+       "normalize": 2.767017155506364e-05
+      }
+     ],
+     "x_eq_T_hucre": 44,
+     "x_eq_T_payi": 0.0024348403519451056,
+     "ilk20_x_eq_T": 1,
+     "ilk100_x_eq_T": 5,
+     "ilk500_x_eq_T": 12,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 4428.0,
+      "en_iyi_sira": 3880,
+      "sira_ortanca_oran": 0.24503347905483924
+     },
+     "en_yuksek10_sayim": [
+      873,
+      873,
+      813,
+      791,
+      773,
+      773,
+      771,
+      751,
+      694,
+      674
+     ],
+     "en_yuksek10_sira": [
+      4278,
+      4468,
+      4166,
+      4514,
+      4220,
+      4333,
+      4582,
+      3917,
+      3973,
+      4907
+     ],
+     "g0_normalize": 0.22293857221914776,
+     "x_eq_2T_hucre": 11,
+     "x_eq_2T_normalize": 0.22293857221914776,
+     "x_gt_2T_hucre": 551,
+     "x_gt_2T_normalize_maks": 0.030298837852794688,
+     "x_gt_2T_sira_ortanca": 4804.0,
+     "x_le_T_pozitif_sira_ortanca": 6426.0
+    },
+    {
+     "yuzdelik": 95,
+     "T": 87.0,
+     "ana": false,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 6945,
+       "normalize": 0.20564471499723297
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1802,
+       "normalize": 0.447841726618705
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 984,
+       "normalize": 0.5251245157719978
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 626,
+       "normalize": 0.5697841726618705
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 452,
+       "normalize": 0.5996679579413392
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 301,
+       "normalize": 0.6205866076369674
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 317,
+       "normalize": 0.637825124515772
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 239,
+       "normalize": 0.6533757609297177
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 252,
+       "normalize": 0.6671555063641395
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 234,
+       "normalize": 0.6808245711123408
+      },
+      {
+       "sayim": 174.0,
+       "hucre": 2,
+       "normalize": 0.20564471499723297
+      },
+      {
+       "sayim": 204.0,
+       "hucre": 2,
+       "normalize": 0.009988931931377974
+      },
+      {
+       "sayim": 873.0,
+       "hucre": 2,
+       "normalize": 2.767017155506364e-05
+      }
+     ],
+     "x_eq_T_hucre": 17,
+     "x_eq_T_payi": 0.0009407337723424271,
+     "ilk20_x_eq_T": 2,
+     "ilk100_x_eq_T": 2,
+     "ilk500_x_eq_T": 5,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 4588.0,
+      "en_iyi_sira": 4081,
+      "sira_ortanca_oran": 0.25388744397100327
+     },
+     "en_yuksek10_sayim": [
+      873,
+      873,
+      813,
+      791,
+      773,
+      773,
+      771,
+      751,
+      694,
+      674
+     ],
+     "en_yuksek10_sira": [
+      4458,
+      4627,
+      4348,
+      4657,
+      4392,
+      4504,
+      4712,
+      4127,
+      4173,
+      4969
+     ],
+     "g0_normalize": 0.20564471499723297,
+     "x_eq_2T_hucre": 2,
+     "x_eq_2T_normalize": 0.20564471499723297,
+     "x_gt_2T_hucre": 243,
+     "x_gt_2T_normalize_maks": 0.013309352517985611,
+     "x_gt_2T_sira_ortanca": 4636.0,
+     "x_le_T_pozitif_sira_ortanca": 6001.5
+    }
+   ]
+  },
+  "ticari_ofis": {
+   "sutun": "kat10_ticari_ofis_ofis_yogunlugu",
+   "aday": 18071,
+   "sayim_dagilimi": {
+    "sifir_hucre": 13502,
+    "sifir_payi": 0.7471639643627912,
+    "pay_x": {
+     "0": 0.7471639643627912,
+     "1": 0.10038182723700957,
+     "2": 0.04592994300260085,
+     "3": 0.02634054562558796,
+     "4": 0.018648663604670466,
+     "5": 0.011620828952465277,
+     "6": 0.010237396934314648,
+     "7": 0.009019976758342095,
+     "8": 0.0050356925460682865,
+     "9": 0.003928946931547783
+    },
+    "yuzdelik": {
+     "p50": 0.0,
+     "p75": 1.0,
+     "p90": 3.0,
+     "p95": 5.0,
+     "p99": 15.0
+    },
+    "maks": 45.0,
+    "pozitif_hucre": 4569,
+    "pozitif_p75": 4.0
+   },
+   "T": [
+    {
+     "yuzdelik": 50,
+     "T": 0.0,
+     "ana": false,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 13502,
+       "normalize": 0.6264250138350858
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1814,
+       "normalize": 0.20262866629773105
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 830,
+       "normalize": 0.1294687327061428
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 476,
+       "normalize": 0.09333148865522967
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 337,
+       "normalize": 0.07083563918096292
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 210,
+       "normalize": 0.05570005534034311
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 185,
+       "normalize": 0.04477033757609297
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 163,
+       "normalize": 0.03514111787493082
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 91,
+       "normalize": 0.02811289429994466
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 71,
+       "normalize": 0.02363032650802435
+      },
+      {
+       "sayim": 15.0,
+       "hucre": 23,
+       "normalize": 0.009684560044272275
+      },
+      {
+       "sayim": 45.0,
+       "hucre": 1,
+       "normalize": 0.0
+      }
+     ],
+     "x_eq_T_hucre": 13502,
+     "x_eq_T_payi": 0.7471639643627912,
+     "ilk20_x_eq_T": 20,
+     "ilk100_x_eq_T": 100,
+     "ilk500_x_eq_T": 494,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 2184.0,
+      "en_iyi_sira": 1103,
+      "sira_ortanca_oran": 0.12085662110563887
+     },
+     "en_yuksek10_sayim": [
+      45,
+      44,
+      43,
+      42,
+      41,
+      41,
+      41,
+      40,
+      38,
+      37
+     ],
+     "en_yuksek10_sira": [
+      2972,
+      2184,
+      1331,
+      1246,
+      1780,
+      1285,
+      2134,
+      5134,
+      2279,
+      1258
+     ],
+     "g0_normalize": 0.6264250138350858,
+     "x_eq_2T_hucre": 13502,
+     "x_eq_2T_normalize": 0.6264250138350858,
+     "x_gt_2T_hucre": 4569,
+     "x_gt_2T_normalize_maks": 0.20262866629773105,
+     "x_gt_2T_sira_ortanca": 5212.0,
+     "x_le_T_pozitif_sira_ortanca": null
+    },
+    {
+     "yuzdelik": 75,
+     "T": 1.0,
+     "ana": true,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 13502,
+       "normalize": 0.5030713890426121
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1814,
+       "normalize": 0.9498339789706696
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 830,
+       "normalize": 0.5030713890426121
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 476,
+       "normalize": 0.09333148865522967
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 337,
+       "normalize": 0.07083563918096292
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 210,
+       "normalize": 0.05570005534034311
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 185,
+       "normalize": 0.04477033757609297
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 163,
+       "normalize": 0.03514111787493082
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 91,
+       "normalize": 0.02811289429994466
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 71,
+       "normalize": 0.02363032650802435
+      },
+      {
+       "sayim": 15.0,
+       "hucre": 23,
+       "normalize": 0.009684560044272275
+      },
+      {
+       "sayim": 45.0,
+       "hucre": 1,
+       "normalize": 0.0
+      }
+     ],
+     "x_eq_T_hucre": 1814,
+     "x_eq_T_payi": 0.10038182723700957,
+     "ilk20_x_eq_T": 20,
+     "ilk100_x_eq_T": 100,
+     "ilk500_x_eq_T": 492,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 3367.0,
+      "en_iyi_sira": 2344,
+      "sira_ortanca_oran": 0.18632062420452658
+     },
+     "en_yuksek10_sayim": [
+      45,
+      44,
+      43,
+      42,
+      41,
+      41,
+      41,
+      40,
+      38,
+      37
+     ],
+     "en_yuksek10_sira": [
+      4104,
+      3367,
+      2543,
+      2462,
+      2994,
+      2494,
+      3319,
+      5781,
+      3455,
+      2470
+     ],
+     "g0_normalize": 0.5030713890426121,
+     "x_eq_2T_hucre": 830,
+     "x_eq_2T_normalize": 0.5030713890426121,
+     "x_gt_2T_hucre": 1925,
+     "x_gt_2T_normalize_maks": 0.09333148865522967,
+     "x_gt_2T_sira_ortanca": 4638.0,
+     "x_le_T_pozitif_sira_ortanca": 1182.5
+    },
+    {
+     "yuzdelik": 90,
+     "T": 3.0,
+     "ana": false,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 13502,
+       "normalize": 0.4183729939125623
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1814,
+       "normalize": 0.8530990592141672
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 830,
+       "normalize": 0.9413945766463752
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 476,
+       "normalize": 0.9868566685113448
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 337,
+       "normalize": 0.9413945766463752
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 210,
+       "normalize": 0.8530990592141672
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 185,
+       "normalize": 0.4183729939125623
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 163,
+       "normalize": 0.03514111787493082
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 91,
+       "normalize": 0.02811289429994466
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 71,
+       "normalize": 0.02363032650802435
+      },
+      {
+       "sayim": 15.0,
+       "hucre": 23,
+       "normalize": 0.009684560044272275
+      },
+      {
+       "sayim": 45.0,
+       "hucre": 1,
+       "normalize": 0.0
+      }
+     ],
+     "x_eq_T_hucre": 476,
+     "x_eq_T_payi": 0.02634054562558796,
+     "ilk20_x_eq_T": 14,
+     "ilk100_x_eq_T": 50,
+     "ilk500_x_eq_T": 142,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 4201.0,
+      "en_iyi_sira": 3488,
+      "sira_ortanca_oran": 0.23247191633003153
+     },
+     "en_yuksek10_sayim": [
+      45,
+      44,
+      43,
+      42,
+      41,
+      41,
+      41,
+      40,
+      38,
+      37
+     ],
+     "en_yuksek10_sira": [
+      4723,
+      4201,
+      3626,
+      3574,
+      3944,
+      3603,
+      4175,
+      5906,
+      4265,
+      3584
+     ],
+     "g0_normalize": 0.4183729939125623,
+     "x_eq_2T_hucre": 185,
+     "x_eq_2T_normalize": 0.4183729939125623,
+     "x_gt_2T_hucre": 717,
+     "x_gt_2T_normalize_maks": 0.03514111787493082,
+     "x_gt_2T_sira_ortanca": 4755.0,
+     "x_le_T_pozitif_sira_ortanca": 2094.5
+    },
+    {
+     "yuzdelik": 95,
+     "T": 5.0,
+     "ana": false,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 13502,
+       "normalize": 0.3938295517432208
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1814,
+       "normalize": 0.8210293303818483
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 830,
+       "normalize": 0.8986718317653569
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 476,
+       "normalize": 0.9418372993912563
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 337,
+       "normalize": 0.9739623685666852
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 210,
+       "normalize": 0.9942169341449917
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 185,
+       "normalize": 0.9739623685666852
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 163,
+       "normalize": 0.9418372993912563
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 91,
+       "normalize": 0.8986718317653569
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 71,
+       "normalize": 0.8210293303818483
+      },
+      {
+       "sayim": 10.0,
+       "hucre": 52,
+       "normalize": 0.3938295517432208
+      },
+      {
+       "sayim": 15.0,
+       "hucre": 23,
+       "normalize": 0.009684560044272275
+      },
+      {
+       "sayim": 45.0,
+       "hucre": 1,
+       "normalize": 0.0
+      }
+     ],
+     "x_eq_T_hucre": 210,
+     "x_eq_T_payi": 0.011620828952465277,
+     "ilk20_x_eq_T": 11,
+     "ilk100_x_eq_T": 34,
+     "ilk500_x_eq_T": 91,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 4418.0,
+      "en_iyi_sira": 3802,
+      "sira_ortanca_oran": 0.244480106247579
+     },
+     "en_yuksek10_sayim": [
+      45,
+      44,
+      43,
+      42,
+      41,
+      41,
+      41,
+      40,
+      38,
+      37
+     ],
+     "en_yuksek10_sira": [
+      4838,
+      4418,
+      3927,
+      3872,
+      4201,
+      3897,
+      4404,
+      5917,
+      4458,
+      3880
+     ],
+     "g0_normalize": 0.3938295517432208,
+     "x_eq_2T_hucre": 52,
+     "x_eq_2T_normalize": 0.3938295517432208,
+     "x_gt_2T_hucre": 340,
+     "x_gt_2T_normalize_maks": 0.017459878251245158,
+     "x_gt_2T_sira_ortanca": 4699.5,
+     "x_le_T_pozitif_sira_ortanca": 2320.0
+    }
+   ]
+  },
+  "yazilim_ofisi": {
+   "sutun": "kat10_yazilim_ofisi_sektor_kumesi",
+   "aday": 18071,
+   "sayim_dagilimi": {
+    "sifir_hucre": 12912,
+    "sifir_payi": 0.7145149687344364,
+    "pay_x": {
+     "0": 0.7145149687344364,
+     "1": 0.09069780310995518,
+     "2": 0.04919484256543633,
+     "3": 0.03209562282109457,
+     "4": 0.021913563167505947,
+     "5": 0.014609042111670632,
+     "6": 0.010071385092136573,
+     "7": 0.007470532898013391,
+     "8": 0.006529799125670964,
+     "9": 0.005367716230424437
+    },
+    "yuzdelik": {
+     "p50": 0.0,
+     "p75": 1.0,
+     "p90": 4.0,
+     "p95": 9.0,
+     "p99": 28.0
+    },
+    "maks": 108.0,
+    "pozitif_hucre": 5159,
+    "pozitif_p75": 6.0
+   },
+   "T": [
+    {
+     "yuzdelik": 50,
+     "T": 0.0,
+     "ana": false,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 12912,
+       "normalize": 0.6427504150525734
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1639,
+       "normalize": 0.24012174875484227
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 889,
+       "normalize": 0.1701715550636414
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 580,
+       "normalize": 0.1295240730492529
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 396,
+       "normalize": 0.10251798561151079
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 264,
+       "normalize": 0.08425567238516879
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 182,
+       "normalize": 0.07191477587161041
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 135,
+       "normalize": 0.06314333148865522
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 118,
+       "normalize": 0.05614277808522413
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 97,
+       "normalize": 0.050193691200885446
+      },
+      {
+       "sayim": 28.0,
+       "hucre": 20,
+       "normalize": 0.009933591588267848
+      },
+      {
+       "sayim": 108.0,
+       "hucre": 1,
+       "normalize": 0.0
+      }
+     ],
+     "x_eq_T_hucre": 12912,
+     "x_eq_T_payi": 0.7145149687344364,
+     "ilk20_x_eq_T": 20,
+     "ilk100_x_eq_T": 99,
+     "ilk500_x_eq_T": 266,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 1493.0,
+      "en_iyi_sira": 275,
+      "sira_ortanca_oran": 0.0826185601239555
+     },
+     "en_yuksek10_sayim": [
+      108,
+      101,
+      99,
+      98,
+      95,
+      90,
+      86,
+      83,
+      82,
+      81
+     ],
+     "en_yuksek10_sira": [
+      310,
+      327,
+      2190,
+      2258,
+      351,
+      317,
+      700,
+      1224,
+      1129,
+      1413
+     ],
+     "g0_normalize": 0.6427504150525734,
+     "x_eq_2T_hucre": 12912,
+     "x_eq_2T_normalize": 0.6427504150525734,
+     "x_gt_2T_hucre": 5159,
+     "x_gt_2T_normalize_maks": 0.24012174875484227,
+     "x_gt_2T_sira_ortanca": 3970.0,
+     "x_le_T_pozitif_sira_ortanca": null
+    },
+    {
+     "yuzdelik": 75,
+     "T": 1.0,
+     "ana": true,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 12912,
+       "normalize": 0.5274488101826231
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1639,
+       "normalize": 0.9546762589928057
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 889,
+       "normalize": 0.5274488101826231
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 580,
+       "normalize": 0.1295240730492529
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 396,
+       "normalize": 0.10251798561151079
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 264,
+       "normalize": 0.08425567238516879
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 182,
+       "normalize": 0.07191477587161041
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 135,
+       "normalize": 0.06314333148865522
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 118,
+       "normalize": 0.05614277808522413
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 97,
+       "normalize": 0.050193691200885446
+      },
+      {
+       "sayim": 28.0,
+       "hucre": 20,
+       "normalize": 0.009933591588267848
+      },
+      {
+       "sayim": 108.0,
+       "hucre": 1,
+       "normalize": 0.0
+      }
+     ],
+     "x_eq_T_hucre": 1639,
+     "x_eq_T_payi": 0.09069780310995518,
+     "ilk20_x_eq_T": 20,
+     "ilk100_x_eq_T": 100,
+     "ilk500_x_eq_T": 394,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 2403.0,
+      "en_iyi_sira": 965,
+      "sira_ortanca_oran": 0.13297548558463837
+     },
+     "en_yuksek10_sayim": [
+      108,
+      101,
+      99,
+      98,
+      95,
+      90,
+      86,
+      83,
+      82,
+      81
+     ],
+     "en_yuksek10_sira": [
+      1008,
+      1021,
+      3223,
+      3296,
+      1045,
+      1014,
+      1429,
+      2059,
+      1937,
+      2300
+     ],
+     "g0_normalize": 0.5274488101826231,
+     "x_eq_2T_hucre": 889,
+     "x_eq_2T_normalize": 0.5274488101826231,
+     "x_gt_2T_hucre": 2631,
+     "x_gt_2T_normalize_maks": 0.1295240730492529,
+     "x_gt_2T_sira_ortanca": 3840.0,
+     "x_le_T_pozitif_sira_ortanca": 1688.0
+    },
+    {
+     "yuzdelik": 90,
+     "T": 4.0,
+     "ana": false,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 12912,
+       "normalize": 0.41342003320420584
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1639,
+       "normalize": 0.823049252905368
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 889,
+       "normalize": 0.9017708909795241
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 580,
+       "normalize": 0.9547592695074709
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 396,
+       "normalize": 0.9890702822357499
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 264,
+       "normalize": 0.9547592695074709
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 182,
+       "normalize": 0.9017708909795241
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 135,
+       "normalize": 0.823049252905368
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 118,
+       "normalize": 0.41342003320420584
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 97,
+       "normalize": 0.050193691200885446
+      },
+      {
+       "sayim": 28.0,
+       "hucre": 20,
+       "normalize": 0.009933591588267848
+      },
+      {
+       "sayim": 108.0,
+       "hucre": 1,
+       "normalize": 0.0
+      }
+     ],
+     "x_eq_T_hucre": 396,
+     "x_eq_T_payi": 0.021913563167505947,
+     "ilk20_x_eq_T": 11,
+     "ilk100_x_eq_T": 44,
+     "ilk500_x_eq_T": 110,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 3548.0,
+      "en_iyi_sira": 2379,
+      "sira_ortanca_oran": 0.19633667201593713
+     },
+     "en_yuksek10_sayim": [
+      108,
+      101,
+      99,
+      98,
+      95,
+      90,
+      86,
+      83,
+      82,
+      81
+     ],
+     "en_yuksek10_sira": [
+      2425,
+      2444,
+      4213,
+      4285,
+      2471,
+      2433,
+      2819,
+      3302,
+      3201,
+      3470
+     ],
+     "g0_normalize": 0.41342003320420584,
+     "x_eq_2T_hucre": 118,
+     "x_eq_2T_normalize": 0.41342003320420584,
+     "x_gt_2T_hucre": 956,
+     "x_gt_2T_normalize_maks": 0.050193691200885446,
+     "x_gt_2T_sira_ortanca": 3926.0,
+     "x_le_T_pozitif_sira_ortanca": 2402.5
+    },
+    {
+     "yuzdelik": 95,
+     "T": 9.0,
+     "ana": false,
+     "T_tam_sayi": true,
+     "sayim_normalize": [
+      {
+       "sayim": 0.0,
+       "hucre": 12912,
+       "normalize": 0.37783619258439405
+      },
+      {
+       "sayim": 1.0,
+       "hucre": 1639,
+       "normalize": 0.7825954620918649
+      },
+      {
+       "sayim": 2.0,
+       "hucre": 889,
+       "normalize": 0.854344216934145
+      },
+      {
+       "sayim": 3.0,
+       "hucre": 580,
+       "normalize": 0.8971223021582734
+      },
+      {
+       "sayim": 4.0,
+       "hucre": 396,
+       "normalize": 0.9267847260653016
+      },
+      {
+       "sayim": 5.0,
+       "hucre": 264,
+       "normalize": 0.948256779192031
+      },
+      {
+       "sayim": 6.0,
+       "hucre": 182,
+       "normalize": 0.9643884892086331
+      },
+      {
+       "sayim": 7.0,
+       "hucre": 135,
+       "normalize": 0.9772827891532927
+      },
+      {
+       "sayim": 8.0,
+       "hucre": 118,
+       "normalize": 0.9889042612064195
+      },
+      {
+       "sayim": 9.0,
+       "hucre": 97,
+       "normalize": 0.9973436635307139
+      },
+      {
+       "sayim": 18.0,
+       "hucre": 44,
+       "normalize": 0.37783619258439405
+      },
+      {
+       "sayim": 28.0,
+       "hucre": 20,
+       "normalize": 0.009933591588267848
+      },
+      {
+       "sayim": 108.0,
+       "hucre": 1,
+       "normalize": 0.0
+      }
+     ],
+     "x_eq_T_hucre": 97,
+     "x_eq_T_payi": 0.005367716230424437,
+     "ilk20_x_eq_T": 3,
+     "ilk100_x_eq_T": 16,
+     "ilk500_x_eq_T": 38,
+     "yogun_yuzde1": {
+      "hucre": 181,
+      "sira_ortanca": 3811.0,
+      "en_iyi_sira": 2874,
+      "sira_ortanca_oran": 0.21089037684688175
+     },
+     "en_yuksek10_sayim": [
+      108,
+      101,
+      99,
+      98,
+      95,
+      90,
+      86,
+      83,
+      82,
+      81
+     ],
+     "en_yuksek10_sira": [
+      2920,
+      2933,
+      4366,
+      4425,
+      2949,
+      2928,
+      3237,
+      3605,
+      3541,
+      3748
+     ],
+     "g0_normalize": 0.37783619258439405,
+     "x_eq_2T_hucre": 44,
+     "x_eq_2T_normalize": 0.37783619258439405,
+     "x_gt_2T_hucre": 350,
+     "x_gt_2T_normalize_maks": 0.018594355285002768,
+     "x_gt_2T_sira_ortanca": 3895.5,
+     "x_le_T_pozitif_sira_ortanca": 2639.5
+    }
+   ]
+  }
+ },
+ "form": {
+  "kafe_restoran": {
+   "A": {
+    "T": 18.0,
+    "spearman_ana": 1.0,
+    "ilk20_ortusme_ana": 1.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 3001.0,
+     "en_iyi_sira": 2244
+    },
+    "ilk20_sayim": [
+     21,
+     22,
+     21,
+     25,
+     22,
+     29,
+     18,
+     22,
+     29,
+     29,
+     16,
+     21,
+     20,
+     21,
+     26,
+     27,
+     26,
+     31,
+     18,
+     18
+    ],
+    "ilk20_ilce": {
+     "Güngören": 4,
+     "Bağcılar": 3,
+     "Eyüpsultan": 3,
+     "Maltepe": 2,
+     "Zeytinburnu": 2,
+     "Bahçelievler": 1,
+     "Bayrampaşa": 1,
+     "Esenler": 1,
+     "Kağıthane": 1,
+     "Küçükçekmece": 1,
+     "Üsküdar": 1
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 6945,
+      "normalize": 0.34737133370226897
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1802,
+      "normalize": 0.5932484781405645
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 984,
+      "normalize": 0.673907028223575
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 626,
+      "normalize": 0.7219424460431655
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 452,
+      "normalize": 0.7559767570558937
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 301,
+      "normalize": 0.7812672938572219
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 317,
+      "normalize": 0.8024903154399557
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 239,
+      "normalize": 0.822163807415606
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 252,
+      "normalize": 0.8407304925290536
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 234,
+      "normalize": 0.8596292197011621
+     },
+     {
+      "sayim": 204.0,
+      "hucre": 2,
+      "normalize": 0.009988931931377974
+     },
+     {
+      "sayim": 873.0,
+      "hucre": 2,
+      "normalize": 2.767017155506364e-05
+     }
+    ]
+   },
+   "B": {
+    "T": 36.0,
+    "spearman_ana": 0.9699845353986636,
+    "ilk20_ortusme_ana": 0.2,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 4012.0,
+     "en_iyi_sira": 3366
+    },
+    "ilk20_sayim": [
+     41,
+     32,
+     29,
+     31,
+     38,
+     29,
+     41,
+     41,
+     36,
+     43,
+     29,
+     37,
+     32,
+     45,
+     44,
+     41,
+     40,
+     36,
+     36,
+     46
+    ],
+    "ilk20_ilce": {
+     "Güngören": 6,
+     "Zeytinburnu": 4,
+     "Bahçelievler": 3,
+     "Bağcılar": 3,
+     "Esenler": 1,
+     "Kağıthane": 1,
+     "Maltepe": 1,
+     "Ümraniye": 1
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 6945,
+      "normalize": 0.2609020475926951
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1802,
+      "normalize": 0.503929164360819
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 984,
+      "normalize": 0.5823187603763144
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 626,
+      "normalize": 0.6285002767017156
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 452,
+      "normalize": 0.6603209739900388
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 301,
+      "normalize": 0.6832042058660763
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 317,
+      "normalize": 0.7019092418372994
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 239,
+      "normalize": 0.7189263973436635
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 252,
+      "normalize": 0.7341726618705036
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 234,
+      "normalize": 0.7492529053680133
+     },
+     {
+      "sayim": 204.0,
+      "hucre": 2,
+      "normalize": 0.009988931931377974
+     },
+     {
+      "sayim": 873.0,
+      "hucre": 2,
+      "normalize": 2.767017155506364e-05
+     }
+    ]
+   },
+   "C": {
+    "T": 36.0,
+    "spearman_ana": 0.9486457499407371,
+    "ilk20_ortusme_ana": 0.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 208.0,
+     "en_iyi_sira": 1
+    },
+    "ilk20_sayim": [
+     638,
+     347,
+     283,
+     221,
+     751,
+     238,
+     276,
+     338,
+     313,
+     213,
+     301,
+     387,
+     550,
+     308,
+     359,
+     358,
+     303,
+     302,
+     694,
+     190
+    ],
+    "ilk20_ilce": {
+     "Fatih": 8,
+     "Şişli": 8,
+     "Beyoğlu": 4
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 6945,
+      "normalize": 0.19214167127836193
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1802,
+      "normalize": 0.4341726618705036
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 984,
+      "normalize": 0.5112617598229109
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 626,
+      "normalize": 0.5558107360265634
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 452,
+      "normalize": 0.585639180962922
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 301,
+      "normalize": 0.6064748201438849
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 317,
+      "normalize": 0.6235749861649142
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 239,
+      "normalize": 0.6389596015495296
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 252,
+      "normalize": 0.6525456557830659
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 234,
+      "normalize": 0.6659933591588267
+     },
+     {
+      "sayim": 204.0,
+      "hucre": 2,
+      "normalize": 0.9214720531267294
+     },
+     {
+      "sayim": 873.0,
+      "hucre": 2,
+      "normalize": 0.9214720531267294
+     }
+    ]
+   },
+   "D": {
+    "T": null,
+    "spearman_ana": 0.9490458121635437,
+    "ilk20_ortusme_ana": 0.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 144.0,
+     "en_iyi_sira": 1
+    },
+    "ilk20_sayim": [
+     638,
+     751,
+     347,
+     283,
+     338,
+     313,
+     276,
+     550,
+     238,
+     387,
+     221,
+     694,
+     301,
+     308,
+     359,
+     358,
+     303,
+     302,
+     632,
+     292
+    ],
+    "ilk20_ilce": {
+     "Fatih": 9,
+     "Şişli": 6,
+     "Beyoğlu": 5
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 6945,
+      "normalize": 0.19214167127836193
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1802,
+      "normalize": 0.4341726618705036
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 984,
+      "normalize": 0.5112617598229109
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 626,
+      "normalize": 0.5558107360265634
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 452,
+      "normalize": 0.585639180962922
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 301,
+      "normalize": 0.6064748201438849
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 317,
+      "normalize": 0.6235749861649142
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 239,
+      "normalize": 0.6389596015495296
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 252,
+      "normalize": 0.6525456557830659
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 234,
+      "normalize": 0.6659933591588267
+     },
+     {
+      "sayim": 204.0,
+      "hucre": 2,
+      "normalize": 0.990011068068622
+     },
+     {
+      "sayim": 873.0,
+      "hucre": 2,
+      "normalize": 0.999972329828445
+     }
+    ]
+   }
+  },
+  "ticari_ofis": {
+   "A": {
+    "T": 1.0,
+    "spearman_ana": 1.0,
+    "ilk20_ortusme_ana": 1.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 3367.0,
+     "en_iyi_sira": 2344
+    },
+    "ilk20_sayim": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "ilk20_ilce": {
+     "Esenler": 6,
+     "Bağcılar": 5,
+     "Pendik": 4,
+     "Fatih": 2,
+     "Küçükçekmece": 2,
+     "Zeytinburnu": 1
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 13502,
+      "normalize": 0.5030713890426121
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1814,
+      "normalize": 0.9498339789706696
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 830,
+      "normalize": 0.5030713890426121
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 476,
+      "normalize": 0.09333148865522967
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 337,
+      "normalize": 0.07083563918096292
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 210,
+      "normalize": 0.05570005534034311
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 185,
+      "normalize": 0.04477033757609297
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 163,
+      "normalize": 0.03514111787493082
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 91,
+      "normalize": 0.02811289429994466
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 71,
+      "normalize": 0.02363032650802435
+     },
+     {
+      "sayim": 15.0,
+      "hucre": 23,
+      "normalize": 0.009684560044272275
+     },
+     {
+      "sayim": 45.0,
+      "hucre": 1,
+      "normalize": 0.0
+     }
+    ]
+   },
+   "B": {
+    "T": 4.0,
+    "spearman_ana": 0.9623822265734274,
+    "ilk20_ortusme_ana": 0.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 4347.0,
+     "en_iyi_sira": 3699
+    },
+    "ilk20_sayim": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     4,
+     4,
+     5,
+     5,
+     5,
+     5,
+     4,
+     3,
+     4,
+     4,
+     5,
+     4,
+     4
+    ],
+    "ilk20_ilce": {
+     "Fatih": 9,
+     "Gazi Osmanpaşa": 4,
+     "Bahçelievler": 3,
+     "Bayrampaşa": 2,
+     "Küçükçekmece": 2
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 13502,
+      "normalize": 0.40171555063641395
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1814,
+      "normalize": 0.8325401217487548
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 830,
+      "normalize": 0.9153292750415053
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 476,
+      "normalize": 0.9623962368566685
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 337,
+      "normalize": 0.9907028223574986
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 210,
+      "normalize": 0.9623962368566685
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 185,
+      "normalize": 0.9153292750415053
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 163,
+      "normalize": 0.8325401217487548
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 91,
+      "normalize": 0.40171555063641395
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 71,
+      "normalize": 0.02363032650802435
+     },
+     {
+      "sayim": 15.0,
+      "hucre": 23,
+      "normalize": 0.009684560044272275
+     },
+     {
+      "sayim": 45.0,
+      "hucre": 1,
+      "normalize": 0.0
+     }
+    ]
+   },
+   "C": {
+    "T": 4.0,
+    "spearman_ana": 0.9552674173270999,
+    "ilk20_ortusme_ana": 0.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 285.0,
+     "en_iyi_sira": 1
+    },
+    "ilk20_sayim": [
+     23,
+     10,
+     8,
+     10,
+     22,
+     29,
+     6,
+     12,
+     23,
+     5,
+     7,
+     13,
+     11,
+     22,
+     27,
+     5,
+     42,
+     29,
+     6,
+     35
+    ],
+    "ilk20_ilce": {
+     "Fatih": 11,
+     "Beyoğlu": 6,
+     "Şişli": 3
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 13502,
+      "normalize": 0.37357498616491425
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1814,
+      "normalize": 0.797371333702269
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 830,
+      "normalize": 0.8705312672938572
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 476,
+      "normalize": 0.9066685113447703
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 337,
+      "normalize": 0.9599335915882679
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 210,
+      "normalize": 0.9599335915882679
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 185,
+      "normalize": 0.9599335915882679
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 163,
+      "normalize": 0.9599335915882679
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 91,
+      "normalize": 0.9599335915882679
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 71,
+      "normalize": 0.9599335915882679
+     },
+     {
+      "sayim": 15.0,
+      "hucre": 23,
+      "normalize": 0.9599335915882679
+     },
+     {
+      "sayim": 45.0,
+      "hucre": 1,
+      "normalize": 0.9599335915882679
+     }
+    ]
+   },
+   "D": {
+    "T": null,
+    "spearman_ana": 0.9553693407263446,
+    "ilk20_ortusme_ana": 0.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 193.0,
+     "en_iyi_sira": 1
+    },
+    "ilk20_sayim": [
+     23,
+     29,
+     22,
+     42,
+     23,
+     37,
+     35,
+     29,
+     27,
+     22,
+     41,
+     27,
+     36,
+     22,
+     26,
+     12,
+     13,
+     43,
+     10,
+     10
+    ],
+    "ilk20_ilce": {
+     "Beyoğlu": 8,
+     "Şişli": 8,
+     "Fatih": 4
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 13502,
+      "normalize": 0.37357498616491425
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1814,
+      "normalize": 0.797371333702269
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 830,
+      "normalize": 0.8705312672938572
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 476,
+      "normalize": 0.9066685113447703
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 337,
+      "normalize": 0.9291643608190371
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 210,
+      "normalize": 0.9442999446596569
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 185,
+      "normalize": 0.955229662423907
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 163,
+      "normalize": 0.9648588821250692
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 91,
+      "normalize": 0.9718871057000553
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 71,
+      "normalize": 0.9763696734919757
+     },
+     {
+      "sayim": 15.0,
+      "hucre": 23,
+      "normalize": 0.9903154399557277
+     },
+     {
+      "sayim": 45.0,
+      "hucre": 1,
+      "normalize": 1.0
+     }
+    ]
+   }
+  },
+  "yazilim_ofisi": {
+   "A": {
+    "T": 1.0,
+    "spearman_ana": 1.0,
+    "ilk20_ortusme_ana": 1.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 2403.0,
+     "en_iyi_sira": 965
+    },
+    "ilk20_sayim": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "ilk20_ilce": {
+     "Fatih": 6,
+     "Zeytinburnu": 4,
+     "Bayrampaşa": 3,
+     "Pendik": 3,
+     "Bahçelievler": 1,
+     "Beyoğlu": 1,
+     "Eyüpsultan": 1,
+     "Güngören": 1
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 12912,
+      "normalize": 0.5274488101826231
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1639,
+      "normalize": 0.9546762589928057
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 889,
+      "normalize": 0.5274488101826231
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 580,
+      "normalize": 0.1295240730492529
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 396,
+      "normalize": 0.10251798561151079
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 264,
+      "normalize": 0.08425567238516879
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 182,
+      "normalize": 0.07191477587161041
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 135,
+      "normalize": 0.06314333148865522
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 118,
+      "normalize": 0.05614277808522413
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 97,
+      "normalize": 0.050193691200885446
+     },
+     {
+      "sayim": 28.0,
+      "hucre": 20,
+      "normalize": 0.009933591588267848
+     },
+     {
+      "sayim": 108.0,
+      "hucre": 1,
+      "normalize": 0.0
+     }
+    ]
+   },
+   "B": {
+    "T": 6.0,
+    "spearman_ana": 0.9693970609966214,
+    "ilk20_ortusme_ana": 0.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 3696.0,
+     "en_iyi_sira": 2653
+    },
+    "ilk20_sayim": [
+     6,
+     6,
+     5,
+     6,
+     6,
+     6,
+     5,
+     7,
+     8,
+     7,
+     6,
+     6,
+     4,
+     6,
+     5,
+     6,
+     4,
+     8,
+     8,
+     6
+    ],
+    "ilk20_ilce": {
+     "Fatih": 15,
+     "Maltepe": 2,
+     "Beyoğlu": 1,
+     "Kadıköy": 1,
+     "Küçükçekmece": 1
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 12912,
+      "normalize": 0.39355285002767015
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1639,
+      "normalize": 0.8003043718871057
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 889,
+      "normalize": 0.8748754842280022
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 580,
+      "normalize": 0.9206972883231876
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 396,
+      "normalize": 0.9536524626452684
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 264,
+      "normalize": 0.9789153292750415
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 182,
+      "normalize": 0.9949916989485335
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 135,
+      "normalize": 0.9789153292750415
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 118,
+      "normalize": 0.9536524626452684
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 97,
+      "normalize": 0.9206972883231876
+     },
+     {
+      "sayim": 28.0,
+      "hucre": 20,
+      "normalize": 0.009933591588267848
+     },
+     {
+      "sayim": 108.0,
+      "hucre": 1,
+      "normalize": 0.0
+     }
+    ]
+   },
+   "C": {
+    "T": 6.0,
+    "spearman_ana": 0.9681912616750992,
+    "ilk20_ortusme_ana": 0.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 494.0,
+     "en_iyi_sira": 2
+    },
+    "ilk20_sayim": [
+     22,
+     35,
+     22,
+     68,
+     23,
+     108,
+     31,
+     28,
+     15,
+     90,
+     53,
+     10,
+     101,
+     35,
+     11,
+     6,
+     95,
+     15,
+     72,
+     38
+    ],
+    "ilk20_ilce": {
+     "Beyoğlu": 8,
+     "Şişli": 8,
+     "Fatih": 4
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 12912,
+      "normalize": 0.3572495849474267
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1639,
+      "normalize": 0.7598782512451577
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 889,
+      "normalize": 0.8298284449363587
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 580,
+      "normalize": 0.870475926950747
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 396,
+      "normalize": 0.8974820143884892
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 264,
+      "normalize": 0.9157443276148313
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 182,
+      "normalize": 0.9615384615384616
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 135,
+      "normalize": 0.9615384615384616
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 118,
+      "normalize": 0.9615384615384616
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 97,
+      "normalize": 0.9615384615384616
+     },
+     {
+      "sayim": 28.0,
+      "hucre": 20,
+      "normalize": 0.9615384615384616
+     },
+     {
+      "sayim": 108.0,
+      "hucre": 1,
+      "normalize": 0.9615384615384616
+     }
+    ]
+   },
+   "D": {
+    "T": null,
+    "spearman_ana": 0.968221548379321,
+    "ilk20_ortusme_ana": 0.0,
+    "yogun_yuzde1": {
+     "hucre": 181,
+     "sira_ortanca": 396.0,
+     "en_iyi_sira": 1
+    },
+    "ilk20_sayim": [
+     108,
+     68,
+     35,
+     90,
+     101,
+     53,
+     22,
+     31,
+     95,
+     35,
+     72,
+     28,
+     22,
+     23,
+     77,
+     38,
+     77,
+     55,
+     67,
+     44
+    ],
+    "ilk20_ilce": {
+     "Şişli": 12,
+     "Beyoğlu": 7,
+     "Beşiktaş": 1
+    },
+    "sayim_normalize": [
+     {
+      "sayim": 0.0,
+      "hucre": 12912,
+      "normalize": 0.3572495849474267
+     },
+     {
+      "sayim": 1.0,
+      "hucre": 1639,
+      "normalize": 0.7598782512451577
+     },
+     {
+      "sayim": 2.0,
+      "hucre": 889,
+      "normalize": 0.8298284449363587
+     },
+     {
+      "sayim": 3.0,
+      "hucre": 580,
+      "normalize": 0.870475926950747
+     },
+     {
+      "sayim": 4.0,
+      "hucre": 396,
+      "normalize": 0.8974820143884892
+     },
+     {
+      "sayim": 5.0,
+      "hucre": 264,
+      "normalize": 0.9157443276148313
+     },
+     {
+      "sayim": 6.0,
+      "hucre": 182,
+      "normalize": 0.9280852241283896
+     },
+     {
+      "sayim": 7.0,
+      "hucre": 135,
+      "normalize": 0.9368566685113447
+     },
+     {
+      "sayim": 8.0,
+      "hucre": 118,
+      "normalize": 0.9438572219147758
+     },
+     {
+      "sayim": 9.0,
+      "hucre": 97,
+      "normalize": 0.9498063087991145
+     },
+     {
+      "sayim": 28.0,
+      "hucre": 20,
+      "normalize": 0.9900664084117321
+     },
+     {
+      "sayim": 108.0,
+      "hucre": 1,
+      "normalize": 1.0
+     }
+    ]
+   }
+  }
+ }
+}
