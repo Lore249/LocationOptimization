@@ -1,0 +1,1432 @@
+{
+ "meta": {
+  "sehir": "istanbul",
+  "overture_surum": "2026-11-18.0",
+  "res": 9,
+  "seed_ornek": 20261210,
+  "seed_uygun": 20261211,
+  "ornek_n": 50,
+  "esik_uygun": 40,
+  "aday": 18071,
+  "hucre": 40132,
+  "aday_kismi_ilce": 6842,
+  "poi_places_toplam": 432226,
+  "uyari": "Vekil etiket; ciro, satış veya talep tahmini değildir. Etiketsiz hücre negatif değildir (PU).",
+  "poi_toplam_capraz_kontrol": {
+   "uyumsuz_hucre": 0,
+   "tablo_toplam": 432226,
+   "hesap_toplam": 432226
+  },
+  "endeks_hucre": 18071
+ },
+ "tur": {
+  "market": {
+   "kategoriler": [
+    "convenience_store",
+    "discount_store",
+    "grocery_store",
+    "superstore"
+   ],
+   "kategori_poi": {
+    "grocery_store": 7980,
+    "convenience_store": 1206,
+    "superstore": 248,
+    "discount_store": 126
+   },
+   "poi_pozitif": 9560,
+   "poi_aday_hucrede": 9309,
+   "poi_aday_disi": 251,
+   "gecici_kapali": 0,
+   "kaynak": {
+    "places_kategorili_kayit": 9646,
+    "marketler_dosyasi": 9615,
+    "magaza": 9560,
+    "toptan_disarida": 55,
+    "kalici_kapali_cikarilan": 0
+   },
+   "alinmayan_yakin_kategoriler": {
+    "organic_grocery_store": 132,
+    "warehouse_club_store": 1569,
+    "produce_store": 144,
+    "farmers_market": 246,
+    "health_food_store": 572,
+    "specialty_foods_store": 50,
+    "food_and_beverage_store": 164,
+    "liquor_store": 329,
+    "candy_store": 315
+   },
+   "aday": 18071,
+   "pozitif_hucre": 4085,
+   "etiketsiz_hucre": 13986,
+   "pi_lab": 0.22605279176581264,
+   "pozitif_hucre_poi_ortanca": 2.0,
+   "pozitif_hucre_poi_p90": 4.0,
+   "pozitif_hucre_poi_maks": 23,
+   "tek_poili_hucre": 1758,
+   "kismi": {
+    "pozitif_hucre_kismi": 563,
+    "pozitif_hucre": 4085,
+    "pozitif_pay": 0.13782129742962057,
+    "aday_kismi": 6842,
+    "aday": 18071,
+    "aday_pay": 0.3786176747274639
+   },
+   "guven_ortanca": 0.8,
+   "guven_050_alti_oran": 0.09152433129229777,
+   "guven_050_ustu_tum": {
+    "poi": 8698
+   },
+   "guven_050_ustu": {
+    "poi": 8457,
+    "pozitif_hucre": 3949
+   },
+   "format": {
+    "mahalle market": {
+     "poi": 9186,
+     "poi_aday": 8944,
+     "pozitif_hucre": 4022
+    },
+    "süpermarket": {
+     "poi": 248,
+     "poi_aday": 241,
+     "pozitif_hucre": 234
+    },
+    "indirim": {
+     "poi": 126,
+     "poi_aday": 124,
+     "pozitif_hucre": 114
+    }
+   },
+   "marka_adda_gecmeyen": {
+    "poi": 2380,
+    "oran": 0.2489539748953975,
+    "zincir_bilinen": 5967,
+    "markalar": {
+     "A101": 2341,
+     "Migros": 21,
+     "Onur Market": 10,
+     "Kim Market": 5,
+     "Bizim Toptan": 2
+    }
+   }
+  },
+  "kafe_restoran": {
+   "kategoriler": [
+    "cafe",
+    "coffee_shop",
+    "fast_food_restaurant",
+    "restaurant",
+    "turkish_restaurant"
+   ],
+   "kategori_poi": {
+    "restaurant": 11009,
+    "cafe": 10629,
+    "coffee_shop": 5548,
+    "turkish_restaurant": 4972,
+    "fast_food_restaurant": 3404
+   },
+   "poi_pozitif": 35562,
+   "poi_aday_hucrede": 34264,
+   "poi_aday_disi": 1298,
+   "gecici_kapali": 0,
+   "kaynak": {
+    "places_kategorili_kayit": 35562,
+    "kalici_kapali_cikarilan": 0
+   },
+   "alinmayan_yakin_kategoriler": {
+    "bakery": 4209,
+    "tea_room": 750,
+    "dessert_shop": 1398,
+    "bar": 1717,
+    "pub": 673,
+    "internet_cafe": 111,
+    "food_court": 31,
+    "smoothie_juice_bar": 180,
+    "bubble_tea_shop": 34,
+    "diner": 432
+   },
+   "aday": 18071,
+   "pozitif_hucre": 5574,
+   "etiketsiz_hucre": 12497,
+   "pi_lab": 0.308450002766864,
+   "pozitif_hucre_poi_ortanca": 3.0,
+   "pozitif_hucre_poi_p90": 14.0,
+   "pozitif_hucre_poi_maks": 216,
+   "tek_poili_hucre": 1701,
+   "kismi": {
+    "pozitif_hucre_kismi": 792,
+    "pozitif_hucre": 5574,
+    "pozitif_pay": 0.14208826695371368,
+    "aday_kismi": 6842,
+    "aday": 18071,
+    "aday_pay": 0.3786176747274639
+   },
+   "guven_ortanca": 0.7864343523979187,
+   "guven_050_alti_oran": 0.15975951435909408,
+   "guven_050_ustu_tum": {
+    "poi": 29911
+   },
+   "guven_050_ustu": {
+    "poi": 28790,
+    "pozitif_hucre": 5266
+   },
+   "format": null
+  },
+  "ticari_ofis": {
+   "kategoriler": [
+    "corporate_or_business_office",
+    "coworking_space"
+   ],
+   "kategori_poi": {
+    "corporate_or_business_office": 1402,
+    "coworking_space": 407
+   },
+   "poi_pozitif": 1809,
+   "poi_aday_hucrede": 1761,
+   "poi_aday_disi": 48,
+   "gecici_kapali": 0,
+   "kaynak": {
+    "places_kategorili_kayit": 1809,
+    "kalici_kapali_cikarilan": 0
+   },
+   "alinmayan_yakin_kategoriler": {
+    "business_consulting": 21,
+    "b2b_business_management_service": 78,
+    "government_office": 2195,
+    "bank_or_credit_union": 2368,
+    "office_supply_store": 668
+   },
+   "aday": 18071,
+   "pozitif_hucre": 1081,
+   "etiketsiz_hucre": 16990,
+   "pi_lab": 0.05981960046483316,
+   "pozitif_hucre_poi_ortanca": 1.0,
+   "pozitif_hucre_poi_p90": 3.0,
+   "pozitif_hucre_poi_maks": 13,
+   "tek_poili_hucre": 730,
+   "kismi": {
+    "pozitif_hucre_kismi": 74,
+    "pozitif_hucre": 1081,
+    "pozitif_pay": 0.06845513413506013,
+    "aday_kismi": 6842,
+    "aday": 18071,
+    "aday_pay": 0.3786176747274639
+   },
+   "guven_ortanca": 0.77,
+   "guven_050_alti_oran": 0.05735377626348666,
+   "guven_050_ustu_tum": {
+    "poi": 1706
+   },
+   "guven_050_ustu": {
+    "poi": 1660,
+    "pozitif_hucre": 1032
+   },
+   "format": null
+  },
+  "yazilim_ofisi": {
+   "kategoriler": [
+    "information_technology_company",
+    "software_development"
+   ],
+   "kategori_poi": {
+    "software_development": 1986,
+    "information_technology_company": 1108
+   },
+   "poi_pozitif": 3094,
+   "poi_aday_hucrede": 3033,
+   "poi_aday_disi": 61,
+   "gecici_kapali": 0,
+   "kaynak": {
+    "places_kategorili_kayit": 3094,
+    "kalici_kapali_cikarilan": 0
+   },
+   "alinmayan_yakin_kategoriler": {
+    "it_service_and_computer_repair": 781,
+    "web_designer": 534,
+    "computer_hardware_company": 189,
+    "it_consultant": 4,
+    "web_hosting_service": 6,
+    "b2b_science_and_technology_service": 255,
+    "computer_store": 278
+   },
+   "aday": 18071,
+   "pozitif_hucre": 1370,
+   "etiketsiz_hucre": 16701,
+   "pi_lab": 0.07581207459465442,
+   "pozitif_hucre_poi_ortanca": 1.0,
+   "pozitif_hucre_poi_p90": 4.0,
+   "pozitif_hucre_poi_maks": 45,
+   "tek_poili_hucre": 844,
+   "kismi": {
+    "pozitif_hucre_kismi": 104,
+    "pozitif_hucre": 1370,
+    "pozitif_pay": 0.07591240875912408,
+    "aday_kismi": 6842,
+    "aday": 18071,
+    "aday_pay": 0.3786176747274639
+   },
+   "guven_ortanca": 0.4853821396827698,
+   "guven_050_alti_oran": 0.5143422354104846,
+   "guven_050_ustu_tum": {
+    "poi": 1509
+   },
+   "guven_050_ustu": {
+    "poi": 1473,
+    "pozitif_hucre": 890
+   },
+   "format": null
+  }
+ },
+ "poi_duzeltme": {
+  "market": {
+   "bilesen": "poi",
+   "poi_10dk_toplam": 4203401.0,
+   "kendi_toplam": 93834.0,
+   "duzeltilmis_toplam": 4109567.0,
+   "duzeltilmis_min": 0.0,
+   "kendi_sifirdan_buyuk_hucre": 9107
+  },
+  "ticari_ofis": {
+   "bilesen": "poi",
+   "poi_10dk_toplam": 4203401.0,
+   "kendi_toplam": 17701.0,
+   "duzeltilmis_toplam": 4185700.0,
+   "duzeltilmis_min": 0.0,
+   "kendi_sifirdan_buyuk_hucre": 4569
+  }
+ },
+ "sizinti": {
+  "market": {
+   "bilesenler": [
+    {
+     "bilesen": "nufus",
+     "agirlik": 0.35,
+     "kume": [],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "kafe_restoran.nufus",
+      "ticari_ofis.nufus",
+      "yazilim_ofisi.nufus"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "kafe_restoran.nufus",
+      "ticari_ofis.nufus",
+      "yazilim_ofisi.nufus"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "kafe_restoran.nufus",
+      "ticari_ofis.nufus",
+      "yazilim_ofisi.nufus"
+     ]
+    },
+    {
+     "bilesen": "isik",
+     "agirlik": 0.15,
+     "kume": [],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "kafe_restoran.isik",
+      "ticari_ofis.isik",
+      "yazilim_ofisi.isik"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "kafe_restoran.isik",
+      "ticari_ofis.isik",
+      "yazilim_ofisi.isik"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "kafe_restoran.isik",
+      "ticari_ofis.isik",
+      "yazilim_ofisi.isik"
+     ]
+    },
+    {
+     "bilesen": "poi",
+     "agirlik": 0.1,
+     "kume": "__tum_poi__",
+     "sizinti": "kismi_tum_poi",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "ticari_ofis.poi"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "ticari_ofis.poi"
+     ],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    },
+    {
+     "bilesen": "rakip",
+     "agirlik": 0.15,
+     "kume": [
+      "convenience_store",
+      "discount_store",
+      "grocery_store",
+      "superstore"
+     ],
+     "sizinti": "tam",
+     "sinif": "ozgu",
+     "ayni_sutun": [],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    },
+    {
+     "bilesen": "cekim",
+     "agirlik": 0.25,
+     "kume": [
+      "convenience_store",
+      "discount_store",
+      "grocery_store",
+      "superstore"
+     ],
+     "sizinti": "tam",
+     "sinif": "ozgu",
+     "ayni_sutun": [],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    }
+   ],
+   "cikacak_tam": [
+    "rakip",
+    "cekim"
+   ],
+   "degistirilecek": [
+    "poi"
+   ],
+   "kalacak_ozgu": [],
+   "kalacak_ortak": [
+    "nufus",
+    "isik"
+   ],
+   "ozgu_yok": true,
+   "cikan_agirlik": 0.4,
+   "kismi_agirlik": 0.1,
+   "kalan_agirlik": 0.5,
+   "kalacak_ozgu_alt": [],
+   "kalacak_ozgu_duz": [
+    "poi"
+   ],
+   "kalacak_ortak_duz": [
+    "nufus",
+    "isik"
+   ],
+   "ozgu_yok_duz": false,
+   "duz_3_ile_4_ayni": true
+  },
+  "kafe_restoran": {
+   "bilesenler": [
+    {
+     "bilesen": "ofis_okul_yogunlugu",
+     "agirlik": 0.25,
+     "kume": [
+      "college_university",
+      "corporate_or_business_office",
+      "coworking_space",
+      "high_school"
+     ],
+     "sizinti": "yok",
+     "sinif": "ozgu",
+     "ayni_sutun": [],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    },
+    {
+     "bilesen": "nufus",
+     "agirlik": 0.2,
+     "kume": [],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "market.nufus",
+      "ticari_ofis.nufus",
+      "yazilim_ofisi.nufus"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "ticari_ofis.nufus",
+      "yazilim_ofisi.nufus"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "market.nufus",
+      "ticari_ofis.nufus",
+      "yazilim_ofisi.nufus"
+     ]
+    },
+    {
+     "bilesen": "isik",
+     "agirlik": 0.1,
+     "kume": [],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "market.isik",
+      "ticari_ofis.isik",
+      "yazilim_ofisi.isik"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "ticari_ofis.isik",
+      "yazilim_ofisi.isik"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "market.isik",
+      "ticari_ofis.isik",
+      "yazilim_ofisi.isik"
+     ]
+    },
+    {
+     "bilesen": "ulasim",
+     "agirlik": 0.1,
+     "kume": [
+      "bus_station",
+      "metro_station",
+      "train_station"
+     ],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "ticari_ofis.ulasim",
+      "yazilim_ofisi.ulasim"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "ticari_ofis.ulasim",
+      "yazilim_ofisi.ulasim"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "ticari_ofis.ulasim",
+      "yazilim_ofisi.ulasim"
+     ]
+    },
+    {
+     "bilesen": "cekim_noktalari",
+     "agirlik": 0.1,
+     "kume": [
+      "beach",
+      "park",
+      "shopping_mall"
+     ],
+     "sizinti": "yok",
+     "sinif": "ozgu",
+     "ayni_sutun": [],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    },
+    {
+     "bilesen": "kumelesme",
+     "agirlik": 0.25,
+     "kume": [
+      "cafe",
+      "coffee_shop",
+      "fast_food_restaurant",
+      "restaurant",
+      "turkish_restaurant"
+     ],
+     "sizinti": "tam",
+     "sinif": "ozgu",
+     "ayni_sutun": [],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    }
+   ],
+   "cikacak_tam": [
+    "kumelesme"
+   ],
+   "degistirilecek": [],
+   "kalacak_ozgu": [
+    "ofis_okul_yogunlugu",
+    "cekim_noktalari"
+   ],
+   "kalacak_ortak": [
+    "nufus",
+    "isik",
+    "ulasim"
+   ],
+   "ozgu_yok": false,
+   "cikan_agirlik": 0.25,
+   "kismi_agirlik": 0.0,
+   "kalan_agirlik": 0.75,
+   "kalacak_ozgu_alt": [
+    "ofis_okul_yogunlugu",
+    "cekim_noktalari"
+   ],
+   "kalacak_ozgu_duz": [
+    "ofis_okul_yogunlugu",
+    "cekim_noktalari"
+   ],
+   "kalacak_ortak_duz": [
+    "nufus",
+    "isik",
+    "ulasim"
+   ],
+   "ozgu_yok_duz": false,
+   "duz_3_ile_4_ayni": true
+  },
+  "ticari_ofis": {
+   "bilesenler": [
+    {
+     "bilesen": "ofis_yogunlugu",
+     "agirlik": 0.3,
+     "kume": [
+      "corporate_or_business_office",
+      "coworking_space"
+     ],
+     "sizinti": "tam",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "yazilim_ofisi.diger_ofisler"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "yazilim_ofisi.diger_ofisler"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "yazilim_ofisi.diger_ofisler"
+     ]
+    },
+    {
+     "bilesen": "ulasim",
+     "agirlik": 0.2,
+     "kume": [
+      "bus_station",
+      "metro_station",
+      "train_station"
+     ],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "kafe_restoran.ulasim",
+      "yazilim_ofisi.ulasim"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "kafe_restoran.ulasim",
+      "yazilim_ofisi.ulasim"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "kafe_restoran.ulasim",
+      "yazilim_ofisi.ulasim"
+     ]
+    },
+    {
+     "bilesen": "nufus",
+     "agirlik": 0.15,
+     "kume": [],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "market.nufus",
+      "kafe_restoran.nufus",
+      "yazilim_ofisi.nufus"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "kafe_restoran.nufus",
+      "yazilim_ofisi.nufus"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "market.nufus",
+      "kafe_restoran.nufus",
+      "yazilim_ofisi.nufus"
+     ]
+    },
+    {
+     "bilesen": "poi",
+     "agirlik": 0.15,
+     "kume": "__tum_poi__",
+     "sizinti": "kismi_tum_poi",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "market.poi"
+     ],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    },
+    {
+     "bilesen": "isik",
+     "agirlik": 0.1,
+     "kume": [],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "market.isik",
+      "kafe_restoran.isik",
+      "yazilim_ofisi.isik"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "kafe_restoran.isik",
+      "yazilim_ofisi.isik"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "market.isik",
+      "kafe_restoran.isik",
+      "yazilim_ofisi.isik"
+     ]
+    },
+    {
+     "bilesen": "okul_universite",
+     "agirlik": 0.1,
+     "kume": [
+      "college_university",
+      "high_school"
+     ],
+     "sizinti": "yok",
+     "sinif": "ozgu",
+     "ayni_sutun": [],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    }
+   ],
+   "cikacak_tam": [
+    "ofis_yogunlugu"
+   ],
+   "degistirilecek": [
+    "poi"
+   ],
+   "kalacak_ozgu": [
+    "okul_universite"
+   ],
+   "kalacak_ortak": [
+    "ulasim",
+    "nufus",
+    "isik"
+   ],
+   "ozgu_yok": false,
+   "cikan_agirlik": 0.3,
+   "kismi_agirlik": 0.15,
+   "kalan_agirlik": 0.55,
+   "kalacak_ozgu_alt": [
+    "okul_universite"
+   ],
+   "kalacak_ozgu_duz": [
+    "poi",
+    "okul_universite"
+   ],
+   "kalacak_ortak_duz": [
+    "ulasim",
+    "nufus",
+    "isik"
+   ],
+   "ozgu_yok_duz": false,
+   "duz_3_ile_4_ayni": true
+  },
+  "yazilim_ofisi": {
+   "bilesenler": [
+    {
+     "bilesen": "sektor_kumesi",
+     "agirlik": 0.25,
+     "kume": [
+      "information_technology_company",
+      "software_development"
+     ],
+     "sizinti": "tam",
+     "sinif": "ozgu",
+     "ayni_sutun": [],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    },
+    {
+     "bilesen": "universite",
+     "agirlik": 0.15,
+     "kume": [
+      "college_university"
+     ],
+     "sizinti": "yok",
+     "sinif": "ozgu",
+     "ayni_sutun": [],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    },
+    {
+     "bilesen": "diger_ofisler",
+     "agirlik": 0.15,
+     "kume": [
+      "corporate_or_business_office",
+      "coworking_space"
+     ],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "ticari_ofis.ofis_yogunlugu"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "ticari_ofis.ofis_yogunlugu"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "ticari_ofis.ofis_yogunlugu"
+     ]
+    },
+    {
+     "bilesen": "ulasim",
+     "agirlik": 0.15,
+     "kume": [
+      "bus_station",
+      "metro_station",
+      "train_station"
+     ],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "kafe_restoran.ulasim",
+      "ticari_ofis.ulasim"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "kafe_restoran.ulasim",
+      "ticari_ofis.ulasim"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "kafe_restoran.ulasim",
+      "ticari_ofis.ulasim"
+     ]
+    },
+    {
+     "bilesen": "kafe_ortak_calisma",
+     "agirlik": 0.1,
+     "kume": [
+      "cafe",
+      "coffee_shop",
+      "coworking_space"
+     ],
+     "sizinti": "yok",
+     "sinif": "ozgu",
+     "ayni_sutun": [],
+     "sinif_alt": "ozgu",
+     "ayni_sutun_alt": [],
+     "sinif_duz": "ozgu",
+     "ayni_sutun_duz": []
+    },
+    {
+     "bilesen": "nufus",
+     "agirlik": 0.1,
+     "kume": [],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "market.nufus",
+      "kafe_restoran.nufus",
+      "ticari_ofis.nufus"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "kafe_restoran.nufus",
+      "ticari_ofis.nufus"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "market.nufus",
+      "kafe_restoran.nufus",
+      "ticari_ofis.nufus"
+     ]
+    },
+    {
+     "bilesen": "isik",
+     "agirlik": 0.1,
+     "kume": [],
+     "sizinti": "yok",
+     "sinif": "ortak",
+     "ayni_sutun": [
+      "market.isik",
+      "kafe_restoran.isik",
+      "ticari_ofis.isik"
+     ],
+     "sinif_alt": "ortak",
+     "ayni_sutun_alt": [
+      "kafe_restoran.isik",
+      "ticari_ofis.isik"
+     ],
+     "sinif_duz": "ortak",
+     "ayni_sutun_duz": [
+      "market.isik",
+      "kafe_restoran.isik",
+      "ticari_ofis.isik"
+     ]
+    }
+   ],
+   "cikacak_tam": [
+    "sektor_kumesi"
+   ],
+   "degistirilecek": [],
+   "kalacak_ozgu": [
+    "universite",
+    "kafe_ortak_calisma"
+   ],
+   "kalacak_ortak": [
+    "diger_ofisler",
+    "ulasim",
+    "nufus",
+    "isik"
+   ],
+   "ozgu_yok": false,
+   "cikan_agirlik": 0.25,
+   "kismi_agirlik": 0.0,
+   "kalan_agirlik": 0.75,
+   "kalacak_ozgu_alt": [
+    "universite",
+    "kafe_ortak_calisma"
+   ],
+   "kalacak_ozgu_duz": [
+    "universite",
+    "kafe_ortak_calisma"
+   ],
+   "kalacak_ortak_duz": [
+    "diger_ofisler",
+    "ulasim",
+    "nufus",
+    "isik"
+   ],
+   "ozgu_yok_duz": false,
+   "duz_3_ile_4_ayni": true
+  }
+ },
+ "tanim2": {
+  "meta": {
+   "seed_ornek": 20261212,
+   "seed_uygun": 20261213,
+   "ornek_n": 50,
+   "esik_uygun": 40,
+   "kumeler": {
+    "ticari_ofis": [
+     "corporate_or_business_office"
+    ],
+    "yazilim_ofisi": [
+     "software_development"
+    ]
+   },
+   "tanim1_kumeler": {
+    "ticari_ofis": [
+     "corporate_or_business_office",
+     "coworking_space"
+    ],
+    "yazilim_ofisi": [
+     "information_technology_company",
+     "software_development"
+    ]
+   }
+  },
+  "tur": {
+   "ticari_ofis": {
+    "kategoriler": [
+     "corporate_or_business_office"
+    ],
+    "kategori_poi": {
+     "corporate_or_business_office": 1402
+    },
+    "poi_pozitif": 1402,
+    "poi_aday_hucrede": 1365,
+    "poi_aday_disi": 37,
+    "gecici_kapali": 0,
+    "kaynak": {
+     "places_kategorili_kayit": 1402,
+     "kalici_kapali_cikarilan": 0
+    },
+    "alinmayan_yakin_kategoriler": {
+     "business_consulting": 21,
+     "b2b_business_management_service": 78,
+     "government_office": 2195,
+     "bank_or_credit_union": 2368,
+     "office_supply_store": 668
+    },
+    "aday": 18071,
+    "pozitif_hucre": 885,
+    "etiketsiz_hucre": 17186,
+    "pi_lab": 0.04897349344253223,
+    "pozitif_hucre_poi_ortanca": 1.0,
+    "pozitif_hucre_poi_p90": 3.0,
+    "pozitif_hucre_poi_maks": 12,
+    "tek_poili_hucre": 625,
+    "kismi": {
+     "pozitif_hucre_kismi": 56,
+     "pozitif_hucre": 885,
+     "pozitif_pay": 0.06327683615819209,
+     "aday_kismi": 6842,
+     "aday": 18071,
+     "aday_pay": 0.3786176747274639
+    },
+    "guven_ortanca": 0.77,
+    "guven_050_alti_oran": 0.073992673992674,
+    "guven_050_ustu_tum": {
+     "poi": 1299
+    },
+    "guven_050_ustu": {
+     "poi": 1264,
+     "pozitif_hucre": 829
+    },
+    "format": null,
+    "tanim1den_cikan_kategori": {
+     "coworking_space": 407
+    }
+   },
+   "yazilim_ofisi": {
+    "kategoriler": [
+     "software_development"
+    ],
+    "kategori_poi": {
+     "software_development": 1986
+    },
+    "poi_pozitif": 1986,
+    "poi_aday_hucrede": 1951,
+    "poi_aday_disi": 35,
+    "gecici_kapali": 0,
+    "kaynak": {
+     "places_kategorili_kayit": 1986,
+     "kalici_kapali_cikarilan": 0
+    },
+    "alinmayan_yakin_kategoriler": {
+     "it_service_and_computer_repair": 781,
+     "web_designer": 534,
+     "computer_hardware_company": 189,
+     "it_consultant": 4,
+     "web_hosting_service": 6,
+     "b2b_science_and_technology_service": 255,
+     "computer_store": 278
+    },
+    "aday": 18071,
+    "pozitif_hucre": 946,
+    "etiketsiz_hucre": 17125,
+    "pi_lab": 0.052349067566819764,
+    "pozitif_hucre_poi_ortanca": 1.0,
+    "pozitif_hucre_poi_p90": 4.0,
+    "pozitif_hucre_poi_maks": 39,
+    "tek_poili_hucre": 598,
+    "kismi": {
+     "pozitif_hucre_kismi": 74,
+     "pozitif_hucre": 946,
+     "pozitif_pay": 0.07822410147991543,
+     "aday_kismi": 6842,
+     "aday": 18071,
+     "aday_pay": 0.3786176747274639
+    },
+    "guven_ortanca": 0.42070257663726807,
+    "guven_050_alti_oran": 0.6089185033316248,
+    "guven_050_ustu_tum": {
+     "poi": 780
+    },
+    "guven_050_ustu": {
+     "poi": 763,
+     "pozitif_hucre": 513
+    },
+    "format": null,
+    "tanim1den_cikan_kategori": {
+     "information_technology_company": 1108
+    }
+   }
+  },
+  "ortusme": {
+   "ticari_ofis": {
+    "yeni": 50,
+    "eski": 50,
+    "ortusen": 1
+   },
+   "yazilim_ofisi": {
+    "yeni": 50,
+    "eski": 50,
+    "ortusen": 0
+   }
+  },
+  "sizinti": {
+   "ticari_ofis": {
+    "bilesenler": [
+     {
+      "bilesen": "ofis_yogunlugu",
+      "agirlik": 0.3,
+      "kume": [
+       "corporate_or_business_office",
+       "coworking_space"
+      ],
+      "sizinti": "kismi_kategori",
+      "sinif": "ortak",
+      "ayni_sutun": [
+       "yazilim_ofisi.diger_ofisler"
+      ],
+      "sinif_alt": "ortak",
+      "ayni_sutun_alt": [
+       "yazilim_ofisi.diger_ofisler"
+      ],
+      "sinif_duz": "ortak",
+      "ayni_sutun_duz": [
+       "yazilim_ofisi.diger_ofisler"
+      ]
+     },
+     {
+      "bilesen": "ulasim",
+      "agirlik": 0.2,
+      "kume": [
+       "bus_station",
+       "metro_station",
+       "train_station"
+      ],
+      "sizinti": "yok",
+      "sinif": "ortak",
+      "ayni_sutun": [
+       "kafe_restoran.ulasim",
+       "yazilim_ofisi.ulasim"
+      ],
+      "sinif_alt": "ortak",
+      "ayni_sutun_alt": [
+       "kafe_restoran.ulasim",
+       "yazilim_ofisi.ulasim"
+      ],
+      "sinif_duz": "ortak",
+      "ayni_sutun_duz": [
+       "kafe_restoran.ulasim",
+       "yazilim_ofisi.ulasim"
+      ]
+     },
+     {
+      "bilesen": "nufus",
+      "agirlik": 0.15,
+      "kume": [],
+      "sizinti": "yok",
+      "sinif": "ortak",
+      "ayni_sutun": [
+       "market.nufus",
+       "kafe_restoran.nufus",
+       "yazilim_ofisi.nufus"
+      ],
+      "sinif_alt": "ortak",
+      "ayni_sutun_alt": [
+       "kafe_restoran.nufus",
+       "yazilim_ofisi.nufus"
+      ],
+      "sinif_duz": "ortak",
+      "ayni_sutun_duz": [
+       "market.nufus",
+       "kafe_restoran.nufus",
+       "yazilim_ofisi.nufus"
+      ]
+     },
+     {
+      "bilesen": "poi",
+      "agirlik": 0.15,
+      "kume": "__tum_poi__",
+      "sizinti": "kismi_tum_poi",
+      "sinif": "ortak",
+      "ayni_sutun": [
+       "market.poi"
+      ],
+      "sinif_alt": "ozgu",
+      "ayni_sutun_alt": [],
+      "sinif_duz": "ozgu",
+      "ayni_sutun_duz": []
+     },
+     {
+      "bilesen": "isik",
+      "agirlik": 0.1,
+      "kume": [],
+      "sizinti": "yok",
+      "sinif": "ortak",
+      "ayni_sutun": [
+       "market.isik",
+       "kafe_restoran.isik",
+       "yazilim_ofisi.isik"
+      ],
+      "sinif_alt": "ortak",
+      "ayni_sutun_alt": [
+       "kafe_restoran.isik",
+       "yazilim_ofisi.isik"
+      ],
+      "sinif_duz": "ortak",
+      "ayni_sutun_duz": [
+       "market.isik",
+       "kafe_restoran.isik",
+       "yazilim_ofisi.isik"
+      ]
+     },
+     {
+      "bilesen": "okul_universite",
+      "agirlik": 0.1,
+      "kume": [
+       "college_university",
+       "high_school"
+      ],
+      "sizinti": "yok",
+      "sinif": "ozgu",
+      "ayni_sutun": [],
+      "sinif_alt": "ozgu",
+      "ayni_sutun_alt": [],
+      "sinif_duz": "ozgu",
+      "ayni_sutun_duz": []
+     }
+    ],
+    "cikacak_tam": [
+     "ofis_yogunlugu"
+    ],
+    "degistirilecek": [
+     "poi"
+    ],
+    "kalacak_ozgu": [
+     "okul_universite"
+    ],
+    "kalacak_ortak": [
+     "ulasim",
+     "nufus",
+     "isik"
+    ],
+    "ozgu_yok": false,
+    "cikan_agirlik": 0.3,
+    "kismi_agirlik": 0.15,
+    "kalan_agirlik": 0.55,
+    "kalacak_ozgu_alt": [
+     "okul_universite"
+    ],
+    "kalacak_ozgu_duz": [
+     "poi",
+     "okul_universite"
+    ],
+    "kalacak_ortak_duz": [
+     "ulasim",
+     "nufus",
+     "isik"
+    ],
+    "ozgu_yok_duz": false,
+    "duz_3_ile_4_ayni": true
+   },
+   "yazilim_ofisi": {
+    "bilesenler": [
+     {
+      "bilesen": "sektor_kumesi",
+      "agirlik": 0.25,
+      "kume": [
+       "information_technology_company",
+       "software_development"
+      ],
+      "sizinti": "kismi_kategori",
+      "sinif": "ozgu",
+      "ayni_sutun": [],
+      "sinif_alt": "ozgu",
+      "ayni_sutun_alt": [],
+      "sinif_duz": "ozgu",
+      "ayni_sutun_duz": []
+     },
+     {
+      "bilesen": "universite",
+      "agirlik": 0.15,
+      "kume": [
+       "college_university"
+      ],
+      "sizinti": "yok",
+      "sinif": "ozgu",
+      "ayni_sutun": [],
+      "sinif_alt": "ozgu",
+      "ayni_sutun_alt": [],
+      "sinif_duz": "ozgu",
+      "ayni_sutun_duz": []
+     },
+     {
+      "bilesen": "diger_ofisler",
+      "agirlik": 0.15,
+      "kume": [
+       "corporate_or_business_office",
+       "coworking_space"
+      ],
+      "sizinti": "yok",
+      "sinif": "ortak",
+      "ayni_sutun": [
+       "ticari_ofis.ofis_yogunlugu"
+      ],
+      "sinif_alt": "ortak",
+      "ayni_sutun_alt": [
+       "ticari_ofis.ofis_yogunlugu"
+      ],
+      "sinif_duz": "ortak",
+      "ayni_sutun_duz": [
+       "ticari_ofis.ofis_yogunlugu"
+      ]
+     },
+     {
+      "bilesen": "ulasim",
+      "agirlik": 0.15,
+      "kume": [
+       "bus_station",
+       "metro_station",
+       "train_station"
+      ],
+      "sizinti": "yok",
+      "sinif": "ortak",
+      "ayni_sutun": [
+       "kafe_restoran.ulasim",
+       "ticari_ofis.ulasim"
+      ],
+      "sinif_alt": "ortak",
+      "ayni_sutun_alt": [
+       "kafe_restoran.ulasim",
+       "ticari_ofis.ulasim"
+      ],
+      "sinif_duz": "ortak",
+      "ayni_sutun_duz": [
+       "kafe_restoran.ulasim",
+       "ticari_ofis.ulasim"
+      ]
+     },
+     {
+      "bilesen": "kafe_ortak_calisma",
+      "agirlik": 0.1,
+      "kume": [
+       "cafe",
+       "coffee_shop",
+       "coworking_space"
+      ],
+      "sizinti": "yok",
+      "sinif": "ozgu",
+      "ayni_sutun": [],
+      "sinif_alt": "ozgu",
+      "ayni_sutun_alt": [],
+      "sinif_duz": "ozgu",
+      "ayni_sutun_duz": []
+     },
+     {
+      "bilesen": "nufus",
+      "agirlik": 0.1,
+      "kume": [],
+      "sizinti": "yok",
+      "sinif": "ortak",
+      "ayni_sutun": [
+       "market.nufus",
+       "kafe_restoran.nufus",
+       "ticari_ofis.nufus"
+      ],
+      "sinif_alt": "ortak",
+      "ayni_sutun_alt": [
+       "kafe_restoran.nufus",
+       "ticari_ofis.nufus"
+      ],
+      "sinif_duz": "ortak",
+      "ayni_sutun_duz": [
+       "market.nufus",
+       "kafe_restoran.nufus",
+       "ticari_ofis.nufus"
+      ]
+     },
+     {
+      "bilesen": "isik",
+      "agirlik": 0.1,
+      "kume": [],
+      "sizinti": "yok",
+      "sinif": "ortak",
+      "ayni_sutun": [
+       "market.isik",
+       "kafe_restoran.isik",
+       "ticari_ofis.isik"
+      ],
+      "sinif_alt": "ortak",
+      "ayni_sutun_alt": [
+       "kafe_restoran.isik",
+       "ticari_ofis.isik"
+      ],
+      "sinif_duz": "ortak",
+      "ayni_sutun_duz": [
+       "market.isik",
+       "kafe_restoran.isik",
+       "ticari_ofis.isik"
+      ]
+     }
+    ],
+    "cikacak_tam": [
+     "sektor_kumesi"
+    ],
+    "degistirilecek": [],
+    "kalacak_ozgu": [
+     "universite",
+     "kafe_ortak_calisma"
+    ],
+    "kalacak_ortak": [
+     "diger_ofisler",
+     "ulasim",
+     "nufus",
+     "isik"
+    ],
+    "ozgu_yok": false,
+    "cikan_agirlik": 0.25,
+    "kismi_agirlik": 0.0,
+    "kalan_agirlik": 0.75,
+    "kalacak_ozgu_alt": [
+     "universite",
+     "kafe_ortak_calisma"
+    ],
+    "kalacak_ozgu_duz": [
+     "universite",
+     "kafe_ortak_calisma"
+    ],
+    "kalacak_ortak_duz": [
+     "diger_ofisler",
+     "ulasim",
+     "nufus",
+     "isik"
+    ],
+    "ozgu_yok_duz": false,
+    "duz_3_ile_4_ayni": true
+   }
+  },
+  "poi_duzeltme": {
+   "market": {
+    "bilesen": "poi",
+    "poi_10dk_toplam": 4203401.0,
+    "kendi_toplam": 93834.0,
+    "duzeltilmis_toplam": 4109567.0,
+    "duzeltilmis_min": 0.0,
+    "kendi_sifirdan_buyuk_hucre": 9107
+   },
+   "ticari_ofis": {
+    "bilesen": "poi",
+    "poi_10dk_toplam": 4203401.0,
+    "kendi_toplam": 13776.0,
+    "duzeltilmis_toplam": 4189625.0,
+    "duzeltilmis_min": 0.0,
+    "kendi_sifirdan_buyuk_hucre": 4120
+   }
+  },
+  "kendi_pay": {
+   "ticari_ofis": {
+    "poi_10dk_toplam": 4203401.0,
+    "kendi_toplam": 13776.0,
+    "pay": 0.003277346129955243,
+    "kendi_sifirdan_buyuk_hucre": 4120,
+    "hucre": 18071
+   },
+   "yazilim_ofisi": {
+    "poi_10dk_toplam": 4203401.0,
+    "kendi_toplam": 19772.0,
+    "pay": 0.004703810081407888,
+    "kendi_sifirdan_buyuk_hucre": 4204,
+    "hucre": 18071
+   }
+  }
+ }
+}

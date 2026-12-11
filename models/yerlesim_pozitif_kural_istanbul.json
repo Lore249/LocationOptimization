@@ -1,0 +1,56 @@
+{
+ "aciklama": "Adım 5.4a düzeltme 1: iş türü başına etiketleme kural tablosu. Etiket yalnızca AD, Overture kategorisi ve güven değerinden verilir (güven etiketi değiştirmez; yalnızca gerekçeye not düşülür). Kurallar sırayla denenir, ilk eşleşen geçerlidir; hiçbiri eşleşmezse 'varsayilan' uygulanır. Kalıplar ASCII'ye katlanmış küçük harfli ad üzerinde (ı->i, ş->s, ğ->g, ü->u, ö->o, ç->c, noktalama boşluk) düzenli ifadeyle aranır; 'ham:' ile başlayan kalıplar özgün adda aranır. Bu tablo ilk tur etiketleri ve değerlendirici bulguları görüldükten sonra yazıldı; bilinen satırlardan bağımsız değildir, amacı aynı kalıba aynı etiketi vermektir. Kod: tools/yerlesim_pozitif.py::kural_uygula.",
+ "genel_notlar": [
+  "Kategori coworking_space olup ad ortak çalışma alanı sözcüğü içermiyorsa etiket ad kurallarıyla verilir; kategori uyumsuzluğu gerekçeye otomatik not düşülür (ticari ofis).",
+  "Güven 0,5'in altındaysa gerekçeye 'güven düşük (değer)' notu koddan eklenir; etiketi değiştirmez.",
+  "Bilinen marka/zincir adı yalnızca kural tablosunda listelenmişse uygun sayılır; tabloda olmayan markalar için bilgi kullanılmaz (varsayılan: şüpheli)."
+ ],
+ "market": {
+  "kurallar": [
+   {"id": "M1", "etiket": "uygun değil", "kalip": ["\\b(semt|cuma|cumartesi|persembe|carsamba|sali|pazartesi) pazar"], "ne_zaman": "Semt pazarı / haftalık açık hava pazarı adı", "gerekce": "Semt pazarı (açık hava haftalık pazar); mağaza market değil."},
+   {"id": "M2", "etiket": "uygun değil", "kalip": ["\\b(isitma|insaat|otomotiv|tekstil|eczane|kuafor|berber|otel|hotel|klima|elektrik|nakliyat|bilisim|yazilim)"], "ne_zaman": "Ad açıkça başka bir sektörü gösteriyor", "gerekce": "Ad başka bir sektörü gösteriyor; market değil."},
+   {"id": "M3", "etiket": "uygun", "kalip": ["market", "\\b(sok|migros|a101|bim|carrefour\\w*|macrocenter|onur|hakmar|file|ekomini|happy center|kim market|bakkal)\\b"], "ne_zaman": "Adda 'market' sözcüğü veya listedeki zincir adı", "gerekce": "Ad market sözcüğü veya zincir market adı içeriyor."},
+   {"id": "M4", "etiket": "şüpheli", "kosul": "marka_adda_yok", "ne_zaman": "Marka alanı dolu ama marka adda geçmiyor (ör. 'semt + ilçe + İstanbul' kalıbı)", "gerekce": "Ad işletme türünü göstermiyor (semt/ilçe adı kalıbı); marka alanı adda geçmeyen bir marka ({marka}) gösteriyor."},
+   {"id": "M5", "etiket": "şüpheli", "kalip": ["\\b(kasap|kuruyemis|peynir|manav|baharat|sarkuteri|balikci|kahve|sekerleme|helva|zeytin|unlu mam|pastane|firin|tatlici)"], "ne_zaman": "Market dışı tek ürün grubu satıcısı (kasap, kuruyemiş, peynirci, manav ...)", "gerekce": "Tek ürün grubu satıcısı (kasap, kuruyemiş, peynirci vb.); market formatı olduğu addan anlaşılmıyor."},
+   {"id": "M6", "etiket": "şüpheli", "kalip": ["\\b(evleri|sitesi|konutlari|residence|rezidans|apartman)\\b"], "ne_zaman": "Konut sitesi adı", "gerekce": "Ad konut sitesi gibi; market olduğu addan anlaşılmıyor."},
+   {"id": "M7", "etiket": "şüpheli", "kalip": ["\\b(un ve unlu|unlu mam|uretim|imalat|fabrika|san tic|sanayi)\\b"], "ne_zaman": "Üretim/ticaret unvanı", "gerekce": "Üretim/ticaret unvanı; perakende market olduğu belirsiz."},
+   {"id": "M8", "etiket": "şüpheli", "kalip": ["\\b(bufe|kiosk|pazari|carsi)\\b"], "ne_zaman": "Büfe, pazar veya çarşı sözcüğü (semt pazarı hariç)", "gerekce": "Büfe/pazar/çarşı sözcüğü; market mi başka satış noktası mı belirsiz."}
+  ],
+  "varsayilan": {"etiket": "şüpheli", "gerekce": "Ad işletme türünü göstermiyor."}
+ },
+ "kafe_restoran": {
+  "kurallar": [
+   {"id": "K1", "etiket": "uygun", "kalip": ["cafe|kafe|coffe|kahve|restaurant|restoran|lokanta|doner|durum|kofte|kebap|kebab|pide|borek|manti|gozleme|tantuni|corba|pizza|burger|chicken|tavuk|\\bbbq\\b|tost|waffle|cay ocagi|cay bahcesi|izgara|ocakbasi|\\b(starbucks|mado)\\b", "ham:مطعم"], "ne_zaman": "Adda kafe/kahve/restoran/lokanta veya yemek türü sözcüğü (veya listedeki zincir); pastane/fırın sözcüğüyle birlikte olsa da bu kural önce gelir", "gerekce": "Ad kafe/restoran veya yemek türü sözcüğü içeriyor."},
+   {"id": "K2", "etiket": "şüpheli", "kalip": ["\\b(muhallebi|baklava|pastane|firin|tatli|simit|pasta)"], "ne_zaman": "Tatlıcı, muhallebici, baklavacı, pastane, fırın (kafe/restoran sözcüğü yok)", "gerekce": "Pastane/fırın/tatlıcı/muhallebici/baklavacı sınıfı (bakery, dessert_shop) pozitif kümede yok; kafe/restoran olduğu belirsiz."},
+   {"id": "K3", "etiket": "şüpheli", "kalip": ["\\b(mutfag|tadim|lezzet|sofra|gida)"], "ne_zaman": "Genel yiyecek sözcüğü veya 'Gıda' unvanı, tür belirtmiyor", "gerekce": "Genel yiyecek sözcüğü veya unvan; kafe/restoran olduğu addan anlaşılmıyor."},
+   {"id": "K4", "etiket": "şüpheli", "kalip": ["\\b(lokal|blok|site)\\w*"], "ne_zaman": "Site lokali veya blok adı", "gerekce": "Site lokali/blok adı; kamuya açık kafe olduğu belirsiz."},
+   {"id": "K5", "etiket": "uygun değil", "kalip": ["\\b(bilisim|yazilim|insaat|teknoloji|otomotiv|tekstil|eczane|hukuk|danismanlik|sigorta|nakliyat|elektrik)\\b"], "ne_zaman": "Ad başka bir sektörü gösteriyor ve yemek sözcüğü yok", "gerekce": "Ad başka bir sektörü gösteriyor; kafe/restoran değil."}
+  ],
+  "varsayilan": {"etiket": "şüpheli", "gerekce": "Ad yiyecek-içecek olduğunu göstermiyor."}
+ },
+ "ticari_ofis": {
+  "kurallar": [
+   {"id": "O0", "etiket": "uygun", "kalip": ["cowork|co work|ortak calisma|workspace"], "kosul": "kategori:coworking_space", "ne_zaman": "Kategori coworking_space ve ad ortak çalışma alanı sözcüğü içeriyor", "gerekce": "Ad ortak çalışma alanı sözcüğü içeriyor."},
+   {"id": "O1", "etiket": "şüpheli", "kalip": ["\\b(www|com|net|org)\\b"], "ne_zaman": "Ad bir web adresi", "gerekce": "Web sitesi adı; fiziksel ofis olduğu belirsiz."},
+   {"id": "O2", "etiket": "uygun değil", "kalip": ["\\b(banka\\w*|kargo|cargo)\\b.*\\b(sube|sb)\\b", "\\b(sube|sb)\\b.*\\b(banka\\w*|kargo|cargo)\\b"], "ne_zaman": "Banka veya kargo ŞUBESİ", "gerekce": "Banka/kargo şubesi; ticari ofis değil."},
+   {"id": "O3", "etiket": "uygun", "kalip": ["call center|cagri merkezi"], "ne_zaman": "Çağrı merkezi", "gerekce": "Çağrı merkezi; ofis tipi iş yeri."},
+   {"id": "O4", "etiket": "uygun", "kalip": ["\\b(ltd|limited|sti|anonim|holding|group|grup|companies)\\b", "\\ba s\\b", "genel merkez"], "ne_zaman": "Tüzel kişilik eki (Ltd, Şti, A.Ş., Limited, Holding, Group) veya 'Genel Merkez'", "gerekce": "Tüzel kişilik eki veya genel merkez sözcüğü içeriyor."},
+   {"id": "O5", "etiket": "uygun", "kalip": ["\\b(danismanlik|hukuk|avukat\\w*|muhasebe|muhendislik|proje|tasarim|ajans\\w*|iletisim|medya|reklam|yayin\\w*|dergi|management|yonetim|gayrimenkul|bilisim|yazilim|office|ofis|burosu|buro)\\b"], "ne_zaman": "Adda hizmet/büro sözcüğü (danışmanlık, hukuk, mühendislik, proje, ajans, medya, yönetim, bilişim, ofis ...)", "gerekce": "Ad hizmet/büro sözcüğü içeriyor."},
+   {"id": "O6", "etiket": "şüpheli", "kalip": ["\\b(kargo|cargo|kurye|lojistik|nakliyat)\\b"], "ne_zaman": "Kargo/kurye/lojistik firması (şube sözcüğü yok, tüzel ek yok)", "gerekce": "Kargo/kurye/lojistik firması; merkez ofis mi şube/dağıtım noktası mı belirsiz."},
+   {"id": "O7", "etiket": "şüpheli", "kalip": ["teknoloji|technology|\\btech\\b"], "ne_zaman": "'Teknoloji' / 'Technology' var ama tüzel ek ve hizmet sözcüğü yok", "gerekce": "'Teknoloji/Technology' sözcüğü tek başına; ofis mi perakende/servis mi belirsiz (tüzel ek ve hizmet sözcüğü yok)."},
+   {"id": "O8", "etiket": "şüpheli", "kalip": ["\\b(insaat|yapi|tekstil|metal\\w*|kompozit|elektrik|klima|demir|ahsap|makine|otomotiv|studios?|muzik|sound|health|saglik)\\b"], "ne_zaman": "Sektör/esnaf adı (inşaat, tekstil, metal, elektrik, klima, stüdyo, müzik, sağlık ...) ve tüzel ek/hizmet sözcüğü yok", "gerekce": "Sektör/esnaf adı, tüzel ek veya hizmet sözcüğü yok; ofis mi atölye/mağaza/stüdyo mu belirsiz."}
+  ],
+  "varsayilan": {"etiket": "şüpheli", "gerekce": "Ad ofis olduğunu göstermiyor."}
+ },
+ "yazilim_ofisi": {
+  "kurallar": [
+   {"id": "Y1", "etiket": "uygun", "kalip": ["yazilim|soft|bilisim|bilgi sistem|bilgi teknoloji|bilgi islem|dijital|digital|devhouse|\\bdev\\b|\\bapp|\\bai\\b|siber|cyber|e donusum|software|\\bbayt\\b|piksel|interaktif|\\bbt\\b|bulut|\\bcloud\\b|yapay zeka"], "ne_zaman": "Adda yazılım/BT sözcüğü (yazılım, soft, bilişim, bilgi sistemleri/teknolojileri, dijital, app, AI, siber, bayt ...)", "gerekce": "Ad yazılım/BT sözcüğü içeriyor."},
+   {"id": "Y2", "etiket": "uygun değil", "kalip": ["\\b(insaat|otel|hotel|hilton|yikama|belgelendirme|muayene|etkinlik|restoran|restaurant|eczane|tekstil|nakliyat)", "customer service|musteri hizmet|yetkili servis"], "ne_zaman": "Ad açıkça başka bir sektör (inşaat, otel, yıkama, etkinlik, belgelendirme/muayene, müşteri servis merkezi ...)", "gerekce": "Ad başka bir sektörü gösteriyor; yazılım/BT değil."},
+   {"id": "Y3", "etiket": "şüpheli", "kalip": ["bilgisayar|egitim|destek|servis|onarim"], "ne_zaman": "BT eğitim/destek/servis/satış sözcüğü (yazılım sözcüğü yok)", "gerekce": "BT eğitim/destek/servis; yazılım geliştirme olduğu belirsiz."},
+   {"id": "Y4", "etiket": "şüpheli", "kalip": ["teknoloji|technology|\\btech\\b|solution"], "ne_zaman": "'Teknoloji' / 'Technology' / 'Solutions' var ama yazılım/BT sözcüğü yok (tüzel ek olsa da)", "gerekce": "'Teknoloji/Technology/Solutions' sözcüğü; BT mi başka teknoloji mi belirsiz."},
+   {"id": "Y5", "etiket": "şüpheli", "kalip": ["teknopark|technopark"], "ne_zaman": "Teknopark adı", "gerekce": "Teknopark; tek firma değil, yazılım firmaları barındıran yer."},
+   {"id": "Y6", "etiket": "şüpheli", "kalip": ["danismanlik|proje"], "ne_zaman": "Genel danışmanlık/proje adı, BT sözcüğü yok", "gerekce": "Genel danışmanlık/proje adı; BT olduğu belirsiz."}
+  ],
+  "varsayilan": {"etiket": "şüpheli", "gerekce": "Ad yazılım/BT olduğunu göstermiyor."}
+ }
+}

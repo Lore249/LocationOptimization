@@ -1,0 +1,13 @@
+{
+ "aciklama": "Adım 5.4a kesinleştirme: kontrol tablosu kararları (tasks/faz5-yerlesim-a-kesinlestirme.md). Kararlar Claude önerisiyle, kullanıcı onaylıdır (2026-12-11); bağımsız insan doğrulaması değildir. Bu dosya ayrı bir katmandır: kural tablosu (models/yerlesim_pozitif_kural_istanbul.json) değişmez. Öncelik: satır kararı > kural kararı > ajan etiketi. 'satirlar' listesi örnekteki kurala bağlı satırlarla birebir aynı olmalıdır (kod denetler). Satır numaraları 50 örneğin no sütunudur; adlar depoda yoktur.",
+ "market": {
+  "kural_kararlari": {
+   "M4": {"karar": "uygun", "satirlar": [10, 14, 17, 18, 19, 22, 24, 27, 33, 43, 46]}
+  },
+  "satir_kararlari": {}
+ },
+ "kafe_restoran": {
+  "kural_kararlari": {},
+  "satir_kararlari": {"9": "uygun"}
+ }
+}
