@@ -71,6 +71,9 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - **B) Yalnızca şu durumlarda kullanıcıya sorulur:** push (kontrollerle birlikte, tek mesajda); kapı geçişi; ürün tanımına dokunan kararlar (pozitif/negatif tanımı, etiket kararları, iş türü kapsamı, ağırlıklar, eşikler); veri, lisans, gizlilik riski ya da geri alınamaz işlem (geçmişi yeniden yazma, silme); değerlendirici 2. turda da RED verirse; ciro, kira veya bütçe kapsamına kayan bir şey.
     - **C) Soru biçimi:** tek mesaj, en fazla 3 soru, her birinde öneri ve tek cümle gerekçe; "Sizden beklenen karar" listesi yalnızca B maddelerinden oluşur.
     - **D) Yanıt biçimi:** kısa; yapılan iş, üretilen dosyalar, değerlendirici kararı, sıradaki adım; uzun tablo ve tekrar yok.
+34. **5.4a tanım ve kontrol kararları (kullanıcı, 2026-12-11; Claude önerisiyle, kullanıcı onaylı):** market M4 satırları → uygun, kafe satır 9 → uygun; ticari ofis tanım 2 = yalnızca `corporate_or_business_office`, yazılım ofisi tanım 2 = yalnızca `software_development` (yeni 50 örnek, seed 20261212/20261213; `tasks/faz5-yerlesim-a-tanim2.md`, commit 980d579). Eşik 40/50 değişmez.
+35. **Kafe-restoran yerleşim modeli ertelendi (kullanıcı, 2026-12-11):** 36/50 < 40/50; 5.4b'de kafe modeli kurulmaz. Kafe için endeks kalır; uygulama (Faz 6) ve raporlarda "yalnızca endeks, yerleşim modeli yok" yazılır. Yeniden değerlendirme protokolü `tasks/faz5-kafe-yeniden-degerlendirme.md` (5.4b sonuçlarından önce commit edildi); 5.4b'den sonra ayrı görev olarak çalıştırılır.
+36. **Market notu (kullanıcı, 2026-12-11):** market 5.4b'de modellenebilir; market sonucunun geçtiği tüm raporlarda "kalite eşiğinde (40/50), M4 marka alanı kanıtına dayalı" notu taşınır.
 
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
