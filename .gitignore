@@ -22,3 +22,7 @@ models/yerlesim_pozitif_etiket_tur1_istanbul.csv
 # Kontrol tablosu yedekleri ve 50 örneğin adlı listesi (eski Ek A) de git dışı (kullanıcı kararı 2026-12-11)
 reports/yerlesim-pozitif-kontrol-istanbul-yedek*.md
 reports/yerlesim-pozitif-ornek-istanbul.md
+# 5.4a tanım 2 (ticari ofis, yazılım ofisi): adlı örnek, etiket ve kontrol tablosu git dışı (kullanıcı kararı 2026-12-11)
+models/yerlesim_pozitif_ornek_tanim2_istanbul.csv
+models/yerlesim_pozitif_etiket_tanim2_istanbul.csv
+reports/yerlesim-pozitif-kontrol-tanim2-istanbul.md
