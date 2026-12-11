@@ -36,6 +36,7 @@ Faz 4'te rapor taslağını sen yazarsın; sayıları yalnızca reports/ ve feat
 11. Faz numarasını işin hangi faza ait olduğuna göre ver (nüfus, POI, H3 ve gece ışığı Faz 1'dir). Bir fazın bittiğini yalnızca kullanıcının kapı onayı belirler; commit mesajından veya "tamamlandı" ifadelerinden çıkarma.
 12. Her araç ve veri katmanı şehir parametresi alır; şehre özel sabit kodlama yapma.
 13. Bir testte yalnızca test tarihinden önceki veriyle özellik kur (zaman sızıntısı).
+14. İşletme adı içeren dosya depoya girmez, yalnızca sayı özeti girer; zincir marka adları (tools/poi_cek.py içindeki zincir listesi) serbesttir. Adlı dosyalar .gitignore'a eklenir; raporlar git dışı dosyalara satır numarasıyla atıf yapar, testlerde uydurma ad kullanılır. Her commit'ten önce `.venv/Scripts/python.exe -I tools/ad_taramasi.py`, her push'tan önce ayrıca `--aralik origin/main..HEAD` çalıştırılır ve çıktısı push kontrolleriyle birlikte kullanıcıya gösterilir; bulgu varsa commit/push yapılmaz, kullanıcıya sorulur.
 
 ## Her yanıtın sonunda
 Yapılan iş | Üretilen dosyalar (yol) | Değerlendirici kararı | Sıradaki adım | Sizden beklenen karar

@@ -14,3 +14,11 @@ models/uzman-duzeltme2-tani.json
 data/islenmis/
 # Yeni features/*.parquet dosyaları (tüm şehirler) depoya girmez; zaten izlenen eski Faz 2-4 dosyaları izlenmeye devam eder (kullanıcı kararı 2026-12-08)
 features/*.parquet
+# 5.4a pozitif tanımı kontrolü: işletme adı içeren dosyalar depoya girmez; yalnızca sayı özeti girer (kullanıcı kararı 2026-12-11)
+reports/yerlesim-pozitif-kontrol-istanbul.md
+models/yerlesim_pozitif_ornek_istanbul.csv
+models/yerlesim_pozitif_etiket_istanbul.csv
+models/yerlesim_pozitif_etiket_tur1_istanbul.csv
+# Kontrol tablosu yedekleri ve 50 örneğin adlı listesi (eski Ek A) de git dışı (kullanıcı kararı 2026-12-11)
+reports/yerlesim-pozitif-kontrol-istanbul-yedek*.md
+reports/yerlesim-pozitif-ornek-istanbul.md
