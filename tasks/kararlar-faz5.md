@@ -64,6 +64,14 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
 31. **Proje kökündeki `C:` klasörü (kullanıcı, 2026-12-10):** boş ve git dışı olduğu gösterildikten sonra silinir; tekrarını önlemek için ajan tanımlarına Git Bash'te Windows yolu yazma kuralı eklenir.
 22. **Yerel yollar:** raporlarda bilgisayarın mutlak yerel yolları (`C:\Users\...`) yazılmaz; mevcut raporlardaki yollar "proje dışı geçici klasör" ifadesiyle değiştirilir (git geçmişinde önceki hâlleri kalır).
 
+## Ek kararlar (kullanıcı, 2026-12-11)
+32. **İşletme adları (CLAUDE.md kural 14):** işletme adı içeren dosya depoya girmez, yalnızca sayı özeti girer; zincir marka adları serbesttir. Commit öncesi `tools/ad_taramasi.py`, push öncesi ayrıca `--aralik origin/main..HEAD` çalıştırılır. **Commit'e girecek dosyalarda** (araç çıktısında `[index]` satırları) bulgu varsa commit yapılmaz, kullanıcıya sorulur; commit dışı dosyalardaki bulgular commit'i durdurmaz, yanıtta belirtilir. Kural ve araç: commit a258492.
+33. **Çalışma düzeni (bundan sonra geçerli):**
+    - **A) Yönetici sormadan karar verir ve ilerler:** teknik ayrıntılar (dosya adları, rapor düzeni, test kapsamı, kod yapısı, küçük düzeltmeler); değerlendirici KABUL verdikten sonra yerel commit (ad taraması TEMİZ, git dışı kontroller temiz ve kapsam onaylı görev içindeyse; push yok); değerlendirici RED verirse ve 2. tur sınırı dolmadıysa düzeltme turu; önceden onaylanmış kararların doğal uzantıları. Bunlar işin sonunda "Aldığım kararlar" başlığı altında en fazla 5 satırla, gerekçesiyle bildirilir.
+    - **B) Yalnızca şu durumlarda kullanıcıya sorulur:** push (kontrollerle birlikte, tek mesajda); kapı geçişi; ürün tanımına dokunan kararlar (pozitif/negatif tanımı, etiket kararları, iş türü kapsamı, ağırlıklar, eşikler); veri, lisans, gizlilik riski ya da geri alınamaz işlem (geçmişi yeniden yazma, silme); değerlendirici 2. turda da RED verirse; ciro, kira veya bütçe kapsamına kayan bir şey.
+    - **C) Soru biçimi:** tek mesaj, en fazla 3 soru, her birinde öneri ve tek cümle gerekçe; "Sizden beklenen karar" listesi yalnızca B maddelerinden oluşur.
+    - **D) Yanıt biçimi:** kısa; yapılan iş, üretilen dosyalar, değerlendirici kararı, sıradaki adım; uzun tablo ve tekrar yok.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
