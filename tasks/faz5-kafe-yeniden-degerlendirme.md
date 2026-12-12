@@ -1,5 +1,7 @@
 # Faz 5 — Kafe-restoran pozitif tanımı: yeniden değerlendirme protokolü
 
+> **YERİNİ ALDI (2026-12-12, karar 37):** Bu protokol `tasks/faz5-yeniden-degerlendirme.md` ile değiştirildi (kafe + ticari ofis + yazılım ofisi; Overture alanları öncelikli; OSM isteğe bağlı; elle kontrol süre bildirimi ve onayla). Kafe seed'leri (20261214, 20261215) aynen korundu. Bu dosya iz için durur; uygulanmaz.
+
 Durum: PLAN (kullanıcı kararı 2026-12-11, karar 35). **Şimdi uygulanmaz.** 5.4b sonuçlarından önce commit edilir; 5.4b bittikten sonra ayrı görev olarak, kullanıcı başlat dediğinde çalıştırılır.
 Ajan: model-ajani (örnek ve kod), veri-ajani (ikinci kaynak eşlemesi gerekirse). Denetim: degerlendirici.
 
