@@ -1,6 +1,6 @@
 # Faz 5 — Overture arşivi: amaç ve kullanım kuralı
 
-Tarih: 2026-12-15. Onay: kullanıcı (karar 41 ve 43). Bu dosya, arşiv dosyaları indirilmeden ve içeriklerine bakılmadan önce commit edilir.
+Tarih: 2026-12-15. Onay: kullanıcı (karar 41, 42 ve 44). Bu dosya, arşiv dosyaları indirilmeden ve içeriklerine bakılmadan önce commit edilir.
 
 ## Amaç
 Overture açık sürümleri en fazla 60 gün saklıyor. İleride yapılacak zamansal test için geçmiş görüntüler yerelde biriktirilir. Bu adımda yalnızca indirme ve teknik kontrol yapılır.
@@ -9,7 +9,7 @@ Overture açık sürümleri en fazla 60 gün saklıyor. İleride yapılacak zama
 | Sürüm | Şehir | Ne zaman |
 |---|---|---|
 | 2026-10-21.0 | İstanbul, Sakarya | Bu dosya commit edilince; 20 Aralık 2026'dan önce |
-| 16 Aralık 2026 sürümü | İstanbul, Sakarya | Yalnızca sürüm listesinde göründükten sonra; sürüm adı listeden alınır, tahmin edilmez |
+| 16 Aralık 2026 sürümü | İstanbul, Sakarya | Karar 42 commit'li olduktan sonra ve yalnızca sürüm listesinde göründükten sonra; sürüm adı listeden alınır, tahmin edilmez |
 
 Sonraki ayların sürümleri bu onaya dahil değildir.
 
@@ -26,10 +26,15 @@ Sonraki ayların sürümleri bu onaya dahil değildir.
 3. Gelecekteki zamansal test: T0 = 2026-11-18 ve o tarihte dondurulan sıralama (`models/ileriye_kayit_istanbul.json`). Test en erken 2027-06'da, o zamanki sürümle yapılır.
 4. **Açılış adayı:** pozitif kategoride olup kimliği (`id`) arşivdeki 2026-11-18 ve daha eski sürümlerde bulunmayan ve eski sürümlerde 100 m içinde aynı normalize adlı kaydı olmayan kayıt. 100 m varsayımdır.
 5. **Ekim ve Aralık sürümlerinin işi:** aylık kayıt gürültüsünü ölçmek. Ardışık iki sürüm arasında açılış adayı sayılan kayıt oranı, testteki "yeni kayıt" sayısının ne kadarının gerçek açılış olmayabileceğine bağlam verir. Bu ölçüm de yalnızca gelecekteki test sırasında yapılır.
-6. Ölçüt: açılış adaylarının dondurulan sıralamanın ilk %10'unda olma oranı; yanında rastgele (0,10) ve yalnızca-nüfus sonucu. Geçme eşiği, test görevi yazılırken ve sonuca bakılmadan kullanıcı tarafından belirlenir.
+6. **Geçme ölçütü (karar 42):** 2026-11-18 sürümünde olmayıp yeni sürümde bulunan pozitif kategorili kayıtların, dondurulan sıralamanın ilk %10'unda olma oranı **en az 0,20** (rastgele beklenti 0,10 × 2). Aynı ölçü yalnızca-nüfus temel çizgisi (`nufus_10dk`) için de hesaplanır ve yanında verilir. Market, kafe-restoran, ticari ofis ve yazılım ofisi için ayrı uygulanır; market üç biçimiyle ayrı yazılır.
+   - Karar, 4. maddedeki ayıklamadan geçen kayıtlarla verilir; ayıklanmamış bütün yeni kayıtların oranı yanında gösterilir.
+   - 4. maddedeki ayıklama kuralı, test görevi yazılırken ve sonuca bakılmadan önce ayrıntılandırılır (kaynak ekleme ve kimlik değişimi). Sonuçtan sonra değişmez.
 7. Sınırlılık: yeni kayıt yeni açılış demek değildir (kaynak eklenmesi, kimlik değişimi, geç kayıt).
 
 ## Çıktı ve başarı ölçütü
 - Her sürüm için iki şehirde `places_*` ve `marketler_*` dosyaları; güncel `data/KUNYE.md`; kısa rapor `reports/veri-faz5-overture-arsivi.md`.
 - İşletme adı raporda yok; `git status` yalnızca izinli dosyaları gösterir; eski dosyaların SHA-256 değerleri aynı.
 - `degerlendirici` KABUL verince yönetici commit eder.
+
+## Değişiklik kaydı
+- 2026-12-15 (karar 42): geçme ölçütü eklendi (önceki hâli: "eşik test görevinde belirlenir"). Bu değişiklik Ekim sürümü indirildikten sonra, ama hiçbir karşılaştırma ya da kırılım yapılmadan yazıldı. Aralık sürümü henüz yayımlanmamıştı.

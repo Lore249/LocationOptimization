@@ -56,14 +56,14 @@ Kaynak: reports/rapor4.md Kapı 5 önerisi; tasks/kararlar-faz5.md karar 8 gere�
 - Kullanıcının gözle bakacakları: her iş türünde ilk 10 hücrenin harita üzerinde mantığı; iki skorun ayrıştığı hücreler.
 
 ## Kapı 6 — Uygulama ve Sakarya (Faz 6)
-Kaynak: reports/rapor4.md Kapı 6 önerisi; karar 8 gereği bütçe maddeleri çıkarıldı, karar 43-44 maddeleri eklendi (2026-12-15).
+Kaynak: reports/rapor4.md Kapı 6 önerisi; karar 8 gereği bütçe maddeleri çıkarıldı, karar 43-45 maddeleri eklendi (2026-12-15).
 - python -m pytest -q geçiyor.
 - streamlit run app/uygulama.py çalışıyor; üç örnek sorgu reports/uygulama-ornekleri.md içinde.
 - Hatalı girdide (ör. seçili ilçede veri yok) açık mesaj var; hiç kapsanmayan ilçe seçilemiyor.
-- Üç bilgi her sonuç ekranında görünüyor ve testi var: sıra aralığı, kapsam uyarısı (kısmi kapsamda), iş türü kalite etiketi.
+- Üç bilgi her sonuç ekranında görünüyor ve testi var: sıra aralığı, kapsam uyarısı (kısmi kapsamda), iş türü kalite etiketi (market üç biçimiyle ayrı, karar 43).
 - "Güven", "olasılık", "doğruluk yüzdesi" ve "model destekli" ifadeleri sonuç ekranında ve dışa aktarımda yok; testi var.
 - Her sonuçta sınırlılık notu, veri sürümü ve atıflar görünüyor; ciro ve siyasi veri yok.
-- Spor salonu: profil ağırlıkları kullanıcı onaylı; kalite kontrolü sonucu etikete yansımış. Yaş katmanı: ilçe içi ölçüm raporlanmış ve karar 44 uygulanmış.
+- Spor salonu: profil ağırlıkları kullanıcı onaylı; kalite kontrolü sonucu etikete yansımış. Yaş katmanı: ilçe içi ölçüm raporlanmış ve karar 45 uygulanmış.
 - Sakarya: POI kapsam eksikliği raporlanmış; yaya sayımı Spearman'ı var; şehirler arası aktarım sonucu ya da "yapılamadı" gerekçesi yazılı.
 - data/firma uygulamaya girmiyor.
 - Kullanıcının gözle bakacakları: her şehirde en az 5 bölgenin uydu görünümünde kontrolü; Sakarya'da yerel bilgiyle çelişen bölge var mı.

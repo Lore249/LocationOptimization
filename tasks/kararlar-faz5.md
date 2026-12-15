@@ -90,14 +90,19 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - `tasks/faz5-geriye-test.md` şartlı onaylandı: değerlendirici dosyayı KABUL edip dosya commit edilmeden yolcu verisi indirilmez (eşik 0,4; "yapılamadı" sınırı 50 birim / yolculuğun %80'i).
     - Raporda şu yazılır: istasyon yolcu sayısı nüfus ve yoğunlukla zaten ilişkilidir; testi geçmek endeksin nüfusa ek bir şey bildiğini kanıtlamaz.
     - Overture'ın 16 Aralık 2026 sürümü yayımlandıktan sonra İstanbul ve Sakarya için arşive indirilir; `data/ham/` git dışı kalır, `data/KUNYE.md`'ye yazılır. Faz 5 sonuçlarında kullanılmaz.
-42. **(Ayrıldı.)** Kullanıcı 2026-12-15'te Adım 5.6 taslağı için eklemeler içeren bir karar 42'ye atıf yaptı; metin yöneticiye ulaşmadı. Metin gelip taslağa işlenene kadar `tasks/faz5-geriye-test.md` commit edilmez ve yolcu verisi indirilmez.
-43. **Overture arşivi ve Faz 6 gösterim maddeleri (kullanıcı, 2026-12-15):**
+42. Kullanıcının metni (aynen):
+    > Karar 42 (kullanıcı, 2026-12-15): ileriye dönük testin geçme ölçütü. 2026-11-18 sürümünde olmayıp yeni sürümde bulunan pozitif kategorili kayıtların ilk %10'da olma oranı ≥ 0,20 olmalıdır (rastgele beklenti 0,10 × 2, eşik 1 ile aynı). Aynı ölçü yalnızca-nüfus temel çizgisi için de hesaplanır. 'Yeni kayıt = yeni açılış' ayrımı için kural (kaynak ekleme ve kimlik değişimi nasıl ayıklanır) test sonucundan önce yazılır. Bu karar, Overture arşivi indirilmeden önce commit'li olmalıdır. Kafe, ofis ve yazılım için de aynı kural geçerlidir.
+
+    - **Sıra notu (yönetici):** 2026-10-21 sürümü 2026-12-15 20:51-20:52'de indirildi; bu metin yöneticiye indirme başladıktan sonra ulaştı ve bu yüzden Ekim sürümünden **sonra** commit edildi. O ana kadar commit'li olan kural `tasks/faz5-overture-arsivi.md` idi (67045ba; içinde geçme eşiği yoktu). Aralık 2026 sürümü ve test edilecek yeni sürüm bu karar commit'li olduktan sonra indirilir.
+43. **Yaya akışında market kuralı (kullanıcı, 2026-12-15):** market "geçti" yalnızca üç biçimin (indirim, süpermarket, mahalle market) üçü de ≥ 0,4 ise yazılır. Her biçimin sonucu her zaman ayrı yazılır; raporun ilk tablosunda ve uygulamadaki kalite etiketinde tek bir "market" satırı olmaz: üç satır ya da "kısmen geçti (2/3)" biçimi. "Geçti" başarı ya da kanıt anlamına gelmez. Yolcu verisi indirilmeden önce commit edilir.
+44. **Overture arşivi ve Faz 6 gösterim maddeleri (kullanıcı, 2026-12-15):**
     - 2026-10-21 sürümü İstanbul ve Sakarya için 20 Aralık'tan önce arşive indirilir; hiçbir Faz 5 sonucunda kullanılmaz. Amaç ve kural veriye bakılmadan önce: `tasks/faz5-overture-arsivi.md`.
     - Sıra aralığı, kart metni, kapsam uyarısı ve iş türü kalite etiketi Faz 6 görev listesine yazıldı (`tasks/faz6-gorevler.md`); Kapı 6 üç bilgiyi ve testini arar. "Güven", "olasılık" ve "doğruluk yüzdesi" sözcükleri sonuç ekranında kullanılmaz.
-44. **Spor salonu ve yaş katmanı (kullanıcı, 2026-12-15):**
+45. **Spor salonu ve yaş katmanı (kullanıcı, 2026-12-15):**
     - Spor salonu beşinci iş türüdür; Kapı 5'ten sonra, önce yalnızca endeks. Tanım: yalnızca `gym` (pilates ve yoga dışarıda). Ağırlıklar "varsayılan", kullanıcı onayına gelir. Kalite kontrolü 40/50'yi geçmezse "yalnızca endeks" kalır. Bu karar `CLAUDE.md`'deki "dört iş türü" kapsamını genişletir.
     - Yaş katmanı 20-34 (WorldPop beş yıllık grupları; uygulamada "18-35" yazılmaz). Önce ilçe içinde değişip değişmediği ölçülür ve kullanıcıya gösterilir. Değişmiyorsa katman ve hedef kitle filtresi eklenmez. Kartta "bölgede oturanları gösterir" ifadesi yer alır.
-45. **3D altıgen görünümü (kullanıcı, 2026-12-15):** Faz 6'nın isteğe bağlı son işi; bina modeli yok (karar 19).
+46. **3D altıgen görünümü (kullanıcı, 2026-12-15):** Faz 6'nın isteğe bağlı son işi; bina modeli yok (karar 19).
+    - Numara notu: 44-46 sayılı kararlar 67045ba commit'inde 43-45 numarasıyla yazılmıştı; kullanıcı isteğiyle yeniden numaralandı.
 
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
