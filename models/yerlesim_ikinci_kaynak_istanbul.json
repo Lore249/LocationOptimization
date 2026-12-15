@@ -1,0 +1,582 @@
+{
+ "meta": {
+  "sha256_once": {
+   "models/yerlesim_ikinci_kaynak_kural.json": "2d7902b9abbeda7405d3ece88b0db9fb9fe9391e1fb4b072b63a2e0449a5cf69",
+   "models/yerlesim_pozitif_kural_istanbul.json": "8f7a392098fbb17f6d988153137ef020d9d8908ad2399ec3dc2246fc28472bac"
+  },
+  "kural_commit": {
+   "models/yerlesim_ikinci_kaynak_kural.json": "7add47cde512",
+   "models/yerlesim_pozitif_kural_istanbul.json": "3e05124a61e0"
+  },
+  "sehir": "istanbul",
+  "overture_surum": "2026-11-18.0",
+  "sha256_sonra": {
+   "models/yerlesim_ikinci_kaynak_kural.json": "2d7902b9abbeda7405d3ece88b0db9fb9fe9391e1fb4b072b63a2e0449a5cf69",
+   "models/yerlesim_pozitif_kural_istanbul.json": "8f7a392098fbb17f6d988153137ef020d9d8908ad2399ec3dc2246fc28472bac"
+  },
+  "kural_degismedi": true,
+  "esik_uygun": 40,
+  "ornek_n": 50,
+  "seed_ornek": {
+   "kafe_restoran": 20261214,
+   "ticari_ofis": 20261216,
+   "yazilim_ofisi": 20261218
+  },
+  "seed_uygun": {
+   "kafe_restoran": 20261215,
+   "ticari_ofis": 20261217,
+   "yazilim_ofisi": 20261219
+  },
+  "pozitif_kume": {
+   "kafe_restoran": [
+    "cafe",
+    "coffee_shop",
+    "fast_food_restaurant",
+    "restaurant",
+    "turkish_restaurant"
+   ],
+   "ticari_ofis": [
+    "corporate_or_business_office"
+   ],
+   "yazilim_ofisi": [
+    "software_development"
+   ]
+  },
+  "birlestirme": "karşı kanıt -> 'uygun değil'; kanıt -> 'uygun'; ikisi birlikte (aynı kaynakta ya da kaynaklar arası) -> 'şüpheli'; hiçbirinde bilgi yok -> 1. aşama etiketi. Etiketi belirleyen kaynak her satırda yazılır. 'Kaynaklar' (sources) yalnızca varlık kanıtıdır; etiketi değiştirmez.",
+  "yonetici_incelemesi": {
+   "tarih": "2026-12-15 (örnek çekilmeden önce)",
+   "duzeltmeler": [
+    "'market' içerir -> tam (+ supermarket, hipermarket içerir): 'marketing' sözcüğünü perakende sanmasın (kafe-restoran, ticari ofis karşı kanıt).",
+    "'manti' içerir -> tam: 'mantik', 'romantik' eşleşmesin (kafe-restoran kanıt)."
+   ],
+   "sinir_asimi": "Kural yazılırken ajan, ofis ve yazılım evreninde 2 ve üzeri kayıtta geçen web alan adlarını ve 2-3 kayıtlık marka adlarını da gördü; görev yalnızca çok kayıtta geçen genel barındırıcılara izin veriyordu. Ajanın beyanına göre bunlardan kurala giren yok. Yeni 50'lik örnekler çekilmedi."
+  },
+  "uyari": "Vekil etiket kontrolü; ciro, satış veya talep tahmini değildir. Elle kontrol yapılmadı; karar kullanıcıdadır."
+ },
+ "tur": {
+  "kafe_restoran": {
+   "n": 50,
+   "esik": 40,
+   "birinci_asama": {
+    "uygun": 25,
+    "şüpheli": 25,
+    "uygun değil": 0
+   },
+   "ikinci_kaynak_sonrasi": {
+    "uygun": 27,
+    "şüpheli": 23,
+    "uygun değil": 0
+   },
+   "yalniz_web_marka": {
+    "uygun": 27,
+    "şüpheli": 23,
+    "uygun değil": 0
+   },
+   "kaynak_etkisi": {
+    "web": {
+     "degisen": 1,
+     "uygun_artis": 1,
+     "uygun_azalis": 0,
+     "gecisler": {
+      "şüpheli -> uygun": 1
+     }
+    },
+    "marka": {
+     "degisen": 1,
+     "uygun_artis": 1,
+     "uygun_azalis": 0,
+     "gecisler": {
+      "şüpheli -> uygun": 1
+     }
+    },
+    "alternatif": {
+     "degisen": 0,
+     "uygun_artis": 0,
+     "uygun_azalis": 0,
+     "gecisler": {}
+    }
+   },
+   "belirleyen_sayim": {
+    "birinci_asama": 43,
+    "marka": 2,
+    "web": 4,
+    "web+marka": 1
+   },
+   "cakisma_suphe": 0,
+   "bilgi_yok": {
+    "satir": 43,
+    "birinci_uygun": 20,
+    "birinci_suphe": 23,
+    "birinci_uygun_degil": 0
+   },
+   "elle_kontrol": {
+    "en_yuksek_uygun": 50,
+    "esik": 40,
+    "degistirebilir": true,
+    "gereken_net_donusum": 13,
+    "donusebilecek_satir": 23,
+    "gereken_oran": 0.5652173913043478,
+    "dusebilecek_uygun": 20,
+    "sure_dakika": 43,
+    "not": "Elle kontrol yapılmaz; karar kullanıcıdadır. 'Değiştirebilir' yalnızca bilgi yok satırların hepsi uygun çıksaydı eşiğe ulaşılıp ulaşılamayacağını gösterir."
+   },
+   "karar": "ertele",
+   "elle_kontrol_kurali": {
+    "cozulmemis_satir": 43,
+    "cozulmus_satirlarda_uygun": 7,
+    "gereken_uygun": 33,
+    "oran": 0.7674418604651163,
+    "sonuc": "uygulanmaz",
+    "esik": 40,
+    "sure_dakika": null,
+    "bilgi_amacli": {
+     "donusebilecek_satir": 23,
+     "gereken_net_donusum": 13,
+     "oran": 0.5652173913043478,
+     "not": "Yalnızca bilgi: çözülmemiş satırlar içindeki 'uygun' satırlar uygun kalır varsayımıyla, yalnızca 1. aşamada uygun olmayan çözülmemiş satırlar üzerinden oran. Karar bu orana göre verilmez."
+    }
+   },
+   "varlik_dogrulandi": 0,
+   "adi_tekrar_eden_kanit": {
+    "yalniz_web_uygun": 4,
+    "yalniz_web_uygun_adda_tekrar": 3,
+    "yalniz_web_uygun_adda_yok": 1,
+    "web_kanitli_satir": 5,
+    "web_kanitli_adda_tekrar": 4,
+    "not": "Adı tekrar eden kanıt, adın göstermediği bilgiyi getirmez; bağımsız kanıt sayılmaz."
+   },
+   "alan_doluluk_ornek": {
+    "n": 50,
+    "web_dolu": 18,
+    "web_dolu_oran": 0.36,
+    "web_kullanilabilir": 12,
+    "web_kullanilabilir_oran": 0.24,
+    "marka_dolu": 3,
+    "marka_dolu_oran": 0.06,
+    "alternatif_dolu": 0,
+    "alternatif_dolu_oran": 0.0,
+    "kaynak_dolu": 50,
+    "kaynak_dolu_oran": 1.0,
+    "kaynak_bagimsiz_2": 0,
+    "kaynak_bagimsiz_2_oran": 0.0
+   },
+   "alan_doluluk_evren": {
+    "n": 34264,
+    "web_dolu": 12758,
+    "web_kullanilabilir": 10518,
+    "marka_dolu": 4007,
+    "alternatif_dolu": 236,
+    "kaynak_dolu": 34264,
+    "kaynak_bagimsiz_2": 0,
+    "web_dolu_oran": 0.3723441512958207,
+    "web_kullanilabilir_oran": 0.30696941396217603,
+    "marka_dolu_oran": 0.11694489843567593,
+    "alternatif_dolu_oran": 0.006887695540508989,
+    "kaynak_dolu_oran": 1.0,
+    "kaynak_bagimsiz_2_oran": 0.0,
+    "alternatif_deger_sayimi": {
+     "cafe": 236,
+     "coffee_roastery": 236
+    },
+    "alternatif_siniflanmamis": []
+   },
+   "ortusme": {
+    "onceki_ornek": 50,
+    "ortusen": 0
+   },
+   "ortusme_tum_onceki_ornekler": [
+    {
+     "ornek": "5.4a örneği (tanım 1, seed 20261210)",
+     "onceki_ornek": 50,
+     "ortusen": 0
+    }
+   ],
+   "karar_metni": "son etiketle 40/50 altı: iş türü 'yalnızca endeks, yerleşim modeli yok' olarak kalır; Faz 5'te yeniden deneme yapılmaz"
+  },
+  "ticari_ofis": {
+   "n": 50,
+   "esik": 40,
+   "birinci_asama": {
+    "uygun": 17,
+    "şüpheli": 33,
+    "uygun değil": 0
+   },
+   "ikinci_kaynak_sonrasi": {
+    "uygun": 17,
+    "şüpheli": 33,
+    "uygun değil": 0
+   },
+   "yalniz_web_marka": {
+    "uygun": 17,
+    "şüpheli": 33,
+    "uygun değil": 0
+   },
+   "kaynak_etkisi": {
+    "web": {
+     "degisen": 0,
+     "uygun_artis": 0,
+     "uygun_azalis": 0,
+     "gecisler": {}
+    },
+    "marka": {
+     "degisen": 0,
+     "uygun_artis": 0,
+     "uygun_azalis": 0,
+     "gecisler": {}
+    },
+    "alternatif": {
+     "degisen": 0,
+     "uygun_artis": 0,
+     "uygun_azalis": 0,
+     "gecisler": {}
+    }
+   },
+   "belirleyen_sayim": {
+    "birinci_asama": 48,
+    "web": 2
+   },
+   "cakisma_suphe": 0,
+   "bilgi_yok": {
+    "satir": 48,
+    "birinci_uygun": 15,
+    "birinci_suphe": 33,
+    "birinci_uygun_degil": 0
+   },
+   "elle_kontrol": {
+    "en_yuksek_uygun": 50,
+    "esik": 40,
+    "degistirebilir": true,
+    "gereken_net_donusum": 23,
+    "donusebilecek_satir": 33,
+    "gereken_oran": 0.696969696969697,
+    "dusebilecek_uygun": 15,
+    "sure_dakika": 48,
+    "not": "Elle kontrol yapılmaz; karar kullanıcıdadır. 'Değiştirebilir' yalnızca bilgi yok satırların hepsi uygun çıksaydı eşiğe ulaşılıp ulaşılamayacağını gösterir."
+   },
+   "karar": "ertele",
+   "elle_kontrol_kurali": {
+    "cozulmemis_satir": 48,
+    "cozulmus_satirlarda_uygun": 2,
+    "gereken_uygun": 38,
+    "oran": 0.7916666666666666,
+    "sonuc": "uygulanmaz",
+    "esik": 40,
+    "sure_dakika": null,
+    "bilgi_amacli": {
+     "donusebilecek_satir": 33,
+     "gereken_net_donusum": 23,
+     "oran": 0.696969696969697,
+     "not": "Yalnızca bilgi: çözülmemiş satırlar içindeki 'uygun' satırlar uygun kalır varsayımıyla, yalnızca 1. aşamada uygun olmayan çözülmemiş satırlar üzerinden oran. Karar bu orana göre verilmez."
+    }
+   },
+   "varlik_dogrulandi": 0,
+   "adi_tekrar_eden_kanit": {
+    "yalniz_web_uygun": 2,
+    "yalniz_web_uygun_adda_tekrar": 2,
+    "yalniz_web_uygun_adda_yok": 0,
+    "web_kanitli_satir": 2,
+    "web_kanitli_adda_tekrar": 2,
+    "not": "Adı tekrar eden kanıt, adın göstermediği bilgiyi getirmez; bağımsız kanıt sayılmaz."
+   },
+   "alan_doluluk_ornek": {
+    "n": 50,
+    "web_dolu": 47,
+    "web_dolu_oran": 0.94,
+    "web_kullanilabilir": 46,
+    "web_kullanilabilir_oran": 0.92,
+    "marka_dolu": 1,
+    "marka_dolu_oran": 0.02,
+    "alternatif_dolu": 0,
+    "alternatif_dolu_oran": 0.0,
+    "kaynak_dolu": 50,
+    "kaynak_dolu_oran": 1.0,
+    "kaynak_bagimsiz_2": 0,
+    "kaynak_bagimsiz_2_oran": 0.0
+   },
+   "alan_doluluk_evren": {
+    "n": 1365,
+    "web_dolu": 1286,
+    "web_kullanilabilir": 1264,
+    "marka_dolu": 8,
+    "alternatif_dolu": 0,
+    "kaynak_dolu": 1365,
+    "kaynak_bagimsiz_2": 0,
+    "web_dolu_oran": 0.9421245421245421,
+    "web_kullanilabilir_oran": 0.926007326007326,
+    "marka_dolu_oran": 0.005860805860805861,
+    "alternatif_dolu_oran": 0.0,
+    "kaynak_dolu_oran": 1.0,
+    "kaynak_bagimsiz_2_oran": 0.0,
+    "alternatif_deger_sayimi": {},
+    "alternatif_siniflanmamis": []
+   },
+   "ortusme": {
+    "onceki_ornek": 50,
+    "ortusen": 0
+   },
+   "ortusme_tum_onceki_ornekler": [
+    {
+     "ornek": "5.4a tanım 1 örneği (seed 20261210)",
+     "onceki_ornek": 50,
+     "ortusen": 2
+    },
+    {
+     "ornek": "5.4a tanım 2 örneği (seed 20261212)",
+     "onceki_ornek": 50,
+     "ortusen": 0
+    }
+   ],
+   "karar_metni": "son etiketle 40/50 altı: iş türü 'yalnızca endeks, yerleşim modeli yok' olarak kalır; Faz 5'te yeniden deneme yapılmaz"
+  },
+  "yazilim_ofisi": {
+   "n": 50,
+   "esik": 40,
+   "birinci_asama": {
+    "uygun": 22,
+    "şüpheli": 28,
+    "uygun değil": 0
+   },
+   "ikinci_kaynak_sonrasi": {
+    "uygun": 22,
+    "şüpheli": 28,
+    "uygun değil": 0
+   },
+   "yalniz_web_marka": {
+    "uygun": 22,
+    "şüpheli": 28,
+    "uygun değil": 0
+   },
+   "kaynak_etkisi": {
+    "web": {
+     "degisen": 0,
+     "uygun_artis": 0,
+     "uygun_azalis": 0,
+     "gecisler": {}
+    },
+    "marka": {
+     "degisen": 0,
+     "uygun_artis": 0,
+     "uygun_azalis": 0,
+     "gecisler": {}
+    },
+    "alternatif": {
+     "degisen": 0,
+     "uygun_artis": 0,
+     "uygun_azalis": 0,
+     "gecisler": {}
+    }
+   },
+   "belirleyen_sayim": {
+    "birinci_asama": 42,
+    "web": 8
+   },
+   "cakisma_suphe": 0,
+   "bilgi_yok": {
+    "satir": 42,
+    "birinci_uygun": 14,
+    "birinci_suphe": 28,
+    "birinci_uygun_degil": 0
+   },
+   "elle_kontrol": {
+    "en_yuksek_uygun": 50,
+    "esik": 40,
+    "degistirebilir": true,
+    "gereken_net_donusum": 18,
+    "donusebilecek_satir": 28,
+    "gereken_oran": 0.6428571428571429,
+    "dusebilecek_uygun": 14,
+    "sure_dakika": 42,
+    "not": "Elle kontrol yapılmaz; karar kullanıcıdadır. 'Değiştirebilir' yalnızca bilgi yok satırların hepsi uygun çıksaydı eşiğe ulaşılıp ulaşılamayacağını gösterir."
+   },
+   "karar": "ertele",
+   "elle_kontrol_kurali": {
+    "cozulmemis_satir": 42,
+    "cozulmus_satirlarda_uygun": 8,
+    "gereken_uygun": 32,
+    "oran": 0.7619047619047619,
+    "sonuc": "uygulanmaz",
+    "esik": 40,
+    "sure_dakika": null,
+    "bilgi_amacli": {
+     "donusebilecek_satir": 28,
+     "gereken_net_donusum": 18,
+     "oran": 0.6428571428571429,
+     "not": "Yalnızca bilgi: çözülmemiş satırlar içindeki 'uygun' satırlar uygun kalır varsayımıyla, yalnızca 1. aşamada uygun olmayan çözülmemiş satırlar üzerinden oran. Karar bu orana göre verilmez."
+    }
+   },
+   "varlik_dogrulandi": 0,
+   "adi_tekrar_eden_kanit": {
+    "yalniz_web_uygun": 8,
+    "yalniz_web_uygun_adda_tekrar": 7,
+    "yalniz_web_uygun_adda_yok": 1,
+    "web_kanitli_satir": 8,
+    "web_kanitli_adda_tekrar": 7,
+    "not": "Adı tekrar eden kanıt, adın göstermediği bilgiyi getirmez; bağımsız kanıt sayılmaz."
+   },
+   "alan_doluluk_ornek": {
+    "n": 50,
+    "web_dolu": 43,
+    "web_dolu_oran": 0.86,
+    "web_kullanilabilir": 42,
+    "web_kullanilabilir_oran": 0.84,
+    "marka_dolu": 1,
+    "marka_dolu_oran": 0.02,
+    "alternatif_dolu": 0,
+    "alternatif_dolu_oran": 0.0,
+    "kaynak_dolu": 50,
+    "kaynak_dolu_oran": 1.0,
+    "kaynak_bagimsiz_2": 0,
+    "kaynak_bagimsiz_2_oran": 0.0
+   },
+   "alan_doluluk_evren": {
+    "n": 1951,
+    "web_dolu": 1642,
+    "web_kullanilabilir": 1612,
+    "marka_dolu": 33,
+    "alternatif_dolu": 0,
+    "kaynak_dolu": 1951,
+    "kaynak_bagimsiz_2": 0,
+    "web_dolu_oran": 0.8416196822142491,
+    "web_kullanilabilir_oran": 0.8262429523321374,
+    "marka_dolu_oran": 0.016914402870322913,
+    "alternatif_dolu_oran": 0.0,
+    "kaynak_dolu_oran": 1.0,
+    "kaynak_bagimsiz_2_oran": 0.0,
+    "alternatif_deger_sayimi": {},
+    "alternatif_siniflanmamis": []
+   },
+   "ortusme": {
+    "onceki_ornek": 50,
+    "ortusen": 1
+   },
+   "ortusme_tum_onceki_ornekler": [
+    {
+     "ornek": "5.4a tanım 1 örneği (seed 20261210)",
+     "onceki_ornek": 50,
+     "ortusen": 0
+    },
+    {
+     "ornek": "5.4a tanım 2 örneği (seed 20261212)",
+     "onceki_ornek": 50,
+     "ortusen": 1
+    }
+   ],
+   "karar_metni": "son etiketle 40/50 altı: iş türü 'yalnızca endeks, yerleşim modeli yok' olarak kalır; Faz 5'te yeniden deneme yapılmaz"
+  }
+ },
+ "aksan_hatasi": {
+  "aciklama": "1. aşama ad normalleştirmesi (yerlesim_pozitif.ad_normallestir) Türkçe dışı aksanlı harfleri (ör. é) harfe katlamıyor, boşluğa çeviriyor; aksanlı yazılan bir sözcük (ör. 'café') kural kalıbıyla eşleşmiyor. Düzeltilmedi, etiket ve kural değişmedi; yalnızca 'düzeltilmiş olsaydı' hesabı raporlanır.",
+  "evren": {
+   "kafe_restoran": {
+    "evren": 34264,
+    "ad_farkli_katlanan": 713,
+    "etiketi_degisen": 74,
+    "gecisler": {
+     "şüpheli -> uygun": 74
+    }
+   },
+   "ticari_ofis": {
+    "evren": 1365,
+    "ad_farkli_katlanan": 8,
+    "etiketi_degisen": 0,
+    "gecisler": {}
+   },
+   "yazilim_ofisi": {
+    "evren": 1951,
+    "ad_farkli_katlanan": 12,
+    "etiketi_degisen": 0,
+    "gecisler": {}
+   }
+  },
+  "bu_is_ornek": {
+   "kafe_restoran": {
+    "ornek_ad_farkli_katlanan": 2,
+    "etiketi_degisen_satir": [
+     {
+      "no": 36,
+      "birinci": "şüpheli -> uygun",
+      "son": "şüpheli -> uygun"
+     }
+    ],
+    "karar40_cozulmus_uygun_simdi": 7,
+    "karar40_cozulmus_uygun_duzeltilmis_olsaydi": 7,
+    "son_uygun_simdi": 27,
+    "son_uygun_duzeltilmis_olsaydi": 28
+   },
+   "ticari_ofis": {
+    "ornek_ad_farkli_katlanan": 0,
+    "etiketi_degisen_satir": [],
+    "karar40_cozulmus_uygun_simdi": 2,
+    "karar40_cozulmus_uygun_duzeltilmis_olsaydi": 2,
+    "son_uygun_simdi": 17,
+    "son_uygun_duzeltilmis_olsaydi": 17
+   },
+   "yazilim_ofisi": {
+    "ornek_ad_farkli_katlanan": 0,
+    "etiketi_degisen_satir": [],
+    "karar40_cozulmus_uygun_simdi": 8,
+    "karar40_cozulmus_uygun_duzeltilmis_olsaydi": 8,
+    "son_uygun_simdi": 22,
+    "son_uygun_duzeltilmis_olsaydi": 22
+   }
+  },
+  "ornek_54a": {
+   "tanim1": {
+    "kafe_restoran": {
+     "etiketi_degisen_satir": [],
+     "uygun_simdi": 36,
+     "uygun_duzeltilmis_olsaydi": 36,
+     "esik_kosulu_degisir": false,
+     "not": null
+    },
+    "market": {
+     "etiketi_degisen_satir": [],
+     "uygun_simdi": 40,
+     "uygun_duzeltilmis_olsaydi": 40,
+     "esik_kosulu_degisir": false,
+     "not": null
+    },
+    "ticari_ofis": {
+     "etiketi_degisen_satir": [],
+     "uygun_simdi": 19,
+     "uygun_duzeltilmis_olsaydi": 19,
+     "esik_kosulu_degisir": false,
+     "not": null
+    },
+    "yazilim_ofisi": {
+     "etiketi_degisen_satir": [],
+     "uygun_simdi": 20,
+     "uygun_duzeltilmis_olsaydi": 20,
+     "esik_kosulu_degisir": false,
+     "not": null
+    }
+   },
+   "tanim2": {
+    "ticari_ofis": {
+     "etiketi_degisen_satir": [],
+     "uygun_simdi": 12,
+     "uygun_duzeltilmis_olsaydi": 12,
+     "esik_kosulu_degisir": false,
+     "not": null
+    },
+    "yazilim_ofisi": {
+     "etiketi_degisen_satir": [],
+     "uygun_simdi": 19,
+     "uygun_duzeltilmis_olsaydi": 19,
+     "esik_kosulu_degisir": false,
+     "not": null
+    }
+   }
+  }
+ },
+ "dizin_sitesi_sinirliligi": {
+  "kafe_restoran": {
+   "satirlar": [
+    44
+   ],
+   "belirleyen": "değerlendirici (Tur 1), elle; otomatik tespit değil",
+   "uygun_simdi": 27,
+   "uygun_sayilmasaydi": 26
+  }
+ }
+}

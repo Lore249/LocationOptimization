@@ -278,6 +278,10 @@ def satir_degerlendir(tur, ad, kategori, guven, ham, birinci_kurallar, kural):
     m = marka_degerlendir(ham.get("brand"), tur, kural)
     a = alternatif_degerlendir(ham.get("alternates"), tur, kural)
     s = kaynak_degerlendir(ham.get("sources"), kural)
+    # adı tekrar eden kanıt: web adresinde eşleşen kanıt sözcüklerinden en az biri işletme adında da (aynı eşleşme kuralıyla) geçiyor mu
+    ad_tok = normalize_isim(ad).split() if isinstance(ad, str) else []
+    ad_sozcuk = set(sozcuk_bul(ad_tok, kural["web"]["is_turu"][tur]["kanit"]))
+    w["adda_tekrar"] = bool(set(w["kanit"]) & ad_sozcuk)
     durumlar = {"web": w["durum"], "marka": m["durum"], "alternatif": a["durum"]}
     son, belirleyen, cakisma = birlestir(durumlar, birinci)
     return {"birinci_kural": kid, "birinci_etiket": birinci, "web": w, "marka": m, "alternatif": a, "kaynak": s,
@@ -339,10 +343,215 @@ def tur_ozeti(rows, esik=yp.ESIK_UYGUN):
         "cakisma_suphe": int(rows["cakisma"].sum()),
         "bilgi_yok": {"satir": int(yok.sum()), "birinci_uygun": yok_uygun, "birinci_suphe": yok_suphe, "birinci_uygun_degil": yok_degil},
         "elle_kontrol": {"en_yuksek_uygun": int(en_yuksek), "esik": esik, "degistirebilir": bool(en_yuksek >= esik),
+                         "gereken_net_donusum": int(max(0, esik - son["uygun"])), "donusebilecek_satir": int(yok_suphe + yok_degil),
+                         "gereken_oran": _oran(max(0, esik - son["uygun"]), yok_suphe + yok_degil),
+                         "dusebilecek_uygun": yok_uygun, "sure_dakika": int(yok.sum()),
                          "not": "Elle kontrol yapılmaz; karar kullanıcıdadır. 'Değiştirebilir' yalnızca bilgi yok satırların hepsi uygun çıksaydı eşiğe ulaşılıp ulaşılamayacağını gösterir."},
         "karar": karar,
+        "elle_kontrol_kurali": elle_kontrol_kurali(rows, esik),
         "varlik_dogrulandi": int(rows["varlik_dogrulandi"].sum()),
+        "adi_tekrar_eden_kanit": adi_tekrar(rows),
     }
+
+
+def elle_kontrol_kurali(rows, esik=yp.ESIK_UYGUN):
+    """Karar 40 (kullanıcı, 2026-12-15). çözülmemiş satır = ikinci kaynakta 'bilgi yok' kalan satır (belirleyen == 'birinci_asama');
+    çözülmüş satırlardaki uygun = çözülmüş satırlar arasında son etiketi 'uygun' olanlar; gereken uygun = esik - çözülmüş uygun;
+    oran = gereken / çözülmemiş. oran <= 0,50 (tam yarı dahil) -> elle kontrol UYGULANIR (süre bildirilir, kullanıcı onaylamadan başlamaz);
+    oran > 0,50 -> uygulanmaz, iş türü 'yalnızca endeks, yerleşim modeli yok'. Karşılaştırma tam sayıyla yapılır (gereken * 2 <= çözülmemiş).
+    Bilgi amaçlı ikinci oran: gereken net dönüşüm / 1. aşamada uygun olmayan çözülmemiş satır (çözülmemiş uygunlar uygun kalırsa)."""
+    yok = rows["belirleyen"] == "birinci_asama"
+    cozulmemis = int(yok.sum())
+    cozulmus_uygun = int(((~yok) & (rows["son_etiket"] == "uygun")).sum())
+    gereken = int(esik - cozulmus_uygun)
+    if gereken <= 0:
+        sonuc, oran = "gerekmez", 0.0
+    else:
+        oran = (gereken / cozulmemis) if cozulmemis else None   # çözülmemiş satır yok: oran tanımsız, sonuç 'uygulanmaz'
+        sonuc = "uygulanir" if (cozulmemis > 0 and gereken * 2 <= cozulmemis) else "uygulanmaz"
+    donusebilecek = int((yok & (rows["birinci_etiket"] != "uygun")).sum())
+    net = max(0, esik - int((rows["son_etiket"] == "uygun").sum()))
+    return {"cozulmemis_satir": cozulmemis, "cozulmus_satirlarda_uygun": cozulmus_uygun, "gereken_uygun": gereken,
+            "oran": oran, "sonuc": sonuc, "esik": esik,
+            "sure_dakika": cozulmemis if sonuc == "uygulanir" else None,
+            "bilgi_amacli": {"donusebilecek_satir": donusebilecek, "gereken_net_donusum": int(net),
+                             "oran": (net / donusebilecek) if donusebilecek else (0.0 if net == 0 else None),
+                             "not": "Yalnızca bilgi: çözülmemiş satırlar içindeki 'uygun' satırlar uygun kalır varsayımıyla, yalnızca 1. aşamada uygun olmayan çözülmemiş satırlar üzerinden oran. Karar bu orana göre verilmez."}}
+
+
+def adi_tekrar(rows):
+    """Kanıt YALNIZCA web adresinden geldiyse (belirleyen == 'web') ve eşleşen sözcük işletme adında da geçiyorsa 'adı tekrar eden kanıt'.
+    web_kanitli_satir: web adresinde kanıt sözcüğü olan satırlar (belirleyen ne olursa olsun); bunların kaçında sözcük adda da geçiyor."""
+    web_kanit = rows["web_kanit"].fillna("").astype(str) != ""
+    adda = rows["web_kanit_adda"].astype(bool)
+    yalniz = (rows["belirleyen"] == "web") & (rows["son_etiket"] == "uygun")
+    return {"yalniz_web_uygun": int(yalniz.sum()), "yalniz_web_uygun_adda_tekrar": int((yalniz & adda).sum()),
+            "yalniz_web_uygun_adda_yok": int((yalniz & ~adda).sum()),
+            "web_kanitli_satir": int(web_kanit.sum()), "web_kanitli_adda_tekrar": int((web_kanit & adda).sum()),
+            "not": "Adı tekrar eden kanıt, adın göstermediği bilgiyi getirmez; bağımsız kanıt sayılmaz."}
+
+
+# ---------------------------------------------------------------- 1. aşama ad normalleştirmesi: bilinen hata (YALNIZCA RAPORLANIR)
+def _katla_duzeltilmis(ad):
+    """poi_cek.normalize_isim: Türkçe dışı aksanlı harfi de katlar (é -> e). 1. aşamadaki yp.ad_normallestir ise onu boşluğa çevirir."""
+    return normalize_isim(ad) if isinstance(ad, str) else ""
+
+
+class _DuzeltilmisNormallestirme:
+    """Geçici olarak yp.ad_normallestir'i düzeltilmişiyle değiştirir (yalnızca 'ya olsaydı' hesabı için; kural tablosu ve kod dosyaları değişmez)."""
+    def __enter__(self):
+        self._eski = yp.ad_normallestir
+        yp.ad_normallestir = _katla_duzeltilmis
+        return self
+
+    def __exit__(self, *a):
+        yp.ad_normallestir = self._eski
+        return False
+
+
+def _birinci_iki_surum(tur, ad, kategori, guven, kurallar, marka_adda_yok=False, marka=None):
+    """(mevcut etiket, mevcut kural, düzeltilmiş normalleştirmeyle etiket, kural)."""
+    k0, e0, _ = yp.kural_uygula(tur, ad, kategori, guven, kurallar, marka_adda_yok, marka)
+    with _DuzeltilmisNormallestirme():
+        k1, e1, _ = yp.kural_uygula(tur, ad, kategori, guven, kurallar, marka_adda_yok, marka)
+    return e0, k0, e1, k1
+
+
+def aksan_evren(evren, birinci_kurallar):
+    """Evren: adı 1. aşamada farklı katlanan kayıt sayısı ve bunlardan 1. aşama etiketi DEĞİŞENLER (geçişleriyle)."""
+    out = {}
+    for tur, df in evren.items():
+        farkli, degisen, gecis = 0, 0, {}
+        for r in df.itertuples():
+            if not isinstance(r.ad, str) or yp.ad_normallestir(r.ad) == _katla_duzeltilmis(r.ad):
+                continue
+            farkli += 1
+            g = None if pd.isna(r.guven) else float(r.guven)
+            e0, _, e1, _ = _birinci_iki_surum(tur, r.ad, r.kategori, g, birinci_kurallar)
+            if e0 != e1:
+                degisen += 1
+                gecis[f"{e0} -> {e1}"] = gecis.get(f"{e0} -> {e1}", 0) + 1
+        out[tur] = {"evren": int(len(df)), "ad_farkli_katlanan": farkli, "etiketi_degisen": degisen, "gecisler": dict(sorted(gecis.items()))}
+    return out
+
+
+def aksan_ikinci_ornek(ornek, etiket, birinci_kurallar):
+    """Bu işin 150 satırı: etiketi değişecek satırlar (no) ve ikinci kaynak sonrası 'uygun' sayısının ne olacağı (yalnızca bilgi)."""
+    out = {}
+    for tur in sorted(set(etiket["tur"])):
+        o = ornek[ornek["tur"] == tur].reset_index(drop=True)
+        e = etiket[etiket["tur"] == tur].reset_index(drop=True)
+        degisen, yeni_son = [], list(e["son_etiket"])
+        farkli = 0
+        for i, r in enumerate(o.itertuples()):
+            if isinstance(r.ad, str) and yp.ad_normallestir(r.ad) != _katla_duzeltilmis(r.ad):
+                farkli += 1
+            e0, _, e1, _ = _birinci_iki_surum(tur, r.ad, r.kategori, None if pd.isna(r.guven) else float(r.guven), birinci_kurallar)
+            if e0 != e["birinci_etiket"][i]:
+                raise IkinciKaynakHatasi(f"{tur} satır {r.no}: yeniden hesaplanan 1. aşama etiketi etiket dosyasıyla uyuşmuyor")
+            if e0 != e1:
+                durum = {k: e[f"{c}_durum"][i] for k, c in (("web", "web"), ("marka", "marka"), ("alternatif", "alternatif"))}
+                yeni, _, _ = birlestir(durum, e1)
+                degisen.append({"no": int(r.no), "birinci": f"{e0} -> {e1}", "son": f"{yeni_son[i]} -> {yeni}"})
+                yeni_son[i] = yeni
+        out[tur] = {"ornek_ad_farkli_katlanan": farkli, "etiketi_degisen_satir": degisen,
+                    "karar40_cozulmus_uygun_simdi": int(sum(1 for x, b in zip(e["son_etiket"], e["belirleyen"]) if b != "birinci_asama" and x == "uygun")),
+                    "karar40_cozulmus_uygun_duzeltilmis_olsaydi": int(sum(1 for x, b in zip(yeni_son, e["belirleyen"]) if b != "birinci_asama" and x == "uygun")),
+                    "son_uygun_simdi": int(sum(1 for x in e["son_etiket"] if x == "uygun")),
+                    "son_uygun_duzeltilmis_olsaydi": int(sum(1 for x in yeni_son if x == "uygun"))}
+    return out
+
+
+def aksan_54a(kok, sehir, birinci_kurallar):
+    """5.4a'nın mevcut örnekleri (tanım 1: dört iş türü; tanım 2: ticari ofis ve yazılım ofisi): aynı hata kaç satırın etiketini etkilerdi.
+    Dosyalar OKUNUR, DEĞİŞTİRİLMEZ. Son etiket kontrol kararı katmanıyla (varsa) yeniden hesaplanır; 'uygun' sayısı önce/sonra yazılır."""
+    kok = pathlib.Path(kok)
+    out = {}
+    dosyalar = {"tanim1": ("yerlesim_pozitif_ornek_{s}.csv", "yerlesim_pozitif_etiket_{s}.csv", True),
+                "tanim2": ("yerlesim_pozitif_ornek_tanim2_{s}.csv", "yerlesim_pozitif_etiket_tanim2_{s}.csv", False)}
+    kontrol_yol = kok / "models" / f"yerlesim_pozitif_kontrol_karari_{sehir}.json"
+    for ad, (oy, ey, kontrol_var) in dosyalar.items():
+        oyol, eyol = kok / "models" / oy.format(s=sehir), kok / "models" / ey.format(s=sehir)
+        if not (oyol.exists() and eyol.exists()):
+            out[ad] = None
+            continue
+        o, e = pd.read_csv(oyol), pd.read_csv(eyol)
+        yeni = []
+        for r in o.itertuples():
+            yok = bool(r.marka_adda_yok) if hasattr(r, "marka_adda_yok") else False
+            marka = r.marka if isinstance(getattr(r, "marka", None), str) else None
+            e0, k0, e1, k1 = _birinci_iki_surum(r.tur, r.ad, r.kategori, None if pd.isna(r.guven) else float(r.guven),
+                                                birinci_kurallar, yok, marka)
+            yeni.append({"tur": r.tur, "no": int(r.no), "e0": e0, "k0": k0, "e1": e1, "k1": k1})
+        yeni = pd.DataFrame(yeni)
+        m = e.merge(yeni, on=["tur", "no"])
+        if len(m) != len(e) or (m["etiket"] != m["e0"]).any():
+            raise IkinciKaynakHatasi(f"5.4a {ad}: yeniden hesaplanan etiket dosyadaki ajan etiketiyle uyuşmuyor")
+        sonuc = {}
+        for tur in sorted(set(m["tur"])):
+            t = m[m["tur"] == tur]
+            d = t[t["e0"] != t["e1"]]
+            if kontrol_var and kontrol_yol.exists():
+                kk = yp.kontrol_karari_yukle(kontrol_yol)
+                try:
+                    a = yp.kontrol_katmani_uygula(pd.DataFrame({"tur": t["tur"], "no": t["no"], "etiket": t["e0"], "kural": t["k0"]}), kk)["son_etiket"]
+                    b = yp.kontrol_katmani_uygula(pd.DataFrame({"tur": t["tur"], "no": t["no"], "etiket": t["e1"], "kural": t["k1"]}), kk)["son_etiket"]
+                    not_ = None
+                except yp.PozitifHatasi as ex:
+                    a, b, not_ = t["e0"], t["e1"], f"kontrol katmanı yeni kural kimlikleriyle uyuşmadı ({ex}); ajan etiketi sayıldı"
+            else:
+                a, b, not_ = t["e0"], t["e1"], None
+            sonuc[tur] = {"etiketi_degisen_satir": [{"no": int(r.no), "gecis": f"{r.e0} -> {r.e1}"} for r in d.itertuples()],
+                          "uygun_simdi": int((a == "uygun").sum()), "uygun_duzeltilmis_olsaydi": int((b == "uygun").sum()),
+                          "esik_kosulu_degisir": bool(((a == "uygun").sum() >= yp.ESIK_UYGUN) != ((b == "uygun").sum() >= yp.ESIK_UYGUN)),
+                          "not": not_}
+        out[ad] = sonuc
+    return out
+
+
+# ---------------------------------------------------------------- önceki örneklerle örtüşme (her önceki örnekle ayrı ayrı)
+ONCEKI_ORNEKLER = {
+    "kafe_restoran": [("5.4a örneği (tanım 1, seed 20261210)", "yerlesim_pozitif_ornek_{s}.csv")],
+    "ticari_ofis": [("5.4a tanım 1 örneği (seed 20261210)", "yerlesim_pozitif_ornek_{s}.csv"),
+                    ("5.4a tanım 2 örneği (seed 20261212)", "yerlesim_pozitif_ornek_tanim2_{s}.csv")],
+    "yazilim_ofisi": [("5.4a tanım 1 örneği (seed 20261210)", "yerlesim_pozitif_ornek_{s}.csv"),
+                      ("5.4a tanım 2 örneği (seed 20261212)", "yerlesim_pozitif_ornek_tanim2_{s}.csv")],
+}
+
+
+def ortusme_hepsi(sehir, kok, tur, ids):
+    sonuc = []
+    for ad, dosya in ONCEKI_ORNEKLER[tur]:
+        yol = pathlib.Path(kok) / "models" / dosya.format(s=sehir)
+        if not yol.exists():
+            sonuc.append({"ornek": ad, "onceki_ornek": None, "ortusen": None})
+            continue
+        e = pd.read_csv(yol, usecols=["tur", "id"])
+        eski = set(e.loc[e["tur"] == tur, "id"].astype(str))
+        sonuc.append({"ornek": ad, "onceki_ornek": len(eski), "ortusen": int(sum(1 for i in ids if str(i) in eski))})
+    return sonuc
+
+
+# ---------------------------------------------------------------- sınırlılık: dondurulmuş genel listede olmayan dizin sitesi kanıtı
+# Değerlendirici (Tur 1) tarafından belirlenen satırlar (iş türü -> örnek satır no). Etiket DEĞİŞMEZ; yalnızca "sayılmasaydı" hesabı yapılır.
+# Şehir anahtarlıdır: listede olmayan şehirde hiçbir satır dizin sitesi diye raporlanmaz. Satırlar değerlendirici tarafından ELLE belirlendi (otomatik tespit değildir).
+DIZIN_SITESI_SATIRLARI = {"istanbul": {"kafe_restoran": [44]}}
+
+
+def dizin_sitesi_duyarliligi(etiket, sehir):
+    out = {}
+    for tur, nolar in DIZIN_SITESI_SATIRLARI.get(sehir, {}).items():
+        if tur not in set(etiket["tur"]):
+            continue
+        e = etiket[etiket["tur"] == tur].reset_index(drop=True)
+        yeni = list(e["son_etiket"])
+        for no in nolar:
+            i = int(e.index[e["no"] == no][0])
+            durum = {"web": "yok", "marka": e["marka_durum"][i], "alternatif": e["alternatif_durum"][i]}
+            yeni[i] = birlestir(durum, e["birinci_etiket"][i])[0]
+        out[tur] = {"satirlar": nolar, "belirleyen": "değerlendirici (Tur 1), elle; otomatik tespit değil",
+                    "uygun_simdi": int((e["son_etiket"] == "uygun").sum()), "uygun_sayilmasaydi": int(sum(1 for x in yeni if x == "uygun"))}
+    return out
 
 
 def karar_metni(karar, esik=yp.ESIK_UYGUN, n=yp.ORNEK_N):
@@ -460,7 +669,7 @@ def _join(x, ayrac=" | "):
 def etiket_satiri(tur, no, kimlik, df_satir, s):
     return {"tur": tur, "no": no, "id": kimlik, "birinci_kural": s["birinci_kural"], "birinci_etiket": s["birinci_etiket"],
             "web_dolu": s["web"]["dolu"], "web_kullanilabilir": s["web"]["kullanilabilir"], "web_durum": s["web"]["durum"],
-            "web_kanit": ";".join(s["web"]["kanit"]), "web_karsi": ";".join(s["web"]["karsi"]),
+            "web_kanit": ";".join(s["web"]["kanit"]), "web_kanit_adda": s["web"]["adda_tekrar"], "web_karsi": ";".join(s["web"]["karsi"]),
             "marka_dolu": s["marka"]["dolu"], "marka_grup": s["marka"]["grup"] or "", "marka_durum": s["marka"]["durum"],
             "alternatif_dolu": s["alternatif"]["dolu"], "alternatif_durum": s["alternatif"]["durum"],
             "alternatif_kanit": ";".join(s["alternatif"]["kanit"]), "alternatif_karsi": ";".join(s["alternatif"]["karsi"]),
@@ -557,6 +766,7 @@ def rapor_hazirla(sehir, is_turu="hepsi", kok=None, surum=sh.VARSAYILAN_OVERTURE
     cikti["meta"] = {**cikti.get("meta", {}), "sehir": sehir, "overture_surum": surum, "sha256_sonra": sonra, "kural_degismedi": True,
                      "esik_uygun": p["esik_uygun"], "ornek_n": p["ornek_n"], "seed_ornek": p["seed_ornek"], "seed_uygun": p["seed_uygun"],
                      "pozitif_kume": p["pozitif_kume"], "birlestirme": p["birlestirme"],
+                     "yonetici_incelemesi": kural.get("yonetici_incelemesi"),
                      "uyari": "Vekil etiket kontrolü; ciro, satış veya talep tahmini değildir. Elle kontrol yapılmadı; karar kullanıcıdadır."}
     cikti.setdefault("tur", {})
     for tur in turler:
@@ -567,8 +777,17 @@ def rapor_hazirla(sehir, is_turu="hepsi", kok=None, surum=sh.VARSAYILAN_OVERTURE
         ozet_tur["alan_doluluk_ornek"] = doluluk_csv(rows)
         ozet_tur["alan_doluluk_evren"] = evren_ozet[tur]
         ozet_tur["ortusme"] = _ortusme(sehir, kok, tur, rows["id"])
+        ozet_tur["ortusme_tum_onceki_ornekler"] = ortusme_hepsi(sehir, kok, tur, rows["id"])
         ozet_tur["karar_metni"] = karar_metni(ozet_tur["karar"], p["esik_uygun"], p["ornek_n"])
         cikti["tur"][tur] = ozet_tur
+    ornek = pd.read_csv(kok / "models" / f"yerlesim_ikinci_kaynak_ornek_{sehir}.csv")
+    cikti["aksan_hatasi"] = {
+        "aciklama": "1. aşama ad normalleştirmesi (yerlesim_pozitif.ad_normallestir) Türkçe dışı aksanlı harfleri (ör. é) harfe katlamıyor, boşluğa çeviriyor; "
+                    "aksanlı yazılan bir sözcük (ör. 'café') kural kalıbıyla eşleşmiyor. Düzeltilmedi, etiket ve kural değişmedi; yalnızca 'düzeltilmiş olsaydı' hesabı raporlanır.",
+        "evren": aksan_evren({t: evren[t] for t in turler}, birinci),
+        "bu_is_ornek": aksan_ikinci_ornek(ornek[ornek["tur"].isin(turler)], et[et["tur"].isin(turler)], birinci),
+        "ornek_54a": aksan_54a(kok, sehir, birinci)}
+    cikti["dizin_sitesi_sinirliligi"] = dizin_sitesi_duyarliligi(et[et["tur"].isin(turler)], sehir)
     ham_yol.write_text(json.dumps(cikti, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     return cikti
 
@@ -587,6 +806,21 @@ def _p(x):
     return "yok" if x is None or (isinstance(x, float) and np.isnan(x)) else f"%{100 * x:.1f}".replace(".", ",")
 
 
+def _tek_kaynak_cumlesi(T):
+    """Ticari ofis ve yazılım ofisi için 'fiilen tek kaynak web adresi'; kafe-restoranda marka alanının katkısı ayrıca belirtilir (sayılar T'den)."""
+    parca = []
+    dar = [t for t in ("ticari_ofis", "yazilim_ofisi") if t in T]
+    if dar:
+        parca.append("Ticari ofis ve yazılım ofisinde fiilen tek kaynak web adresidir ve çoğu kez işletme adını tekrarlar (marka alanı evrende "
+                     + ", ".join(f"{SEHIRSIZ_AD[t]} {_p(T[t]['alan_doluluk_evren']['marka_dolu_oran'])}" for t in dar) + " dolu; alternatif kategori alanı boştur).")
+    if "kafe_restoran" in T:
+        k = T["kafe_restoran"]
+        parca.append(f"Kafe-restoranda marka alanı da katkı verir (evrende {_p(k['alan_doluluk_evren']['marka_dolu_oran'])} dolu; örnekte etiketi tek başına değiştiren satır: "
+                     f"web {k['kaynak_etkisi']['web']['degisen']}, marka {k['kaynak_etkisi']['marka']['degisen']}, alternatif kategori {k['kaynak_etkisi']['alternatif']['degisen']}); "
+                     "yine de kanıtın çoğu adın zaten gösterdiği bilgidir.")
+    return " ".join(parca)
+
+
 def rapor_metni(cikti):
     """reports/model-faz5-yeniden-degerlendirme.md: adsız, web adresi yok; her sayı JSON'dan."""
     m, T = cikti["meta"], cikti["tur"]
@@ -596,9 +830,18 @@ def rapor_metni(cikti):
          f"Şehir: {m['sehir']}; Overture sürümü {m['overture_surum']}; eşik en az {m['esik_uygun']}/{m['ornek_n']} 'uygun'. Kural dosyası ve 5.4a kural tablosu "
          "önce/sonra SHA-256 ile karşılaştırıldı ve değişmedi.", "",
          f"Birleştirme kuralı (sabit): {m['birlestirme']}", "",
+         "## Kuralların dondurulması", "",
+         "Kurallar (`models/yerlesim_ikinci_kaynak_kural.json`) yeni 50'lik örnekler çekilmeden ÖNCE yazıldı, yönetici tarafından incelenip commit edildi ve donduruldu. "
+         "Kural dosyasının son commit kimliği: " + ", ".join(f"`{v}`" for g, v in m.get("kural_commit", {}).items() if "ikinci_kaynak" in g) + ". "
+         "5.4a kural tablosu değiştirilmedi (son commit: " + ", ".join(f"`{v}`" for g, v in m.get("kural_commit", {}).items() if "pozitif_kural" in g) + "). "
+         "Kural dosyası, kural tablosu, seed, tanım ve eşik Aşama 2 boyunca değişmedi (SHA-256 önce = sonra). Kuralda hata görülürse düzeltilmez, raporlanır.", ""] + (
+         ["Yönetici düzeltmeleri (örnekten önce):"] + [f"- {x}" for x in (m.get("yonetici_incelemesi") or {}).get("duzeltmeler", [])] + [""]
+         + ["Sınır aşımı beyanı (Aşama 1): " + (m.get("yonetici_incelemesi") or {}).get("sinir_asimi", "yok"), ""]) + [
          "## Bağımsızlık sınırı", "",
          "Alternatif kategoriler aynı Overture sınıflandırmasından gelir; web adresi çoğu kez işletme adını tekrarlar. Bunlar bağımsız kanıt değildir; "
-         "ikinci kaynak yalnızca adın göstermediği bilgiyi aynı veri kümesinin başka alanlarından okur. Kaynak veri seti alanı yalnızca varlık "
+         "ikinci kaynak yalnızca adın göstermediği bilgiyi aynı veri kümesinin başka alanlarından okur. Bu evrende her kayıt tek bir kaynak veri setinden gelir "
+         "(en az iki bağımsız veri setinde geçen kayıt: " + ", ".join(f"{SEHIRSIZ_AD[t]} {T[t]['alan_doluluk_evren']['kaynak_bagimsiz_2']}" for t in T) + "); alternatif kategori alanı "
+         "evrende " + ", ".join(f"{SEHIRSIZ_AD[t]} {T[t]['alan_doluluk_evren']['alternatif_dolu']}/{T[t]['alan_doluluk_evren']['n']}" for t in T) + " kayıtta dolu. " + _tek_kaynak_cumlesi(T) + " Kaynak veri seti alanı yalnızca varlık "
          "işaretidir ve etiketi değiştirmez. Aşağıda yalnızca web + marka ile (alternatif kategori olmadan) çıkan sayı bilgi amaçlıdır; karara girmez.", ""]
     for tur, t in T.items():
         ad = SEHIRSIZ_AD[tur]
@@ -608,7 +851,12 @@ def rapor_metni(cikti):
               f"- İkinci kaynaktan sonra (karara girer): uygun {s['uygun']}, şüpheli {s['şüpheli']}, uygun değil {s['uygun değil']}.",
               f"- Yalnızca web + marka (bilgi amaçlı, karara girmez): uygun {wm['uygun']}, şüpheli {wm['şüpheli']}, uygun değil {wm['uygun değil']}.",
               f"- Aynı kayıtta kanıt ve karşı kanıt (şüpheli): {t['cakisma_suphe']}.",
-              f"- Önceki örnekle örtüşen kayıt: {t['ortusme']['ortusen']} / {t['ortusme']['onceki_ornek']} (önceki örnek karar için kullanılmadı).",
+              "- Önceki örneklerle örtüşen kayıt (önceki örnekler karar için kullanılmadı; sayı = örtüşen / önceki örnekteki kayıt): " + "; ".join(
+                  f"{x['ornek']}: {x['ortusen']} / {x['onceki_ornek']}" for x in t["ortusme_tum_onceki_ornekler"]) + ".",
+              f"- Kanıt yalnızca web adresinden geldi ve 'uygun' verdi: {t['adi_tekrar_eden_kanit']['yalniz_web_uygun']} satır; bunların "
+              f"{t['adi_tekrar_eden_kanit']['yalniz_web_uygun_adda_tekrar']} tanesinde eşleşen sözcük işletme adında da geçiyor (adı tekrar eden kanıt), "
+              f"{t['adi_tekrar_eden_kanit']['yalniz_web_uygun_adda_yok']} tanesinde geçmiyor. Web adresinde kanıt sözcüğü olan {t['adi_tekrar_eden_kanit']['web_kanitli_satir']} satırın "
+              f"{t['adi_tekrar_eden_kanit']['web_kanitli_adda_tekrar']} tanesinde sözcük adda da geçiyor.",
               f"- Varlık doğrulandı (en az iki bağımsız veri seti): {t['varlik_dogrulandi']} / 50.", "",
               "| Kaynak (tek başına, 1. aşamaya göre) | Değişen satır | Uygun olmayan -> uygun | Uygun -> uygun olmayan |", "|---|---|---|---|"]
         for k, kad in (("web", "Web sitesi"), ("marka", "Marka"), ("alternatif", "Alternatif kategori")):
@@ -618,16 +866,26 @@ def rapor_metni(cikti):
         el = t["elle_kontrol"]
         L += ["", f"- Etiketi belirleyen kaynak (satır sayısı): " + "; ".join(f"{k} {v}" for k, v in t["belirleyen_sayim"].items()) + ".",
               f"- 'Bilgi yok' kalan satır: {by['satir']} (1. aşamada uygun {by['birinci_uygun']}, şüpheli {by['birinci_suphe']}, uygun değil {by['birinci_uygun_degil']}).",
-              f"- Bilgi yok satırların hepsi uygun çıksa ulaşılabilecek en yüksek 'uygun': {el['en_yuksek_uygun']} / 50 (eşik {el['esik']}); "
-              f"elle kontrol sonucu {'değiştirebilir' if el['degistirebilir'] else 'DEĞİŞTİREMEZ'}. Elle kontrol yapılmadı; satır başına yaklaşık 1 dakikayla "
-              f"{by['satir']} satır yaklaşık {by['satir']} dakika.",
-              f"- Karar kuralına göre durum: {t['karar_metni']}.", "",
+              f"- Bilgi yok satırların hepsi uygun çıksa ulaşılabilecek en yüksek 'uygun': {el['en_yuksek_uygun']} / 50 (eşik {el['esik']}); bu yalnızca kuramsal üst sınırdır, "
+              f"elle kontrolün uygulanıp uygulanmayacağını aşağıdaki karar 40 kuralı belirler. Elle kontrol yapılmadı.",
+              f"- Sınırlılık: son 'uygun' {s['uygun']} olduğundan eşiğe ({el['esik']}) ulaşmak için en az {el['gereken_net_donusum']} net dönüşüm gerekir; "
+              f"1. aşamada uygun olmayan ve ikinci kaynakta çözülmemiş {el['donusebilecek_satir']} satır dönüşebilir. Bu, o {el['donusebilecek_satir']} satırın en az "
+              f"{_p(el['gereken_oran'])}'inin uygun çıkması demektir (payda: dönüşebilecek satır; 'bilgi yok' satırların tamamı değil). "
+              f"'Bilgi yok' satırlar arasındaki {el['dusebilecek_uygun']} uygun satır da elle kontrolde düşebilir; her düşüş gereken dönüşüm sayısını bir artırır. "
+              f"Süre: {el['sure_dakika']} satır için yaklaşık {el['sure_dakika']} dakika (satır başına 1 dakika)."
+              + (" Haritada ad ve sokak görüntüsüyle bir yerin varlığı görülebilir, ancak 'ticari ofis' ya da 'yazılım ofisi' türü çoğu kez belirlenemeyebilir "
+                 "(tabelasız plaza katı, kayıtlı adres); bu sınırlılık kafe-restoranda daha azdır." if tur != "kafe_restoran" else
+                 " Kafe-restoranda tür çoğu kez haritada görülebilir; bu sınırlılık ofis ve yazılımda daha büyüktür."),
+              f"- Karar kuralına göre durum (otomatik sayılarla): {t['karar_metni']}. Elle kontrol kuralı (karar 40) sonucu: {AD_SONUC[t['elle_kontrol_kurali']['sonuc']]} "
+              f"(ayrıntı aşağıdaki karar 40 tablosunda).", "",
               "| Alan doluluğu | Evren n | Evren dolu | Örnek dolu (50) |", "|---|---|---|---|"]
         ev, od = t["alan_doluluk_evren"], t["alan_doluluk_ornek"]
         for k, kad in (("web_dolu", "Web sitesi dolu"), ("web_kullanilabilir", "Web sitesi genel olmayan"), ("marka_dolu", "Marka dolu"),
                        ("alternatif_dolu", "Alternatif kategori dolu"), ("kaynak_bagimsiz_2", "En az iki bağımsız veri seti")):
             L.append(f"| {kad} | {ev['n']} | {ev[k]} ({_p(ev[k + '_oran'])}) | {od[k]} ({_p(od[k + '_oran'])}) |")
         L.append("")
+    L += _karar40_metni(cikti)
+    L += _aksan_ve_dizin_metni(cikti)
     L += ["## Bilinmeyenler ve riskler", "",
           "- Döngüsellik: pozitif tanım Overture kategorisidir; ikinci kaynak da Overture alanlarıdır. Alternatif kategori aynı sınıflandırmadan, web adresi ve marka çoğu kez aynı ad alanından türer; bağımsız kanıt sayılmaz.",
           "- Web adresi yalnızca metin olarak okundu; site açılmadı, içerik doğrulanmadı. Alan adı ile gerçek faaliyet arasında fark olabilir.",
@@ -636,6 +894,72 @@ def rapor_metni(cikti):
           "- Kurallardaki seçimler (hangi sözcük, marka, kategori) Aşama 1'de örnekten önce yazıldı; yine de tartışmalıdır ve kullanıcı incelemesine açıktır.",
           "- Örnek 50 satırdır; sayılardaki belirsizlik büyüktür. Eşik kararı kullanıcıya aittir.", ""]
     return "\n".join(L)
+
+
+AD_SONUC = {"uygulanir": "elle kontrol UYGULANIR", "uygulanmaz": "elle kontrol uygulanmaz; yalnızca endeks, yerleşim modeli yok",
+            "gerekmez": "eşik ulaşıldı; elle kontrol gerekmez"}
+
+
+def _karar40_metni(cikti):
+    T = cikti["tur"]
+    esik = cikti["meta"]["esik_uygun"]
+    L = ["## Elle kontrol kuralı (karar 40)", "",
+         f"Kural (kullanıcı, karar 40): {esik}/50'ye ulaşmak için çözülmemiş satırların EN FAZLA YARISININ uygun çıkması gerekiyorsa o türün çözülmemiş bütün satırlarına "
+         "elle kontrol uygulanır (süre önce bildirilir, kullanıcı onaylamadan başlamaz). Yarıdan fazlası gerekiyorsa uygulanmaz; tür 'yalnızca endeks, yerleşim modeli yok' kalır. "
+         "Eşitlik (tam yarı) 'uygulanır' sayılır. Tanım: çözülmemiş satır = ikinci kaynakta 'bilgi yok' kalan satır; gereken uygun = "
+         f"{esik} - (çözülmüş satırlardaki uygun); oran = gereken uygun / çözülmemiş satır.", "",
+         "Zamanlama notu: kural elle kontrolün sonuçlarından önce yazıldı; ancak otomatik kısmın sayıları (kafe-restoran 27, ticari ofis 17, yazılım ofisi 22 uygun; "
+         "43 / 48 / 42 bilgi yok) kuralın yazıldığı sırada biliniyordu.", "",
+         "| İş türü | Çözülmemiş satır | Çözülmüş satırlardaki uygun | Eşik için gereken uygun | Oran (gereken / çözülmemiş) | Kural sonucu | Bilgi amaçlı: dönüşebilecek satır üzerinden oran |",
+         "|---|---|---|---|---|---|---|"]
+    for tur, t in T.items():
+        k = t["elle_kontrol_kurali"]
+        b = k["bilgi_amacli"]
+        L.append(f"| {SEHIRSIZ_AD[tur]} | {k['cozulmemis_satir']} | {k['cozulmus_satirlarda_uygun']} | {k['gereken_uygun']} | {_p(k['oran'])} | {AD_SONUC[k['sonuc']]}"
+                 + (f" (süre yaklaşık {k['sure_dakika']} dakika)" if k['sonuc'] == "uygulanir" else "")
+                 + f" | {_p(b['oran'])} ({b['gereken_net_donusum']} / {b['donusebilecek_satir']}) |")
+    L += ["", "Bilgi amaçlı sütun karara girmez: çözülmemiş satırlar içindeki uygun satırların uygun kalacağı varsayımıyla, yalnızca 1. aşamada uygun olmayan çözülmemiş satırlar üzerinden hesaplanır.", ""]
+    return L
+
+
+def _aksan_ve_dizin_metni(cikti):
+    ak, dz = cikti.get("aksan_hatasi"), cikti.get("dizin_sitesi_sinirliligi") or {}
+    L = []
+    if ak:
+        L += ["## Kural hatası bildirimi: 1. aşama ad normalleştirmesi", "",
+              ak["aciklama"] + " Karar durumu değişmedi.", "",
+              "| İş türü | Evren kaydı | Adı farklı katlanan | 1. aşama etiketi değişecek (evren) | Bu işin örnek satırı: adı farklı katlanan | Etiketi değişecek satır (no) |",
+              "|---|---|---|---|---|---|"]
+        for tur, e in ak["evren"].items():
+            o = ak["bu_is_ornek"].get(tur, {})
+            nolar = ", ".join(f"{x['no']} ({x['birinci']}; ikinci kaynak sonrası {x['son']})" for x in o.get("etiketi_degisen_satir", [])) or "yok"
+            gec = "; ".join(f"{k}: {v}" for k, v in e["gecisler"].items())
+            L.append(f"| {SEHIRSIZ_AD[tur]} | {e['evren']} | {e['ad_farkli_katlanan']} | {e['etiketi_degisen']}" + (f" ({gec})" if gec else "") +
+                     f" | {o.get('ornek_ad_farkli_katlanan', 'yok')} | {nolar} |")
+        L.append("")
+        for tur, o in ak["bu_is_ornek"].items():
+            L.append(f"- {SEHIRSIZ_AD[tur]}: düzeltilmiş normalleştirmeyle ikinci kaynak sonrası 'uygun' {o['son_uygun_simdi']} yerine {o['son_uygun_duzeltilmis_olsaydi']} olurdu "
+                     f"(karar 40 için çözülmüş satırlardaki uygun {o['karar40_cozulmus_uygun_simdi']} yerine {o['karar40_cozulmus_uygun_duzeltilmis_olsaydi']}; "
+                     f"eşik {cikti['meta']['esik_uygun']}: {'değişmez' if (o['son_uygun_simdi'] >= cikti['meta']['esik_uygun']) == (o['son_uygun_duzeltilmis_olsaydi'] >= cikti['meta']['esik_uygun']) else 'DEĞİŞİR'}).")
+        L += ["", "Aynı hata 5.4a'nın mevcut örneklerinde (yalnızca raporlanır; 5.4a dosyaları değiştirilmedi):", ""]
+        for ad, sonuc in ak["ornek_54a"].items():
+            if sonuc is None:
+                L.append(f"- {ad}: örnek dosyası yok.")
+                continue
+            for tur, x in sonuc.items():
+                nolar = ", ".join(f"{y['no']} ({y['gecis']})" for y in x["etiketi_degisen_satir"]) or "yok"
+                L.append(f"- {'tanım 1' if ad == 'tanim1' else 'tanım 2'}, {SEHIRSIZ_AD.get(tur, tur)}: etiketi değişecek satır sayısı {len(x['etiketi_degisen_satir'])} (no: {nolar}); "
+                         f"'uygun' {x['uygun_simdi']} yerine {x['uygun_duzeltilmis_olsaydi']}; eşik koşulu {'DEĞİŞİR' if x['esik_kosulu_degisir'] else 'değişmez'}."
+                         + (f" Not: {x['not']}." if x.get("not") else ""))
+        L.append("")
+    if dz:
+        L += ["## Sınırlılık: dondurulmuş genel listede olmayan dizin sitesi", "",
+              "Protokol dizin sitelerini 'bilgi yok' sayar; ancak aşağıdaki satır(lar)ın web kanıtı, dondurulmuş genel barındırıcı listesinde bulunmayan bir dizin sitesinden gelir. "
+              "Satır değerlendirici tarafından elle belirlendi (otomatik tespit değildir). Liste değiştirilmedi ve etiket değişmedi; yalnızca bu kanıt sayılmasaydı ne olacağı yazılır.", ""]
+        for tur, x in dz.items():
+            L.append(f"- {SEHIRSIZ_AD[tur]} satır {', '.join(map(str, x['satirlar']))}: son 'uygun' {x['uygun_simdi']}; bu kanıt sayılmasaydı {x['uygun_sayilmasaydi']}.")
+        L.append("")
+    return L
 
 
 def kontrol_metni(sehir, kok, turler):

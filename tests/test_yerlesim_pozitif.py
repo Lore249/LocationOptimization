@@ -572,7 +572,7 @@ def test_rapor_yaz_gercek_dosyalarla_gecici_kokte(tmp_path):
     o = pd.concat([pd.read_csv(tmp_path / "models" / "yerlesim_pozitif_ornek_istanbul.csv"),
                    pd.read_csv(tmp_path / "models" / "yerlesim_pozitif_ornek_tanim2_istanbul.csv")])
     import ad_taramasi
-    adlar, _, _ = ad_taramasi.ad_listesi_ayikla(list(o["ad"]))
+    adlar, *_ = ad_taramasi.ad_listesi_ayikla(list(o["ad"]))
     assert adlar and not [a for a in adlar if a in rap]
     assert any(a in liste for a in adlar[:20])
     # tanım 2 kontrol tablosu: şüpheli + uygun değil hepsi + 10 uygun, Kullanıcı sütunu boş

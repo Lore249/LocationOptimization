@@ -370,6 +370,7 @@ def _rows(birinci, son, belirleyen):
     n = len(birinci)
     return pd.DataFrame({"birinci_etiket": birinci, "son_etiket": son, "belirleyen": belirleyen, "web_marka_etiket": son,
                          "tek_web": birinci, "tek_marka": birinci, "tek_alternatif": birinci, "cakisma": [False] * n,
+                         "web_kanit": [""] * n, "web_kanit_adda": [False] * n,
                          "varlik_dogrulandi": [False] * n})
 
 
@@ -628,3 +629,184 @@ def test_yonetici_incelemesi_marketing_ve_mantik_yanlis_eslesmez():
     kanit = w["kafe_restoran"]["kanit"]
     assert not _m.sozcuk_bul(["mantik"], kanit) and not _m.sozcuk_bul(["romantik"], kanit)
     assert _m.sozcuk_bul(["uydurma", "manti"], kanit)
+
+
+def test_adi_tekrar_eden_kanit_sayimi():
+    rows = _rows(["şüpheli"] * 6, ["uygun"] * 4 + ["şüpheli", "uygun değil"], ["web", "web", "web", "web+marka", "birinci_asama", "web"])
+    rows["web_kanit"] = ["kafe", "kafe", "doner", "kafe", "", ""]
+    rows["web_kanit_adda"] = [True, False, True, True, False, False]
+    r = ik.adi_tekrar(rows)
+    assert r["yalniz_web_uygun"] == 3 and r["yalniz_web_uygun_adda_tekrar"] == 2 and r["yalniz_web_uygun_adda_yok"] == 1
+    assert r["web_kanitli_satir"] == 4 and r["web_kanitli_adda_tekrar"] == 3
+
+
+def test_satir_degerlendir_adda_tekrar(kural, birinci):
+    ham = {"websites": ["https://uydurma-kahve.example.invalid"], "brand": None, "alternates": None, "sources": None}
+    s = ik.satir_degerlendir("kafe_restoran", "Uydurma Kahve Evi", "cafe", 0.9, ham, birinci, kural)
+    assert s["web"]["adda_tekrar"] is True and s["belirleyen"] == "web"
+    s = ik.satir_degerlendir("kafe_restoran", "Uydurma Mekan", "cafe", 0.9, ham, birinci, kural)
+    assert s["web"]["adda_tekrar"] is False and s["son_etiket"] == "uygun"
+
+
+# ---------------------------------------------------------------- düzeltme 1 (yalnızca rapor): aksan hatası, örtüşme, elle kontrol, dizin sitesi
+def test_aksan_hatasi_yalniz_raporlanir_kural_degismez(birinci):
+    # "é": mevcut normalleştirme boşluğa çevirir ('caf' + boşluk), düzeltilmiş katlama 'cafe' yapar
+    e0, k0, e1, k1 = ik._birinci_iki_surum("kafe_restoran", "Uydurma Café", "cafe", 0.9, birinci)
+    assert e0 == "şüpheli" and e1 == "uygun"
+    assert yp.ad_normallestir("Uydurma Café") != ik._katla_duzeltilmis("Uydurma Café")
+    # yama geri alınır: sonraki çağrı yine mevcut davranışı verir
+    assert yp.kural_uygula("kafe_restoran", "Uydurma Café", "cafe", 0.9, birinci)[1] == "şüpheli"
+    # Türkçe harfler iki normalleştirmede aynı
+    assert yp.ad_normallestir("Uydurma Çiğ Köfte") == ik._katla_duzeltilmis("Uydurma Çiğ Köfte")
+
+
+def test_aksan_evren_ve_ornek_sayimi(kural, birinci):
+    df = pd.DataFrame({"id": ["a", "b", "c"], "ad": ["Uydurma Café", "Uydurma Kafe", "Uydurma Mekan"], "kategori": ["cafe"] * 3,
+                       "guven": [0.9] * 3, "websites": [None] * 3, "brand": [None] * 3, "alternates": [None] * 3, "sources": [None] * 3})
+    r = ik.aksan_evren({"kafe_restoran": df}, birinci)["kafe_restoran"]
+    assert (r["evren"], r["ad_farkli_katlanan"], r["etiketi_degisen"]) == (3, 1, 1)
+    assert r["gecisler"] == {"şüpheli -> uygun": 1}
+
+
+def test_aksan_ikinci_ornek_etiket_dosyasiyla_tutarsizsa_hata(birinci):
+    o = pd.DataFrame({"tur": ["kafe_restoran"], "no": [1], "ad": ["Uydurma Café"], "kategori": ["cafe"], "guven": [0.9]})
+    e = pd.DataFrame({"tur": ["kafe_restoran"], "no": [1], "birinci_etiket": ["uygun"], "son_etiket": ["uygun"],
+                      "web_durum": ["yok"], "marka_durum": ["yok"], "alternatif_durum": ["yok"], "belirleyen": ["birinci_asama"]})
+    with pytest.raises(ik.IkinciKaynakHatasi, match="uyuşmuyor"):
+        ik.aksan_ikinci_ornek(o, e, birinci)
+    e["birinci_etiket"] = ["şüpheli"]
+    e["son_etiket"] = ["şüpheli"]
+    r = ik.aksan_ikinci_ornek(o, e, birinci)["kafe_restoran"]
+    assert r["son_uygun_simdi"] == 0 and r["son_uygun_duzeltilmis_olsaydi"] == 1
+    assert r["karar40_cozulmus_uygun_simdi"] == 0 and r["karar40_cozulmus_uygun_duzeltilmis_olsaydi"] == 0
+    assert r["etiketi_degisen_satir"][0]["no"] == 1
+
+
+def test_ortusme_tum_onceki_ornekler_ayri_ayri(tmp_path):
+    (tmp_path / "models").mkdir()
+    pd.DataFrame({"tur": ["ticari_ofis"] * 3 + ["yazilim_ofisi"], "id": ["a", "b", "c", "a"]}).to_csv(
+        tmp_path / "models" / "yerlesim_pozitif_ornek_istanbul.csv", index=False)
+    pd.DataFrame({"tur": ["ticari_ofis"] * 2, "id": ["c", "x"]}).to_csv(tmp_path / "models" / "yerlesim_pozitif_ornek_tanim2_istanbul.csv", index=False)
+    r = ik.ortusme_hepsi("istanbul", tmp_path, "ticari_ofis", ["a", "c", "z"])
+    assert [(x["onceki_ornek"], x["ortusen"]) for x in r] == [(3, 2), (2, 1)]
+    assert "tanım 1" in r[0]["ornek"] and "tanım 2" in r[1]["ornek"]
+    assert ik.ortusme_hepsi("istanbul", tmp_path / "yok", "kafe_restoran", ["a"])[0]["ortusen"] is None
+
+
+def test_elle_kontrol_net_donusum_alanlari():
+    birinci = ["uygun"] * 20 + ["şüpheli"] * 25 + ["uygun değil"] * 5
+    son = ["uygun"] * 30 + ["şüpheli"] * 20
+    bel = ["web"] * 10 + ["birinci_asama"] * 40
+    t = ik.tur_ozeti(_rows(birinci, son, bel))
+    el = t["elle_kontrol"]
+    assert el["gereken_net_donusum"] == 10 and el["donusebilecek_satir"] == 30
+    assert el["dusebilecek_uygun"] == t["bilgi_yok"]["birinci_uygun"] and el["sure_dakika"] == t["bilgi_yok"]["satir"]
+    assert el["gereken_oran"] == pytest.approx(el["gereken_net_donusum"] / el["donusebilecek_satir"])
+    # eşik aşılmışsa gereken dönüşüm 0
+    t = ik.tur_ozeti(_rows(birinci, ["uygun"] * 45 + ["şüpheli"] * 5, bel))
+    assert t["elle_kontrol"]["gereken_net_donusum"] == 0
+
+
+def test_dizin_sitesi_duyarliligi_etiketi_degistirmez():
+    e = pd.DataFrame({"tur": ["kafe_restoran"] * 45, "no": list(range(1, 46)), "birinci_etiket": ["şüpheli"] * 45,
+                      "son_etiket": ["uygun"] * 44 + ["uygun"], "marka_durum": ["yok"] * 45, "alternatif_durum": ["yok"] * 45})
+    r = ik.dizin_sitesi_duyarliligi(e, "istanbul")["kafe_restoran"]
+    assert "elle" in r["belirleyen"]
+    assert r["satirlar"] == [44] and r["uygun_simdi"] == 45 and r["uygun_sayilmasaydi"] == 44
+    assert (e["son_etiket"] == "uygun").all()                      # girdi değişmedi
+
+
+def test_tek_kaynak_cumlesi_ofis_ve_yazilim_icin_kafe_ayri():
+    d = lambda m, w, ma: {"alan_doluluk_evren": {"marka_dolu_oran": m},
+                          "kaynak_etkisi": {"web": {"degisen": w}, "marka": {"degisen": ma}, "alternatif": {"degisen": 0}}}
+    c = ik._tek_kaynak_cumlesi({"kafe_restoran": d(0.117, 1, 1), "ticari_ofis": d(0.006, 0, 0), "yazilim_ofisi": d(0.017, 0, 0)})
+    assert c.startswith("Ticari ofis ve yazılım ofisinde fiilen tek kaynak web adresidir")
+    assert "Kafe-restoranda marka alanı da katkı verir" in c and "marka 1" in c
+    assert "kafe" not in c.split("Kafe-restoranda")[0].lower()
+
+
+# ---------------------------------------------------------------- düzeltme 2: dizin sitesi şehir anahtarı, karar 40 elle kontrol kuralı
+def test_dizin_sitesi_listesi_sehir_anahtarli():
+    e = pd.DataFrame({"tur": ["kafe_restoran"] * 50, "no": list(range(1, 51)), "birinci_etiket": ["şüpheli"] * 50,
+                      "son_etiket": ["uygun"] * 50, "marka_durum": ["yok"] * 50, "alternatif_durum": ["yok"] * 50})
+    assert ik.dizin_sitesi_duyarliligi(e, "sakarya") == {}                 # listede olmayan şehirde hiçbir satır dizin sitesi sayılmaz
+    assert ik.dizin_sitesi_duyarliligi(e, "uydurma_sehir") == {}
+    assert list(ik.dizin_sitesi_duyarliligi(e, "istanbul")) == ["kafe_restoran"]
+    # iş türü etiket tablosunda yoksa o tür atlanır
+    assert ik.dizin_sitesi_duyarliligi(e.assign(tur="ticari_ofis"), "istanbul") == {}
+
+
+def _karar40_rows(cozulmemis, cozulmus_uygun):
+    """50 satır: çözülmemiş (bilgi yok, 1. aşama şüpheli) ve çözülmüş (web kanıtı, uygun) satırlar."""
+    n_coz = 50 - cozulmemis
+    assert cozulmus_uygun <= n_coz
+    birinci = ["şüpheli"] * 50
+    son = ["uygun"] * cozulmus_uygun + ["uygun değil"] * (n_coz - cozulmus_uygun) + ["şüpheli"] * cozulmemis
+    bel = ["web"] * n_coz + ["birinci_asama"] * cozulmemis
+    return _rows(birinci, son, bel)
+
+
+def test_karar40_yarinin_altinda_elle_kontrol_uygulanir():
+    k = ik.elle_kontrol_kurali(_karar40_rows(16, 34))          # gereken 6 / 16 = 0,375
+    assert (k["cozulmemis_satir"], k["cozulmus_satirlarda_uygun"], k["gereken_uygun"]) == (16, 34, 6)
+    assert k["oran"] == pytest.approx(0.375) and k["sonuc"] == "uygulanir" and k["sure_dakika"] == 16
+
+
+def test_karar40_tam_yari_uygulanir():
+    k = ik.elle_kontrol_kurali(_karar40_rows(20, 30))          # gereken 10 / 20 = 0,50 tam yarı
+    assert k["gereken_uygun"] == 10 and k["oran"] == 0.5 and k["sonuc"] == "uygulanir" and k["sure_dakika"] == 20
+
+
+def test_karar40_yarinin_ustunde_uygulanmaz():
+    k = ik.elle_kontrol_kurali(_karar40_rows(22, 28))          # gereken 12 / 22 = 0,545
+    assert k["gereken_uygun"] == 12 and k["sonuc"] == "uygulanmaz" and k["sure_dakika"] is None
+    k = ik.elle_kontrol_kurali(_karar40_rows(21, 29))          # 11 / 21 = 0,524: eşitlikten hemen sonrası
+    assert k["sonuc"] == "uygulanmaz"
+
+
+def test_karar40_gereken_cozulmemisten_fazlaysa_ve_esik_ustunde():
+    # gereken 40 - 0 = 40 > çözülmemiş 50? hayır: çözülmüş uygun 0, çözülmemiş 10 -> gereken 40 / 10 = 4 -> uygulanmaz
+    k = ik.elle_kontrol_kurali(_karar40_rows(10, 0))
+    assert k["gereken_uygun"] == 40 and k["oran"] == 4.0 and k["sonuc"] == "uygulanmaz"
+    # çözülmüş satırlar zaten eşiği geçiyorsa elle kontrol gerekmez
+    k = ik.elle_kontrol_kurali(_karar40_rows(5, 45))
+    assert k["gereken_uygun"] <= 0 and k["sonuc"] == "gerekmez" and k["oran"] == 0.0
+    # çözülmemiş satır yok ve gereken > 0: oran tanımsız, uygulanmaz
+    k = ik.elle_kontrol_kurali(_karar40_rows(0, 30))
+    assert k["oran"] is None and k["sonuc"] == "uygulanmaz"
+
+
+def test_karar40_bilgi_amacli_oran_payda_donusebilecek_satir():
+    # çözülmemiş 43: 20'si 1. aşamada uygun, 23'ü şüpheli; çözülmüş 7 satır uygun -> son uygun 27, net 13, dönüşebilecek 23
+    birinci = ["uygun"] * 20 + ["şüpheli"] * 23 + ["şüpheli"] * 7
+    son = ["uygun"] * 20 + ["şüpheli"] * 23 + ["uygun"] * 7
+    bel = ["birinci_asama"] * 43 + ["web"] * 7
+    k = ik.elle_kontrol_kurali(_rows(birinci, son, bel))
+    assert (k["cozulmemis_satir"], k["cozulmus_satirlarda_uygun"], k["gereken_uygun"]) == (43, 7, 33)
+    assert k["oran"] == pytest.approx(33 / 43) and k["sonuc"] == "uygulanmaz"
+    b = k["bilgi_amacli"]
+    assert (b["donusebilecek_satir"], b["gereken_net_donusum"]) == (23, 13) and b["oran"] == pytest.approx(13 / 23)
+
+
+def test_tur_ozeti_elle_kontrol_kurali_dahil():
+    t = ik.tur_ozeti(_karar40_rows(20, 30))
+    assert t["elle_kontrol_kurali"]["sonuc"] == "uygulanir"
+    assert t["karar"] == "ertele"                              # karar kuralı (40/50 altı) elle kontrol kuralından ayrıdır
+
+
+@pytestmark_git
+def test_rapor_karar40_bolumu_ve_eski_ifadeler_yok(tmp_path):
+    kok = _depo(tmp_path)
+    ev = _evren()
+    ik.ornek_etiket("istanbul", "hepsi", kok, evren_fn=lambda: ev)
+    cikti = ik.rapor("istanbul", "hepsi", kok, evren_fn=lambda: ev)
+    md = (kok / ik.RAPOR_MD).read_text(encoding="utf-8")
+    assert "## Elle kontrol kuralı (karar 40)" in md and "EN FAZLA YARISININ" in md and "Eşitlik (tam yarı) 'uygulanır' sayılır" in md
+    assert "otomatik kısmın sayıları" in md and "kuralın yazıldığı sırada biliniyordu" in md          # zamanlama notu
+    assert "değiştirebilir" not in md and "DEĞİŞTİREMEZ" not in md                                      # karar 40 ile çelişen eski ifade
+    assert "payda: dönüşebilecek satır" in md
+    for t in cikti["tur"].values():
+        k = t["elle_kontrol_kurali"]
+        assert k["sonuc"] in ("uygulanir", "uygulanmaz", "gerekmez")
+        assert k["gereken_uygun"] == 40 - k["cozulmus_satirlarda_uygun"]
+    assert "Sınırlılık: dondurulmuş genel listede" not in md or cikti["dizin_sitesi_sinirliligi"]
