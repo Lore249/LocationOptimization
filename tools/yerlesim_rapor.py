@@ -8,6 +8,7 @@ import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import yerlesim as ym
+import yerlesim_isik as yi
 
 ISIM = {"market": "Market", "kafe_restoran": "Kafe-restoran", "ticari_ofis": "Ticari ofis", "yazilim_ofisi": "Yazılım ofisi"}
 ERTELENEN_DURUM = "yalnızca endeks, yerleşim modeli yok (ertelendi; ikinci kaynak protokolü: `tasks/faz5-yeniden-degerlendirme.md`)"
@@ -70,6 +71,202 @@ def _ayar_metni(sec, tur):
     return f"öğrenme hızı {tr(a['ogrenme_hizi'], 2)}, yaprak ≤ {a['yaprak']}, en az örnek {a['min_ornek']}"
 
 
+def iyelik_eki(n):
+    """Sayıdan sonra gelen 3. tekil iyelik ekinin (-ı/-i/-u/-ü/-sı/-si/-su/-sü) okunuşa göre biçimi: 656 -> "sı" (altı), 1.808 -> "i" (sekiz), 3.875 -> "i" (beş)."""
+    n = abs(int(n))
+    if n == 0:
+        return "ı"      # sıfır
+    if n % 1_000_000 == 0:
+        return "u"      # milyon
+    if n % 1000 == 0:
+        return "i"      # bin
+    if n % 100 == 0:
+        return "ü"      # yüz
+    if n % 10 == 0:
+        return {1: "u", 2: "si", 3: "u", 4: "ı", 5: "si", 6: "ı", 7: "i", 8: "i", 9: "ı"}[(n // 10) % 10]   # on, yirmi, otuz, kırk, elli, altmış, yetmiş, seksen, doksan
+    return {1: "i", 2: "si", 3: "ü", 4: "ü", 5: "i", 6: "sı", 7: "si", 8: "i", 9: "u"}[n % 10]
+
+
+def sayi_yerlik(n):
+    """'10'unda', '8'inde' biçimi (iyelik + bulunma eki, sayının okunuşuna göre)."""
+    ek = iyelik_eki(n)
+    yer = {"i": "inde", "ı": "ında", "u": "unda", "ü": "ünde", "si": "sinde", "sı": "sında", "su": "sunda", "sü": "sünde"}[ek]
+    return f"{bin_(n)}'{yer}"
+
+
+def sayi_iyelik(n):
+    """'656'sı' biçimi (binlik noktalı)."""
+    return f"{bin_(n)}'{iyelik_eki(n)}"
+
+
+def _desen_adi(d):
+    if d["negatif_kat"] == d["kat_sayisi"]:
+        return "negatif"
+    if d["pozitif_kat"] == d["kat_sayisi"]:
+        return "pozitif"
+    return "karışık"
+
+
+def desen_metni(d, aralik=True):
+    """Tanımlayıcı: 'negatif (5/5 katlama[; bootstrap aralığı 0'ı içeriyor])'."""
+    ad = _desen_adi(d)
+    if ad == "negatif":
+        sayi = f"{d['negatif_kat']}/{d['kat_sayisi']} katlama"
+    elif ad == "pozitif":
+        sayi = f"{d['pozitif_kat']}/{d['kat_sayisi']} katlama"
+    else:
+        sayi = f"{d['negatif_kat']} negatif, {d['pozitif_kat']} pozitif katlama"
+    ek = "; bootstrap aralığı 0'ı içeriyor" if (aralik and d["sifir_icinde"]) else ""
+    return f"{ad} ({sayi}{ek})"
+
+
+def isik_desenleri(isk):
+    """Analiz 1-5 modellerinde `isik` katsayı deseni (anahtar -> yi.isaret_deseni)."""
+    return {k: yi.isaret_deseni(m, 0) for k, m in isk["modeller"].items()}
+
+
+def isik_ozet_cumleleri(isk):
+    """Özet için en çok iki cümle (tanımlayıcı)."""
+    d = isik_desenleri(isk)
+    c1 = (f"Ek inceleme (keşifsel, sonuçtan sonra; Bölüm 13): `isik` katsayısı yalnızca `isik` içeren modelde {desen_metni(d['1_tek'])}, `nufus` eklenince {desen_metni(d['2_nufus'])}, "
+          f"düzeltilmiş `poi` eklenince {desen_metni(d['3_poi'])}, `nufus` ve `poi` birlikte eklenince {desen_metni(d['4_tam'])}.")
+    c2 = "Neden: bilinmiyor; bu bir neden açıklaması değildir ve ana model, skorlar ve eşik kararları değişmedi."
+    return [c1, c2]
+
+
+def _hipotezler(isk):
+    d = isik_desenleri(isk)
+    a1, a2, a3, a4 = (_desen_adi(d[k]) for k in ("1_tek", "2_nufus", "3_poi", "4_tam"))
+    sp = isk["spearman"]
+    rho = [abs(v) for v in sp.values()]
+    out = []
+    if a1 == "pozitif" and a4 == "negatif":
+        out.append(f"**Hipotez (sınanmadı):** `isik`, `nufus` ve `poi` arasındaki yüksek sıra ilişkisi (Spearman mutlak değer {tr(min(rho), 2)}-{tr(max(rho), 2)}) altında, `isik`'in diğer ikisi "
+                   "hesaba katıldıktan sonra kalan bilgisinin işareti, tek değişkenli ilişkinin işaretinden farklı olabilir. Bu raporda sınanmadı (kısmi ilişki ya da ortak doğrusallık tanısı yapılmadı).")
+        if a2 != "negatif" and a3 != "negatif":
+            out.append("**Hipotez (sınanmadı):** Ters işaretin yalnızca `nufus` ve `poi` birlikte modelde iken görülmesi, iki kontrolün birlikte `isik` ile ilişkili bilgiyi taşıdığıyla uyumlu "
+                       "olabilir; bu ayrıca sınanmadı (kontrol sırası ve alt kümeleri bu incelemenin kapsamı dışındadır).")
+    if not out:
+        out.append("Bu desen için önceden yazılmış bir hipotez yoktur; hipotez yazılmadı.")
+    return out
+
+
+def isik_bolumu(s, ad, NOT):
+    """Bölüm 13: gece ışığı katsayısı ek incelemesi (keşifsel, sonuçtan sonra). Tüm sayılar `isik_inceleme` alanından."""
+    isk = s["isik_inceleme"]
+    ay = isk["ayar"]
+    m = s["meta"]
+    ana = s["ana"]
+    cv = ana["cv"]["katlamalar"]
+    adlar = [o["ad"] for o in s["ozellikler"]["ana"]]
+    j_isik = adlar.index(yi.ISIK) if yi.ISIK in adlar else None
+    L = ["## 13. Ek inceleme: gece ışığı (`isik`) katsayısının işareti (keşifsel, sonuçtan sonra)\n"]
+    L.append("**Etiket: keşifsel inceleme; 5.4b sonuçları görüldükten sonra yapıldı.** Kullanıcı kararıyla (karar 39) ve analizler çalıştırılmadan önce sabitlenen görev dosyasıyla "
+             "(`tasks/faz5-yerlesim-b-isik.md`, commit 015354c, 2026-12-15) yapıldı. 5.4b sonuç dosyaları 4c97882 ile commit edilmişti; bu inceleme ondan sonra yapıldı. "
+             "Ana model, skorlar, eşik kararları, endeks, ağırlıklar ve profil işaretleri değişmedi; model yeniden eğitilmedi. "
+             "Bulgular tanımlayıcıdır, neden açıklaması değildir. Görev dosyasındaki 7 analizin hepsi raporlanmıştır.\n")
+    L.append(f"**Komut (yalnızca ek inceleme; model yeniden eğitilmez, yalnızca `isik_inceleme` alanını yazar):** `python tools/yerlesim_calistir.py --sehir {m['sehir']} --is-turu {m['is_turu']} --asama isik`; "
+             "ardından `--asama rapor`. `--asama` verilmeden çalıştırılan komut (hepsi) `isik_inceleme` alanını SİLMEZ: girdi (özellikler, etiket, bloklar, dış katlama) değişmediyse korur, "
+             "değiştiyse uyarı verip yeniden hesaplar. Bu sürümün commit kimliği dosyanın içinde yer alamaz; `git log -- reports/model-faz5-yerlesim.md` ile görülür.\n")
+    kk56 = [f["isaret"][j_isik]["katsayi"] for f in cv] if j_isik is not None else []
+    neg56 = sum(1 for v in kk56 if v < 0)
+    pr56 = (cv[0]["isaret"][j_isik]["isaret"] if j_isik is not None else "?")
+    L.append(f"**Soru:** {ad} modelinde `isik` katsayısı {neg56}/{len(cv)} katlamada negatif, profil işareti \"{pr56}\" (Bölüm 5.6). İşaret `isik` tek başına da mı negatif, yoksa yalnızca `nufus` (ve `poi`) hesaba katılınca mı?\n")
+    L.append(f"**Yöntem:** lojistik regresyon (C = {tr(ay['C'], 0)}, L2), log1p + standartlaştırma (analiz 5'te yalnızca `isik` için log1p yok; `nufus` log1p'li kalır), 5.4b'nin dış katlamaları "
+             f"(her katlamada katsayı o katlamanın eğitim verisinden), tüm aday hücreler ({bin_(ay['n_hucre'])} hücre, {bin_(ay['n_pozitif'])} pozitif) üzerinde blok bootstrap "
+             f"(çözünürlük {m['blok_res']}, {ay['blok_sayisi']} blok, {bin_(ay['boot_n'])} çekim, geçerli {bin_(ay['boot_gecerli'])}, seed {ay['seed_bootstrap']}, yüzde 95 aralık). "
+             "Katsayılar standartlaştırılmış özellik başınadır (log1p'li ölçekte; analiz 5 hariç). 5.4b'de C iç döngüde seçildiği için 5.6'daki katsayılarla küçük farklar olur; "
+             "iki değer kümesi yan yana verilmiştir. `nufus`: ana modeldeki `nufus` özelliği; `poi`: düzeltilmiş `poi` (kendi pozitif POI sayımı çıkarılmış).\n")
+    # --- 13.1
+    nk = ay["dis_kat"]
+    L.append("### 13.1 `isik` katsayısı: analiz 1-5\n")
+    satir = []
+    for k, mm in isk["modeller"].items():
+        d = yi.isaret_deseni(mm, 0)
+        satir.append([f"{k.split('_')[0]}. {mm['aciklama']}"] + [tr(r[0], 3) for r in mm["kat_katsayi"]]
+                     + [f"{d['negatif_kat']}/{d['kat_sayisi']}", tr(d["tum"], 3), ar({"p2_5": d["p2_5"], "p97_5": d["p97_5"], "n": 1})])
+    if j_isik is not None:
+        kk = [f["isaret"][j_isik]["katsayi"] for f in cv]
+        satir.append(["Karşılaştırma: 5.6 ana model (`nufus` + `isik` + `poi`, C iç döngüde seçilir)"] + [tr(v, 3) for v in kk]
+                     + [f"{sum(1 for v in kk if v < 0)}/{len(kk)}", "-", "-"])
+    L += tablo(["Model"] + [f"Kat {i}" for i in range(nk)] + ["Negatif katlama", "Tüm veri", "Bootstrap aralığı"], satir)
+    L.append("")
+    fk = [(k, abs(a - b_), a, b_) for k, mm in isk["modeller"].items() if mm.get("tum_katsayi_siki_tol")
+          for a, b_ in zip(mm["tum_katsayi"], mm["tum_katsayi_siki_tol"])]
+    if fk:
+        en = max(fk, key=lambda r: r[1])
+        isr_ayni = all((a > 0) == (b_ > 0) for _, _, a, b_ in fk)
+        ek4 = isk["modeller"]["4_tam"]
+        ek2 = isk["modeller"]["2_nufus"]
+        L.append(f"**Çözücü toleransı:** Katsayıların üçüncü ondalığı çözücü toleransına bağlıdır. Tablodaki \"tüm veri\" değerleri scikit-learn varsayılan toleransıyla (1e-4) hesaplandı; "
+                 f"aynı veriden sıkı toleransla (tol = {ay.get('tol_siki', yi.TOL_SIKI):g}) hesaplanan değerler biraz farklıdır: örneğin tam modelde `isik` {tr(ek4['tum_katsayi'][0])} (varsayılan) ve {tr(ek4['tum_katsayi_siki_tol'][0])} (sıkı), "
+                 f"nüfus kontrollü modelde {tr(ek2['tum_katsayi'][0])} ve {tr(ek2['tum_katsayi_siki_tol'][0])}; tüm katsayılarda en büyük fark {tr(en[1])} (model {en[0].split('_')[0]}). "
+                 + ("Tüm katsayılarda işaret aynıdır. " if isr_ayni else "Bazı katsayılarda işaret farklıdır. ")
+                 + "Bu nedenle üçüncü ondalığa anlam yüklenmemelidir; bootstrap aralıkları ve katlama katsayıları varsayılan toleransla hesaplandı.\n")
+    # --- diğer katsayılar
+    L.append("**Aynı modellerde diğer özelliklerin katsayıları (tüm veri; bootstrap aralığı):**\n")
+    dk = []
+    for k, mm in isk["modeller"].items():
+        for j, o in enumerate(mm["ozellikler"]):
+            if o == yi.ISIK:
+                continue
+            dk.append([k.split("_")[0], o, tr(mm["tum_katsayi"][j], 3), ar(mm["bootstrap"][j])])
+    L += tablo(["Model", "Özellik", "Katsayı (tüm veri)", "Bootstrap aralığı"], dk)
+    L.append("")
+    # --- 13.2 grup
+    L.append("### 13.2 Nüfusa göre 10 eşit büyüklükte grupta `isik` (analiz 6)\n")
+    gr = isk["grup"]["tablo"]
+    L += tablo(["Grup", "`nufus` aralığı", "Hücre", "Pozitif", "Pozitif oranı", "`isik` grup içi AUC", "AUC bootstrap aralığı (sonradan eklendi)", "Aralık 0,5'i içeriyor mu", "Yön (nokta)"],
+               [[r["grup"], f"{tr(r['nufus_min'], 1)} – {tr(r['nufus_max'], 1)}", bin_(r["n_hucre"]), bin_(r["n_pozitif"]), yuz(r["pozitif_orani"]), tr(r["auc_isik"]),
+                 ar(r.get("auc_aralik")) + (f" ({bin_(r['auc_aralik']['n'])}/{bin_(ay['boot_n'])} çekim)" if r.get("auc_aralik") and r["auc_aralik"]["n"] < ay["boot_n"] else ""),
+                 "-" if r.get("aralik_0_5_icinde") is None else ("evet" if r["aralik_0_5_icinde"] else "hayır"),
+                 ("hesaplanamadı" if r["auc_isik"] is None else ("ters (< 0,5)" if r["ters_yon"] else ("düz (> 0,5)" if r["auc_isik"] > 0.5 else "0,5")))] for r in gr])
+    L.append("")
+    go = isk["grup"]["ozet"]
+    bol = sum(1 for r in gr if r["sinir_bolundu"])
+    ic5 = [r["grup"] for r in gr if r.get("aralik_0_5_icinde") is False]
+    L.append(f"AUC özeti ({go['auc_hesaplanan']} grup): en küçük {tr(go['en_kucuk'])}, ortanca {tr(go['ortanca'])}, en büyük {tr(go['en_buyuk'])} (grup {go['en_buyuk_grup']}, yalnızca {bin_(go['en_buyuk_grup_pozitif'])} pozitif); "
+             f"0,5'in altında {go['ters_yon_grup']} grup, üstünde {go['duz_yon_grup']} grup. Gruplar `nufus` sırasına göre eşit büyüklükte bölünür; eşit `nufus` değerinde sıra hücre dizinine göredir"
+             + (f" ({bol} sınırda eşit değer iki gruba bölündü)." if bol else " (hiçbir sınırda eşit değer bölünmedi).")
+             + f" Grup içi AUC için %95 blok bootstrap aralığı **değerlendirici isteğiyle sonradan eklendi** (aynı çekimler: {bin_(ay['boot_n'])} çekim, seed {ay['seed_bootstrap']}; bir çekimde grupta pozitif ya da etiketsiz hücre yoksa o çekim o grup için atlanır, "
+               "geçerli çekim sayısı 1.000'in altındaysa tabloda yazılıdır). "
+             + f"Aralığı 0,5'i içeren grup sayısı {go['aralik_0_5_iceren_grup']}/{go['aralik_hesaplanan_grup']}"
+             + (f"; içermeyen gruplar: {', '.join(str(x) for x in ic5)}." if ic5 else ".") + " Düşük `nufus` gruplarında pozitif sayısı azdır.\n")
+    # --- 13.3 spearman
+    sp = isk["spearman"]
+    L.append("### 13.3 `isik`, `nufus`, `poi` arası Spearman (analiz 7; tüm aday hücreler)\n")
+    L += tablo(["Çift", "Spearman"], [["`isik` – `nufus`", tr(sp["isik_nufus"])], ["`isik` – `poi`", tr(sp["isik_poi"])], ["`nufus` – `poi`", tr(sp["nufus_poi"])]])
+    L.append("")
+    # --- 13.4 bulgular
+    d = isik_desenleri(isk)
+    L.append("### 13.4 Bulgular (tanımlayıcı) ve yorum\n")
+    L.append(f"- `isik` katsayısı: yalnızca `isik` modelinde {desen_metni(d['1_tek'])}; `nufus` eklenince {desen_metni(d['2_nufus'])}; düzeltilmiş `poi` eklenince {desen_metni(d['3_poi'])}; "
+             f"`nufus` ve `poi` birlikte eklenince {desen_metni(d['4_tam'])}.")
+    ayni = [k for k in ("2_nufus", "3_poi", "4_tam") if _desen_adi(d[k]) != _desen_adi(d["1_tek"])]
+    L.append("- Tek değişkenli modele göre `isik` işareti " + (", ".join(f"{k.split('_')[0]}. modelde değişiyor" for k in ayni) if ayni else "hiçbir kontrollü modelde değişmiyor") + ".")
+    L.append(f"- `isik` log dönüşümsüz: yalnızca `isik` modelinde {desen_metni(d['5a_tek_logsuz'])}; `nufus` kontrollü modelde {desen_metni(d['5b_nufus_logsuz'])} "
+             f"(log1p'li karşılıkları: {_desen_adi(d['1_tek'])} ve {_desen_adi(d['2_nufus'])}"
+             + (f"; `nufus` kontrollü modelde bootstrap aralığı log1p'li `isik` ile 0'ı {'içeriyor' if d['2_nufus']['sifir_icinde'] else 'içermiyor'}, "
+                f"log dönüşümsüz `isik` ile {'içeriyor' if d['5b_nufus_logsuz']['sifir_icinde'] else 'içermiyor'}"
+                if d["2_nufus"]["sifir_icinde"] != d["5b_nufus_logsuz"]["sifir_icinde"] else "")
+             + ").")
+    L.append(f"- Nüfus gruplarında `isik` grup içi AUC'si (nokta değer) {go['auc_hesaplanan']} grubun {sayi_yerlik(go['duz_yon_grup'])} 0,5'in üstünde, {go['ters_yon_grup']} grubunda altında "
+             f"(en küçük {tr(go['en_kucuk'])}, en büyük {tr(go['en_buyuk'])}). Ancak bootstrap aralığı 0,5'i içeren grup sayısı {go['aralik_0_5_iceren_grup']}/{go['aralik_hesaplanan_grup']}; "
+             f"bu gruplarda AUC'nin 0,5'ten ayrıldığı söylenemez. En büyük değer ({tr(go['en_buyuk'])}) yalnızca {bin_(go['en_buyuk_grup_pozitif'])} pozitifli gruptan (grup {go['en_buyuk_grup']}) gelir.")
+    L.append(f"- `isik`, `nufus` ve `poi` arasındaki Spearman değerleri {tr(sp['isik_nufus'], 2)}, {tr(sp['isik_poi'], 2)} ve {tr(sp['nufus_poi'], 2)}.")
+    L.append("")
+    L.append("**Neden: bilinmiyor.** Bu incelemede işaretin neden değiştiği ayrıştırılmadı; yukarıdakiler yalnızca gözlenen desenlerdir.\n")
+    for h in _hipotezler(isk):
+        L.append(h + "\n")
+    L.append("**Sınırlılıklar (ek inceleme):** Keşifsel ve sonuçtan sonra yapılmıştır; tek bir veri kümesi, tek bir blok bölümü ve tek bir C değeri (1) kullanıldı. Aralıklar yalnızca blok örnekleme "
+             "belirsizliğini gösterir. Katsayı işareti özelliklerin dönüşümüne ve modeldeki diğer özelliklere göre değişebilir (analiz 5 yalnızca iki modelde `isik` log dönüşümünü kaldırdı). "
+             "Vekil etiket, aday kuralı döngüselliği ve Overture kapsamı sınırlılıkları (Bölüm 11) aynen geçerlidir. `isik` değerinin ölçüm ve hücreye indirgeme sınırlılıkları bu incelemede ele alınmadı. "
+             "Ağaç modelinin `isik` kullanımı bu incelemenin konusu değildir.\n")
+    if NOT:
+        L.append(NOT + "\n")
+    return L
+
+
 def rapor_uret(s):
     """Sonuç sözlüğünden (JSON) rapor metni. s['meta']['is_turu'] yalnızca başlıkta ve etiketlerde kullanılır."""
     m = s["meta"]
@@ -96,7 +293,8 @@ def rapor_uret(s):
              f"Overture sürümü {m['overture_surum']}; hücre = H3 çözünürlük 9; sayılar kodla üretildi (`models/yerlesim_{m['sehir']}_{tur}.json`). "
              "Komut: `python tools/yerlesim_calistir.py --sehir " + m["sehir"] + " --is-turu " + tur + "`.\n")
     if dis.get("git_notu"):
-        L.append(f"**Eşik dosyası ve görev sırası:** {dis['git_notu']}\n")
+        gn = dis["git_notu"].rstrip()
+        L.append(f"**Eşik dosyası ve görev sırası:** {gn}{'' if gn.endswith('.') else '.'}\n")
     L.append("**Ne değildir:** " + MAKUL + " Çıktı göreli sıralamadır. Etiketsiz hücre negatif değildir (pozitif-etiketsiz öğrenme).\n")
     L.append("**Zorunlu ifadeler:**\n")
     L.append(f"1. Sonuçlar yalnızca {ad.lower()} içindir; diğer iş türlerine genellenemez.")
@@ -150,6 +348,11 @@ def rapor_uret(s):
     L.append("Karar nokta değerle verilir (`tasks/faz5-esikler.md`); aralık sınırlılık olarak yazılır. \"geçti\" ifadesi başarı ya da kanıt anlamına gelmez; "
              "vekil etiketli bir makullük testinin sonucudur.\n")
     L.append("Duyarlılık analizleri (blok çözünürlüğü 5, genişletilmiş model, kendi hücresi çıkarılmış model) ayrı bölümdedir (Bölüm 8) ve eşik kararına girmez.\n")
+    isk = s.get("isik_inceleme")
+    if tur == "market":
+        L.append("**Karar 39 (kullanıcı, 2026-12-15):** Yerleşim modeli yalnızca bu raporda kalır; uygulamadaki market sıralaması endeksten gelir.\n")
+    if isk:
+        L.append(" ".join(isik_ozet_cumleleri(isk)) + "\n")
     L.append(f"İlk %10 isabeti {tr(olc['ilk10_isabet'])} (lift {tr(olc['lift'], 2)}), PR-AUC {tr(olc['pr_auc'])} (PR-AUC / π_lab = {tr(olc['pr_auc_pi_lab_orani'], 2)}), "
              f"AUC {tr(olc['auc'])}. Her sıralama iddiasında aralık ve sınırlılık Bölüm 5 ve 11'dedir.\n")
     not_ekle()
@@ -325,6 +528,8 @@ def rapor_uret(s):
     if ihl:
         L.append("**İşaret ihlali:** " + "; ".join(f"`{a}` {n_}/{len(cv['katlamalar'])} katlamada profil işaretine ters" for a, n_ in ihl) +
                  ". Ağaç modelinde aynı özellik için profil işaretine göre monoton kısıt uygulanır; lojistikte kısıt yoktur. Nedeni (özellikler arası ilişki, log dönüşümü, vekil etiket örüntüsü) ayrıştırılmadı.\n")
+        if s.get("isik_inceleme") and any(a == yi.ISIK for a, _ in ihl):
+            L.append(f"`{yi.ISIK}` katsayısının işareti sonuçtan sonra, tek değişkenli ve kontrollü modellerle ayrıca incelendi: Bölüm 13 (keşifsel; neden: bilinmiyor).\n")
     not_ekle()
 
     L.append("### 5.7 Modele en çok katkı veren özellikler (permutation importance)\n")
@@ -349,7 +554,7 @@ def rapor_uret(s):
         L.append("Katkılar modele katkıdır, nedensel değildir.\n")
         ks = ac.get("karma_skor")
         if ks and ks["uyumsuz_kat_sayisi"]:
-            kk_ = [f"kat {r['kat']} ({bin_(r['n_hucre'])} hücre; ilk %10'daki {bin_(ks['ilk10_toplam'])} hücrenin {bin_(r['ilk10_hucre'])}'i)" for r in ks["katlar"] if r["tur"] != "lojistik"]
+            kk_ = [f"kat {r['kat']} ({bin_(r['n_hucre'])} hücre; ilk %10'daki {bin_(ks['ilk10_toplam'])} hücrenin {sayi_iyelik(r['ilk10_hucre'])})" for r in ks["katlar"] if r["tur"] != "lojistik"]
             L.append("**Sınırlılık (karma skor):** `katki_*` sütunları ve yukarıdaki tablo her katta lojistik modelden gelir. Bu açıklamalar yalnızca bölme dışı skoru lojistik olan "
                      f"katlarda `skor_ana` değerini açıklar. İç döngünün ağacı seçtiği katlarda ({'; '.join(kk_)}) `skor_ana` ağaç skorudur; bu hücrelerin katkıları `skor_ana` değerini değil "
                      f"`skor_ana_lojistik` değerini açıklar. Etkilenen hücre: toplam {bin_(ks['uyumsuz_hucre'])}; ilk %10 kümesinde {bin_(ks['uyumsuz_ilk10_hucre'])}. "
@@ -514,6 +719,12 @@ def rapor_uret(s):
          "(ertelenen iş türleri 5.4a veri dosyasından, başka iş türünün raporu `reports/model-faz5-yerlesim.md` üzerine yazılmaz). Model yeniden eğitilmedi; skorlar, ölçütler ve eşik kararları değişmedi.", "sonra"),
         ("`aciklama.karma_skor` alanı (katlama başına tür, hücre sayısı, ilk %10 hücre sayısı) JSON'a eklendi; mevcut parquet'teki `kat_res6` ve `skor_ana` sütunlarından hesaplandı.", "sonra"),
     ]
+    if s.get("isik_inceleme"):
+        tk.append(("Ek inceleme düzeltme 1 (değerlendirici RED, yalnızca rapor ve ek inceleme kodu): grup içi AUC için blok bootstrap aralığı eklendi (aynı çekimler); katsayıların çözücü toleransına duyarlılığı "
+                   "(sıkı tolerans) JSON'a ve rapora eklendi; `--asama` verilmeden çalışan komut `isik_inceleme` alanını korur (girdi parmak izi değiştiyse uyarıp yeniden hesaplar); commit kimlikleri güncellendi. "
+                   "Analiz 1-5, nokta değerler ve ana model değişmedi.", "sonra"))
+        tk.append(("Ek inceleme (Bölüm 13; `tasks/faz5-yerlesim-b-isik.md`, karar 39): 7 analiz önceden sabitlendi ve hepsi raporlandı; `isik_inceleme` JSON alanı eklendi; model yeniden eğitilmedi, parquet değişmedi. "
+                   "Analiz 5'te \"log dönüşümsüz\" yalnızca `isik` için uygulandı (`nufus` log1p'li kaldı); bu, görev metninin yorumudur. C = 1 sabit (5.4b'de C iç döngüde seçilir).", "sonra"))
     for i, (t_, z) in enumerate(tk, 1):
         L.append(f"{i}. {t_} (karar zamanı: sonuçtan {z})")
     L.append("**Kod değişikliği beyanı (düzeltme 1, madde 7).** `tools/yerlesim.py` ilk tam çalıştırmadan yaklaşık bir dakika sonra (12:44) bir kez daha değiştirildi. "
@@ -563,7 +774,10 @@ def rapor_uret(s):
     L.append(f"- Korunan dosyaların SHA-256 karşılaştırması (önce/sonra): {dis.get('sha_sonucu') or 'çalıştırılmadı'}.")
     L.append(f"- LightGBM kurulumu: {dis.get('kurulum_notu') or 'bilgi verilmedi'}.")
     L.append(f"- Depoya girecek: `tools/yerlesim.py`, `tools/yerlesim_calistir.py`, `tools/yerlesim_rapor.py`, `tools/dogrulama.py` (eklemeler), `tests/test_yerlesim.py`, `tests/test_dogrulama_yerlesim.py`, "
-             f"`models/yerlesim_{m['sehir']}_{tur}.json`, `reports/model-faz5-yerlesim.md`, `reports/yerlesim_hist_{m['sehir']}_{tur}.png`.")
+             + ("`tools/yerlesim_isik.py`, `tests/test_yerlesim_isik.py`, " if s.get("isik_inceleme") else "")
+             + f"`models/yerlesim_{m['sehir']}_{tur}.json`, `reports/model-faz5-yerlesim.md`, `reports/yerlesim_hist_{m['sehir']}_{tur}.png`.")
     L.append(f"- Git dışı: `features/yerlesim_{m['sehir']}_{tur}.parquet` (h3, etiket, dış katlama, blok, bölme dışı skorlar; ana ve duyarlılık modelleri ayrı sütun), ara önbellek `data/islenmis/yerlesim_ara_*`.")
     L.append("- Değişmeyenler: endeks parquet dosyaları, profiller, `models/agirliklar.json`, 5.4a çıktıları. Bu adım git commit yapmaz.\n")
+    if s.get("isik_inceleme"):
+        L += isik_bolumu(s, ad, NOT)
     return "\n".join(L)

@@ -22,6 +22,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import dogrulama as dg
 import sehir as sh
 import yerlesim as ym
+import yerlesim_isik as yi
 import yerlesim_pozitif as yp
 import yerlesim_pozitif_calistir as ypc
 from izokron import yaricap_toplami, yurume_esigi_m
@@ -240,7 +241,8 @@ def meta_tamamla(sonuc, girdi):
     return sonuc
 
 
-def hesapla(sehir, is_turu, kok=None, surum=sh.VARSAYILAN_OVERTURE_SURUM, yapilandirma=None, ayar=None, onbellek_kullan=True):
+def hesapla(sehir, is_turu, kok=None, surum=sh.VARSAYILAN_OVERTURE_SURUM, yapilandirma=None, ayar=None, onbellek_kullan=True,
+            isik_adlari=None, isik_boot_n=ym.BOOT_N):
     kok = pathlib.Path(kok) if kok else sh.KOK
     t0 = time.time()
     girdi = girdi_yukle(sehir, is_turu, kok, surum, yapilandirma)
@@ -256,10 +258,64 @@ def hesapla(sehir, is_turu, kok=None, surum=sh.VARSAYILAN_OVERTURE_SURUM, yapila
     yol_json = kok / "models" / f"yerlesim_{sehir}_{is_turu}.json"
     onceki = json.loads(yol_json.read_text(encoding="utf-8")) if yol_json.exists() else {}
     sonuc["dis_kontrol"] = (onceki.get("dis_kontrol") or {})
+    eski_isik = onceki.get("isik_inceleme")
+    if eski_isik is not None:       # ek inceleme (`--asama isik`) bu komutla SİLİNMEZ; girdi değiştiyse geçerliymiş gibi taşınmaz
+        if isik_gecerli_mi(eski_isik, girdi, diz["kat"], isik_adlari):
+            sonuc["isik_inceleme"] = eski_isik
+            print("ek inceleme (isik_inceleme) korundu: girdisi (özellikler, etiket, bloklar, dış katlama) değişmedi")
+        else:
+            print("UYARI: önceki ek inceleme (isik_inceleme) bu girdiyle üretilmemiş ya da parmak izi yok; yeniden hesaplanıyor", flush=True)
+            sonuc["isik_inceleme"] = isik_hesapla(girdi, diz["kat"], isik_adlari, isik_boot_n)
     yol_json.write_text(json.dumps(json_hazirla(sonuc), ensure_ascii=False, indent=1), encoding="utf-8")
     histogram_ciz(sonuc, kok / "reports" / f"yerlesim_hist_{sehir}_{is_turu}.png",
                   f"{sehir}/{is_turu}: bölme dışı skor histogramı (vekil etiket; göreli sıralama)")
     print(f"hesapla bitti ({time.time() - t0:.0f} s)")
+    return sonuc
+
+
+def isik_girdisi(girdi, kat, adlar=None):
+    """Ek inceleme girdisi: ana modeldeki üç özellik değeri (adlar: {isik, nufus, poi} -> profil bileşen adı; varsayılan kendi adları)."""
+    ad = {yi.ISIK: yi.ISIK, yi.NUFUS: yi.NUFUS, yi.POI: yi.POI}
+    ad.update(adlar or {})
+    ana, _ = ym.hedef_ozellikleri(girdi["is_turu"], girdi["profiller"], girdi["kayitlar"], tuple(girdi["pozitif_kume"]), girdi["poi_duz"])
+    v = {o["ad"]: o["degerler"] for o in ana}
+    eksik = [a for a in ad.values() if a not in v]
+    if eksik:
+        raise ym.YerlesimHatasi(f"ek inceleme için özellik yok: {eksik}")
+    return {k: v[a] for k, a in ad.items()}, girdi["y"], girdi["bloklar"][ym.BLOK_RES], np.asarray(kat)
+
+
+def isik_hesapla(girdi, kat, adlar=None, boot_n=ym.BOOT_N, ilerleme=None):
+    deger, y, bl, kat = isik_girdisi(girdi, kat, adlar)
+    return json_hazirla(yi.isik_incelemesi(deger, y, bl, kat, boot_n=boot_n, ilerleme=ilerleme))
+
+
+def isik_gecerli_mi(eski, girdi, kat, adlar=None):
+    """Önceki `isik_inceleme` alanı bu girdiyle (özellikler, etiket, bloklar, dış katlama) üretildiyse True; parmak izi yoksa ya da farklıysa False."""
+    if not isinstance(eski, dict) or not (eski.get("ayar") or {}).get("parmak_izi"):
+        return False
+    deger, y, bl, kat = isik_girdisi(girdi, kat, adlar)
+    return eski["ayar"]["parmak_izi"] == yi.parmak_izi(deger, y, bl, kat)
+
+
+def isik(sehir, is_turu, kok=None, surum=sh.VARSAYILAN_OVERTURE_SURUM, yapilandirma=None, boot_n=ym.BOOT_N, adlar=None):
+    """Ek inceleme (tasks/faz5-yerlesim-b-isik.md; keşifsel, sonuçtan sonra): `isik` katsayısının işareti. Model YENİDEN EĞİTİLMEZ; parquet'e yazılmaz
+    (yalnızca okunur: etiket, hücre sırası ve dış katlama atamasının 5.4b ile aynı olduğu denetlenir). JSON'a yalnızca `isik_inceleme` alanı yazılır."""
+    kok = pathlib.Path(kok) if kok else sh.KOK
+    t0 = time.time()
+    girdi = girdi_yukle(sehir, is_turu, kok, surum, yapilandirma)
+    d = pd.read_parquet(kok / "features" / f"yerlesim_{sehir}_{is_turu}.parquet", columns=["h3", "etiket", "kat_res6"])
+    if not ((d["h3"].to_numpy() == girdi["h3"]).all() and (d["etiket"].to_numpy() == girdi["y"]).all()):
+        raise ym.YerlesimHatasi("parquet hücre sırası ya da etiketi girdiyle uyuşmuyor")
+    kat = dg.katlama_ata(girdi["bloklar"][ym.BLOK_RES], ym.DIS_KAT, ym.SEED_DIS)
+    if not (kat == d["kat_res6"].to_numpy()).all():
+        raise ym.YerlesimHatasi("dış katlama ataması parquet'tekiyle aynı değil")
+    sonuc = isik_hesapla(girdi, kat, adlar, boot_n, ilerleme=lambda k: print(f"  [{time.time() - t0:6.0f}s] model {k} bitti", flush=True))
+    yol_json = kok / "models" / f"yerlesim_{sehir}_{is_turu}.json"
+    js = json.loads(yol_json.read_text(encoding="utf-8"))
+    js["isik_inceleme"] = sonuc
+    yol_json.write_text(json.dumps(js, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"isik bitti ({time.time() - t0:.0f} s)")
     return sonuc
 
 
@@ -312,7 +368,7 @@ def cli(argv=None):
     ap = argparse.ArgumentParser()
     sh.arg_ekle(ap)
     ap.add_argument("--is-turu", required=True)
-    ap.add_argument("--asama", choices=["hepsi", "hesapla", "rapor"], default="hepsi")
+    ap.add_argument("--asama", choices=["hepsi", "hesapla", "isik", "rapor"], default="hepsi")
     ap.add_argument("--overture-surum", default=sh.VARSAYILAN_OVERTURE_SURUM)
     ap.add_argument("--onbellek-yok", action="store_true")
     ap.add_argument("--test-sayisi", default=None)
@@ -328,6 +384,8 @@ def cli(argv=None):
         sh.hata_cik(e)
     if a.asama in ("hepsi", "hesapla"):
         hesapla(a.sehir, a.is_turu, a.kok, a.overture_surum, a.yapilandirma, onbellek_kullan=not a.onbellek_yok)
+    if a.asama == "isik":
+        isik(a.sehir, a.is_turu, a.kok, a.overture_surum, a.yapilandirma)
     if a.asama in ("hepsi", "rapor"):
         rapor(a.sehir, a.is_turu, a.kok, {"test_sayisi": a.test_sayisi, "ad_taramasi": a.ad_taramasi,
                                          "sha_sonucu": a.sha_sonucu, "kurulum_notu": a.kurulum_notu, "git_notu": a.git_notu})

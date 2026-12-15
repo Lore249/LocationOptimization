@@ -2,7 +2,7 @@
 
 Üretici: `tools/yerlesim.py`, `tools/yerlesim_calistir.py`, `tools/yerlesim_rapor.py`, `tools/dogrulama.py` (5.4b eklemeleri). Görev: `tasks/faz5-yerlesim-b.md` (onaylı), dayanak `tasks/faz5-yerlesim.md` 5.4b bölümü, eşikler `tasks/faz5-esikler.md`. Overture sürümü 2026-11-18.0; hücre = H3 çözünürlük 9; sayılar kodla üretildi (`models/yerlesim_istanbul_market.json`). Komut: `python tools/yerlesim_calistir.py --sehir istanbul --is-turu market`.
 
-**Eşik dosyası ve görev sırası:** eşik dosyası `tasks/faz5-esikler.md` commit 2fbe531 ve 7ac7d2e (2026-12-10); yerleşim görevi dc4b18f (2026-12-10); 5.4b görevi 38b633a (2026-12-15). Sıra `git log` ile doğrulandı: eşik ve görev commit'leri sonuç dosyalarından önceydi; sonuç dosyaları bu rapor yazılırken commit edilmemişti. Sonuç dosyalarının commit kimliği commit'ten sonra oluşacağı için bu raporda yoktur (commit sonrası)
+**Eşik dosyası ve görev sırası:** eşik dosyası `tasks/faz5-esikler.md` commit 2fbe531 ve 7ac7d2e (2026-12-10); yerleşim görevi dc4b18f (2026-12-10); 5.4b görevi 38b633a (2026-12-15); 5.4b sonuç dosyaları 4c97882 (2026-12-15); gece ışığı ek inceleme görevi 015354c (2026-12-15). Sıra `git log` ile doğrulandı: eşik ve görev commit'leri sonuç dosyalarından önceydi. Bu sürümün commit kimliği dosyanın içinde yer alamaz; `git log -- reports/model-faz5-yerlesim.md` ile görülür.
 
 **Ne değildir:** Bu bir makullük testidir, kanıt değildir; vekil etiket (mevcut işletme konumu) iyi yer demek değildir. Ciro, satış veya talep tahmini değildir. Çıktı göreli sıralamadır. Etiketsiz hücre negatif değildir (pozitif-etiketsiz öğrenme).
 
@@ -35,6 +35,10 @@ Aday hücre 18.071; pozitif hücre 4.085 (π_lab = %22,6); etiketsiz hücre 13.9
 Karar nokta değerle verilir (`tasks/faz5-esikler.md`); aralık sınırlılık olarak yazılır. "geçti" ifadesi başarı ya da kanıt anlamına gelmez; vekil etiketli bir makullük testinin sonucudur.
 
 Duyarlılık analizleri (blok çözünürlüğü 5, genişletilmiş model, kendi hücresi çıkarılmış model) ayrı bölümdedir (Bölüm 8) ve eşik kararına girmez.
+
+**Karar 39 (kullanıcı, 2026-12-15):** Yerleşim modeli yalnızca bu raporda kalır; uygulamadaki market sıralaması endeksten gelir.
+
+Ek inceleme (keşifsel, sonuçtan sonra; Bölüm 13): `isik` katsayısı yalnızca `isik` içeren modelde pozitif (5/5 katlama), `nufus` eklenince pozitif (5/5 katlama; bootstrap aralığı 0'ı içeriyor), düzeltilmiş `poi` eklenince pozitif (5/5 katlama), `nufus` ve `poi` birlikte eklenince negatif (5/5 katlama). Neden: bilinmiyor; bu bir neden açıklaması değildir ve ana model, skorlar ve eşik kararları değişmedi.
 
 İlk %10 isabeti 0,370 (lift 3,70), PR-AUC 0,765 (PR-AUC / π_lab = 3,39), AUC 0,925. Her sıralama iddiasında aralık ve sınırlılık Bölüm 5 ve 11'dedir.
 
@@ -198,6 +202,8 @@ Katsayılar log1p dönüşümlü ve standartlaştırılmış özellikler içindi
 
 **İşaret ihlali:** `isik` 5/5 katlamada profil işaretine ters. Ağaç modelinde aynı özellik için profil işaretine göre monoton kısıt uygulanır; lojistikte kısıt yoktur. Nedeni (özellikler arası ilişki, log dönüşümü, vekil etiket örüntüsü) ayrıştırılmadı.
 
+`isik` katsayısının işareti sonuçtan sonra, tek değişkenli ve kontrollü modellerle ayrıca incelendi: Bölüm 13 (keşifsel; neden: bilinmiyor).
+
 Not (market): kalite eşiğinde (40/50), M4 marka alanı kanıtına dayalı.
 
 ### 5.7 Modele en çok katkı veren özellikler (permutation importance)
@@ -224,7 +230,7 @@ Final model lojistik olduğu için hücre başına katkı (katsayı × standart 
 
 Katkılar modele katkıdır, nedensel değildir.
 
-**Sınırlılık (karma skor):** `katki_*` sütunları ve yukarıdaki tablo her katta lojistik modelden gelir. Bu açıklamalar yalnızca bölme dışı skoru lojistik olan katlarda `skor_ana` değerini açıklar. İç döngünün ağacı seçtiği katlarda (kat 3 (3.875 hücre; ilk %10'daki 1.808 hücrenin 656'i)) `skor_ana` ağaç skorudur; bu hücrelerin katkıları `skor_ana` değerini değil `skor_ana_lojistik` değerini açıklar. Etkilenen hücre: toplam 3.875; ilk %10 kümesinde 656. Tablo `skor_ana` ilk %10 kümesi üzerinden verilmiştir; lojistik skorun ilk %10'una göre ayrıca hesaplanmadı.
+**Sınırlılık (karma skor):** `katki_*` sütunları ve yukarıdaki tablo her katta lojistik modelden gelir. Bu açıklamalar yalnızca bölme dışı skoru lojistik olan katlarda `skor_ana` değerini açıklar. İç döngünün ağacı seçtiği katlarda (kat 3 (3.875 hücre; ilk %10'daki 1.808 hücrenin 656'sı)) `skor_ana` ağaç skorudur; bu hücrelerin katkıları `skor_ana` değerini değil `skor_ana_lojistik` değerini açıklar. Etkilenen hücre: toplam 3.875; ilk %10 kümesinde 656. Tablo `skor_ana` ilk %10 kümesi üzerinden verilmiştir; lojistik skorun ilk %10'una göre ayrıca hesaplanmadı.
 
 Not (market): kalite eşiğinde (40/50), M4 marka alanı kanıtına dayalı.
 
@@ -393,6 +399,8 @@ Görev dosyasının belirsiz bıraktığı noktalarda verilen kararlar. "Önce" 
 20. Lojistik katsayı işareti ihlali varsa raporda ayrı uyarı satırı yazılır (kod tablosu zaten ihlali sayıyordu). (karar zamanı: sonuçtan sonra)
 21. Düzeltme 1 (değerlendirici Tur 1, RED; yalnızca rapor metni ve rapor üretici kod): Özet'e model − nüfus farkı, PR-AUC ve katlama içi karşılaştırma, "eşik 3 geçildi = özgü katkı kanıtlandı" okumasına karşı cümle; karma skor açıklaması ve `katki_*` sınırlılığı; kalite notunun 5.3-5.9 ve 8.1-8.2'ye eklenmesi; fark tablosuna nokta fark; rapor üretici kodun iş türünden bağımsızlaştırılması (ertelenen iş türleri 5.4a veri dosyasından, başka iş türünün raporu `reports/model-faz5-yerlesim.md` üzerine yazılmaz). Model yeniden eğitilmedi; skorlar, ölçütler ve eşik kararları değişmedi. (karar zamanı: sonuçtan sonra)
 22. `aciklama.karma_skor` alanı (katlama başına tür, hücre sayısı, ilk %10 hücre sayısı) JSON'a eklendi; mevcut parquet'teki `kat_res6` ve `skor_ana` sütunlarından hesaplandı. (karar zamanı: sonuçtan sonra)
+23. Ek inceleme düzeltme 1 (değerlendirici RED, yalnızca rapor ve ek inceleme kodu): grup içi AUC için blok bootstrap aralığı eklendi (aynı çekimler); katsayıların çözücü toleransına duyarlılığı (sıkı tolerans) JSON'a ve rapora eklendi; `--asama` verilmeden çalışan komut `isik_inceleme` alanını korur (girdi parmak izi değiştiyse uyarıp yeniden hesaplar); commit kimlikleri güncellendi. Analiz 1-5, nokta değerler ve ana model değişmedi. (karar zamanı: sonuçtan sonra)
+24. Ek inceleme (Bölüm 13; `tasks/faz5-yerlesim-b-isik.md`, karar 39): 7 analiz önceden sabitlendi ve hepsi raporlandı; `isik_inceleme` JSON alanı eklendi; model yeniden eğitilmedi, parquet değişmedi. Analiz 5'te "log dönüşümsüz" yalnızca `isik` için uygulandı (`nufus` log1p'li kaldı); bu, görev metninin yorumudur. C = 1 sabit (5.4b'de C iç döngüde seçilir). (karar zamanı: sonuçtan sonra)
 **Kod değişikliği beyanı (düzeltme 1, madde 7).** `tools/yerlesim.py` ilk tam çalıştırmadan yaklaşık bir dakika sonra (12:44) bir kez daha değiştirildi. Bildiğim değişiklik tek satırdır: ablasyon bölümünde "tam" satırına `final_tur` alanının eklenmesi (`abl[0]["final_tur"] = s_ana["final_tur"]`); bu, ablasyon tablosunun "Final tür" sütununu "tam" satırı için doldurur (ilk raporda "-" idi). Hesaplamaya dokunmaz. İç içe CV sonuçları ilk çalıştırmada önbelleğe yazılmıştı (önbellek dosyalarının zamanı 12:41-12:42, kodun değiştiği 12:44'ten önce) ve ikinci çalıştırma bunları yeniden kullandı; yalnızca bootstrap (aynı seed) ve türetilen tablolar yeniden hesaplandı. İlk çalıştırmanın JSON ve parquet kopyasını saklamadım, bu yüzden iki çalıştırma arasında bayt düzeyinde karşılaştırma gösteremem. İlk raporu okuduğumda gördüğüm ana değerler (model 0,370; yalnızca-nüfus 0,366; yalnızca-merkezilik 0,341; blok çözünürlüğü 5: 0,368; genişletilmiş 0,381; kendi hücresi çıkarılmış 0,374; ablasyon 0,337 / 0,369 / 0,368) bu raporunkilerle aynıdır; bunun ötesinde kanıtım yoktur. Dosyanın 12:44 öncesi hâlinin kopyası olmadığı için başka bir değişiklik olmadığını kanıtlayamam; hatırladığım tek değişiklik yukarıdakidir. Düzeltme 1 sırasında `tools/yerlesim.py` dosyasına ayrıca `karma_skor_bilgisi` işlevi ve `aciklama.karma_skor` alanı eklendi (hesaplamayı değiştirmez).
 
 ## 10. Yapılamayan maddeler
@@ -422,10 +430,87 @@ Görev dosyasının belirsiz bıraktığı noktalarda verilen kararlar. "Önce" 
 
 ## 12. Testler, kontroller ve dosyalar
 
-- Test: 452 geçti (`.venv/Scripts/python.exe -m pytest -q`; başlangıçta 391, 5.4b için 61 yeni test; diskteki rapor = kod çıktısı testi dahil).
-- Ad taraması (`tools/ad_taramasi.py`): TEMİZ (bulgu yok; taranan tekil ad 278).
-- Korunan dosyaların SHA-256 karşılaştırması (önce/sonra): 23 dosyanın (6 endeks parquet, 4 profil, `models/agirliklar.json`, `reports/endeks-ilk20-ilceler-istanbul.md`, 5.4a kontrol tablosu ve yedeği, 9 adet `models/yerlesim_pozitif_*`) SHA-256 değeri önce ve sonra aynı; `features/yerlesim_istanbul_market.parquet` SHA-256 değeri düzeltme 1 öncesi ve sonrası aynı.
+- Test: 601 geçti (`.venv/Scripts/python.exe -m pytest -q`; ek inceleme ve düzeltmesi için `tests/test_yerlesim_isik.py` 28 test; diskteki rapor = kod çıktısı testleri dahil; `isik_inceleme` alanı yoksa disk testi atlamaz, hata verir).
+- Ad taraması (`tools/ad_taramasi.py`): Bu görevde yazılan ya da değiştirilen dosyalarda bulgu yok. Araç genel olarak başka 10 eski dosyada 20 ad-konum bulgusu veriyor (kaynağı bu görevle ilgisiz; araç değiştirilmedi).
+- Korunan dosyaların SHA-256 karşılaştırması (önce/sonra): Korunan dosyaların (6 endeks parquet, 4 profil, `models/agirliklar.json`, `reports/endeks-ilk20-ilceler-istanbul.md`, 5.4a kontrol tabloları ve yedeği, `models/yerlesim_pozitif_*`) ve ikinci kaynak görevinin dosyalarının SHA-256 değeri önce ve sonra aynı; `features/yerlesim_istanbul_market.parquet` SHA-256 değeri ek inceleme ve düzeltmesi öncesi ve sonrası aynı (f7036dea…eca41); `models/yerlesim_istanbul_market.json` HEAD sürümüne göre yalnızca `isik_inceleme` alanı (ve ona ait yeni alt alanlar) eklendi, `dis_kontrol` metinleri güncellendi.
 - LightGBM kurulumu: `pip install --no-deps --only-binary=:all: lightgbm` bir kez denendi ve kuruldu (lightgbm 4.7.0, Windows tekerlek dosyası); `pip freeze` önce/sonra karşılaştırması: tek fark `lightgbm==4.7.0` satırının eklenmesi (68 satır -> 69 satır), mevcut hiçbir paketin sürümü değişmedi; başka paket kurulmadı; HistGradientBoostingClassifier yedeği kullanılmadı (kod yolu testlidir).
-- Depoya girecek: `tools/yerlesim.py`, `tools/yerlesim_calistir.py`, `tools/yerlesim_rapor.py`, `tools/dogrulama.py` (eklemeler), `tests/test_yerlesim.py`, `tests/test_dogrulama_yerlesim.py`, `models/yerlesim_istanbul_market.json`, `reports/model-faz5-yerlesim.md`, `reports/yerlesim_hist_istanbul_market.png`.
+- Depoya girecek: `tools/yerlesim.py`, `tools/yerlesim_calistir.py`, `tools/yerlesim_rapor.py`, `tools/dogrulama.py` (eklemeler), `tests/test_yerlesim.py`, `tests/test_dogrulama_yerlesim.py`, `tools/yerlesim_isik.py`, `tests/test_yerlesim_isik.py`, `models/yerlesim_istanbul_market.json`, `reports/model-faz5-yerlesim.md`, `reports/yerlesim_hist_istanbul_market.png`.
 - Git dışı: `features/yerlesim_istanbul_market.parquet` (h3, etiket, dış katlama, blok, bölme dışı skorlar; ana ve duyarlılık modelleri ayrı sütun), ara önbellek `data/islenmis/yerlesim_ara_*`.
 - Değişmeyenler: endeks parquet dosyaları, profiller, `models/agirliklar.json`, 5.4a çıktıları. Bu adım git commit yapmaz.
+
+## 13. Ek inceleme: gece ışığı (`isik`) katsayısının işareti (keşifsel, sonuçtan sonra)
+
+**Etiket: keşifsel inceleme; 5.4b sonuçları görüldükten sonra yapıldı.** Kullanıcı kararıyla (karar 39) ve analizler çalıştırılmadan önce sabitlenen görev dosyasıyla (`tasks/faz5-yerlesim-b-isik.md`, commit 015354c, 2026-12-15) yapıldı. 5.4b sonuç dosyaları 4c97882 ile commit edilmişti; bu inceleme ondan sonra yapıldı. Ana model, skorlar, eşik kararları, endeks, ağırlıklar ve profil işaretleri değişmedi; model yeniden eğitilmedi. Bulgular tanımlayıcıdır, neden açıklaması değildir. Görev dosyasındaki 7 analizin hepsi raporlanmıştır.
+
+**Komut (yalnızca ek inceleme; model yeniden eğitilmez, yalnızca `isik_inceleme` alanını yazar):** `python tools/yerlesim_calistir.py --sehir istanbul --is-turu market --asama isik`; ardından `--asama rapor`. `--asama` verilmeden çalıştırılan komut (hepsi) `isik_inceleme` alanını SİLMEZ: girdi (özellikler, etiket, bloklar, dış katlama) değişmediyse korur, değiştiyse uyarı verip yeniden hesaplar. Bu sürümün commit kimliği dosyanın içinde yer alamaz; `git log -- reports/model-faz5-yerlesim.md` ile görülür.
+
+**Soru:** Market modelinde `isik` katsayısı 5/5 katlamada negatif, profil işareti "+" (Bölüm 5.6). İşaret `isik` tek başına da mı negatif, yoksa yalnızca `nufus` (ve `poi`) hesaba katılınca mı?
+
+**Yöntem:** lojistik regresyon (C = 1, L2), log1p + standartlaştırma (analiz 5'te yalnızca `isik` için log1p yok; `nufus` log1p'li kalır), 5.4b'nin dış katlamaları (her katlamada katsayı o katlamanın eğitim verisinden), tüm aday hücreler (18.071 hücre, 4.085 pozitif) üzerinde blok bootstrap (çözünürlük 6, 105 blok, 1.000 çekim, geçerli 1.000, seed 20261215, yüzde 95 aralık). Katsayılar standartlaştırılmış özellik başınadır (log1p'li ölçekte; analiz 5 hariç). 5.4b'de C iç döngüde seçildiği için 5.6'daki katsayılarla küçük farklar olur; iki değer kümesi yan yana verilmiştir. `nufus`: ana modeldeki `nufus` özelliği; `poi`: düzeltilmiş `poi` (kendi pozitif POI sayımı çıkarılmış).
+
+### 13.1 `isik` katsayısı: analiz 1-5
+
+| Model | Kat 0 | Kat 1 | Kat 2 | Kat 3 | Kat 4 | Negatif katlama | Tüm veri | Bootstrap aralığı |
+|---|---|---|---|---|---|---|---|---|
+| 1. Tek değişkenli: yalnızca `isik` | 2,505 | 2,581 | 2,636 | 2,556 | 2,741 | 0/5 | 2,608 | [2,349; 2,872] |
+| 2. Nüfus kontrollü: `isik` + `nufus` | 0,264 | 0,102 | 0,116 | 0,149 | 0,152 | 0/5 | 0,157 | [-0,146; 0,447] |
+| 3. POI kontrollü: `isik` + düzeltilmiş `poi` | 0,359 | 0,314 | 0,234 | 0,376 | 0,344 | 0/5 | 0,324 | [0,039; 0,590] |
+| 4. Tam: `isik` + `nufus` + `poi` | -0,472 | -0,616 | -0,691 | -0,596 | -0,597 | 5/5 | -0,600 | [-0,916; -0,246] |
+| 5a. Tek değişkenli, `isik` log dönüşümsüz (yalnızca standartlaştırılmış) | 1,591 | 1,598 | 1,687 | 1,602 | 1,729 | 0/5 | 1,642 | [1,472; 1,797] |
+| 5b. Nüfus kontrollü, `isik` log dönüşümsüz (`nufus` log1p'li kalır) | 0,209 | 0,128 | 0,125 | 0,163 | 0,159 | 0/5 | 0,156 | [0,029; 0,286] |
+| Karşılaştırma: 5.6 ana model (`nufus` + `isik` + `poi`, C iç döngüde seçilir) | -0,492 | -0,616 | -0,719 | -0,622 | -0,624 | 5/5 | - | - |
+
+**Çözücü toleransı:** Katsayıların üçüncü ondalığı çözücü toleransına bağlıdır. Tablodaki "tüm veri" değerleri scikit-learn varsayılan toleransıyla (1e-4) hesaplandı; aynı veriden sıkı toleransla (tol = 1e-10) hesaplanan değerler biraz farklıdır: örneğin tam modelde `isik` -0,600 (varsayılan) ve -0,594 (sıkı), nüfus kontrollü modelde 0,157 ve 0,160; tüm katsayılarda en büyük fark 0,006 (model 4). Tüm katsayılarda işaret aynıdır. Bu nedenle üçüncü ondalığa anlam yüklenmemelidir; bootstrap aralıkları ve katlama katsayıları varsayılan toleransla hesaplandı.
+
+**Aynı modellerde diğer özelliklerin katsayıları (tüm veri; bootstrap aralığı):**
+
+| Model | Özellik | Katsayı (tüm veri) | Bootstrap aralığı |
+|---|---|---|---|
+| 2 | nufus | 3,490 | [2,946; 4,027] |
+| 3 | poi | 2,364 | [2,056; 2,685] |
+| 4 | nufus | 2,540 | [1,912; 3,096] |
+| 4 | poi | 1,418 | [1,194; 1,706] |
+| 5b | nufus | 3,413 | [2,934; 3,904] |
+
+### 13.2 Nüfusa göre 10 eşit büyüklükte grupta `isik` (analiz 6)
+
+| Grup | `nufus` aralığı | Hücre | Pozitif | Pozitif oranı | `isik` grup içi AUC | AUC bootstrap aralığı (sonradan eklendi) | Aralık 0,5'i içeriyor mu | Yön (nokta) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0,0 – 31,8 | 1.808 | 6 | %0,3 | 0,568 | [0,276; 0,917] (989/1.000 çekim) | evet | düz (> 0,5) |
+| 2 | 31,8 – 99,0 | 1.807 | 3 | %0,2 | 0,742 | [0,250; 0,994] (949/1.000 çekim) | evet | düz (> 0,5) |
+| 3 | 99,0 – 255,8 | 1.807 | 19 | %1,1 | 0,557 | [0,452; 0,659] | evet | düz (> 0,5) |
+| 4 | 255,8 – 633,4 | 1.807 | 20 | %1,1 | 0,504 | [0,399; 0,586] | evet | düz (> 0,5) |
+| 5 | 633,6 – 1807,6 | 1.807 | 80 | %4,4 | 0,517 | [0,454; 0,581] | evet | düz (> 0,5) |
+| 6 | 1807,9 – 4956,4 | 1.807 | 142 | %7,9 | 0,534 | [0,472; 0,599] | evet | düz (> 0,5) |
+| 7 | 4957,1 – 10657,0 | 1.807 | 373 | %20,6 | 0,560 | [0,511; 0,607] | hayır | düz (> 0,5) |
+| 8 | 10664,7 – 18008,2 | 1.807 | 775 | %42,9 | 0,525 | [0,485; 0,563] | evet | düz (> 0,5) |
+| 9 | 18010,4 – 27560,3 | 1.807 | 1.173 | %64,9 | 0,563 | [0,506; 0,618] | hayır | düz (> 0,5) |
+| 10 | 27561,0 – 81653,0 | 1.807 | 1.494 | %82,7 | 0,520 | [0,490; 0,565] | evet | düz (> 0,5) |
+
+AUC özeti (10 grup): en küçük 0,504, ortanca 0,545, en büyük 0,742 (grup 2, yalnızca 3 pozitif); 0,5'in altında 0 grup, üstünde 10 grup. Gruplar `nufus` sırasına göre eşit büyüklükte bölünür; eşit `nufus` değerinde sıra hücre dizinine göredir (hiçbir sınırda eşit değer bölünmedi). Grup içi AUC için %95 blok bootstrap aralığı **değerlendirici isteğiyle sonradan eklendi** (aynı çekimler: 1.000 çekim, seed 20261215; bir çekimde grupta pozitif ya da etiketsiz hücre yoksa o çekim o grup için atlanır, geçerli çekim sayısı 1.000'in altındaysa tabloda yazılıdır). Aralığı 0,5'i içeren grup sayısı 8/10; içermeyen gruplar: 7, 9. Düşük `nufus` gruplarında pozitif sayısı azdır.
+
+### 13.3 `isik`, `nufus`, `poi` arası Spearman (analiz 7; tüm aday hücreler)
+
+| Çift | Spearman |
+|---|---|
+| `isik` – `nufus` | 0,900 |
+| `isik` – `poi` | 0,890 |
+| `nufus` – `poi` | 0,934 |
+
+### 13.4 Bulgular (tanımlayıcı) ve yorum
+
+- `isik` katsayısı: yalnızca `isik` modelinde pozitif (5/5 katlama); `nufus` eklenince pozitif (5/5 katlama; bootstrap aralığı 0'ı içeriyor); düzeltilmiş `poi` eklenince pozitif (5/5 katlama); `nufus` ve `poi` birlikte eklenince negatif (5/5 katlama).
+- Tek değişkenli modele göre `isik` işareti 4. modelde değişiyor.
+- `isik` log dönüşümsüz: yalnızca `isik` modelinde pozitif (5/5 katlama); `nufus` kontrollü modelde pozitif (5/5 katlama) (log1p'li karşılıkları: pozitif ve pozitif; `nufus` kontrollü modelde bootstrap aralığı log1p'li `isik` ile 0'ı içeriyor, log dönüşümsüz `isik` ile içermiyor).
+- Nüfus gruplarında `isik` grup içi AUC'si (nokta değer) 10 grubun 10'unda 0,5'in üstünde, 0 grubunda altında (en küçük 0,504, en büyük 0,742). Ancak bootstrap aralığı 0,5'i içeren grup sayısı 8/10; bu gruplarda AUC'nin 0,5'ten ayrıldığı söylenemez. En büyük değer (0,742) yalnızca 3 pozitifli gruptan (grup 2) gelir.
+- `isik`, `nufus` ve `poi` arasındaki Spearman değerleri 0,90, 0,89 ve 0,93.
+
+**Neden: bilinmiyor.** Bu incelemede işaretin neden değiştiği ayrıştırılmadı; yukarıdakiler yalnızca gözlenen desenlerdir.
+
+**Hipotez (sınanmadı):** `isik`, `nufus` ve `poi` arasındaki yüksek sıra ilişkisi (Spearman mutlak değer 0,89-0,93) altında, `isik`'in diğer ikisi hesaba katıldıktan sonra kalan bilgisinin işareti, tek değişkenli ilişkinin işaretinden farklı olabilir. Bu raporda sınanmadı (kısmi ilişki ya da ortak doğrusallık tanısı yapılmadı).
+
+**Hipotez (sınanmadı):** Ters işaretin yalnızca `nufus` ve `poi` birlikte modelde iken görülmesi, iki kontrolün birlikte `isik` ile ilişkili bilgiyi taşıdığıyla uyumlu olabilir; bu ayrıca sınanmadı (kontrol sırası ve alt kümeleri bu incelemenin kapsamı dışındadır).
+
+**Sınırlılıklar (ek inceleme):** Keşifsel ve sonuçtan sonra yapılmıştır; tek bir veri kümesi, tek bir blok bölümü ve tek bir C değeri (1) kullanıldı. Aralıklar yalnızca blok örnekleme belirsizliğini gösterir. Katsayı işareti özelliklerin dönüşümüne ve modeldeki diğer özelliklere göre değişebilir (analiz 5 yalnızca iki modelde `isik` log dönüşümünü kaldırdı). Vekil etiket, aday kuralı döngüselliği ve Overture kapsamı sınırlılıkları (Bölüm 11) aynen geçerlidir. `isik` değerinin ölçüm ve hücreye indirgeme sınırlılıkları bu incelemede ele alınmadı. Ağaç modelinin `isik` kullanımı bu incelemenin konusu değildir.
+
+Not (market): kalite eşiğinde (40/50), M4 marka alanı kanıtına dayalı.

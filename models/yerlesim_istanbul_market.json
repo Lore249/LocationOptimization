@@ -3186,10 +3186,534 @@
   }
  },
  "dis_kontrol": {
-  "test_sayisi": "452 geçti (`.venv/Scripts/python.exe -m pytest -q`; başlangıçta 391, 5.4b için 61 yeni test; diskteki rapor = kod çıktısı testi dahil)",
-  "ad_taramasi": "TEMİZ (bulgu yok; taranan tekil ad 278)",
-  "sha_sonucu": "23 dosyanın (6 endeks parquet, 4 profil, `models/agirliklar.json`, `reports/endeks-ilk20-ilceler-istanbul.md`, 5.4a kontrol tablosu ve yedeği, 9 adet `models/yerlesim_pozitif_*`) SHA-256 değeri önce ve sonra aynı; `features/yerlesim_istanbul_market.parquet` SHA-256 değeri düzeltme 1 öncesi ve sonrası aynı",
+  "test_sayisi": "601 geçti (`.venv/Scripts/python.exe -m pytest -q`; ek inceleme ve düzeltmesi için `tests/test_yerlesim_isik.py` 28 test; diskteki rapor = kod çıktısı testleri dahil; `isik_inceleme` alanı yoksa disk testi atlamaz, hata verir)",
+  "ad_taramasi": "Bu görevde yazılan ya da değiştirilen dosyalarda bulgu yok. Araç genel olarak başka 10 eski dosyada 20 ad-konum bulgusu veriyor (kaynağı bu görevle ilgisiz; araç değiştirilmedi)",
+  "sha_sonucu": "Korunan dosyaların (6 endeks parquet, 4 profil, `models/agirliklar.json`, `reports/endeks-ilk20-ilceler-istanbul.md`, 5.4a kontrol tabloları ve yedeği, `models/yerlesim_pozitif_*`) ve ikinci kaynak görevinin dosyalarının SHA-256 değeri önce ve sonra aynı; `features/yerlesim_istanbul_market.parquet` SHA-256 değeri ek inceleme ve düzeltmesi öncesi ve sonrası aynı (f7036dea…eca41); `models/yerlesim_istanbul_market.json` HEAD sürümüne göre yalnızca `isik_inceleme` alanı (ve ona ait yeni alt alanlar) eklendi, `dis_kontrol` metinleri güncellendi",
   "kurulum_notu": "`pip install --no-deps --only-binary=:all: lightgbm` bir kez denendi ve kuruldu (lightgbm 4.7.0, Windows tekerlek dosyası); `pip freeze` önce/sonra karşılaştırması: tek fark `lightgbm==4.7.0` satırının eklenmesi (68 satır -> 69 satır), mevcut hiçbir paketin sürümü değişmedi; başka paket kurulmadı; HistGradientBoostingClassifier yedeği kullanılmadı (kod yolu testlidir)",
-  "git_notu": "eşik dosyası `tasks/faz5-esikler.md` commit 2fbe531 ve 7ac7d2e (2026-12-10); yerleşim görevi dc4b18f (2026-12-10); 5.4b görevi 38b633a (2026-12-15). Sıra `git log` ile doğrulandı: eşik ve görev commit'leri sonuç dosyalarından önceydi; sonuç dosyaları bu rapor yazılırken commit edilmemişti. Sonuç dosyalarının commit kimliği commit'ten sonra oluşacağı için bu raporda yoktur (commit sonrası)"
+  "git_notu": "eşik dosyası `tasks/faz5-esikler.md` commit 2fbe531 ve 7ac7d2e (2026-12-10); yerleşim görevi dc4b18f (2026-12-10); 5.4b görevi 38b633a (2026-12-15); 5.4b sonuç dosyaları 4c97882 (2026-12-15); gece ışığı ek inceleme görevi 015354c (2026-12-15). Sıra `git log` ile doğrulandı: eşik ve görev commit'leri sonuç dosyalarından önceydi. Bu sürümün commit kimliği dosyanın içinde yer alamaz; `git log -- reports/model-faz5-yerlesim.md` ile görülür."
+ },
+ "isik_inceleme": {
+  "etiket": "keşifsel, sonuçtan sonra yapılan inceleme (karar 39); ana model ve eşik kararları değişmez",
+  "ayar": {
+   "C": 1.0,
+   "dis_kat": 5,
+   "boot_n": 1000,
+   "boot_gecerli": 1000,
+   "seed_bootstrap": 20261215,
+   "n_hucre": 18071,
+   "n_pozitif": 4085,
+   "blok_sayisi": 105,
+   "tol_siki": 1e-10,
+   "parmak_izi": "2fda925fc1ca7385c45a85ca520afc77e43e127639279fbc1f0cd0420745a636"
+  },
+  "modeller": {
+   "1_tek": {
+    "aciklama": "Tek değişkenli: yalnızca `isik`",
+    "ozellikler": [
+     "isik"
+    ],
+    "log_uygulanmayan": [],
+    "kat_katsayi": [
+     [
+      2.5050961747444127
+     ],
+     [
+      2.580735549631156
+     ],
+     [
+      2.6363121050550062
+     ],
+     [
+      2.556245261006285
+     ],
+     [
+      2.741307511720152
+     ]
+    ],
+    "tum_katsayi": [
+     2.6078048383456283
+    ],
+    "tum_katsayi_siki_tol": [
+     2.60928373891684
+    ],
+    "bootstrap": [
+     {
+      "ortalama": 2.597230632986645,
+      "p2_5": 2.3487876120597804,
+      "p97_5": 2.871510991545615,
+      "n": 1000
+     }
+    ]
+   },
+   "2_nufus": {
+    "aciklama": "Nüfus kontrollü: `isik` + `nufus`",
+    "ozellikler": [
+     "isik",
+     "nufus"
+    ],
+    "log_uygulanmayan": [],
+    "kat_katsayi": [
+     [
+      0.26364857799705327,
+      3.303538458178796
+     ],
+     [
+      0.10168654285558204,
+      3.463563897804109
+     ],
+     [
+      0.11614544208004678,
+      3.5697267039336458
+     ],
+     [
+      0.14918719971899302,
+      3.56460651954113
+     ],
+     [
+      0.15189246987891727,
+      3.5148706419465143
+     ]
+    ],
+    "tum_katsayi": [
+     0.15685096835368936,
+     3.4895703417658424
+    ],
+    "tum_katsayi_siki_tol": [
+     0.15961171012941605,
+     3.485850240933105
+    ],
+    "bootstrap": [
+     {
+      "ortalama": 0.16689584530781462,
+      "p2_5": -0.1456250015349593,
+      "p97_5": 0.4466867093703216,
+      "n": 1000
+     },
+     {
+      "ortalama": 3.4765816227217123,
+      "p2_5": 2.946491890062508,
+      "p97_5": 4.027487076537505,
+      "n": 1000
+     }
+    ]
+   },
+   "3_poi": {
+    "aciklama": "POI kontrollü: `isik` + düzeltilmiş `poi`",
+    "ozellikler": [
+     "isik",
+     "poi"
+    ],
+    "log_uygulanmayan": [],
+    "kat_katsayi": [
+     [
+      0.35924805878737887,
+      2.2645957273298696
+     ],
+     [
+      0.31390041030068744,
+      2.3507303460790587
+     ],
+     [
+      0.23358605018588374,
+      2.4835519816134193
+     ],
+     [
+      0.3759507647431127,
+      2.3602499289945404
+     ],
+     [
+      0.34423163974811694,
+      2.3442583372132324
+     ]
+    ],
+    "tum_katsayi": [
+     0.32412200123176343,
+     2.3636680866174116
+    ],
+    "tum_katsayi_siki_tol": [
+     0.3258278264019589,
+     2.3615800959242144
+    ],
+    "bootstrap": [
+     {
+      "ortalama": 0.32314926015818257,
+      "p2_5": 0.03914170513866311,
+      "p97_5": 0.589637148105353,
+      "n": 1000
+     },
+     {
+      "ortalama": 2.3615182298147883,
+      "p2_5": 2.0555878626708646,
+      "p97_5": 2.6850203451205306,
+      "n": 1000
+     }
+    ]
+   },
+   "4_tam": {
+    "aciklama": "Tam: `isik` + `nufus` + `poi`",
+    "ozellikler": [
+     "isik",
+     "nufus",
+     "poi"
+    ],
+    "log_uygulanmayan": [],
+    "kat_katsayi": [
+     [
+      -0.4722680384456769,
+      2.421642197197066,
+      1.3542807527617187
+     ],
+     [
+      -0.6157853353781024,
+      2.4601267593646843,
+      1.4370579036808204
+     ],
+     [
+      -0.691404686518728,
+      2.6372664794705765,
+      1.4706903805939682
+     ],
+     [
+      -0.5961124360470547,
+      2.642217975924515,
+      1.4337410789561436
+     ],
+     [
+      -0.5974485177085536,
+      2.506299445081409,
+      1.4109102134130278
+     ]
+    ],
+    "tum_katsayi": [
+     -0.6002206778909815,
+     2.540026891956563,
+     1.4178857464832995
+    ],
+    "tum_katsayi_siki_tol": [
+     -0.5938558398479897,
+     2.5409997909977795,
+     1.4177037102582397
+    ],
+    "bootstrap": [
+     {
+      "ortalama": -0.5821158135496214,
+      "p2_5": -0.91612848414815,
+      "p97_5": -0.24550111889336373,
+      "n": 1000
+     },
+     {
+      "ortalama": 2.513647222427702,
+      "p2_5": 1.9116220623512903,
+      "p97_5": 3.095819101403992,
+      "n": 1000
+     },
+     {
+      "ortalama": 1.4272053261016204,
+      "p2_5": 1.194029068018248,
+      "p97_5": 1.7060373473711132,
+      "n": 1000
+     }
+    ]
+   },
+   "5a_tek_logsuz": {
+    "aciklama": "Tek değişkenli, `isik` log dönüşümsüz (yalnızca standartlaştırılmış)",
+    "ozellikler": [
+     "isik"
+    ],
+    "log_uygulanmayan": [
+     "isik"
+    ],
+    "kat_katsayi": [
+     [
+      1.590681529586643
+     ],
+     [
+      1.5983112730603735
+     ],
+     [
+      1.6869085828539532
+     ],
+     [
+      1.6020862712578154
+     ],
+     [
+      1.7288691125617737
+     ]
+    ],
+    "tum_katsayi": [
+     1.6418547763040165
+    ],
+    "tum_katsayi_siki_tol": [
+     1.6420041059787707
+    ],
+    "bootstrap": [
+     {
+      "ortalama": 1.634223958648814,
+      "p2_5": 1.4721420070619498,
+      "p97_5": 1.796546806369154,
+      "n": 1000
+     }
+    ]
+   },
+   "5b_nufus_logsuz": {
+    "aciklama": "Nüfus kontrollü, `isik` log dönüşümsüz (`nufus` log1p'li kalır)",
+    "ozellikler": [
+     "isik",
+     "nufus"
+    ],
+    "log_uygulanmayan": [
+     "isik"
+    ],
+    "kat_katsayi": [
+     [
+      0.20885663723147604,
+      3.252293178315426
+     ],
+     [
+      0.12799949977158423,
+      3.374473343659949
+     ],
+     [
+      0.12528992199954034,
+      3.501144608728282
+     ],
+     [
+      0.16295960458135073,
+      3.479391633108354
+     ],
+     [
+      0.15912395381899294,
+      3.4273077347600243
+     ]
+    ],
+    "tum_katsayi": [
+     0.1563760427352332,
+     3.4134487396332527
+    ],
+    "tum_katsayi_siki_tol": [
+     0.1564722715081496,
+     3.4137132281288163
+    ],
+    "bootstrap": [
+     {
+      "ortalama": 0.16124356952678032,
+      "p2_5": 0.029035593596366545,
+      "p97_5": 0.286136089106534,
+      "n": 1000
+     },
+     {
+      "ortalama": 3.4031158872665026,
+      "p2_5": 2.9338821328659392,
+      "p97_5": 3.903606785546087,
+      "n": 1000
+     }
+    ]
+   }
+  },
+  "grup": {
+   "tablo": [
+    {
+     "grup": 1,
+     "n_hucre": 1808,
+     "n_pozitif": 6,
+     "pozitif_orani": 0.00331858407079646,
+     "nufus_min": 0.0,
+     "nufus_max": 31.755934938788414,
+     "sinir_bolundu": false,
+     "auc_isik": 0.5680262671106179,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.5838121909527658,
+      "p2_5": 0.27623499719256417,
+      "p97_5": 0.9167820733637463,
+      "n": 989
+     },
+     "aralik_0_5_icinde": true
+    },
+    {
+     "grup": 2,
+     "n_hucre": 1807,
+     "n_pozitif": 3,
+     "pozitif_orani": 0.0016602102933038186,
+     "nufus_min": 31.777034901082516,
+     "nufus_max": 99.03206173889339,
+     "sinir_bolundu": false,
+     "auc_isik": 0.7417775314116777,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.7355470019700752,
+      "p2_5": 0.24981769567331066,
+      "p97_5": 0.9943902803839982,
+      "n": 949
+     },
+     "aralik_0_5_icinde": true
+    },
+    {
+     "grup": 3,
+     "n_hucre": 1807,
+     "n_pozitif": 19,
+     "pozitif_orani": 0.010514665190924184,
+     "nufus_min": 99.03695541340858,
+     "nufus_max": 255.7552657322958,
+     "sinir_bolundu": false,
+     "auc_isik": 0.5567379018014835,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.5593292147914471,
+      "p2_5": 0.4522553813480793,
+      "p97_5": 0.658731021771413,
+      "n": 1000
+     },
+     "aralik_0_5_icinde": true
+    },
+    {
+     "grup": 4,
+     "n_hucre": 1807,
+     "n_pozitif": 20,
+     "pozitif_orani": 0.011068068622025456,
+     "nufus_min": 255.78802922181785,
+     "nufus_max": 633.4293047824176,
+     "sinir_bolundu": false,
+     "auc_isik": 0.5043928371572468,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.5026211784453559,
+      "p2_5": 0.3986369903257145,
+      "p97_5": 0.5861212665911377,
+      "n": 1000
+     },
+     "aralik_0_5_icinde": true
+    },
+    {
+     "grup": 5,
+     "n_hucre": 1807,
+     "n_pozitif": 80,
+     "pozitif_orani": 0.04427227448810182,
+     "nufus_min": 633.551116630435,
+     "nufus_max": 1807.6286925505847,
+     "sinir_bolundu": false,
+     "auc_isik": 0.5165098436595252,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.5184978807816578,
+      "p2_5": 0.45447874151209483,
+      "p97_5": 0.5813811572855127,
+      "n": 1000
+     },
+     "aralik_0_5_icinde": true
+    },
+    {
+     "grup": 6,
+     "n_hucre": 1807,
+     "n_pozitif": 142,
+     "pozitif_orani": 0.07858328721638075,
+     "nufus_min": 1807.8551127691753,
+     "nufus_max": 4956.425254639238,
+     "sinir_bolundu": false,
+     "auc_isik": 0.5338556866725881,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.5355967218969823,
+      "p2_5": 0.47209947897963805,
+      "p97_5": 0.5988952357796057,
+      "n": 1000
+     },
+     "aralik_0_5_icinde": true
+    },
+    {
+     "grup": 7,
+     "n_hucre": 1807,
+     "n_pozitif": 373,
+     "pozitif_orani": 0.20641947980077477,
+     "nufus_min": 4957.104335352778,
+     "nufus_max": 10656.995004117489,
+     "sinir_bolundu": false,
+     "auc_isik": 0.5600272583485704,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.5612625218278303,
+      "p2_5": 0.5112160277503301,
+      "p97_5": 0.6065466853915636,
+      "n": 1000
+     },
+     "aralik_0_5_icinde": false
+    },
+    {
+     "grup": 8,
+     "n_hucre": 1807,
+     "n_pozitif": 775,
+     "pozitif_orani": 0.4288876591034864,
+     "nufus_min": 10664.733958727564,
+     "nufus_max": 18008.197116851807,
+     "sinir_bolundu": false,
+     "auc_isik": 0.5254294823705926,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.5255716900137158,
+      "p2_5": 0.4852784717244355,
+      "p97_5": 0.5631282220039082,
+      "n": 1000
+     },
+     "aralik_0_5_icinde": true
+    },
+    {
+     "grup": 9,
+     "n_hucre": 1807,
+     "n_pozitif": 1173,
+     "pozitif_orani": 0.6491422246817931,
+     "nufus_min": 18010.380573302507,
+     "nufus_max": 27560.310634613037,
+     "sinir_bolundu": false,
+     "auc_isik": 0.563214519108974,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.5630128061011399,
+      "p2_5": 0.5055987096411406,
+      "p97_5": 0.6180122152684752,
+      "n": 1000
+     },
+     "aralik_0_5_icinde": false
+    },
+    {
+     "grup": 10,
+     "n_hucre": 1807,
+     "n_pozitif": 1494,
+     "pozitif_orani": 0.8267847260653016,
+     "nufus_min": 27561.020634651184,
+     "nufus_max": 81652.97137451172,
+     "sinir_bolundu": false,
+     "auc_isik": 0.520375431438213,
+     "ters_yon": false,
+     "auc_aralik": {
+      "ortalama": 0.5238572589990319,
+      "p2_5": 0.49021128537078745,
+      "p97_5": 0.5651128416159743,
+      "n": 1000
+     },
+     "aralik_0_5_icinde": true
+    }
+   ],
+   "ozet": {
+    "grup_sayisi": 10,
+    "auc_hesaplanan": 10,
+    "en_kucuk": 0.5043928371572468,
+    "en_buyuk": 0.7417775314116777,
+    "ortanca": 0.5452967942370358,
+    "en_buyuk_grup": 2,
+    "en_buyuk_grup_pozitif": 3,
+    "ters_yon_grup": 0,
+    "duz_yon_grup": 10,
+    "esit_grup": 0,
+    "aralik_hesaplanan_grup": 10,
+    "aralik_0_5_iceren_grup": 8
+   },
+   "grup_sayisi": 10,
+   "aralik_notu": "grup içi AUC için blok bootstrap yüzde 95 aralığı değerlendirici isteğiyle sonradan eklendi (düzeltme 1); aynı çekimler (seed ve blok çekimi) analiz 1-5 ile ortaktır"
+  },
+  "spearman": {
+   "isik_nufus": 0.9002638957983845,
+   "isik_poi": 0.8899795523423946,
+   "nufus_poi": 0.9343029538507687
+  }
  }
 }

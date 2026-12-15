@@ -1,6 +1,6 @@
 Karar: KABUL
 
-Bu karar Tur 2'ye aittir (dosyanın sonundaki bölüm). Tur 1 kararı RED idi; aşağıdaki Tur 1 metni kayıt olarak değiştirilmeden duruyor.
+Bu karar "Ek inceleme: gece ışığı (Tur 2)" içindir (dosyanın son bölümü). 5.4b yerleşim modelinin Tur 2 KABUL kararı da geçerlidir (commit 4c97882). Önceki turların metinleri (5.4b Tur 1 RED, Tur 2 KABUL; ek inceleme Tur 1 RED) kayıt olarak duruyor.
 
 # Değerlendirme: Faz 5 Adım 5.4b, yerleşim modeli (İstanbul, yalnızca market), Tur 1
 
@@ -135,3 +135,113 @@ Görev: `tasks/faz5-yerlesim-b-duzeltme1.md`. Modeller yeniden eğitilmedi. Yedi
 
 ## Kullanıcıya bakılacaklar
 Tur 1'deki üç madde geçerli: model yalnızca-nüfustan ayırt edilemiyor; model ile endeksin ayrıştığı hücrelere haritada bakılmalı; ışık katsayısının işareti beklenenin tersi.
+
+---
+
+# Ek inceleme: gece ışığı (Tur 1), 2026-12-15: RED
+
+Görev: `tasks/faz5-yerlesim-b-isik.md` (commit 015354c, 13:35; analiz kodu 14:12'de oluşturulmuş, yani görevden sonra). 5.4b'nin Tur 2 KABUL kararı geçerlidir.
+
+**Özet:** Yedi analiz doğru hesaplanmış ve ana model değişmemiş. RED nedeni hesap değil: raporda artık yanlış olan bir kaynak cümlesi var ve raporda yazılı komut Bölüm 13'ü siliyor. Analizlerin yeniden çalıştırılması gerekmez.
+
+Market sonuçları için not: kalite eşiğinde (40/50), M4 marka alanı kanıtına dayalı.
+
+## Düzeltilecek maddeler
+
+### Zorunlu
+1. **Commit satırı güncel değil ve yanıltıcı.** Rapor "sonuç dosyaları bu rapor yazılırken commit edilmemişti ... commit kimliği bu raporda yoktur" diyor. Sonuçlar 4c97882 ile commit edildi; bu sürüm ondan sonra yazıldı. `tasks/faz5-esikler.md` "Raporlama" bölümü sonuç dosyalarının commit kimliğini istiyor. `git_notu` 4c97882'yi vermeli; Bölüm 13'teki "analizlerden önce sabitlendi" ifadesinin yanına 015354c yazılmalı. Ek incelemenin kendi sonuçları için "commit sonrası" denebilir.
+2. **Raporda yazılı komut raporu yeniden üretmiyor.** Üstteki komut (`--asama` verilmeden, yani "hepsi") `hesapla()` işlevini çalıştırır; bu işlev JSON'u baştan yazar ve eskisinden yalnızca `dis_kontrol` alanını korur. `isik_inceleme` alanı, Bölüm 13 ve özet cümleleri sessizce kaybolur. Diskteki rapor testi de bu durumda hata vermez, atlanır. `isik` aşaması "hepsi" içine alınmalı ya da alan korunmalı; ek incelemenin komutu (`--asama isik`) raporda yazılmalı; test eklenmeli. Bu bulgu kod okumasına dayanır; komutu çalıştırmadım.
+
+### Küçük
+3. Bölüm 13.4'teki "10 grubun 10'inde 0,5'in üstünde (en büyük 0,742)" satırına iki sınırlılık eklenmeli: 0,742 yalnızca 3 pozitifli gruptan geliyor; aralıklar hesaplanmadığı için grupların 0,5'ten ayrıldığı söylenemez. Benim blok bootstrap hesabımda 10 grubun 8'inde aralık 0,5'i içeriyor (yalnızca grup 7 ve 9 içermiyor).
+4. Katsayıların üçüncü ondalığı çözücü toleransına bağlı: sıkı toleransla tam modelde −0,594 (rapor −0,600), nüfus kontrollüde 0,160 (rapor 0,157). İşaretler ve sonuçlar değişmiyor. Bir cümleyle yazılmalı ya da iki ondalık verilmeli.
+5. "10'inde" yazımı "10'unda" olmalı.
+
+## Kanıtlar
+
+### 1. Yeniden hesap (kendi Newton çözücüm ve kendi bootstrap kodum)
+| Model | Rapor: tüm veri | Benim | Rapor aralığı | Başka tohum (1.000 çekim) | Negatif kat |
+|---|---|---|---|---|---|
+| 1. yalnızca `isik` | 2,608 | 2,609 | [2,349; 2,872] | [2,355; 2,863] | 0/5 |
+| 2. + `nufus` | 0,157 | 0,160 | [-0,146; 0,447] | [-0,133; 0,441] | 0/5 |
+| 3. + `poi` | 0,324 | 0,326 | [0,039; 0,590] | [0,063; 0,623] | 0/5 |
+| 4. + `nufus` + `poi` | -0,600 | -0,594 | [-0,916; -0,246] | [-0,940; -0,230] | 5/5 |
+| 5a. `isik` logsuz | 1,642 | 1,642 | [1,472; 1,797] | [1,463; 1,793] | 0/5 |
+| 5b. logsuz + `nufus` | 0,156 | 0,157 | [0,029; 0,286] | [0,035; 0,286] | 0/5 |
+
+- Katsayılarda en büyük fark 0,008; aynı tohumla aralıklarda en büyük fark 0,011. Nedeni çözücü toleransıdır: scikit-learn varsayılan toleransıyla tüm veri katsayıları JSON ile birebir aynı çıkıyor.
+- Analiz 6: on grubun hücre ve pozitif sayıları ile AUC'leri birebir aynı (en küçük 0,504, ortanca 0,545, en büyük 0,742).
+- Analiz 7: 0,900 / 0,890 / 0,934; aynı.
+
+### 2. Kapsam
+Görevdeki yedi analizin hepsi var; tabloya eklenen 5.6 satırı ve diğer özelliklerin katsayıları aynı modellerin çıktısıdır, yeni analiz değildir. Analiz 5'te yalnızca `isik`'in logsuz bırakılması görev metnine ("`isik` log dönüşümsüz") uygundur ve raporda Bölüm 9, 13 ve tabloda açıkça yazılıdır.
+
+### 3. Dil
+- "Keşifsel, sonuçtan sonra" etiketi özette, 5.6'da ve Bölüm 13'te var. "Neden: bilinmiyor" yazılı. İki hipotez de "Hipotez (sınanmadı):" ile başlıyor. Nedensel ifade bulmadım.
+- "`nufus` eklenince pozitif" ifadesinin geçtiği her yerde (özet ve 13.4) aralığın 0'ı içerdiği yanında yazılı; kesin gibi sunulmuyor. Benim hesabımda çekimlerin %14'ünde katsayı negatif.
+- Düşük pozitifli grupların sınırlılığı 13.2'de var, bulgu satırında yok (madde 3).
+
+### 4. Yan etki
+| Kontrol | Sonuç |
+|---|---|
+| JSON, HEAD ile alan alan | yeni: `isik_inceleme`; değişen: `dis_kontrol` altında üç metin; başka fark yok, ölçüt ve eşikler aynı |
+| Parquet SHA-256 | f7036dea617e..., aynı |
+| Rapor farkı | yalnızca beklenen satırlar; 5.4b tablolarında değişiklik yok |
+| Disk raporu = kod çıktısı | aynı |
+| pytest | 594 geçti |
+| Yazım düzeltmeleri | "656'sı" ve satır sonu nokta yapılmış |
+| Karar 39 notu | özette var, karar metniyle uyumlu |
+| Market notu | Bölüm 13 sonunda var |
+| Korunan dosyalar | altı endeks dosyasının özet ön ekleri aynı; profiller, ağırlıklar, `tools/yerlesim.py`, `tools/dogrulama.py` HEAD ile aynı |
+
+### 5. Ad taraması
+20 bulgu, 10 eski dosya, hepsi şehir adının noktasız büyük harfli yazımı; bu işin dosyalarında bulgu yok. Kaynak, ikinci kaynak örneğinin ad listesidir. Araç sonucu TEMİZ değildir ve bulguların yarısı `[index]` satırıdır; kural 14 ve karar 32 uyarınca commit öncesinde bu durumun çözülmesi ya da kullanıcıya sorulması gerekir.
+
+## Kullanıcıya bakılacaklar
+1. Işık katsayısı tek başına pozitif; nüfus eklenince sıfırdan ayırt edilemiyor; nüfus ve POI birlikteyken negatif. Nedeni bilinmiyor.
+2. Ad taramasındaki şehir adı yanlış pozitifi için araçta istisna yapılıp yapılmayacağı.
+
+---
+
+# Ek inceleme: gece ışığı (Tur 2), 2026-12-15: KABUL
+
+Görev: `tasks/faz5-yerlesim-b-isik-duzeltme1.md`. Beş madde yapılmış; yedi analizin değerleri, ana model ve eşik kararları değişmemiş. Market sonuçları için not: kalite eşiğinde (40/50), M4 marka alanı kanıtına dayalı.
+
+## Maddeler
+| Madde | Sonuç | Kanıt |
+|---|---|---|
+| 1. Commit satırı | yapıldı | 4c97882 ve 015354c başlıkta ve Bölüm 13'te; "commit edilmemişti" ifadesi 5.4b sonuçları için kalkmış. Güncel sürüm için tahmini kimlik yazılmamış (kalıcılık notu aşağıda) |
+| 2. Alanın korunması | yapıldı | Aşağıdaki kendi denemem; ek incelemenin komutu Bölüm 13'te; alan yoksa disk testi artık atlanmıyor, hata veriyor |
+| 3. Grup AUC aralıkları | yapıldı | 8/10 grubun aralığı 0,5'i içeriyor; içermeyenler 7 ve 9. "Sonradan eklendi" etiketi ve 3 pozitifli grup bilgisi var |
+| 4. Çözücü toleransı | yapıldı | Tam modelde −0,600 ve −0,594; nüfus kontrollüde 0,157 ve 0,160; en büyük fark 0,006. Tur 1'deki sıkı tolerans değerlerimle aynı |
+| 5. Yazım | yapıldı | "10'unda" |
+
+## Koruma denemesi (geçici klasör, uydurma veri)
+| Durum | Davranış |
+|---|---|
+| Girdi aynı | alan birebir korundu; alana eklediğim deneme işareti de duruyor |
+| `isik`, `nufus`, `poi`, etiket ya da blokta tek hücre değişti (beş ayrı deneme) | her birinde uyarı verdi, eski alanı taşımadı, yeniden hesapladı |
+| Gerçek market girdisi (yalnızca okuma) | parmak izi uyuyor; yani raporda yazılı komut Bölüm 13'ü koruyacak |
+
+Gerçek JSON, rapor ve parquet'in SHA-256 değerleri denemeden önce ve sonra aynı. Gerçek modeli yeniden eğitmedim.
+
+## Grup aralıkları: Tur 1 hesabımla karşılaştırma
+Tohumlar farklı. Grup 7: rapor [0,511; 0,607], benim [0,516; 0,607]. Grup 9: rapor [0,506; 0,618], benim [0,504; 0,615]. Diğer sekiz grupta da sonuç aynı (0,5 içeride). En büyük fark 0,021, yalnızca 6 pozitifli grup 1'de.
+
+"10 grubun hepsi 0,5 üstünde" bilgisi iki yerde geçiyor (13.2 ve 13.4); ikisinde de aralık bilgisi aynı paragrafta ya da maddede. Özette bu bilgi hiç geçmiyor.
+
+## Yan etki
+- Tüm veri katsayıları, `isik` aralıkları, grup AUC'leri ve Spearman değerleri Tur 1'de okuduklarımla aynı.
+- JSON, HEAD ile alan alan: yeni `isik_inceleme`, değişen yalnızca dört `dis_kontrol` metni.
+- Parquet SHA-256 aynı (f7036dea...). Disk raporu = kod çıktısı. pytest 601 geçti.
+- Altı endeks dosyasının özet ön ekleri aynı; profiller, ağırlıklar, `tools/yerlesim.py` ve `tools/dogrulama.py` HEAD ile aynı.
+- Ad taraması: önceki 20 yanlış pozitif; bu işin dosyalarında bulgu yok. Araç sonucu TEMİZ olmadığı için commit öncesi kural 14 ve karar 32 durumu sürüyor.
+
+## Engel olmayan notlar
+1. **Commit cümlesi kalıcı değil.** Başlıktaki "güncel sürümü ... henüz commit edilmedi" ifadesi bugün doğru, ama bu dosyalar commit edildiği anda yanlış olur; bir dosya kendi commit kimliğini içeremez. Commit'ten önce `--git-notu` ile şu kalıcı ifadeye çevrilmesi önerilir: "Bu sürümün commit kimliği dosyanın içinde yer alamaz; `git log -- reports/model-faz5-yerlesim.md` ile görülür." Bölüm 13'teki "bu rapor yazılırken commit edilmemişti" ifadesi geçmiş zamanlı olduğu için yanlış hâle gelmez; yalnızca "commit sonrası eklenir" sözü yerine getirilmeli ya da kaldırılmalı. Bu metin değişikliği için yeni denetim turu gerekmez.
+2. Parmak izi yalnızca girdiyi kapsar; analiz ayarı (C, çekim sayısı, tohum) ya da kod değişirse eski alan korunur. O durumda `--asama isik` elle çalıştırılmalı.
+3. Bölüm 9'da düzeltme (23) ek incelemenin kendisinden (24) önce sıralanmış.
+
+## Kullanıcıya bakılacaklar
+1. Işık katsayısı tek başına pozitif; nüfus eklenince sıfırdan ayırt edilemiyor; nüfus ve POI birlikteyken negatif. Nedeni bilinmiyor.
+2. Ad taramasındaki şehir adı yanlış pozitifi için araçta istisna yapılıp yapılmayacağı.
