@@ -26,3 +26,7 @@ reports/yerlesim-pozitif-ornek-istanbul.md
 models/yerlesim_pozitif_ornek_tanim2_istanbul.csv
 models/yerlesim_pozitif_etiket_tanim2_istanbul.csv
 reports/yerlesim-pozitif-kontrol-tanim2-istanbul.md
+# İkinci kaynak protokolü: adlı örnek, etiket ve kontrol tablosu git dışı (kural 14)
+models/yerlesim_ikinci_kaynak_ornek_istanbul.csv
+models/yerlesim_ikinci_kaynak_etiket_istanbul.csv
+reports/yerlesim-ikinci-kaynak-kontrol-istanbul.md
