@@ -1,0 +1,793 @@
+{
+ "aciklama": "Faz 5 ikinci kaynak protokolü (tasks/faz5-yeniden-degerlendirme.md; uygulama görevi tasks/faz5-ikinci-kaynak-a.md) Aşama 1: kurallar ÖRNEK ÇEKİLMEDEN dondurulur. Yalnızca Overture alanları kullanılır (websites, brand.names.primary, taxonomy.alternates, sources[].dataset); web sitesi açılmaz, sayfa kazınmaz, OSM yok. Kod: tools/yerlesim_ikinci_kaynak.py. Sözcük listelerinin başlangıcı 5.4a kural tablosudur (models/yerlesim_pozitif_kural_istanbul.json); 5.4a tablosunda 'şüpheli' veren sözcükler (K2-K4, O6-O8, Y3-Y6) tür belirsizliği gösterdiği için burada ne kanıt ne karşı kanıttır (nötr). Tablo dışından eklenen sözcükler ile marka ve kategori seçimleri, 5.4a örneklerine ve yeni seed örneğine bakılmadan, önceden yazıldı; yalnızca toplulaştırılmış sayımlara (kategori değerleri, alan doluluk oranları, veri seti adları, çok kayıtta geçen barındırıcı ve marka adları) bakıldı. Bu dosya Aşama 2'de değiştirilmez.",
+ "protokol": {
+  "birlestirme": "karşı kanıt -> 'uygun değil'; kanıt -> 'uygun'; ikisi birlikte (aynı kaynakta ya da kaynaklar arası) -> 'şüpheli'; hiçbirinde bilgi yok -> 1. aşama etiketi. Etiketi belirleyen kaynak her satırda yazılır. 'Kaynaklar' (sources) yalnızca varlık kanıtıdır; etiketi değiştirmez.",
+  "esik_uygun": 40,
+  "ornek_n": 50,
+  "uygun_goster_n": 10,
+  "seed_ornek": {
+   "kafe_restoran": 20261214,
+   "ticari_ofis": 20261216,
+   "yazilim_ofisi": 20261218
+  },
+  "seed_uygun": {
+   "kafe_restoran": 20261215,
+   "ticari_ofis": 20261217,
+   "yazilim_ofisi": 20261219
+  },
+  "pozitif_kume": {
+   "kafe_restoran": [
+    "cafe",
+    "coffee_shop",
+    "fast_food_restaurant",
+    "restaurant",
+    "turkish_restaurant"
+   ],
+   "ticari_ofis": [
+    "corporate_or_business_office"
+   ],
+   "yazilim_ofisi": [
+    "software_development"
+   ]
+  },
+  "evren": "5.4a ile aynı: aday hücredeki (aday_f5), kalıcı kapalı olmayan pozitif POI'ler; ornek_sec (kimlikler sıralanıp tekilleştirilir, yerine koymasız)."
+ },
+ "web": {
+  "eslesme_kurali": [
+   "Girdi, websites listesinin her boş olmayan metnidir; şemasız adrese http:// eklenir; yalnızca alan adı ve yol okunur (sorgu ve parça atılır).",
+   "Alan adı küçük harfe çevrilir, başındaki www/www2 atılır. Genel barındırıcı listesindeki bir alan adı ya da onun alt alan adı ise adres 'bilgi yok' sayılır (alt alan adı ve yol okunmaz).",
+   "Alan adının sonundaki alan_adi_son_ekleri etiketleri (com, com.tr, net, io, ai, dev, app ...) atılır; kalan etiketler ve yol, Türkçe harfleri ASCII'ye katlayan poi_cek.normalize_isim ile küçük harfe çevrilip harf-rakam dışındaki her karakterde (nokta, tire, alt çizgi, eğik çizgi) sözcüklere (token) bölünür.",
+   "Eşleşme türleri: 'tam' = sözcük birebir eşit; 'kenar' = sözcük bu terimle başlar ya da biter (en az 4 harf); 'icerir' = terim sözcüğün içinde herhangi bir yerde geçer (en az 5 harf). Böylece kısa terimler başka sözcüğün ortasında eşleşmez (örnek: 'dev' yalnızca tam sözcük; 'deve', 'devrim' eşleşmez; 'ai' yalnızca tam sözcük). Kod, kısa terimin 'icerir' listesine konmasını yükleme sırasında reddeder.",
+   "Boşluklu terim (örnek 'cay ocagi'): ardışık sözcükler birebir eşitse ya da bitişik yazımı ('cayocagi', en az 5 harf) bir sözcüğün içinde geçerse eşleşir.",
+   "Bir adreste kanıt sözcüğü varsa 'kanıt', karşı kanıt sözcüğü varsa 'karşı kanıt', ikisi de varsa 'ikisi' (birleştirmede şüpheli); hiçbiri yoksa ya da adres genel/bozuksa 'bilgi yok'."
+  ],
+  "alan_adi_son_ekleri": [
+   "com",
+   "net",
+   "org",
+   "co",
+   "io",
+   "ai",
+   "app",
+   "dev",
+   "tech",
+   "info",
+   "biz",
+   "tr",
+   "gen",
+   "web",
+   "name",
+   "av",
+   "gov",
+   "edu",
+   "k12",
+   "bel",
+   "pol",
+   "dr",
+   "tv",
+   "me",
+   "ee",
+   "uk",
+   "de",
+   "us",
+   "eu",
+   "istanbul",
+   "ist",
+   "site",
+   "online",
+   "xyz",
+   "store",
+   "shop",
+   "cloud",
+   "digital",
+   "software",
+   "agency",
+   "studio",
+   "solutions"
+  ],
+  "son_ek_gerekce": "Alan adı uzantısı işletme türü kanıtı sayılmaz; özellikle .dev, .app, .ai, .cloud, .digital, .software uzantıları 'dev', 'app', 'ai', 'cloud', 'dijital', 'software' kanıtına dönüşmesin diye atılır.",
+  "genel_barindirici": {
+   "gruplar": {
+    "sosyal_ag": [
+     "instagram.com",
+     "facebook.com",
+     "fb.com",
+     "fb.me",
+     "twitter.com",
+     "x.com",
+     "linkedin.com",
+     "youtube.com",
+     "youtu.be",
+     "tiktok.com",
+     "pinterest.com",
+     "t.me",
+     "telegram.me",
+     "wa.me",
+     "whatsapp.com",
+     "t.co"
+    ],
+    "harita_yer_dizini": [
+     "google.com",
+     "google.com.tr",
+     "goo.gl",
+     "g.co",
+     "g.page",
+     "maps.apple.com",
+     "apps.apple.com",
+     "yandex.com",
+     "yandex.com.tr",
+     "bing.com",
+     "foursquare.com",
+     "openstreetmap.org"
+    ],
+    "baglanti_sayfasi_kisaltici": [
+     "fbf.bz",
+     "linktr.ee",
+     "linkin.bio",
+     "bio.link",
+     "beacons.ai",
+     "ow.ly",
+     "bit.ly",
+     "lnkd.in",
+     "tinyurl.com",
+     "shorturl.at",
+     "cutt.ly",
+     "rb.gy",
+     "campsite.bio",
+     "taplink.cc",
+     "lnk.bio"
+    ],
+    "siparis_ilan_dizin": [
+     "yemeksepeti.com",
+     "getir.com",
+     "trendyol.com",
+     "hepsiburada.com",
+     "sahibinden.com",
+     "tripadvisor.com",
+     "tripadvisor.com.tr",
+     "yelp.com",
+     "zomato.com",
+     "eatbu.com",
+     "bulurum.com"
+    ],
+    "site_olusturucu_eposta": [
+     "business.site",
+     "wixsite.com",
+     "wordpress.com",
+     "blogspot.com",
+     "weebly.com",
+     "godaddysites.com",
+     "gmail.com",
+     "hotmail.com",
+     "outlook.com"
+    ]
+   },
+   "gerekce": "Sosyal ağ, harita/yer dizini, bağlantı sayfası ve kısaltıcı, sipariş/ilan/dizin siteleri, site oluşturucu ve e-posta alan adları işletmeye özgü değildir; alan adı ya da yolu işletme türünü değil platformu gösterir (protokol: genel barındırıcılar 'bilgi yok'). Listeye girişler platform niteliğine göre ve veriden yalnızca çok kayıtta tekrar eden alan adları sayılarak seçildi; tek kayda ait alan adı listelenmedi. 'fbf.bz' kayıt-özgü olmayan, çok kayıtta tekrar eden ortak alan adı olduğu için genel sayıldı (ne olduğu doğrulanmadı; site açılmadı)."
+  },
+  "is_turu": {
+   "kafe_restoran": {
+    "kanit": {
+     "tam": [
+      "tost",
+      "bbq",
+      "mado",
+      "manti"
+     ],
+     "kenar": [
+      "cafe",
+      "kafe",
+      "pide",
+      "durum"
+     ],
+     "icerir": [
+      "restaurant",
+      "restoran",
+      "lokanta",
+      "kahve",
+      "kahvalti",
+      "coffe",
+      "espresso",
+      "doner",
+      "kofte",
+      "kebap",
+      "kebab",
+      "borek",
+      "gozleme",
+      "tantuni",
+      "corba",
+      "pizza",
+      "burger",
+      "chicken",
+      "tavuk",
+      "waffle",
+      "izgara",
+      "ocakbasi",
+      "lahmacun",
+      "iskender",
+      "kumpir",
+      "bistro",
+      "cay ocagi",
+      "cay bahcesi",
+      "starbucks"
+     ]
+    },
+    "karsi_kanit": {
+     "tam": [
+      "market"
+     ],
+     "kenar": [
+      "otel"
+     ],
+     "icerir": [
+      "bilisim",
+      "yazilim",
+      "insaat",
+      "teknoloji",
+      "otomotiv",
+      "tekstil",
+      "eczane",
+      "hukuk",
+      "danismanlik",
+      "sigorta",
+      "nakliyat",
+      "elektrik",
+      "kuafor",
+      "berber",
+      "hotel",
+      "gayrimenkul",
+      "emlak",
+      "supermarket",
+      "hipermarket"
+     ]
+    }
+   },
+   "ticari_ofis": {
+    "kanit": {
+     "tam": [
+      "ltd",
+      "sti",
+      "anonim",
+      "limited",
+      "companies",
+      "buro"
+     ],
+     "kenar": [
+      "holding",
+      "group",
+      "grup",
+      "ofis",
+      "cowork"
+     ],
+     "icerir": [
+      "burosu",
+      "danismanlik",
+      "hukuk",
+      "avukat",
+      "muhasebe",
+      "muhendislik",
+      "proje",
+      "tasarim",
+      "ajans",
+      "iletisim",
+      "medya",
+      "reklam",
+      "yayin",
+      "dergi",
+      "management",
+      "yonetim",
+      "gayrimenkul",
+      "bilisim",
+      "yazilim",
+      "office",
+      "workspace",
+      "ortak calisma",
+      "genel merkez",
+      "call center",
+      "cagri merkezi",
+      "co work"
+     ]
+    },
+    "karsi_kanit": {
+     "tam": [
+      "market"
+     ],
+     "kenar": [
+      "kafe",
+      "cafe",
+      "otel"
+     ],
+     "icerir": [
+      "restoran",
+      "restaurant",
+      "lokanta",
+      "kahve",
+      "eczane",
+      "kuafor",
+      "berber",
+      "hotel",
+      "supermarket",
+      "hipermarket"
+     ]
+    }
+   },
+   "yazilim_ofisi": {
+    "kanit": {
+     "tam": [
+      "dev",
+      "app",
+      "ai",
+      "bayt",
+      "bt"
+     ],
+     "kenar": [
+      "soft"
+     ],
+     "icerir": [
+      "yazilim",
+      "bilisim",
+      "dijital",
+      "digital",
+      "devhouse",
+      "siber",
+      "cyber",
+      "software",
+      "piksel",
+      "interaktif",
+      "bulut",
+      "cloud",
+      "bilgi sistem",
+      "bilgi teknoloji",
+      "bilgi islem",
+      "e donusum",
+      "yapay zeka"
+     ]
+    },
+    "karsi_kanit": {
+     "tam": [],
+     "kenar": [
+      "otel"
+     ],
+     "icerir": [
+      "insaat",
+      "hotel",
+      "hilton",
+      "yikama",
+      "belgelendirme",
+      "muayene",
+      "etkinlik",
+      "restoran",
+      "restaurant",
+      "eczane",
+      "tekstil",
+      "nakliyat",
+      "otomotiv",
+      "musteri hizmet",
+      "yetkili servis"
+     ]
+    }
+   }
+  },
+  "gerekce": {
+   "kafe_restoran": "Kanıt: 5.4a K1 sözcükleri (kafe/kahve/restoran/lokanta/yemek türü) + espresso, lahmacun, iskender, kumpir, bistro, kahvaltı. Pastane/fırın/tatlı/simit/muhallebi (K2), genel yiyecek (K3), site lokali (K4) şüpheli olduğu için kanıt değil. Karşı kanıt: K5 sektör sözcükleri + market, kuaför, berber, otel/hotel, gayrimenkul, emlak (açıkça başka sektör; yemek sözcüğü de varsa 'ikisi' -> şüpheli). 'durum', 'pide', 'cafe', 'kafe' kenar eşleşmelidir: 'cafeteria', 'bambicafe', 'pidem' eşleşir; 'kafes' gibi nadir yanlış eşleşme riski vardır.",
+   "ticari_ofis": "Kanıt: 5.4a O4 tüzel ek/holding/group/genel merkez, O5 hizmet-büro sözcükleri, O3 çağrı merkezi, O0 cowork/ortak çalışma/workspace. Tüzel ekler (ltd, sti, anonim, limited, companies) 'tam' olduğu için alan adında nadiren eşleşir. Bilişim/yazılım 5.4a'da ofis kanıtıdır, aynen korundu. 'Teknoloji' (O7), kargo/kurye (O6), sektör-esnaf adları (O8) şüpheli olduğu için nötr. Karşı kanıt: tüketiciye dönük yeme-içme/perakende/otel/kişisel bakım sözcükleri; banka/kargo ŞUBESİ (O2) alan adından ayırt edilemediği için karşı kanıt değil.",
+   "yazilim_ofisi": "Kanıt: 5.4a Y1 sözcükleri; kısa terimler (dev, app, ai, bayt, bt) yalnızca tam sözcük, 'soft' kenar (microsoft, hitsoft, softcand eşleşir). Teknoloji/technology/solution (Y4), bilgisayar/eğitim/destek/servis/onarım (Y3), teknopark (Y5), danışmanlık/proje (Y6) şüpheli olduğu için nötr. Karşı kanıt: Y2 sektör sözcükleri + otomotiv."
+  }
+ },
+ "marka": {
+  "eslesme_kurali": "brand.names.primary poi_cek.normalize_isim ile katlanır; liste girişi (aynı biçimde katlanmış) markanın tamamına eşitse ya da marka 'giriş + boşluk' ile başlıyorsa eşleşir (şube/semt eki olan markalar: 'x beylikduzu' -> 'x'). Sözcük ortası eşleşmez. Listede olmayan marka ya da boş marka 'bilgi yok'. Her iş türü için kanıt grupları ve karşı kanıt grupları is_turu bölümünde tanımlıdır.",
+  "gruplar": {
+   "kafe_restoran": [
+    "starbucks",
+    "burger king",
+    "espressolab",
+    "kahve dunyasi",
+    "komagene",
+    "mcdonald s",
+    "caffe nero",
+    "popeyes",
+    "mado",
+    "bereket doner",
+    "durumle",
+    "pidem",
+    "nevada coffee",
+    "gloria jean s",
+    "usta donerci",
+    "tavuk dunyasi",
+    "blak coffee",
+    "the coffee factory",
+    "sbarro",
+    "bigchefs",
+    "big chefs",
+    "mikelcoffee",
+    "baydoner",
+    "hd iskender",
+    "kofteci yusuf",
+    "doyuyo",
+    "doyuyotr",
+    "kahve diyari",
+    "laos coffee",
+    "kronotrop",
+    "carl s jr",
+    "mogaf doner",
+    "hey doner",
+    "arby s",
+    "kfc",
+    "kumpir box",
+    "sr doner",
+    "bizim lokanta",
+    "juan valdez",
+    "maydonoz doner",
+    "durumcu esnaf",
+    "domino s",
+    "bambi cafe",
+    "caribou coffee",
+    "shake shack",
+    "sultanahmet koftecisi",
+    "cookshop",
+    "cookshoptr",
+    "subway",
+    "pizza hut",
+    "little caesars",
+    "midpoint",
+    "emirgan sutis",
+    "viyana kahvesi"
+   ],
+   "market": [
+    "bim",
+    "a101",
+    "sok",
+    "migros",
+    "macrocenter",
+    "carrefoursa",
+    "gurme carrefoursa",
+    "carrefour",
+    "ekomini",
+    "happy center",
+    "onur market",
+    "onur hipermarketleri",
+    "file",
+    "hakmar",
+    "kim market",
+    "bizim toptan",
+    "metro"
+   ],
+   "banka": [
+    "garanti bbva",
+    "akbank",
+    "is bankasi",
+    "turkiye is bankasi",
+    "yapi kredi",
+    "ziraat bankasi",
+    "vakifbank",
+    "halkbank",
+    "denizbank",
+    "finansbank",
+    "qnb",
+    "teb"
+   ],
+   "akaryakit": [
+    "opet",
+    "shell",
+    "bp",
+    "petrol ofisi",
+    "total",
+    "aytemiz",
+    "alpet",
+    "lukoil"
+   ],
+   "kargo": [
+    "mng kargo",
+    "aras kargo",
+    "yurtici kargo",
+    "ptt",
+    "ups",
+    "dhl",
+    "fedex",
+    "surat kargo"
+   ],
+   "coworking": [
+    "regus",
+    "wework",
+    "impact hub",
+    "kolektif house",
+    "workinton"
+   ],
+   "denetim_danismanlik": [
+    "kpmg",
+    "deloitte",
+    "pwc",
+    "pricewaterhousecoopers",
+    "ernst young",
+    "mckinsey",
+    "grant thornton",
+    "bdo"
+   ],
+   "yazilim": [
+    "microsoft",
+    "oracle",
+    "sap",
+    "ibm",
+    "akinsoft",
+    "logo yazilim",
+    "mikro yazilim",
+    "netsis",
+    "amazon web services",
+    "salesforce",
+    "adobe",
+    "atlassian",
+    "vmware"
+   ]
+  },
+  "is_turu": {
+   "kafe_restoran": {
+    "kanit": [
+     "kafe_restoran"
+    ],
+    "karsi_kanit": [
+     "market",
+     "banka",
+     "akaryakit",
+     "kargo",
+     "yazilim",
+     "denetim_danismanlik",
+     "coworking"
+    ]
+   },
+   "ticari_ofis": {
+    "kanit": [
+     "coworking",
+     "denetim_danismanlik"
+    ],
+    "karsi_kanit": [
+     "kafe_restoran",
+     "market",
+     "akaryakit"
+    ]
+   },
+   "yazilim_ofisi": {
+    "kanit": [
+     "yazilim"
+    ],
+    "karsi_kanit": [
+     "kafe_restoran",
+     "market",
+     "akaryakit",
+     "kargo"
+    ]
+   }
+  },
+  "gerekce": {
+   "kafe_restoran": "Kanıt: veride çok kayıtta geçen ve yeme-içme zinciri olduğu açık markalar (kafe, kahve, döner, burger, pizza, tavuk). Simit/pastane/baklava/muhallebi markaları (K2 'pastane' sınıfı pozitif kümede yok) ve kahve ürünü satan perakende markaları (kavurma/kapsül) belirsiz olduğu için listeye ALINMADI. Karşı kanıt: market zincirleri (poi_cek zincir tablosu), banka, akaryakıt, kargo, yazılım, denetim-danışmanlık, coworking markaları.",
+   "ticari_ofis": "Kanıt: coworking ve denetim-danışmanlık markaları. Karşı kanıt: yeme-içme, market, akaryakıt markaları. Banka ve kargo markaları bilerek nötr: genel müdürlük de olabilir, şube de (5.4a O2 yalnızca 'şube' sözcüğünde karşı kanıt).",
+   "yazilim_ofisi": "Kanıt: bilinen yazılım şirketi markaları. Karşı kanıt: yeme-içme, market, akaryakıt, kargo. Banka markası nötr (banka teknoloji şirketi yazılım olabilir)."
+  }
+ },
+ "alternatif_kategoriler": {
+  "eslesme_kurali": "taxonomy.alternates listesindeki her değer, iş türünün kanit / karsi_kanit / notr listesinde aranır. Listede olmayan değer nötrdür ve raporda 'siniflanmamis' diye sayılır. Bir kayıtta kanıt ve karşı kanıt değeri birlikteyse 'ikisi' (şüpheli). Tüm değerler boş ya da nötrse 'bilgi yok'.",
+  "bilinen_degerler": [
+   "auto_leasing",
+   "automotive_service",
+   "brake_service_and_repair",
+   "cabinet_sales_service",
+   "cafe",
+   "car_buyer",
+   "car_inspection",
+   "car_stereo_store",
+   "civil_engineer",
+   "coffee_roastery",
+   "coffee_shop",
+   "commercial_vehicle_dealer",
+   "corporate_or_business_office",
+   "engine_repair_service",
+   "exhaust_and_muffler_repair",
+   "fast_food_restaurant",
+   "fitness_exercise_store",
+   "handbag_store",
+   "holiday_decorating_service",
+   "home_decor_store",
+   "hybrid_car_repair",
+   "instrumentation_engineer",
+   "landscape_architect",
+   "mechanical_engineer",
+   "mobile_phone_accessory_store",
+   "mobile_phone_repair",
+   "motorsport_vehicle_dealer",
+   "motorsports_store",
+   "restaurant",
+   "roadside_assistance",
+   "ryokan",
+   "software_development",
+   "sportswear_store",
+   "structural_engineer",
+   "sunglasses_store",
+   "superstore",
+   "turkish_restaurant",
+   "used_auto_dealer",
+   "vehicle_dealer",
+   "wallpaper_store",
+   "washer_and_dryer_repair_service"
+  ],
+  "bilinen_degerler_kaynagi": "2026-11-18 İstanbul dosyasının tamamındaki taxonomy.alternates değerleri (35) + üç iş türünün pozitif kategorileri. Her iş türü için bu değerlerin tamamı kanıt, karşı kanıt veya nötr olarak sınıflıdır (kod bunu yüklemede denetler).",
+  "is_turu": {
+   "kafe_restoran": {
+    "kanit": [
+     "cafe",
+     "coffee_shop",
+     "fast_food_restaurant",
+     "restaurant",
+     "turkish_restaurant"
+    ],
+    "karsi_kanit": [
+     "automotive_service",
+     "brake_service_and_repair",
+     "cabinet_sales_service",
+     "car_buyer",
+     "car_inspection",
+     "car_stereo_store",
+     "civil_engineer",
+     "commercial_vehicle_dealer",
+     "corporate_or_business_office",
+     "engine_repair_service",
+     "exhaust_and_muffler_repair",
+     "fitness_exercise_store",
+     "handbag_store",
+     "home_decor_store",
+     "hybrid_car_repair",
+     "instrumentation_engineer",
+     "landscape_architect",
+     "mechanical_engineer",
+     "mobile_phone_accessory_store",
+     "mobile_phone_repair",
+     "motorsport_vehicle_dealer",
+     "motorsports_store",
+     "roadside_assistance",
+     "ryokan",
+     "software_development",
+     "sportswear_store",
+     "structural_engineer",
+     "sunglasses_store",
+     "superstore",
+     "used_auto_dealer",
+     "vehicle_dealer",
+     "wallpaper_store",
+     "washer_and_dryer_repair_service"
+    ],
+    "notr": [
+     "auto_leasing",
+     "coffee_roastery",
+     "holiday_decorating_service"
+    ]
+   },
+   "ticari_ofis": {
+    "kanit": [
+     "civil_engineer",
+     "corporate_or_business_office",
+     "instrumentation_engineer",
+     "landscape_architect",
+     "mechanical_engineer",
+     "structural_engineer"
+    ],
+    "karsi_kanit": [
+     "automotive_service",
+     "brake_service_and_repair",
+     "cabinet_sales_service",
+     "cafe",
+     "car_buyer",
+     "car_inspection",
+     "car_stereo_store",
+     "coffee_roastery",
+     "coffee_shop",
+     "commercial_vehicle_dealer",
+     "engine_repair_service",
+     "exhaust_and_muffler_repair",
+     "fast_food_restaurant",
+     "fitness_exercise_store",
+     "handbag_store",
+     "home_decor_store",
+     "hybrid_car_repair",
+     "mobile_phone_accessory_store",
+     "mobile_phone_repair",
+     "motorsport_vehicle_dealer",
+     "motorsports_store",
+     "restaurant",
+     "roadside_assistance",
+     "ryokan",
+     "sportswear_store",
+     "sunglasses_store",
+     "superstore",
+     "turkish_restaurant",
+     "used_auto_dealer",
+     "vehicle_dealer",
+     "wallpaper_store",
+     "washer_and_dryer_repair_service"
+    ],
+    "notr": [
+     "auto_leasing",
+     "holiday_decorating_service",
+     "software_development"
+    ]
+   },
+   "yazilim_ofisi": {
+    "kanit": [
+     "software_development"
+    ],
+    "karsi_kanit": [
+     "automotive_service",
+     "brake_service_and_repair",
+     "cabinet_sales_service",
+     "cafe",
+     "car_buyer",
+     "car_inspection",
+     "car_stereo_store",
+     "civil_engineer",
+     "coffee_roastery",
+     "coffee_shop",
+     "commercial_vehicle_dealer",
+     "engine_repair_service",
+     "exhaust_and_muffler_repair",
+     "fast_food_restaurant",
+     "fitness_exercise_store",
+     "handbag_store",
+     "home_decor_store",
+     "hybrid_car_repair",
+     "instrumentation_engineer",
+     "landscape_architect",
+     "mechanical_engineer",
+     "mobile_phone_accessory_store",
+     "mobile_phone_repair",
+     "motorsport_vehicle_dealer",
+     "motorsports_store",
+     "restaurant",
+     "roadside_assistance",
+     "ryokan",
+     "sportswear_store",
+     "structural_engineer",
+     "sunglasses_store",
+     "superstore",
+     "turkish_restaurant",
+     "used_auto_dealer",
+     "vehicle_dealer",
+     "wallpaper_store",
+     "washer_and_dryer_repair_service"
+    ],
+    "notr": [
+     "auto_leasing",
+     "corporate_or_business_office",
+     "holiday_decorating_service"
+    ]
+   }
+  },
+  "gerekce": {
+   "kafe_restoran": "Kanıt: pozitif küme (cafe, coffee_shop, restaurant, turkish_restaurant, fast_food_restaurant). 'coffee_roastery' nötr: kavurmahane kafe mi ürün satışı mı belirsiz (veride hep 'cafe' ile birlikte geçer). Karşı kanıt: perakende, tamir, otomotiv, konaklama, spor mağazası, mühendis ve ofis/yazılım kategorileri.",
+   "ticari_ofis": "Kanıt: corporate_or_business_office ve mühendislik/mimarlık (5.4a O5 'mühendislik' adını ofis kanıtı sayar; tartışmalı seçim). Karşı kanıt: perakende/otomotiv/yeme-içme. 'auto_leasing' ve 'holiday_decorating_service' nötr (kiralama/dekorasyon ofis olabilir); software_development nötr.",
+   "yazilim_ofisi": "Kanıt: software_development. Karşı kanıt: perakende/otomotiv/yeme-içme ve mühendislik kategorileri (yazılım değil). corporate_or_business_office nötr (genel ofis)."
+  }
+ },
+ "kaynaklar": {
+  "bagimsiz_veri_setleri": [
+   "meta",
+   "Foursquare",
+   "Microsoft",
+   "AllThePlaces",
+   "Uberall",
+   "PinMeTo"
+  ],
+  "bagimsiz_sayilmayan": [
+   "Overture"
+  ],
+  "dislanan": [
+   "OpenStreetMap"
+  ],
+  "esik_varlik_dogrulandi": 2,
+  "kural": "sources[].dataset değerlerinden, bağımsız listedeki farklı veri setlerinin sayısı >= 2 ise 'varlık doğrulandı'. Yalnızca varlık işaretidir; etiketi değiştirmez (tür kanıtı değildir).",
+  "gerekce": "'Overture' girişi güven puanının (/properties/confidence) kaydıdır, bağımsız veri seti değildir. 'OpenStreetMap' karar 38 (OSM protokol dışı) gereği bağımsız sayılmaz. Veride (üç iş türü, İstanbul) her kayıt tek bir kaynak veri setinden gelir; bu nedenle 'varlık doğrulandı' işareti fiilen boş kalır."
+ },
+ "yonetici_incelemesi": {
+  "tarih": "2026-12-15 (örnek çekilmeden önce)",
+  "duzeltmeler": [
+   "'market' içerir -> tam (+ supermarket, hipermarket içerir): 'marketing' sözcüğünü perakende sanmasın (kafe-restoran, ticari ofis karşı kanıt).",
+   "'manti' içerir -> tam: 'mantik', 'romantik' eşleşmesin (kafe-restoran kanıt)."
+  ],
+  "sinir_asimi": "Kural yazılırken ajan, ofis ve yazılım evreninde 2 ve üzeri kayıtta geçen web alan adlarını ve 2-3 kayıtlık marka adlarını da gördü; görev yalnızca çok kayıtta geçen genel barındırıcılara izin veriyordu. Ajanın beyanına göre bunlardan kurala giren yok. Yeni 50'lik örnekler çekilmedi."
+ }
+}
