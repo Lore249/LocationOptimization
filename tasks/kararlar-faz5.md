@@ -80,6 +80,12 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - Uygulamada (Faz 6) market sıralaması **endeksten** gelir; yerleşim modeli yalnızca raporda kalır. Uygulamada "model destekli" ifadesi kullanılmaz. Uygulamada şu not yer alır: endeks göreli bir "ilgili insan yoğunluğu" göstergesidir; market yerleşim modeli yalnızca nüfusa göre sıralamadan ayırt edilememiştir.
     - İkinci kaynak protokolünün otomatik kısmı (yalnızca Overture alanları) başlar: `tasks/faz5-ikinci-kaynak-a.md`. Elle kontrol gerekirse satır sayısı ve süre önce kullanıcıya bildirilir.
     - Market modelinde gece ışığının ters işareti tek değişkenli ve nüfus kontrollü incelenir: `tasks/faz5-yerlesim-b-isik.md`. Neden bulunamazsa "bilinmiyor" kalır; hipotez "hipotez" diye işaretlenir.
+40. **İkinci kaynak: elle kontrol kuralı ve ad tarama istisnası (kullanıcı, 2026-12-15):**
+    - **Elle kontrol kuralı (iş türü başına):** 40/50'ye ulaşmak için çözülmemiş satırların **en fazla yarısının** uygun çıkması gerekiyorsa o türün çözülmemiş **bütün** satırlarına elle kontrol uygulanır (süre önce bildirilir, kullanıcı onaylamadan başlamaz). Yarıdan fazlası gerekiyorsa uygulanmaz; tür "yalnızca endeks, yerleşim modeli yok" kalır.
+    - **Uygulama tanımı (yönetici):** çözülmemiş satır = ikinci kaynakta "bilgi yok" kalan satır. Gereken uygun = 40 − (çözülmüş satırlardaki uygun). Oran = gereken / çözülmemiş. Yalnızca 1. aşamada uygun olmayan çözülmemiş satırlar üzerinden hesaplanan oran da bilgi için verilir.
+    - **Zamanlama notu:** kural, elle kontrolün sonuçlarından önce yazıldı; otomatik kısmın sayıları (27 / 17 / 22 uygun; 43 / 48 / 42 bilgi yok) yazıldığı sırada biliniyordu. Raporda bu böyle yazılır.
+    - İkinci kaynak raporu için 3. düzeltme turuna izin verildi; sayılar ve sonuç değişmez.
+    - **Ad tarama aracı:** tamamı "İstanbul" ya da "Sakarya" olan adlar taranmaz (büyük/küçük harf ve aksan duyarsız, tam eşleşme); atlanan sayı her çalışmada yazılır. Şehir adını yalnızca içeren adlar taranır.
 
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.

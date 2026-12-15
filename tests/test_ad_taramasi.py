@@ -17,9 +17,9 @@ def test_zincir_adlari_serbest():
 
 
 def test_ad_listesi_ayikla():
-    tar, nz, nk = t.ad_listesi_ayikla(["Şok", "Örnek Kuruyemiş", "Örnek Kuruyemiş", "abc", None, " ", "Uydurma Yazılım A.Ş."])
+    tar, nz, nk, ns = t.ad_listesi_ayikla(["Şok", "Örnek Kuruyemiş", "Örnek Kuruyemiş", "abc", None, " ", "Uydurma Yazılım A.Ş."])
     assert tar == ["Uydurma Yazılım A.Ş.", "Örnek Kuruyemiş"]
-    assert nz == 1 and nk == 1
+    assert nz == 1 and nk == 1 and ns == 0
 
 
 def _repo(tmp_path):
@@ -96,3 +96,33 @@ def test_main_temiz_ve_bulgu(tmp_path, monkeypatch, capsys):
     g("add", "rapor.md")
     assert t.main([]) == 1
     assert "[index] rapor.md" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("ad", ["İstanbul", "Istanbul", "istanbul", "ISTANBUL", "ıstanbul", " İSTANBUL ", "Sakarya", "SAKARYA", "Sakárya"])
+def test_yalnizca_sehir_adi_atlanir(ad):
+    assert t.sehir_adi_mi(ad)
+    assert t.ad_listesi_ayikla([ad, "Örnek Kuruyemiş"]) == (["Örnek Kuruyemiş"], 0, 0, 1)
+
+
+@pytest.mark.parametrize("ad", ["Örnek Market İstanbul", "İstanbul Örnek", "İstanbullu", "Sakarya Örnek Kafe", "İstanbul Sakarya", "Ankara", "Kadıköy"])
+def test_sehir_adini_iceren_ad_taranir(ad):
+    assert not t.sehir_adi_mi(ad)
+    assert t.ad_listesi_ayikla([ad])[0] == [ad]
+
+
+def test_atlanan_sehir_sayisi_ciktida(tmp_path, monkeypatch, capsys):
+    g = _repo(tmp_path)
+    (tmp_path / ".gitignore").write_text("models/gizli*.csv\n", encoding="utf-8")
+    (tmp_path / "models").mkdir()
+    csvy = tmp_path / "models" / "gizli_ornek.csv"
+    csvy.write_text("no,ad\n1,Istanbul\n2,Örnek Kuruyemiş\n", encoding="utf-8")
+    (tmp_path / "README.md").write_text("Istanbul projesi\n", encoding="utf-8")
+    g("add", ".")
+    monkeypatch.setattr(t, "KOK", str(tmp_path))
+    assert t.main([]) == 0
+    cikti = capsys.readouterr().out
+    assert "yalnızca şehir adı (atlandı): 1" in cikti and "TEMİZ" in cikti
+    # kaynakta yalnızca şehir adı kalırsa TEMİZ denmez
+    csvy.write_text("no,ad\n1,Istanbul\n", encoding="utf-8")
+    assert t.main([]) == 2
+    assert "TEMİZ" not in capsys.readouterr().out

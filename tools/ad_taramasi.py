@@ -10,6 +10,8 @@ Sınırlılıklar:
 - 4 karakterden kısa adlar (ör. "nop") çok genel olduğu için TARANMAZ; sayıları her çalışmada yazılır.
 - Eşleşme birebir metin eşleşmesidir (büyük/küçük harf duyarlı); yazımı değiştirilmiş ad yakalanmaz.
 - İkili dosyalar (parquet vb.) taranmaz.
+- Tamamı "İstanbul" ya da "Sakarya" olan adlar TARANMAZ (karar 40; büyük/küçük harf ve aksan duyarsız, tam
+  eşleşme); sayıları her çalışmada yazılır. Şehir adını yalnızca içeren adlar (ör. "Örnek Market İstanbul") taranır.
 - Ad kaynağı yoksa ya da taranacak ad kalmıyorsa araç "TEMİZ" demez: "taranamadı: kaynak yok" yazar, 2 ile çıkar.
 
 Kullanım:
@@ -30,6 +32,7 @@ sys.path.insert(0, os.path.join(KOK, "tools"))
 from poi_cek import ZINCIR_ADLARI, normalize  # noqa: E402
 
 AD_SUTUNLARI = ("ad", "isim", "name")
+SEHIR_ADLARI = ("istanbul", "sakarya")  # karar 40: normalize edilmiş adın TAMAMI bunlardan biriyse taranmaz
 EN_KISA = 4  # bundan kısa adlar (ör. "Ece") çok genel; taranmaz, sayısı raporlanır
 
 
@@ -45,9 +48,14 @@ def zincir_mi(ad):
     return n in ZINCIR_ADLARI
 
 
+def sehir_adi_mi(ad):
+    """Adın tamamı bir proje şehrinin adıysa True (büyük/küçük harf ve aksan duyarsız, tam eşleşme)."""
+    return normalize(ad) in SEHIR_ADLARI
+
+
 def ad_listesi_ayikla(adlar):
-    """(taranacak, zincir_sayisi, kisa_sayisi) döndürür; taranacak tekil ve sıralı."""
-    taranacak, zincir, kisa = set(), set(), set()
+    """(taranacak, zincir_sayisi, kisa_sayisi, sehir_sayisi) döndürür; taranacak tekil ve sıralı."""
+    taranacak, zincir, kisa, sehir = set(), set(), set(), set()
     for a in adlar:
         if not isinstance(a, str):
             continue
@@ -56,11 +64,13 @@ def ad_listesi_ayikla(adlar):
             continue
         if zincir_mi(a):
             zincir.add(a)
+        elif sehir_adi_mi(a):
+            sehir.add(a)
         elif len(a) < EN_KISA:
             kisa.add(a)
         else:
             taranacak.add(a)
-    return sorted(taranacak), len(zincir), len(kisa)
+    return sorted(taranacak), len(zincir), len(kisa), len(sehir)
 
 
 def ad_kaynaklari():
@@ -124,10 +134,11 @@ def main(argv=None):
     if not kaynaklar:
         print("AD TARAMASI: TARANAMADI: kaynak yok (git dışı, ad sütunlu CSV bulunamadı)")
         return 2
-    taranacak, n_zincir, n_kisa = ad_listesi_ayikla(adlari_oku(kaynaklar))
+    taranacak, n_zincir, n_kisa, n_sehir = ad_listesi_ayikla(adlari_oku(kaynaklar))
     print(f"Ad kaynakları: {', '.join(kaynaklar)}")
     print(f"Taranan tekil ad: {len(taranacak)} | serbest zincir adı: {n_zincir} | "
-          f"{EN_KISA} karakterden kısa (taranmadı): {n_kisa}")
+          f"{EN_KISA} karakterden kısa (taranmadı): {n_kisa} | "
+          f"yalnızca şehir adı (atlandı): {n_sehir}")
     if not taranacak:
         print("AD TARAMASI: TARANAMADI: kaynak yok (kaynak dosyalarda taranacak ad yok)")
         return 2
