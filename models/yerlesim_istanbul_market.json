@@ -1,0 +1,3195 @@
+{
+ "meta": {
+  "is_turu": "market",
+  "sehir": "istanbul",
+  "aday": 18071,
+  "pozitif_hucre": 4085,
+  "etiketsiz_hucre": 13986,
+  "pi_lab": 0.22605279176581264,
+  "pozitif_kume": [
+   "convenience_store",
+   "discount_store",
+   "grocery_store",
+   "superstore"
+  ],
+  "agac_motoru": "lightgbm",
+  "dis_kat": 5,
+  "ic_kat": 3,
+  "seed": {
+   "dis": 20261208,
+   "ic": 20261209,
+   "model": 20261218,
+   "bootstrap": 20261215,
+   "permutation": 20261216,
+   "rastgele": 20261217
+  },
+  "izgara": {
+   "lojistik_C": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+   ],
+   "agac_ogrenme_hizi": [
+    0.05,
+    0.1
+   ],
+   "agac_yaprak": [
+    15,
+    31
+   ],
+   "agac_min_ornek": [
+    20,
+    100
+   ],
+   "agac_islem_sayisi": 100
+  },
+  "blok_res": 6,
+  "blok_res_duyarlilik": 5,
+  "blok_sayisi": {
+   "res6": 105,
+   "res5": 22
+  },
+  "az_pozitif_esik": 30,
+  "c_degerleri": [
+   0.5,
+   0.75,
+   1.0
+  ],
+  "boot_n": 1000,
+  "perm_tekrar": 10,
+  "rastgele_n": 1000,
+  "tutarlilik_5_4a": {
+   "pozitif_hucre": 4085,
+   "pozitif_hucre_5_4a": 4085,
+   "pozitif_poi": 9560,
+   "pozitif_poi_5_4a": 9560,
+   "duzeltilmis_poi_toplam": 4109567.0,
+   "kendi_poi_toplam": 93834.0,
+   "duzeltilmis_poi_toplam_5_4a": 4109567.0,
+   "kendi_poi_toplam_5_4a": 93834.0
+  },
+  "kalite_notu": "kalite eşiğinde (40/50), M4 marka alanı kanıtına dayalı",
+  "kendi_pay": 0.022323351971415526,
+  "overture_surum": "2026-11-18.0",
+  "sizinti_5_4a": {
+   "cikacak_tam": [
+    "rakip",
+    "cekim"
+   ],
+   "degistirilecek": [
+    "poi"
+   ],
+   "kalacak_ozgu_duz": [
+    "poi"
+   ],
+   "kalacak_ortak_duz": [
+    "nufus",
+    "isik"
+   ],
+   "kalacak_ozgu": []
+  },
+  "pozitif_poi": 9560,
+  "ortak": [
+   "nufus",
+   "isik"
+  ],
+  "ozgu": [
+   "poi"
+  ],
+  "endeks_formlari": [
+   "indirim",
+   "mahalle_market",
+   "supermarket"
+  ],
+  "lightgbm_surum": "4.7.0",
+  "diger_is_turleri": [
+   {
+    "is_turu": "kafe_restoran",
+    "durum": "ertelendi"
+   },
+   {
+    "is_turu": "ticari_ofis",
+    "durum": "ertelendi"
+   },
+   {
+    "is_turu": "yazilim_ofisi",
+    "durum": "ertelendi"
+   }
+  ]
+ },
+ "ozellikler": {
+  "ana": [
+   {
+    "ad": "nufus",
+    "bilesen": "nufus",
+    "aile": "talep",
+    "isaret": "+",
+    "mono": 1,
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "market.nufus"
+    ],
+    "agirlik": 0.35
+   },
+   {
+    "ad": "isik",
+    "bilesen": "isik",
+    "aile": "refah",
+    "isaret": "+",
+    "mono": 1,
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "market.isik"
+    ],
+    "agirlik": 0.15
+   },
+   {
+    "ad": "poi",
+    "bilesen": "poi",
+    "aile": "hareketlilik",
+    "isaret": "+",
+    "mono": 1,
+    "poi_duzeltilmis": true,
+    "kaynaklar": [
+     "market.poi"
+    ],
+    "agirlik": 0.1
+   }
+  ],
+  "cikan": [
+   {
+    "bilesen": "rakip",
+    "aile": "rakip",
+    "agirlik": 0.15,
+    "sizinti": "tam"
+   },
+   {
+    "bilesen": "cekim",
+    "aile": "rakip",
+    "agirlik": 0.25,
+    "sizinti": "tam"
+   }
+  ],
+  "genis": [
+   {
+    "ad": "market.nufus",
+    "bilesen": "nufus",
+    "aile": "talep",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "market.nufus",
+     "kafe_restoran.nufus",
+     "ticari_ofis.nufus",
+     "yazilim_ofisi.nufus"
+    ],
+    "isaret": "+",
+    "mono": 1
+   },
+   {
+    "ad": "market.isik",
+    "bilesen": "isik",
+    "aile": "refah",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "market.isik",
+     "kafe_restoran.isik",
+     "ticari_ofis.isik",
+     "yazilim_ofisi.isik"
+    ],
+    "isaret": "+",
+    "mono": 1
+   },
+   {
+    "ad": "market.poi",
+    "bilesen": "poi",
+    "aile": "hareketlilik",
+    "poi_duzeltilmis": true,
+    "kaynaklar": [
+     "market.poi",
+     "ticari_ofis.poi"
+    ],
+    "isaret": "+",
+    "mono": 1
+   },
+   {
+    "ad": "kafe_restoran.ofis_okul_yogunlugu",
+    "bilesen": "ofis_okul_yogunlugu",
+    "aile": "talep",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "kafe_restoran.ofis_okul_yogunlugu"
+    ],
+    "isaret": "+",
+    "mono": 1
+   },
+   {
+    "ad": "kafe_restoran.ulasim",
+    "bilesen": "ulasim",
+    "aile": "ulaşım",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "kafe_restoran.ulasim",
+     "ticari_ofis.ulasim",
+     "yazilim_ofisi.ulasim"
+    ],
+    "isaret": "+",
+    "mono": 1
+   },
+   {
+    "ad": "kafe_restoran.cekim_noktalari",
+    "bilesen": "cekim_noktalari",
+    "aile": "hareketlilik",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "kafe_restoran.cekim_noktalari"
+    ],
+    "isaret": "+",
+    "mono": 1
+   },
+   {
+    "ad": "kafe_restoran.kumelesme",
+    "bilesen": "kumelesme",
+    "aile": "kümeleşme",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "kafe_restoran.kumelesme"
+    ],
+    "isaret": "kumelesme",
+    "mono": 0
+   },
+   {
+    "ad": "ticari_ofis.ofis_yogunlugu",
+    "bilesen": "ofis_yogunlugu",
+    "aile": "kümeleşme",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "ticari_ofis.ofis_yogunlugu",
+     "yazilim_ofisi.diger_ofisler"
+    ],
+    "isaret": "kisitsiz",
+    "mono": 0
+   },
+   {
+    "ad": "ticari_ofis.okul_universite",
+    "bilesen": "okul_universite",
+    "aile": "talep",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "ticari_ofis.okul_universite"
+    ],
+    "isaret": "+",
+    "mono": 1
+   },
+   {
+    "ad": "yazilim_ofisi.sektor_kumesi",
+    "bilesen": "sektor_kumesi",
+    "aile": "kümeleşme",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "yazilim_ofisi.sektor_kumesi"
+    ],
+    "isaret": "kumelesme",
+    "mono": 0
+   },
+   {
+    "ad": "yazilim_ofisi.universite",
+    "bilesen": "universite",
+    "aile": "talep",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "yazilim_ofisi.universite"
+    ],
+    "isaret": "+",
+    "mono": 1
+   },
+   {
+    "ad": "yazilim_ofisi.kafe_ortak_calisma",
+    "bilesen": "kafe_ortak_calisma",
+    "aile": "hareketlilik",
+    "poi_duzeltilmis": false,
+    "kaynaklar": [
+     "yazilim_ofisi.kafe_ortak_calisma"
+    ],
+    "isaret": "+",
+    "mono": 1
+   }
+  ],
+  "genis_cikan": [
+   {
+    "profil": "market",
+    "bilesen": "rakip",
+    "aile": "rakip",
+    "sizinti": "tam"
+   },
+   {
+    "profil": "market",
+    "bilesen": "cekim",
+    "aile": "rakip",
+    "sizinti": "tam"
+   }
+  ]
+ },
+ "ana": {
+  "cv": {
+   "res": "res6",
+   "ozellikler": [
+    "nufus",
+    "isik",
+    "poi"
+   ],
+   "kat_sayilari": [
+    3388,
+    3473,
+    3577,
+    3875,
+    3758
+   ],
+   "katlamalar": [
+    {
+     "kat": 0,
+     "n_test": 3388,
+     "poz_test": 716,
+     "n_egitim": 14683,
+     "poz_egitim": 3369,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1593,
+       803,
+       973
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 15,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7482495607493762,
+        0.7588287971851342,
+        0.7601519031400291,
+        0.7602900039250997
+       ],
+       "agac": [
+        0.7509552766177298,
+        0.749646518863016,
+        0.7504441683542847,
+        0.7498118634099619,
+        0.7510020736752776,
+        0.7493094157989232,
+        0.7502849729598969,
+        0.749446822562473
+       ],
+       "en_iyi_lojistik": 0.7602900039250997,
+       "en_iyi_agac": 0.7510020736752776
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.449966988007202,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.4922069078708998,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.3558750416509484,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.42248506519370643,
+       0.04663974209081664,
+       0.20272919680537244
+      ],
+      "std": [
+       0.014951080489687723,
+       0.011570384645075186,
+       0.011979978498348453
+      ]
+     }
+    },
+    {
+     "kat": 1,
+     "n_test": 3473,
+     "poz_test": 902,
+     "n_egitim": 14598,
+     "poz_egitim": 3183,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1647,
+       660,
+       876
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 1.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 31,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7445889032824947,
+        0.7545376158522847,
+        0.7546493589094605,
+        0.7545613509268861
+       ],
+       "agac": [
+        0.7480419623567224,
+        0.7475576773862093,
+        0.7489550497846857,
+        0.7474829952509884,
+        0.7485813594930978,
+        0.7475499816708084,
+        0.7488242512136501,
+        0.7474761781646125
+       ],
+       "en_iyi_lojistik": 0.7546493589094605,
+       "en_iyi_agac": 0.7489550497846857
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.460126759364683,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.6157853353781049,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.4370579036808229,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.3690145922657795,
+       0.04158187672183483,
+       0.25526518128201714
+      ],
+      "std": [
+       0.014636187687721765,
+       0.006399186521225118,
+       0.009311576208252861
+      ]
+     }
+    },
+    {
+     "kat": 2,
+     "n_test": 3577,
+     "poz_test": 634,
+     "n_egitim": 14494,
+     "poz_egitim": 3451,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       2079,
+       927,
+       445
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 31,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7542157690061183,
+        0.767802749134351,
+        0.7696923439897226,
+        0.7698960455198401
+       ],
+       "agac": [
+        0.7634726264540671,
+        0.7619455513977053,
+        0.7637884716789175,
+        0.7624335720569483,
+        0.7633248977640631,
+        0.761910224480196,
+        0.7636576664023336,
+        0.7627685625979469
+       ],
+       "en_iyi_lojistik": 0.7698960455198401,
+       "en_iyi_agac": 0.7637884716789175
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.672644523628551,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.7188530086791892,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.4744771491744693,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.35942891084244044,
+       0.06384781386304128,
+       0.20810863310743355
+      ],
+      "std": [
+       0.018357652265508218,
+       0.009848626612197488,
+       0.013808421967208957
+      ]
+     }
+    },
+    {
+     "kat": 3,
+     "n_test": 3875,
+     "poz_test": 991,
+     "n_egitim": 14196,
+     "poz_egitim": 3094,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1462,
+       1007,
+       625
+      ],
+      "tur": "agac",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 31,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7352739728894796,
+        0.7515785908066045,
+        0.7537498386066935,
+        0.753861933163225
+       ],
+       "agac": [
+        0.753111969007742,
+        0.7526075060921991,
+        0.7540089129171613,
+        0.7534553826791325,
+        0.752826775292466,
+        0.7525768511153323,
+        0.754177853338033,
+        0.7536120629509191
+       ],
+       "en_iyi_lojistik": 0.753861933163225,
+       "en_iyi_agac": 0.754177853338033
+      }
+     },
+     "secilen_tur": "agac",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.6798453388156767,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.6224962892796986,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.436081555356743,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.17470192116328592,
+       0.004644999902128999,
+       0.2579355309220894
+      ],
+      "std": [
+       0.012603454405748126,
+       0.0020260395451278763,
+       0.014727043397778873
+      ]
+     }
+    },
+    {
+     "kat": 4,
+     "n_test": 3758,
+     "poz_test": 842,
+     "n_egitim": 14313,
+     "poz_egitim": 3243,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1431,
+       1047,
+       765
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 31,
+       "min_ornek": 100
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7669287490844839,
+        0.7842200422597662,
+        0.786494288325438,
+        0.7866102304210107
+       ],
+       "agac": [
+        0.7834932052294074,
+        0.7825240697682867,
+        0.7836375684654086,
+        0.7839186156792023,
+        0.7832874093919043,
+        0.7833456497857246,
+        0.7836802090559679,
+        0.7843211070721101
+       ],
+       "en_iyi_lojistik": 0.7866102304210107,
+       "en_iyi_agac": 0.7843211070721101
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.5419238593128783,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.6236841350125872,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.4124995941771652,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.3585878982965943,
+       0.04475736246181311,
+       0.24440796620239436
+      ],
+      "std": [
+       0.012478012071734719,
+       0.006783251269104591,
+       0.01681150116792797
+      ]
+     }
+    }
+   ],
+   "tur_sayimi": {
+    "lojistik": 4,
+    "agac": 1
+   },
+   "ic_ortalama_pr_auc": {
+    "lojistik": 0.7650615143877272,
+    "agac": 0.7604489111098048
+   },
+   "final_tur": "lojistik"
+  },
+  "olcutler": {
+   "secilen": {
+    "ilk10_isabet": 0.3695410036719706,
+    "lift": 3.6954100367197062,
+    "pr_auc": 0.7654909669719749,
+    "pr_auc_pi_lab_orani": 3.386337151566844,
+    "auc": 0.925409261333374,
+    "pi_duzeltme": {
+     "0.5": {
+      "c": 0.5,
+      "pi": 0.4521055835316253,
+      "alfa": 0.2920777920777921,
+      "auc": 1.1009265659032996,
+      "pr_auc": 0.9918649042717333,
+      "pr_auc_pi_orani": 2.193878908824295
+     },
+     "0.75": {
+      "c": 0.75,
+      "pi": 0.30140372235441687,
+      "alfa": 0.09735926402593072,
+      "auc": 0.9712941089173213,
+      "pr_auc": 0.9385420530608846,
+      "pr_auc_pi_orani": 3.113903324515895
+     },
+     "1": {
+      "c": 1.0,
+      "pi": 0.22605279176581264,
+      "alfa": 0.0,
+      "auc": 0.925409261333374,
+      "pr_auc": 0.7654909669719749,
+      "pr_auc_pi_orani": 3.386337151566844
+     }
+    },
+    "katlama_isabet": [
+     0.4075418994413408,
+     0.35066518847006656,
+     0.3832807570977918,
+     0.33627648839556,
+     0.3619952494061758
+    ]
+   },
+   "lojistik": {
+    "ilk10_isabet": 0.3755446756425949,
+    "lift": 3.755446756425949,
+    "pr_auc": 0.7763473239237623,
+    "pr_auc_pi_lab_orani": 3.4343629108020335,
+    "auc": 0.9266016322319872,
+    "pi_duzeltme": {
+     "0.5": {
+      "c": 0.5,
+      "pi": 0.4521055835316253,
+      "alfa": 0.2920777920777921,
+      "auc": 1.1026108906571632,
+      "pr_auc": 0.9917132696607837,
+      "pr_auc_pi_orani": 2.1935435123672
+     },
+     "0.75": {
+      "c": 0.75,
+      "pi": 0.30140372235441687,
+      "alfa": 0.09735926402593072,
+      "auc": 0.9726150895146866,
+      "pr_auc": 0.9399513715632878,
+      "pr_auc_pi_orani": 3.1185791742081097
+     },
+     "1": {
+      "c": 1.0,
+      "pi": 0.22605279176581264,
+      "alfa": 0.0,
+      "auc": 0.9266016322319872,
+      "pr_auc": 0.7763473239237623,
+      "pr_auc_pi_orani": 3.4343629108020335
+     }
+    },
+    "katlama_isabet": [
+     0.4075418994413408,
+     0.35066518847006656,
+     0.3832807570977918,
+     0.3350151362260343,
+     0.3619952494061758
+    ]
+   },
+   "agac": {
+    "ilk10_isabet": 0.3708690330477356,
+    "lift": 3.708690330477356,
+    "pr_auc": 0.7714867011531278,
+    "pr_auc_pi_lab_orani": 3.4128607531305195,
+    "auc": 0.92574985371803,
+    "pi_duzeltme": {
+     "0.5": {
+      "c": 0.5,
+      "pi": 0.4521055835316253,
+      "alfa": 0.2920777920777921,
+      "auc": 1.1014076814564557,
+      "pr_auc": 0.9918712886584349,
+      "pr_auc_pi_orani": 2.1938930302749786
+     },
+     "0.75": {
+      "c": 0.75,
+      "pi": 0.30140372235441687,
+      "alfa": 0.09735926402593072,
+      "auc": 0.971671437760439,
+      "pr_auc": 0.9380872817107411,
+      "pr_auc_pi_orani": 3.112394480011285
+     },
+     "1": {
+      "c": 1.0,
+      "pi": 0.22605279176581264,
+      "alfa": 0.0,
+      "auc": 0.92574985371803,
+      "pr_auc": 0.7714867011531278,
+      "pr_auc_pi_orani": 3.4128607531305195
+     }
+    },
+    "katlama_isabet": [
+     0.40843575418994416,
+     0.34395787139689576,
+     0.3875394321766562,
+     0.33627648839556,
+     0.3726840855106888
+    ]
+   }
+  },
+  "final_tur": "lojistik"
+ },
+ "temel_cizgiler": {
+  "rastgele": {
+   "beklenti": 0.1,
+   "ilk10_isabet": {
+    "n_deneme": 1000,
+    "seed": 20261218,
+    "ortalama": 0.0999436964504284,
+    "p2_5": 0.09182313341493271,
+    "p97_5": 0.10795593635250918
+   },
+   "permutasyon_temel": {
+    "n_deneme": 1000,
+    "seed": 20261217,
+    "auc": {
+     "ortalama": 0.5001919745064175,
+     "p2_5": 0.4899803829883389,
+     "p97_5": 0.5101956454618632
+    },
+    "spearman": {
+     "ortalama": 0.000278160071832912,
+     "p2_5": -0.014517851561182763,
+     "p97_5": 0.014772906710257543
+    },
+    "ilk_1807_oran": {
+     "ortalama": 0.22609186496956282,
+     "p2_5": 0.20918649695628114,
+     "p97_5": 0.24405091311566132
+    }
+   }
+  },
+  "nufus": {
+   "ilk10_isabet": 0.3657527539779682,
+   "lift": 3.657527539779682,
+   "pr_auc": 0.7674414330993989,
+   "pr_auc_pi_lab_orani": 3.3949655171454682,
+   "auc": 0.9232546587503747,
+   "pi_duzeltme": {
+    "0.5": {
+     "c": 0.5,
+     "pi": 0.4521055835316253,
+     "alfa": 0.2920777920777921,
+     "auc": 1.0978830075025494,
+     "pr_auc": 0.9906816468748912,
+     "pr_auc_pi_orani": 2.191261694085209
+    },
+    "0.75": {
+     "c": 0.75,
+     "pi": 0.30140372235441687,
+     "alfa": 0.09735926402593072,
+     "auc": 0.9689071098631803,
+     "pr_auc": 0.9361038677228657,
+     "pr_auc_pi_orani": 3.1058138911174855
+    },
+    "1": {
+     "c": 1.0,
+     "pi": 0.22605279176581264,
+     "alfa": 0.0,
+     "auc": 0.9232546587503747,
+     "pr_auc": 0.7674414330993989,
+     "pr_auc_pi_orani": 3.3949655171454682
+    }
+   },
+   "katlama_isabet": [
+    0.40195530726256984,
+    0.3425720620842572,
+    0.39069400630914836,
+    0.3329969727547931,
+    0.3643705463182898
+   ]
+  },
+  "merkezilik": {
+   "ilk10_isabet": 0.34102325581395354,
+   "lift": 3.410232558139535,
+   "pr_auc": 0.7147594994813865,
+   "pr_auc_pi_lab_orani": 3.1619140551109264,
+   "auc": 0.9154671370093646,
+   "pi_duzeltme": {
+    "0.5": {
+     "c": 0.5,
+     "pi": 0.4521055835316253,
+     "alfa": 0.2920777920777921,
+     "auc": 1.086882474317036,
+     "pr_auc": 0.9920654614879914,
+     "pr_auc_pi_orani": 2.1943225158567308
+    },
+    "0.75": {
+     "c": 0.75,
+     "pi": 0.30140372235441687,
+     "alfa": 0.09735926402593072,
+     "auc": 0.960279622280752,
+     "pr_auc": 0.9225231485720773,
+     "pr_auc_pi_orani": 3.060755658111262
+    },
+    "1": {
+     "c": 1.0,
+     "pi": 0.22605279176581264,
+     "alfa": 0.0,
+     "auc": 0.9154671370093646,
+     "pr_auc": 0.7147594994813865,
+     "pr_auc_pi_orani": 3.1619140551109264
+    }
+   },
+   "katlama_isabet": [
+    0.3544692737430168,
+    0.3078159645232816,
+    0.3449526813880127,
+    0.3239152371342079,
+    0.32375296912114016
+   ]
+  }
+ },
+ "bootstrap": {
+  "n": 1000,
+  "seed": 20261215,
+  "aralik": {
+   "ana": {
+    "isabet": {
+     "ortalama": 0.3747520991523586,
+     "p2_5": 0.3103760626853972,
+     "p97_5": 0.45555518101186676,
+     "n": 1000
+    },
+    "pr_auc": {
+     "ortalama": 0.7651033719016862,
+     "p2_5": 0.7191610264814418,
+     "p97_5": 0.8024941839184765,
+     "n": 1000
+    },
+    "auc": {
+     "ortalama": 0.9249231203511588,
+     "p2_5": 0.9110500581136182,
+     "p97_5": 0.9372398359130037,
+     "n": 1000
+    }
+   },
+   "nufus": {
+    "isabet": {
+     "ortalama": 0.3706764008160136,
+     "p2_5": 0.3086559654661798,
+     "p97_5": 0.4501953076704154,
+     "n": 1000
+    },
+    "pr_auc": {
+     "ortalama": 0.7650196424738861,
+     "p2_5": 0.7182014358121329,
+     "p97_5": 0.802807927810496,
+     "n": 1000
+    },
+    "auc": {
+     "ortalama": 0.9226916613996222,
+     "p2_5": 0.9084407190505546,
+     "p97_5": 0.9352205133220206,
+     "n": 1000
+    }
+   },
+   "merkezilik": {
+    "isabet": {
+     "ortalama": 0.3442630387243973,
+     "p2_5": 0.2826789218800949,
+     "p97_5": 0.42019236623390743,
+     "n": 1000
+    },
+    "pr_auc": {
+     "ortalama": 0.7138081383188851,
+     "p2_5": 0.668877428757769,
+     "p97_5": 0.7487670227865314,
+     "n": 1000
+    },
+    "auc": {
+     "ortalama": 0.9149511988924128,
+     "p2_5": 0.8981984284875651,
+     "p97_5": 0.9295785664864737,
+     "n": 1000
+    }
+   },
+   "lojistik": {
+    "isabet": {
+     "ortalama": 0.3790324872573818,
+     "p2_5": 0.3143940841514935,
+     "p97_5": 0.4559983580982151,
+     "n": 1000
+    },
+    "pr_auc": {
+     "ortalama": 0.7744417813840453,
+     "p2_5": 0.7292885637816919,
+     "p97_5": 0.8105984302350169,
+     "n": 1000
+    },
+    "auc": {
+     "ortalama": 0.9260575044879897,
+     "p2_5": 0.9122115240998853,
+     "p97_5": 0.9381811246446253,
+     "n": 1000
+    }
+   },
+   "agac": {
+    "isabet": {
+     "ortalama": 0.37547497287676107,
+     "p2_5": 0.3100416861281436,
+     "p97_5": 0.45737765910560024,
+     "n": 1000
+    },
+    "pr_auc": {
+     "ortalama": 0.7696710343298239,
+     "p2_5": 0.7234195677074091,
+     "p97_5": 0.8059538953349558,
+     "n": 1000
+    },
+    "auc": {
+     "ortalama": 0.9252572280315672,
+     "p2_5": 0.9116616677347245,
+     "p97_5": 0.9373842488974637,
+     "n": 1000
+    }
+   },
+   "genis": {
+    "isabet": {
+     "ortalama": 0.3833808882777161,
+     "p2_5": 0.3236405346814693,
+     "p97_5": 0.45803875168406283,
+     "n": 1000
+    },
+    "pr_auc": {
+     "ortalama": 0.7854479331443301,
+     "p2_5": 0.7407530546013242,
+     "p97_5": 0.8211111391955332,
+     "n": 1000
+    },
+    "auc": {
+     "ortalama": 0.9287156048787149,
+     "p2_5": 0.9152130240584556,
+     "p97_5": 0.9408149657645155,
+     "n": 1000
+    }
+   },
+   "kendi_haric": {
+    "isabet": {
+     "ortalama": 0.3771386010321369,
+     "p2_5": 0.3130598460437559,
+     "p97_5": 0.4554930748028776,
+     "n": 1000
+    },
+    "pr_auc": {
+     "ortalama": 0.7714219812173088,
+     "p2_5": 0.7245947463069561,
+     "p97_5": 0.8078817958494819,
+     "n": 1000
+    },
+    "auc": {
+     "ortalama": 0.9244196426714546,
+     "p2_5": 0.910122358894755,
+     "p97_5": 0.9369532335948196,
+     "n": 1000
+    }
+   }
+  },
+  "fark": {
+   "ana_eksi_nufus": {
+    "ortalama": 0.00407569833634499,
+    "p2_5": -0.0061829790584946006,
+    "p97_5": 0.016382051362406357,
+    "n": 1000
+   },
+   "lojistik_eksi_nufus": {
+    "ortalama": 0.008356086441368296,
+    "p2_5": -0.0008875125980851076,
+    "p97_5": 0.018322460450801485,
+    "n": 1000
+   },
+   "agac_eksi_nufus": {
+    "ortalama": 0.00479857206074747,
+    "p2_5": -0.003209596747339566,
+    "p97_5": 0.014918454636450914,
+    "n": 1000
+   },
+   "genis_eksi_nufus": {
+    "ortalama": 0.01270448746170256,
+    "p2_5": 0.0020062997662855814,
+    "p97_5": 0.021108881597510502,
+    "n": 1000
+   },
+   "kendi_haric_eksi_nufus": {
+    "ortalama": 0.006462200216123337,
+    "p2_5": -0.0018201202108224233,
+    "p97_5": 0.015155849230165505,
+    "n": 1000
+   },
+   "ana_eksi_merkezilik": {
+    "ortalama": 0.030489060427961283,
+    "p2_5": 0.012500972751357158,
+    "p97_5": 0.04736799155841817,
+    "n": 1000
+   },
+   "lojistik_eksi_merkezilik": {
+    "ortalama": 0.03476944853298458,
+    "p2_5": 0.021437783119708433,
+    "p97_5": 0.049063942155743064,
+    "n": 1000
+   },
+   "agac_eksi_merkezilik": {
+    "ortalama": 0.031211934152363764,
+    "p2_5": 0.014440347780419895,
+    "p97_5": 0.047666511958250085,
+    "n": 1000
+   },
+   "genis_eksi_merkezilik": {
+    "ortalama": 0.03911784955331885,
+    "p2_5": 0.02415982480645159,
+    "p97_5": 0.05527029525425368,
+    "n": 1000
+   },
+   "kendi_haric_eksi_merkezilik": {
+    "ortalama": 0.03287556230773963,
+    "p2_5": 0.01904553528529118,
+    "p97_5": 0.047629917854078406,
+    "n": 1000
+   }
+  }
+ },
+ "esik_tablosu": [
+  {
+   "no": 1,
+   "ad": "Mekânsal blok doğrulama: ilk %10 isabeti >= 2 x rastgele beklenti",
+   "esik": 0.2,
+   "deger": 0.3695410036719706,
+   "karar": "geçti"
+  },
+  {
+   "no": 2,
+   "ad": "Yaya akışı uyumu (Spearman >= 0,4; Adım 5.6)",
+   "esik": 0.4,
+   "deger": null,
+   "karar": "yapılamadı",
+   "neden": "Bu eşik Adım 5.6'ya aittir; 5.4b'de ölçülmedi"
+  },
+  {
+   "no": 3,
+   "ad": "Temel çizgileri geçme: ilk %10 isabeti yalnızca-nüfus ve yalnızca-merkezilikten büyük",
+   "esik": null,
+   "deger": 0.3695410036719706,
+   "nufus": 0.3657527539779682,
+   "merkezilik": 0.34102325581395354,
+   "nufus_gecti": true,
+   "merkezilik_gecti": true,
+   "karar": "geçti"
+  }
+ ],
+ "ablasyon": {
+  "aile": [
+   {
+    "ad": "tam",
+    "ozellikler": [
+     "nufus",
+     "isik",
+     "poi"
+    ],
+    "ilk10_isabet": 0.3695410036719706,
+    "lift": 3.6954100367197062,
+    "pr_auc": 0.7654909669719749,
+    "auc": 0.925409261333374,
+    "spearman_tam": 0.9999999999999998,
+    "jaccard_tam": 1.0,
+    "final_tur": "lojistik"
+   },
+   {
+    "ad": "aile çıkarıldı: talep",
+    "ozellikler": [
+     "isik",
+     "poi"
+    ],
+    "ilk10_isabet": 0.3373561811505508,
+    "lift": 3.373561811505508,
+    "pr_auc": 0.7112281211714363,
+    "auc": 0.914997459428304,
+    "spearman_tam": 0.9708836912995323,
+    "jaccard_tam": 0.5250948966680725,
+    "final_tur": "lojistik"
+   },
+   {
+    "ad": "aile çıkarıldı: refah",
+    "ozellikler": [
+     "nufus",
+     "poi"
+    ],
+    "ilk10_isabet": 0.3694002447980416,
+    "lift": 3.694002447980416,
+    "pr_auc": 0.7640527378868492,
+    "auc": 0.9253274169430841,
+    "spearman_tam": 0.9954430524073664,
+    "jaccard_tam": 0.9213602550478215,
+    "final_tur": "lojistik"
+   },
+   {
+    "ad": "aile çıkarıldı: hareketlilik",
+    "ozellikler": [
+     "nufus",
+     "isik"
+    ],
+    "ilk10_isabet": 0.3677111383108935,
+    "lift": 3.6771113831089353,
+    "pr_auc": 0.7678161096870004,
+    "auc": 0.9231453345284435,
+    "spearman_tam": 0.9819582359414359,
+    "jaccard_tam": 0.6663594470046083,
+    "final_tur": "lojistik"
+   }
+  ],
+  "ozgu": {
+   "tam": {
+    "ad": "tam",
+    "ozellikler": [
+     "nufus",
+     "isik",
+     "poi"
+    ],
+    "ilk10_isabet": 0.3695410036719706,
+    "lift": 3.6954100367197062,
+    "pr_auc": 0.7654909669719749,
+    "auc": 0.925409261333374,
+    "spearman_tam": 0.9999999999999998,
+    "jaccard_tam": 1.0,
+    "final_tur": "lojistik"
+   },
+   "ortak": {
+    "ad": "yalnızca ortak bileşenler",
+    "ozellikler": [
+     "nufus",
+     "isik"
+    ],
+    "ilk10_isabet": 0.3677111383108935,
+    "lift": 3.6771113831089353,
+    "pr_auc": 0.7678161096870004,
+    "auc": 0.9231453345284435,
+    "spearman_tam": 0.9819582359414359,
+    "jaccard_tam": 0.6663594470046083,
+    "final_tur": "lojistik"
+   },
+   "kalan_ozgu": {
+    "ad": "yalnızca modelde kalan özgü bileşenler",
+    "ozellikler": [
+     "poi"
+    ],
+    "ilk10_isabet": 0.3405385556915545,
+    "lift": 3.4053855569155447,
+    "pr_auc": 0.7147851543301478,
+    "auc": 0.9153288014365125,
+    "spearman_tam": 0.9651093635929279,
+    "jaccard_tam": 0.5167785234899329,
+    "final_tur": "lojistik"
+   },
+   "ortak_ozgu_fark": {
+    "isabet_tam_eksi_ortak": 0.0018298653610770987,
+    "pr_auc_tam_eksi_ortak": -0.0023251427150254855
+   }
+  }
+ },
+ "endeks_uyum": {
+  "ana": {
+   "indirim": {
+    "spearman": 0.9693746270454827,
+    "jaccard_ilk10": 0.48075348075348073,
+    "ilk10_kume_boyu": 1808
+   },
+   "mahalle_market": {
+    "spearman": 0.9318897591463352,
+    "jaccard_ilk10": 0.4141572154868987,
+    "ilk10_kume_boyu": 1808
+   },
+   "supermarket": {
+    "spearman": 0.9655210868690388,
+    "jaccard_ilk10": 0.42699289660615625,
+    "ilk10_kume_boyu": 1808
+   }
+  },
+  "genis": {
+   "indirim": {
+    "spearman": 0.9664579275854253,
+    "jaccard_ilk10": 0.4320792079207921,
+    "ilk10_kume_boyu": 1808
+   },
+   "mahalle_market": {
+    "spearman": 0.9251012709943124,
+    "jaccard_ilk10": 0.35228122662677636,
+    "ilk10_kume_boyu": 1808
+   },
+   "supermarket": {
+    "spearman": 0.9617356111596287,
+    "jaccard_ilk10": 0.3945237177015041,
+    "ilk10_kume_boyu": 1808
+   }
+  }
+ },
+ "duyarlilik": {
+  "genis": {
+   "ad": "genişletilmiş model",
+   "ozellikler": [
+    "market.nufus",
+    "market.isik",
+    "market.poi",
+    "kafe_restoran.ofis_okul_yogunlugu",
+    "kafe_restoran.ulasim",
+    "kafe_restoran.cekim_noktalari",
+    "kafe_restoran.kumelesme",
+    "ticari_ofis.ofis_yogunlugu",
+    "ticari_ofis.okul_universite",
+    "yazilim_ofisi.sektor_kumesi",
+    "yazilim_ofisi.universite",
+    "yazilim_ofisi.kafe_ortak_calisma"
+   ],
+   "olcutler": {
+    "ilk10_isabet": 0.38093023255813957,
+    "lift": 3.8093023255813954,
+    "pr_auc": 0.7878202746908171,
+    "pr_auc_pi_lab_orani": 3.4851163240973695,
+    "auc": 0.9292495853083371,
+    "pi_duzeltme": {
+     "0.5": {
+      "c": 0.5,
+      "pi": 0.4521055835316253,
+      "alfa": 0.2920777920777921,
+      "auc": 1.1063513483610143,
+      "pr_auc": 0.9920562417847029,
+      "pr_auc_pi_orani": 2.1943021230466786
+     },
+     "0.75": {
+      "c": 0.75,
+      "pi": 0.30140372235441687,
+      "alfa": 0.09735926402593072,
+      "auc": 0.9755486520837328,
+      "pr_auc": 0.9433691236523492,
+      "pr_auc_pi_orani": 3.1299186230455813
+     },
+     "1": {
+      "c": 1.0,
+      "pi": 0.22605279176581264,
+      "alfa": 0.0,
+      "auc": 0.9292495853083371,
+      "pr_auc": 0.7878202746908171,
+      "pr_auc_pi_orani": 3.4851163240973695
+     }
+    },
+    "katlama_isabet": [
+     0.42150837988826817,
+     0.35509977827051,
+     0.38801261829652994,
+     0.3491422805247225,
+     0.36080760095011877
+    ]
+   },
+   "final_tur": "lojistik",
+   "katlamalar": [
+    {
+     "kat": 0,
+     "n_test": 3388,
+     "poz_test": 716,
+     "n_egitim": 14683,
+     "poz_egitim": 3369,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1593,
+       803,
+       973
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 15,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7469447488083696,
+        0.7605227392481111,
+        0.7630033674104001,
+        0.763019835800534
+       ],
+       "agac": [
+        0.7538770022499571,
+        0.7533858224087534,
+        0.7523012135960331,
+        0.7517641157548015,
+        0.7456912386867338,
+        0.747787447239704,
+        0.7371503680468222,
+        0.7424713508763089
+       ],
+       "en_iyi_lojistik": 0.763019835800534,
+       "en_iyi_agac": 0.7538770022499571
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "market.nufus",
+       "isaret": "+",
+       "katsayi": 2.374422809778522,
+       "ihlal": false
+      },
+      {
+       "ad": "market.isik",
+       "isaret": "+",
+       "katsayi": -0.3327902495605017,
+       "ihlal": true
+      },
+      {
+       "ad": "market.poi",
+       "isaret": "+",
+       "katsayi": 0.5764852891048544,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.ofis_okul_yogunlugu",
+       "isaret": "+",
+       "katsayi": -0.7876840770932743,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.ulasim",
+       "isaret": "+",
+       "katsayi": -0.061663156500981,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.cekim_noktalari",
+       "isaret": "+",
+       "katsayi": 0.200694489345476,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.kumelesme",
+       "isaret": "kumelesme",
+       "katsayi": 0.6601351713231908,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.ofis_yogunlugu",
+       "isaret": "kisitsiz",
+       "katsayi": 0.1524007075340457,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.okul_universite",
+       "isaret": "+",
+       "katsayi": 0.6707197554391737,
+       "ihlal": false
+      },
+      {
+       "ad": "yazilim_ofisi.sektor_kumesi",
+       "isaret": "kumelesme",
+       "katsayi": -0.06663357485945524,
+       "ihlal": null
+      },
+      {
+       "ad": "yazilim_ofisi.universite",
+       "isaret": "+",
+       "katsayi": -0.1795353302395467,
+       "ihlal": true
+      },
+      {
+       "ad": "yazilim_ofisi.kafe_ortak_calisma",
+       "isaret": "+",
+       "katsayi": 0.025632893909987013,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.42143633782781,
+       0.0198566386183602,
+       0.05818672233046879,
+       0.059896164859644184,
+       0.0034051516576588782,
+       0.010656740198036963,
+       0.0799455486251577,
+       0.010456887954991435,
+       0.09421249640360041,
+       0.0007269089360277703,
+       0.010750232386669435,
+       -0.00013134931356458823
+      ],
+      "std": [
+       0.0150676302412455,
+       0.0076018305374112435,
+       0.011701635654829397,
+       0.0068490931467233476,
+       0.0009227442672505385,
+       0.0052312651352176085,
+       0.012697088528854424,
+       0.004539029339457036,
+       0.012748842821676385,
+       0.0018609666536642795,
+       0.0025467537314909526,
+       0.0006577318863130433
+      ]
+     }
+    },
+    {
+     "kat": 1,
+     "n_test": 3473,
+     "poz_test": 902,
+     "n_egitim": 14598,
+     "poz_egitim": 3183,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1647,
+       660,
+       876
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 15,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7524453597523276,
+        0.7632972021913894,
+        0.7648569206217184,
+        0.7649695465128709
+       ],
+       "agac": [
+        0.7557298395671287,
+        0.7550199071109175,
+        0.7517950622467984,
+        0.7540797625295635,
+        0.7498764618472377,
+        0.7501075528077673,
+        0.742424878975006,
+        0.7446252003120817
+       ],
+       "en_iyi_lojistik": 0.7649695465128709,
+       "en_iyi_agac": 0.7557298395671287
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "market.nufus",
+       "isaret": "+",
+       "katsayi": 2.247326392212968,
+       "ihlal": false
+      },
+      {
+       "ad": "market.isik",
+       "isaret": "+",
+       "katsayi": -0.39519535649364446,
+       "ihlal": true
+      },
+      {
+       "ad": "market.poi",
+       "isaret": "+",
+       "katsayi": 0.7423434511671159,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.ofis_okul_yogunlugu",
+       "isaret": "+",
+       "katsayi": -0.605235422438922,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.ulasim",
+       "isaret": "+",
+       "katsayi": -0.06900380992341879,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.cekim_noktalari",
+       "isaret": "+",
+       "katsayi": 0.24516761455610608,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.kumelesme",
+       "isaret": "kumelesme",
+       "katsayi": 0.6116344015687173,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.ofis_yogunlugu",
+       "isaret": "kisitsiz",
+       "katsayi": 0.09357300873983614,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.okul_universite",
+       "isaret": "+",
+       "katsayi": 0.524491538896256,
+       "ihlal": false
+      },
+      {
+       "ad": "yazilim_ofisi.sektor_kumesi",
+       "isaret": "kumelesme",
+       "katsayi": -0.08661288109572071,
+       "ihlal": null
+      },
+      {
+       "ad": "yazilim_ofisi.universite",
+       "isaret": "+",
+       "katsayi": -0.15520036741565707,
+       "ihlal": true
+      },
+      {
+       "ad": "yazilim_ofisi.kafe_ortak_calisma",
+       "isaret": "+",
+       "katsayi": 0.016533641650109867,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.3153711332534095,
+       0.01673254657250406,
+       0.07267252477538746,
+       0.04474092585138386,
+       -0.00031411634051191627,
+       0.010650853341227872,
+       0.08218587780601072,
+       0.002391960897772838,
+       0.08656217386544339,
+       0.0013933534599695375,
+       0.01258868680340498,
+       0.00015276839951089416
+      ],
+      "std": [
+       0.01565763726910804,
+       0.004844346257321589,
+       0.008975131704311247,
+       0.007900579992903396,
+       0.0007420409720041218,
+       0.005441513131787551,
+       0.007619942594929044,
+       0.0021405685669975117,
+       0.010120730752849933,
+       0.0013001076306766134,
+       0.0025475372729695705,
+       0.0003295382552323852
+      ]
+     }
+    },
+    {
+     "kat": 2,
+     "n_test": 3577,
+     "poz_test": 634,
+     "n_egitim": 14494,
+     "poz_egitim": 3451,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       2079,
+       927,
+       445
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 15,
+       "min_ornek": 100
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.757849073116217,
+        0.7743832111383041,
+        0.7762461464750804,
+        0.7762632374386151
+       ],
+       "agac": [
+        0.7698789479475838,
+        0.7704077880874584,
+        0.7677524519619551,
+        0.7692456551236253,
+        0.7639280502888498,
+        0.7657115798898807,
+        0.7636654155576129,
+        0.761445945098016
+       ],
+       "en_iyi_lojistik": 0.7762632374386151,
+       "en_iyi_agac": 0.7704077880874584
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "market.nufus",
+       "isaret": "+",
+       "katsayi": 2.4725510755950535,
+       "ihlal": false
+      },
+      {
+       "ad": "market.isik",
+       "isaret": "+",
+       "katsayi": -0.5116993430016208,
+       "ihlal": true
+      },
+      {
+       "ad": "market.poi",
+       "isaret": "+",
+       "katsayi": 0.7131194855709906,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.ofis_okul_yogunlugu",
+       "isaret": "+",
+       "katsayi": -0.9714218664464631,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.ulasim",
+       "isaret": "+",
+       "katsayi": -0.07562042527555853,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.cekim_noktalari",
+       "isaret": "+",
+       "katsayi": 0.24841613242672275,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.kumelesme",
+       "isaret": "kumelesme",
+       "katsayi": 0.6055608545917872,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.ofis_yogunlugu",
+       "isaret": "kisitsiz",
+       "katsayi": 0.21097954002116923,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.okul_universite",
+       "isaret": "+",
+       "katsayi": 0.8292700493115034,
+       "ihlal": false
+      },
+      {
+       "ad": "yazilim_ofisi.sektor_kumesi",
+       "isaret": "kumelesme",
+       "katsayi": -0.05721252128305554,
+       "ihlal": null
+      },
+      {
+       "ad": "yazilim_ofisi.universite",
+       "isaret": "+",
+       "katsayi": -0.23378939179147243,
+       "ihlal": true
+      },
+      {
+       "ad": "yazilim_ofisi.kafe_ortak_calisma",
+       "isaret": "+",
+       "katsayi": 0.07447116173693819,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.3428007751762193,
+       0.03003247272685474,
+       0.06534404678263803,
+       0.043810446065289756,
+       -0.0010522604872998387,
+       0.015892470380197986,
+       0.06339461134770333,
+       0.013392508115268431,
+       0.12428370918191696,
+       -0.0021910183432513387,
+       -0.0011909067228313085,
+       0.00015068735894459008
+      ],
+      "std": [
+       0.01890445595366633,
+       0.007318982105586624,
+       0.008920266301615472,
+       0.008697091822394257,
+       0.0008907703559905723,
+       0.0066373238386396236,
+       0.010641675189658521,
+       0.0030924756391801696,
+       0.011596870154859796,
+       0.0008791991826359254,
+       0.002154228374254561,
+       0.0014954254615897496
+      ]
+     }
+    },
+    {
+     "kat": 3,
+     "n_test": 3875,
+     "poz_test": 991,
+     "n_egitim": 14196,
+     "poz_egitim": 3094,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1462,
+       1007,
+       625
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 15,
+       "min_ornek": 100
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7495488872267647,
+        0.7656013551801014,
+        0.7675149790548784,
+        0.7675541316482367
+       ],
+       "agac": [
+        0.7586197069767943,
+        0.761170186013809,
+        0.7553068408269737,
+        0.7595062324105899,
+        0.7501374457647518,
+        0.7552424376382673,
+        0.7464829146705907,
+        0.7497547254165458
+       ],
+       "en_iyi_lojistik": 0.7675541316482367,
+       "en_iyi_agac": 0.761170186013809
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "market.nufus",
+       "isaret": "+",
+       "katsayi": 2.604455930533006,
+       "ihlal": false
+      },
+      {
+       "ad": "market.isik",
+       "isaret": "+",
+       "katsayi": -0.4547925394530914,
+       "ihlal": true
+      },
+      {
+       "ad": "market.poi",
+       "isaret": "+",
+       "katsayi": 0.4688360929151664,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.ofis_okul_yogunlugu",
+       "isaret": "+",
+       "katsayi": -0.6616952644333284,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.ulasim",
+       "isaret": "+",
+       "katsayi": -0.04586877579236413,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.cekim_noktalari",
+       "isaret": "+",
+       "katsayi": 0.21926026917242925,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.kumelesme",
+       "isaret": "kumelesme",
+       "katsayi": 0.7377625538876399,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.ofis_yogunlugu",
+       "isaret": "kisitsiz",
+       "katsayi": 0.13068724374824042,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.okul_universite",
+       "isaret": "+",
+       "katsayi": 0.5777142958908679,
+       "ihlal": false
+      },
+      {
+       "ad": "yazilim_ofisi.sektor_kumesi",
+       "isaret": "kumelesme",
+       "katsayi": -0.047284927573694735,
+       "ihlal": null
+      },
+      {
+       "ad": "yazilim_ofisi.universite",
+       "isaret": "+",
+       "katsayi": -0.1450773945242545,
+       "ihlal": true
+      },
+      {
+       "ad": "yazilim_ofisi.kafe_ortak_calisma",
+       "isaret": "+",
+       "katsayi": -0.01795326910744318,
+       "ihlal": true
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.3421442736776256,
+       0.017641943723091948,
+       0.029312561791019164,
+       0.042202522298758594,
+       -0.0001774654208447357,
+       0.00985938183328423,
+       0.09224820890085964,
+       0.0022048172486466623,
+       0.09041597927680614,
+       0.0020303636325238795,
+       0.008861093936045695,
+       0.00028631591598548
+      ],
+      "std": [
+       0.01408144779901445,
+       0.003859860250114776,
+       0.0044387559956523635,
+       0.003487116258662474,
+       0.0005604823579550969,
+       0.003671022660054312,
+       0.00981548944622681,
+       0.0022217672310828494,
+       0.010773244051264117,
+       0.0007581843310172055,
+       0.002313162310630747,
+       0.0003878738681434006
+      ]
+     }
+    },
+    {
+     "kat": 4,
+     "n_test": 3758,
+     "poz_test": 842,
+     "n_egitim": 14313,
+     "poz_egitim": 3243,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1431,
+       1047,
+       765
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 15,
+       "min_ornek": 100
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.776784759110485,
+        0.7918091469937613,
+        0.795772941246626,
+        0.7960931157369515
+       ],
+       "agac": [
+        0.7914418266094403,
+        0.7933539417221919,
+        0.7895955702480616,
+        0.7917880006164841,
+        0.7872754740532674,
+        0.7881440640794831,
+        0.7804427017446315,
+        0.7846471158816509
+       ],
+       "en_iyi_lojistik": 0.7960931157369515,
+       "en_iyi_agac": 0.7933539417221919
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "market.nufus",
+       "isaret": "+",
+       "katsayi": 2.35189877622475,
+       "ihlal": false
+      },
+      {
+       "ad": "market.isik",
+       "isaret": "+",
+       "katsayi": -0.3780603380231271,
+       "ihlal": true
+      },
+      {
+       "ad": "market.poi",
+       "isaret": "+",
+       "katsayi": 0.4243666994590291,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.ofis_okul_yogunlugu",
+       "isaret": "+",
+       "katsayi": -0.7871750016099307,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.ulasim",
+       "isaret": "+",
+       "katsayi": -0.0828970460740821,
+       "ihlal": true
+      },
+      {
+       "ad": "kafe_restoran.cekim_noktalari",
+       "isaret": "+",
+       "katsayi": 0.2761792331100991,
+       "ihlal": false
+      },
+      {
+       "ad": "kafe_restoran.kumelesme",
+       "isaret": "kumelesme",
+       "katsayi": 0.8303958442087019,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.ofis_yogunlugu",
+       "isaret": "kisitsiz",
+       "katsayi": 0.14373973687471983,
+       "ihlal": null
+      },
+      {
+       "ad": "ticari_ofis.okul_universite",
+       "isaret": "+",
+       "katsayi": 0.6423878497472375,
+       "ihlal": false
+      },
+      {
+       "ad": "yazilim_ofisi.sektor_kumesi",
+       "isaret": "kumelesme",
+       "katsayi": -0.07187995770227686,
+       "ihlal": null
+      },
+      {
+       "ad": "yazilim_ofisi.universite",
+       "isaret": "+",
+       "katsayi": -0.16874854303960363,
+       "ihlal": true
+      },
+      {
+       "ad": "yazilim_ofisi.kafe_ortak_calisma",
+       "isaret": "+",
+       "katsayi": -0.0014026624306859039,
+       "ihlal": true
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.33154008754874875,
+       0.013710631476179746,
+       0.037798077011373096,
+       0.05957099336967413,
+       -0.0013902181222278376,
+       0.0172573278468763,
+       0.13958033398118905,
+       0.018771285343363708,
+       0.12764484137096682,
+       -0.0013845154734216324,
+       0.007520567203477857,
+       1.624330640769278e-05
+      ],
+      "std": [
+       0.010540874293533571,
+       0.004234216063123452,
+       0.007191290816113647,
+       0.004902330760129985,
+       0.0010263234828740283,
+       0.006673334565347174,
+       0.014413567258230793,
+       0.0043636909274560615,
+       0.00909026823532544,
+       0.0015069127470137445,
+       0.00252142324304136,
+       2.4815718845059326e-05
+      ]
+     }
+    }
+   ],
+   "tur_sayimi": {
+    "lojistik": 5,
+    "agac": 0
+   },
+   "deger_asildi_1": true,
+   "deger_asildi_3": true,
+   "ifade_1": "ana modelle aynı yönde (değer aşıldı); eşik kararı yalnızca ana modelden gelir",
+   "ifade_3": "ana modelle aynı yönde (değer aşıldı); eşik kararı yalnızca ana modelden gelir",
+   "spearman_ana": 0.9870395114109366,
+   "jaccard_ana": 0.7056603773584905
+  },
+  "kendi_haric": {
+   "ad": "kendi hücresi çıkarılmış model",
+   "ozellikler": [
+    "nufus",
+    "isik",
+    "poi"
+   ],
+   "olcutler": {
+    "ilk10_isabet": 0.3735862913096696,
+    "lift": 3.7358629130966956,
+    "pr_auc": 0.7735641333767221,
+    "pr_auc_pi_lab_orani": 3.4220507843943073,
+    "auc": 0.9249891612192712,
+    "pi_duzeltme": {
+     "0.5": {
+      "c": 0.5,
+      "pi": 0.4521055835316253,
+      "alfa": 0.2920777920777921,
+      "auc": 1.1003331389569466,
+      "pr_auc": 0.9909960670900793,
+      "pr_auc_pi_orani": 2.1919571515770895
+     },
+     "0.75": {
+      "c": 0.75,
+      "pi": 0.30140372235441687,
+      "alfa": 0.09735926402593072,
+      "auc": 0.970828696602809,
+      "pr_auc": 0.937502557951564,
+      "pr_auc_pi_orani": 3.110454478226936
+     },
+     "1": {
+      "c": 1.0,
+      "pi": 0.22605279176581264,
+      "alfa": 0.0,
+      "auc": 0.9249891612192712,
+      "pr_auc": 0.7735641333767221,
+      "pr_auc_pi_orani": 3.4220507843943073
+     }
+    },
+    "katlama_isabet": [
+     0.4064245810055866,
+     0.3462305986696231,
+     0.37697160883280756,
+     0.334510595358224,
+     0.36912114014251785
+    ]
+   },
+   "final_tur": "lojistik",
+   "katlamalar": [
+    {
+     "kat": 0,
+     "n_test": 3388,
+     "poz_test": 716,
+     "n_egitim": 14683,
+     "poz_egitim": 3369,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1593,
+       803,
+       973
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 15,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7419566805554417,
+        0.7541384722352641,
+        0.7555826059854777,
+        0.755672604103446
+       ],
+       "agac": [
+        0.7481621489170278,
+        0.7461158351043499,
+        0.7471930382570777,
+        0.7466774795137162,
+        0.7471681583918238,
+        0.7460593409469084,
+        0.7469409037852149,
+        0.747007302079103
+       ],
+       "en_iyi_lojistik": 0.755672604103446,
+       "en_iyi_agac": 0.7481621489170278
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.6707565193576315,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.2855944342101373,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 0.9830054679380382,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.44944779880255836,
+       0.02359337840767073,
+       0.12666039202433327
+      ],
+      "std": [
+       0.015253209409844865,
+       0.009597985157301968,
+       0.013519086585171534
+      ]
+     }
+    },
+    {
+     "kat": 1,
+     "n_test": 3473,
+     "poz_test": 902,
+     "n_egitim": 14598,
+     "poz_egitim": 3183,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1647,
+       660,
+       876
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 1.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 31,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7382216394327523,
+        0.749656296865819,
+        0.7502668473649002,
+        0.7501206816785618
+       ],
+       "agac": [
+        0.7439763814493693,
+        0.7434682827499571,
+        0.7457645586694581,
+        0.7450182945005707,
+        0.744518610557098,
+        0.7434861545401409,
+        0.745762092918993,
+        0.7442618316172137
+       ],
+       "en_iyi_lojistik": 0.7502668473649002,
+       "en_iyi_agac": 0.7457645586694581
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.691193281814059,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.41669738046896193,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.0562905300533147,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.4128959850200644,
+       0.023944167711137887,
+       0.16780818443200335
+      ],
+      "std": [
+       0.014221172970178336,
+       0.004688783292113017,
+       0.009633575455170445
+      ]
+     }
+    },
+    {
+     "kat": 2,
+     "n_test": 3577,
+     "poz_test": 634,
+     "n_egitim": 14494,
+     "poz_egitim": 3451,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       2079,
+       927,
+       445
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 15,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.747944493994044,
+        0.7637239051908628,
+        0.7665111851956846,
+        0.7668580801852612
+       ],
+       "agac": [
+        0.7589504449139796,
+        0.7565835238863355,
+        0.7592214160554925,
+        0.7576099222199658,
+        0.7592532065198793,
+        0.7578179826505357,
+        0.7590466702687365,
+        0.7590751723859045
+       ],
+       "en_iyi_lojistik": 0.7668580801852612,
+       "en_iyi_agac": 0.7592532065198793
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.8795960905772344,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.5087148903855341,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.1036457152570818,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.37905911137762804,
+       0.049423738799176206,
+       0.14979513195791963
+      ],
+      "std": [
+       0.01742308822632305,
+       0.00892737800962609,
+       0.013226746791078542
+      ]
+     }
+    },
+    {
+     "kat": 3,
+     "n_test": 3875,
+     "poz_test": 991,
+     "n_egitim": 14196,
+     "poz_egitim": 3094,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1462,
+       1007,
+       625
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 31,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7299027293128878,
+        0.7489288414539116,
+        0.7509809697484022,
+        0.7510775019878045
+       ],
+       "agac": [
+        0.7486568986185359,
+        0.7475467598201985,
+        0.7488741788345621,
+        0.7479894952479936,
+        0.7486963520638245,
+        0.7482435115960248,
+        0.7493367869263233,
+        0.7482024515249096
+       ],
+       "en_iyi_lojistik": 0.7510775019878045,
+       "en_iyi_agac": 0.7493367869263233
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.872908062571801,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.4303510859528844,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.0870468014374488,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.3773311584711067,
+       0.01914534816948964,
+       0.15062832367125414
+      ],
+      "std": [
+       0.014123165277682323,
+       0.004209256440851996,
+       0.0125498070684127
+      ]
+     }
+    },
+    {
+     "kat": 4,
+     "n_test": 3758,
+     "poz_test": 842,
+     "n_egitim": 14313,
+     "poz_egitim": 3243,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1431,
+       1047,
+       765
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 1.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 31,
+       "min_ornek": 100
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7622634313575558,
+        0.7815621467490153,
+        0.7838802054816144,
+        0.783855003262686
+       ],
+       "agac": [
+        0.7796884724241394,
+        0.7794624198368579,
+        0.7801124867017913,
+        0.7792827502590809,
+        0.7798248031560027,
+        0.7797068971934914,
+        0.7798772894000164,
+        0.7802438947268368
+       ],
+       "en_iyi_lojistik": 0.7838802054816144,
+       "en_iyi_agac": 0.7802438947268368
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.7239490864859963,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.4062387644969815,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.065800809138543,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.38599708305208413,
+       0.023454408674343164,
+       0.16984949150963743
+      ],
+      "std": [
+       0.012455144204827184,
+       0.005078822779198263,
+       0.015444298658034072
+      ]
+     }
+    }
+   ],
+   "tur_sayimi": {
+    "lojistik": 5,
+    "agac": 0
+   },
+   "deger_asildi_1": true,
+   "deger_asildi_3": true,
+   "ifade_1": "ana modelle aynı yönde (değer aşıldı); eşik kararı yalnızca ana modelden gelir",
+   "ifade_3": "ana modelle aynı yönde (değer aşıldı); eşik kararı yalnızca ana modelden gelir",
+   "spearman_ana": 0.9924937028646108,
+   "jaccard_ana": 0.8543589743589743
+  },
+  "res5": {
+   "ad": "blok çözünürlüğü 5",
+   "olcutler": {
+    "ilk10_isabet": 0.3682007343941249,
+    "lift": 3.6820073439412484,
+    "pr_auc": 0.7627248088702961,
+    "pr_auc_pi_lab_orani": 3.3741003723611067,
+    "auc": 0.9251421381164343,
+    "pi_duzeltme": {
+     "0.5": {
+      "c": 0.5,
+      "pi": 0.4521055835316253,
+      "alfa": 0.2920777920777921,
+      "auc": 1.1005492317641097,
+      "pr_auc": 0.9917226230638427,
+      "pr_auc_pi_orani": 2.193564200904125
+     },
+     "0.75": {
+      "c": 0.75,
+      "pi": 0.30140372235441687,
+      "alfa": 0.09735926402593072,
+      "auc": 0.9709981736616945,
+      "pr_auc": 0.9389833043026163,
+      "pr_auc_pi_orani": 3.115367311882358
+     },
+     "1": {
+      "c": 1.0,
+      "pi": 0.22605279176581264,
+      "alfa": 0.0,
+      "auc": 0.9251421381164343,
+      "pr_auc": 0.7627248088702961,
+      "pr_auc_pi_orani": 3.3741003723611067
+     }
+    },
+    "katlama_isabet": [
+     0.34735557363710334,
+     0.6344339622641509,
+     0.34255523535062443,
+     0.2867072111207645,
+     0.3225
+    ]
+   },
+   "final_tur": "lojistik",
+   "katlamalar": [
+    {
+     "kat": 0,
+     "n_test": 5399,
+     "poz_test": 1229,
+     "n_egitim": 12672,
+     "poz_egitim": 2856,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       807,
+       1267,
+       782
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 15,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7681461270609008,
+        0.7848702213105835,
+        0.7885432829508744,
+        0.7890154899637977
+       ],
+       "agac": [
+        0.7725089925371685,
+        0.772536403993601,
+        0.7734040483690662,
+        0.7725070480003428,
+        0.7736864481601592,
+        0.7717158183210082,
+        0.7735188534250953,
+        0.771584993151344
+       ],
+       "en_iyi_lojistik": 0.7890154899637977,
+       "en_iyi_agac": 0.7736864481601592
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.8188142281130295,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.7897274964869142,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.5167278860020037,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.33267795237680053,
+       0.05711448039622881,
+       0.22496361119744462
+      ],
+      "std": [
+       0.01265574627138297,
+       0.006959283764439187,
+       0.0136556704714891
+      ]
+     }
+    },
+    {
+     "kat": 1,
+     "n_test": 4081,
+     "poz_test": 424,
+     "n_egitim": 13990,
+     "poz_egitim": 3661,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1048,
+       926,
+       1687
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 15,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7520535157373024,
+        0.7714687328065818,
+        0.7747600525193103,
+        0.7751572499489973
+       ],
+       "agac": [
+        0.7689048277831763,
+        0.7674258908152889,
+        0.7682647637598566,
+        0.7680641993042996,
+        0.7707846737105717,
+        0.7675290153002116,
+        0.769148437783688,
+        0.7679236465239571
+       ],
+       "en_iyi_lojistik": 0.7751572499489973,
+       "en_iyi_agac": 0.7707846737105717
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.8989081067307625,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.7694210425160781,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.4477609878679731,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.5023252040306394,
+       0.037826447544836515,
+       0.2825490042007761
+      ],
+      "std": [
+       0.01454744511835051,
+       0.010066901641223435,
+       0.017453875312781565
+      ]
+     }
+    },
+    {
+     "kat": 2,
+     "n_test": 3967,
+     "poz_test": 1041,
+     "n_egitim": 14104,
+     "poz_egitim": 3044,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1159,
+       948,
+       937
+      ],
+      "tur": "agac",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 31,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7207331632020867,
+        0.7404450883057784,
+        0.7446428366505783,
+        0.7451894349648653
+       ],
+       "agac": [
+        0.745849774005691,
+        0.7452420247156631,
+        0.7460946282558366,
+        0.7457799356120427,
+        0.7458823362836235,
+        0.7453310875718987,
+        0.7464694567995384,
+        0.7458716069904373
+       ],
+       "en_iyi_lojistik": 0.7451894349648653,
+       "en_iyi_agac": 0.7464694567995384
+      }
+     },
+     "secilen_tur": "agac",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.410554258100155,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.5157686287125783,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.3832434777831182,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.17282826525776904,
+       0.006953233329158171,
+       0.2921119621963122
+      ],
+      "std": [
+       0.015550451206904896,
+       0.00243445331654288,
+       0.01623242295561463
+      ]
+     }
+    },
+    {
+     "kat": 3,
+     "n_test": 3740,
+     "poz_test": 1151,
+     "n_egitim": 14331,
+     "poz_egitim": 2934,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1774,
+       269,
+       891
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 1.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.05,
+       "yaprak": 31,
+       "min_ornek": 20
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7334769763247512,
+        0.7418361268012923,
+        0.7428718656874599,
+        0.7427766793189488
+       ],
+       "agac": [
+        0.7401453325574398,
+        0.7387388017416385,
+        0.7410067500658929,
+        0.7396658976283508,
+        0.7409334000939068,
+        0.7383314891342324,
+        0.7409393217687925,
+        0.7398262040170058
+       ],
+       "en_iyi_lojistik": 0.7428718656874599,
+       "en_iyi_agac": 0.7410067500658929
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.255687431388359,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.46012279501878084,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.382159166439341,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.27806002319201867,
+       0.03672663123802679,
+       0.2028399505428627
+      ],
+      "std": [
+       0.01083424467938364,
+       0.006461155705142135,
+       0.009168399679648472
+      ]
+     }
+    },
+    {
+     "kat": 4,
+     "n_test": 884,
+     "poz_test": 240,
+     "n_egitim": 17187,
+     "poz_egitim": 3845,
+     "secim": {
+      "az_pozitif": false,
+      "ic_pozitif": [
+       1937,
+       614,
+       1294
+      ],
+      "tur": "lojistik",
+      "loj_ayar": {
+       "C": 10.0
+      },
+      "agac_ayar": {
+       "ogrenme_hizi": 0.1,
+       "yaprak": 15,
+       "min_ornek": 100
+      },
+      "ic_pr_auc": {
+       "lojistik": [
+        0.7171956773406842,
+        0.7271787889061918,
+        0.728222914965183,
+        0.7283138986761047
+       ],
+       "agac": [
+        0.7232284378555298,
+        0.7235434920624771,
+        0.7227475388064771,
+        0.7232645486188138,
+        0.7234961585944911,
+        0.7241208115632211,
+        0.7226126880116249,
+        0.7235599361533361
+       ],
+       "en_iyi_lojistik": 0.7283138986761047,
+       "en_iyi_agac": 0.7241208115632211
+      }
+     },
+     "secilen_tur": "lojistik",
+     "isaret": [
+      {
+       "ad": "nufus",
+       "isaret": "+",
+       "katsayi": 2.505723289714475,
+       "ihlal": false
+      },
+      {
+       "ad": "isik",
+       "isaret": "+",
+       "katsayi": -0.5854385401072646,
+       "ihlal": true
+      },
+      {
+       "ad": "poi",
+       "isaret": "+",
+       "katsayi": 1.397223373002537,
+       "ihlal": false
+      }
+     ],
+     "perm_importance": {
+      "ortalama": [
+       0.3233382237124404,
+       0.04277209358906901,
+       0.187730902491516
+      ],
+      "std": [
+       0.02425044126862369,
+       0.015990521307710153,
+       0.018739335724057202
+      ]
+     }
+    }
+   ],
+   "tur_sayimi": {
+    "lojistik": 4,
+    "agac": 1
+   },
+   "kat_sayilari": [
+    5399,
+    4081,
+    3967,
+    3740,
+    884
+   ],
+   "deger_asildi_1": true,
+   "deger_asildi_3": true,
+   "ifade_1": "ana modelle aynı yönde (değer aşıldı); eşik kararı yalnızca ana modelden gelir",
+   "ifade_3": "ana modelle aynı yönde (değer aşıldı); eşik kararı yalnızca ana modelden gelir",
+   "spearman_ana": 0.9860094799718736,
+   "jaccard_ana": 0.8823529411764706
+  }
+ },
+ "histogram": {
+  "kenar": [
+   0.0,
+   0.049604610699845744,
+   0.09920922139969149,
+   0.14881383209953725,
+   0.19841844279938298,
+   0.2480230534992287,
+   0.2976276641990745,
+   0.3472322748989202,
+   0.39683688559876595,
+   0.4464414962986117,
+   0.4960461069984574,
+   0.5456507176983032,
+   0.595255328398149,
+   0.6448599390979947,
+   0.6944645497978404,
+   0.7440691604976861,
+   0.7936737711975319,
+   0.8432783818973777,
+   0.8928829925972234,
+   0.9424876032970692,
+   0.9920922139969149
+  ],
+  "pozitif": [
+   117,
+   100,
+   76,
+   56,
+   65,
+   109,
+   108,
+   181,
+   166,
+   189,
+   226,
+   265,
+   244,
+   375,
+   423,
+   435,
+   406,
+   262,
+   163,
+   119
+  ],
+  "etiketsiz": [
+   9078,
+   1021,
+   616,
+   391,
+   309,
+   317,
+   282,
+   278,
+   241,
+   270,
+   249,
+   201,
+   181,
+   166,
+   125,
+   125,
+   69,
+   23,
+   32,
+   12
+  ]
+ },
+ "aciklama": {
+  "verildi": true,
+  "ilk10_en_buyuk_katki_sayimi": {
+   "nufus": 1735,
+   "isik": 0,
+   "poi": 73
+  },
+  "karma_skor": {
+   "final_tur": "lojistik",
+   "katlar": [
+    {
+     "kat": 0,
+     "tur": "lojistik",
+     "n_hucre": 3388,
+     "ilk10_hucre": 398
+    },
+    {
+     "kat": 1,
+     "tur": "lojistik",
+     "n_hucre": 3473,
+     "ilk10_hucre": 551
+    },
+    {
+     "kat": 2,
+     "tur": "lojistik",
+     "n_hucre": 3577,
+     "ilk10_hucre": 38
+    },
+    {
+     "kat": 3,
+     "tur": "agac",
+     "n_hucre": 3875,
+     "ilk10_hucre": 656
+    },
+    {
+     "kat": 4,
+     "tur": "lojistik",
+     "n_hucre": 3758,
+     "ilk10_hucre": 165
+    }
+   ],
+   "ilk10_toplam": 1808,
+   "uyumsuz_kat_sayisi": 1,
+   "uyumsuz_hucre": 3875,
+   "uyumsuz_ilk10_hucre": 656
+  }
+ },
+ "dis_kontrol": {
+  "test_sayisi": "452 geçti (`.venv/Scripts/python.exe -m pytest -q`; başlangıçta 391, 5.4b için 61 yeni test; diskteki rapor = kod çıktısı testi dahil)",
+  "ad_taramasi": "TEMİZ (bulgu yok; taranan tekil ad 278)",
+  "sha_sonucu": "23 dosyanın (6 endeks parquet, 4 profil, `models/agirliklar.json`, `reports/endeks-ilk20-ilceler-istanbul.md`, 5.4a kontrol tablosu ve yedeği, 9 adet `models/yerlesim_pozitif_*`) SHA-256 değeri önce ve sonra aynı; `features/yerlesim_istanbul_market.parquet` SHA-256 değeri düzeltme 1 öncesi ve sonrası aynı",
+  "kurulum_notu": "`pip install --no-deps --only-binary=:all: lightgbm` bir kez denendi ve kuruldu (lightgbm 4.7.0, Windows tekerlek dosyası); `pip freeze` önce/sonra karşılaştırması: tek fark `lightgbm==4.7.0` satırının eklenmesi (68 satır -> 69 satır), mevcut hiçbir paketin sürümü değişmedi; başka paket kurulmadı; HistGradientBoostingClassifier yedeği kullanılmadı (kod yolu testlidir)",
+  "git_notu": "eşik dosyası `tasks/faz5-esikler.md` commit 2fbe531 ve 7ac7d2e (2026-12-10); yerleşim görevi dc4b18f (2026-12-10); 5.4b görevi 38b633a (2026-12-15). Sıra `git log` ile doğrulandı: eşik ve görev commit'leri sonuç dosyalarından önceydi; sonuç dosyaları bu rapor yazılırken commit edilmemişti. Sonuç dosyalarının commit kimliği commit'ten sonra oluşacağı için bu raporda yoktur (commit sonrası)"
+ }
+}
