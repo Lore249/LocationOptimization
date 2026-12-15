@@ -1,0 +1,363 @@
+yolcu_hat,yolcu_istasyon,konum_ad,konum_proje,yontem,durum,gerekce
+F1-TAKSIM-KABATAS FUNIKILER HATTI,Kabataş,Kabataş,F1 Taksim - Kabataş Füniküler Hattı,otomatik ad eşleşmesi,eşleşti,
+F1-TAKSIM-KABATAS FUNIKILER HATTI,Taksim,Taksim,F1 Taksim - Kabataş Füniküler Hattı,otomatik ad eşleşmesi,eşleşti,
+F4 RUMELI HISARUSTU -ASIYAN,Aşiyan,Aşiyan,F4 Boğaziçi Üniversitesi / Hisarüstü-Aşiyan Füniküler Hattı,otomatik ad eşleşmesi,eşleşti,
+F4 RUMELI HISARUSTU -ASIYAN,Rumeli Hisarüstü,Rumeli Hisarüstü,F4 Boğaziçi Üniversitesi / Hisarüstü-Aşiyan Füniküler Hattı,otomatik ad eşleşmesi,eşleşti,
+IETT NOSTALJIK TRAMVAY,,,,elle,eşleşmedi,yolcu satırlarında istasyon adı boş; konum atanamaz (hat: İETT nostaljik tramvay; konum verisinde bu hatta ait proje yok)
+IETT TUNEL,Beyoğlu,Tünel,F2 Karaköy - Beyoğlu Tünel Füniküler Hattı,elle,eşleşti,F2 hattında iki istasyon var; Karaköy otomatik eşleşti; proje adı 'Karaköy - Beyoğlu Tünel' ve eleme: kalan konum noktası Tünel
+IETT TUNEL,Karaköy,Karaköy,F2 Karaköy - Beyoğlu Tünel Füniküler Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Aksaray,Aksaray,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Aksaray 1,Aksaray,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Ataköy,Ataköy - Şirinevler,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,elle,eşleşti,konum adı yolcu adını içerir (Ataköy - Şirinevler); M1A'da başka Ataköy noktası yok
+M1-YENIKAPI-HAVALIMANI,Bahçelievler,Bahçelievler,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Bakırköy,Bakırköy,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Bayrampaşa,Bayrampaşa,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Bağcılar Meydan,Bağcılar Meydan,M1B Otogar - Kirazlı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Davutpaşa,Davutpaşa - YTÜ,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,elle,eşleşti,konum adı yolcu adını içerir (Davutpaşa - YTÜ); tek aday
+M1-YENIKAPI-HAVALIMANI,Emniyet,Emniyet - Fatih,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,elle,eşleşti,konum adı yolcu adını içerir (Emniyet - Fatih); tek aday
+M1-YENIKAPI-HAVALIMANI,Esenler,Esenler,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Esenler,Esenler,M1B Otogar - Kirazlı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Havaalanı,Havaalanı,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Kartaltepe,Kocatepe,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,elle,eşleşti,"kullanıcı kararı (karar 47); kaynak: Vikipedi ve rota siteleri; ad eşleşmesi, veriyle kanıtlanmış değil"
+M1-YENIKAPI-HAVALIMANI,Kirazlı,Kirazlı,M1B Otogar - Kirazlı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Menderes,Menderes,M1B Otogar - Kirazlı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Merter,Merter,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Otogar,Otogar,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Otogar 1,Otogar,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Sağmalcılar,Sağmalcılar,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Terazidere,Terazidere,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Ulubatlı,Topkapı - Ulubatlı,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,elle,eşleşti,konum adı yolcu adını içerir (Topkapı - Ulubatlı); tek aday
+M1-YENIKAPI-HAVALIMANI,Yenibosna,Yenibosna,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Yenikapı,Yenikapı,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Zeytinburnu,Zeytinburnu,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,Üçyüzlü,Üçyüzlü,M1B Otogar - Kirazlı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M1-YENIKAPI-HAVALIMANI,İdtm,Dünya  Ticaret Merkezi,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,elle,eşleşti,İDTM kısaltması = Dünya Ticaret Merkezi; M1A'da başka ticaret merkezi noktası yok (doğrulanacak)
+M2-YENIKAPI-HACIOSMAN,4 Levent 2 Güney,4. Levent,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,4 Levent Kuzey,4. Levent,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Atatürk Oto Sanayi Güney,Atatürk Oto Sanayi,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Atatürk Oto Sanayi Kuzey,Atatürk Oto Sanayi,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Darüşşafaka,Darüşşafaka,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Gayrettepe,Gayrettepe,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Hacıosman,Hacıosman,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Haliç güney,Haliç,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Haliç kuzey,Haliç,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Levent 2 Kuzey,Levent,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Levent Güney,Levent,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Osmanbey 2 Güney,Osmanbey,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Osmanbey Kuzey,Osmanbey,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Sanayi Mah. Güney,Sanayi Mah.,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Sanayi Mah. Kuzey,Sanayi Mah.,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Seyrantepe 1 Batı,Seyrantepe,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Seyrantepe 2 Doğu,Seyrantepe,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Seyrantepe 3 Stad Girişi,Seyrantepe,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,elle,eşleşti,Seyrantepe 1 Batı ve 2 Doğu otomatik olarak M2 Seyrantepe'ye eşleşti; 3 numaralı giriş aynı istasyon adı
+M2-YENIKAPI-HACIOSMAN,Taksim Güney,Taksim,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Vezneciler Güney,Vezneciler - İstanbul Ünv.,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,elle,eşleşti,konum adı yolcu adının ilk sözcüğünü içerir (Vezneciler - İstanbul Ünv.); tek aday
+M2-YENIKAPI-HACIOSMAN,Vezneciler Kuzey,Vezneciler - İstanbul Ünv.,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,elle,eşleşti,Vezneciler Güney ile aynı istasyon (yön eki)
+M2-YENIKAPI-HACIOSMAN,Yenikapı Güney,Yenikapı,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Yenikapı Kuzey,Yenikapı,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,İTÜ Güney,İTÜ Ayazağa,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,elle,eşleşti,konum adı yolcu adını içerir (İTÜ Ayazağa); tek aday
+M2-YENIKAPI-HACIOSMAN,İTÜ kuzey,İTÜ Ayazağa,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,elle,eşleşti,İTÜ Güney ile aynı istasyon (yön eki)
+M2-YENIKAPI-HACIOSMAN,Şişhane Güney,Şişhane - Zemin İstanbul,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,elle,eşleşti,konum adı yolcu adının ilk sözcüğünü içerir (Şişhane - Zemin İstanbul); tek aday
+M2-YENIKAPI-HACIOSMAN,Şişhane Kuzey,Şişhane - Zemin İstanbul,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,elle,eşleşti,Şişhane Güney ile aynı istasyon (yön eki)
+M2-YENIKAPI-HACIOSMAN,Şişli 2 Kuzey,Şişli,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M2-YENIKAPI-HACIOSMAN,Şişli Güney,Şişli,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Bakırköy İdo,Bakırköy Sahil,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,elle,eşleşti,"kullanıcı kararı (karar 47); kaynak: Vikipedi ve rota siteleri; ad eşleşmesi, veriyle kanıtlanmış değil (önceki gerekçe: M3'te 'Bakırköy' sözcüklü tek konum noktası)"
+M3-BASAKSEHIR-OLIMPIYATKOY,Başak Konutları,Başak Konutları,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Haznedar,Haznedar,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Kayaşehir Merkez,Kayaşehir Merkez,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Kirazlı,Kirazlı,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Mahmutbey,Mahmutbey,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Mahmutbey M7 Hol 1,Mahmutbey,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,elle,eşleşti,"M7 ile aktarma holü; adı 'Mahmutbey' ile başlar, M3 hattında tek Mahmutbey noktası"
+M3-BASAKSEHIR-OLIMPIYATKOY,Mahmutbey M7 Hol 2,Mahmutbey,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,elle,eşleşti,"M7 ile aktarma holü; adı 'Mahmutbey' ile başlar, M3 hattında tek Mahmutbey noktası"
+M3-BASAKSEHIR-OLIMPIYATKOY,Mahmutbey M7 Hol 3,Mahmutbey,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,elle,eşleşti,"M7 ile aktarma holü; adı 'Mahmutbey' ile başlar, M3 hattında tek Mahmutbey noktası"
+M3-BASAKSEHIR-OLIMPIYATKOY,Mahmutbey M7 Hol 4,Mahmutbey,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,elle,eşleşti,"M7 ile aktarma holü; adı 'Mahmutbey' ile başlar, M3 hattında tek Mahmutbey noktası"
+M3-BASAKSEHIR-OLIMPIYATKOY,Metrokent,Başakşehir - Metrokent,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,elle,eşleşti,konum adı yolcu adını içerir (Başakşehir - Metrokent); tek aday
+M3-BASAKSEHIR-OLIMPIYATKOY,Molla Gürani,Molla Gürani,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Onurkent,Onurkent,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Siteler,Siteler,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Toplu Konutlar,Toplu Konutlar,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Turgut Özal,Turgut Özal,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Yeni Mahalle,Yeni Mahalle,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Yıldıztepe,Yıldıztepe,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Özgürlük Meydan Kuzey,Özgürlük Meydanı,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,elle,eşleşti,"yazım farkı (Meydan / Meydanı); Özgürlük Meydanı Güney zaten otomatik eşleşti, yön eki"
+M3-BASAKSEHIR-OLIMPIYATKOY,Özgürlük Meydanı Güney,Özgürlük Meydanı,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,İkitelli Sanayi,İkitelli Sanayi,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,İlkyuva,İlkyuva,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,İncirli,İncirli,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,İstoç,İstoç,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M3-BASAKSEHIR-OLIMPIYATKOY,Şehir Hastanesi,Şehir Hastanesi,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Acıbadem (Batı),Acıbadem,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Acıbadem (Doğu),Acıbadem,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Ayrılıkçeşme,Ayrılık Çeşmesi,M4 Kadıköy - SGH Metro Hattı,elle,eşleşti,yazım farkı (Ayrılıkçeşme / Ayrılık Çeşmesi)
+M4-KADIKOY-TAVSANTEPE,Bostancı,Bostancı,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Bostancı (Batı),Bostancı,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Bostancı (Doğu),Bostancı,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Esenkent Cevizli,Esenkent,M4 Kadıköy - SGH Metro Hattı,elle,eşleşti,konum adı yolcu adının ilk sözcüğüdür (Esenkent); M4'te başka Esenkent/Cevizli noktası yok
+M4-KADIKOY-TAVSANTEPE,Fevzi Çakmak,Fevzi Çakmak - Hastane,M4 Kadıköy - SGH Metro Hattı,elle,eşleşti,konum adı yolcu adını içerir (Fevzi Çakmak - Hastane); tek aday
+M4-KADIKOY-TAVSANTEPE,Göztepe,Göztepe,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Gülsuyu,Gülsuyu,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Hastane (Batı),Hastane - Adliye,M4 Kadıköy - SGH Metro Hattı,elle,eşleşti,konum adı 'Hastane - Adliye'; Hastane (Doğu/Adliye) ile aynı istasyonun iki yönü; tek aday
+M4-KADIKOY-TAVSANTEPE,Hastane (Doğu/Adliye),Hastane - Adliye,M4 Kadıköy - SGH Metro Hattı,elle,eşleşti,konum adı 'Hastane - Adliye'; tek aday
+M4-KADIKOY-TAVSANTEPE,Huzurevi,Huzurevi,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Kadıköy (Batı),Kadıköy,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Kadıköy (Doğu),Kadıköy,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Kartal (Batı),Kartal,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Kartal (Doğu),Kartal,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Kozyatağı,Kozyatağı,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Kurtköy,Kurtköy,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Küçükyalı,Küçükyalı,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Maltepe,Maltepe,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Pendik (Batı),Pendik,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Pendik (Doğu),Pendik,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Sabiha Gökçen Havalimanı,Sabiha Gökçen,M4 Kadıköy - SGH Metro Hattı,elle,eşleşti,konum adı yolcu adının başıdır (Sabiha Gökçen); tek aday
+M4-KADIKOY-TAVSANTEPE,Soğanlık,Soğanlık,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Tavşantepe (Batı),Tavşantepe,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Tavşantepe (Doğu),Tavşantepe,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Yakacık (Batı),Yakacık - Adnan Kahveci,M4 Kadıköy - SGH Metro Hattı,elle,eşleşti,konum adı yolcu adının ilk sözcüğünü içerir (Yakacık - Adnan Kahveci); tek aday
+M4-KADIKOY-TAVSANTEPE,Yakacık (Doğu),Yakacık - Adnan Kahveci,M4 Kadıköy - SGH Metro Hattı,elle,eşleşti,Yakacık (Batı) ile aynı istasyon (yön eki)
+M4-KADIKOY-TAVSANTEPE,Yayalar,Yayalar - Şeyhli,M4 Kadıköy - SGH Metro Hattı,elle,eşleşti,konum adı yolcu adını içerir (Yayalar - Şeyhli); tek aday
+M4-KADIKOY-TAVSANTEPE,Yenisahra,Yenisahra,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M4-KADIKOY-TAVSANTEPE,Ünalan,Ünalan,M4 Kadıköy - SGH Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Altunizade 1,Altunizade,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Altunizade 2,Altunizade,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Altınşehir,Altınşehir,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Bağlarbaşı,Bağlarbaşı,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Bulgurlu,Bulgurlu,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Dudullu,Dudullu,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Fıstıkağacı,Fıstık Ağacı,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,elle,eşleşti,yazım farkı (Fıstıkağacı / Fıstık Ağacı)
+M5-USKUDAR CEKMEKOY METROSU,Ihlamurkuyu,Ihlamurkuyu,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Kısıklı,Kısıklı,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Meclis,Meclis,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Necip Fazıl,Necip Fazıl,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Samandıra Merkez,Samandıra Merkez,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Sancaktepe,Sancaktepe,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Sarıgazı,Sarıgazi,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Yamanevler,Yamanevler,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Çakmak,Çakmak,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Çarşı,Çarşı,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Çekmeköy 1,Çekmeköy,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Çekmeköy 2,Çekmeköy,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Ümraniye,Ümraniye,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Üsküdar,Üsküdar,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Üsküdar 1,Üsküdar,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,Üsküdar 2,Üsküdar,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M5-USKUDAR CEKMEKOY METROSU,İmam Hatip Lisesi,İmam Hatip,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,elle,eşleşti,konum adı yolcu adının ilk iki sözcüğüdür (İmam Hatip); tek aday
+M6-LEVENT - RUMELI HISARUSTU,Boğaziçi,Rumeli Hisarüstü,M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı,elle,eşleşti,M6 proje adı 'Boğaziçi Ünv./Hisarüstü'; eleme: Levent konkors satırları Levent'e gidince kalan tek nokta Rumeli Hisarüstü; yolcu istasyon kodu F4 Rumeli Hisarüstü ile aynı ön ekte (doğrulanacak)
+M6-LEVENT - RUMELI HISARUSTU,Etiler,Etiler,M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M6-LEVENT - RUMELI HISARUSTU,Levent Batı konkors,Levent,M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı,elle,eşleşti,konum adı yolcu adının ilk sözcüğü (Levent); konkors = giriş holü; tek aday
+M6-LEVENT - RUMELI HISARUSTU,Levent Doğu konkors,Levent,M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı,elle,eşleşti,Levent Batı konkors ile aynı istasyon (yön eki)
+M6-LEVENT - RUMELI HISARUSTU,Nispetiye,Nispetiye,M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,ALİBEYKÖY BATI,Alibeyköy,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,ALİBEYKÖY DOĞU,Alibeyköy,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,GÖZTEPE BATI,Göztepe Mah.,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,konum adı yolcu adının ilk sözcüğünü içerir (Göztepe Mah.); M7'de tek Göztepe noktası
+M7-KABATAS-MAHMUTBEY,GÖZTEPE DOĞU,Göztepe Mah.,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,GÖZTEPE BATI ile aynı istasyon (yön eki)
+M7-KABATAS-MAHMUTBEY,KARADENİZ MAH. BATI,Karadeniz Mah.,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,KARADENİZ MAH. DOĞU,Karadeniz Mah.,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,KAZIMKARABEKİR,Kazım Karabekir,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,yazım farkı (bitişik / ayrı yazım)
+M7-KABATAS-MAHMUTBEY,KAĞITHANE BATI,Kağıthane,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,KAĞITHANE DOGU,Kağıthane,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,M7 FULYA,Fulya,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,hat ön eki 'M7' çıkarıldığında Fulya
+M7-KABATAS-MAHMUTBEY,M7 YILDIZ 1,Yıldız,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,hat ön eki 'M7' çıkarıldığında Yıldız
+M7-KABATAS-MAHMUTBEY,M7 YILDIZ 2,Yıldız,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,M7 YILDIZ 1 ile aynı istasyon (giriş numarası)
+M7-KABATAS-MAHMUTBEY,MAHMUTBEY M3 HOL 3,Mahmutbey,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,M3 ile aktarma holü; M7 hattında tek Mahmutbey noktası
+M7-KABATAS-MAHMUTBEY,MAHMUTBEY M3 HOL 4,Mahmutbey,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,M3 ile aktarma holü; M7 hattında tek Mahmutbey noktası
+M7-KABATAS-MAHMUTBEY,MAHMUTBEY M7 HOL 1,Mahmutbey,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,M7 holü; M7 hattında tek Mahmutbey noktası
+M7-KABATAS-MAHMUTBEY,MAHMUTBEY M7 HOL 2,Mahmutbey,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,M7 holü; M7 hattında tek Mahmutbey noktası
+M7-KABATAS-MAHMUTBEY,MECİDİYEKÖY BATI,Mecidiyeköy,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,MECİDİYEKÖY DOĞU,Mecidiyeköy,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,NURTEPE BATI,Nurtepe,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,NURTEPE DOĞU,Nurtepe,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,ORUÇREİS BATI,Oruc Reis,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,yazım farkı (Oruç Reis / Oruc Reis)
+M7-KABATAS-MAHMUTBEY,ORUÇREİS DOĞU,Oruc Reis,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,ORUÇREİS BATI ile aynı istasyon (yön eki)
+M7-KABATAS-MAHMUTBEY,TEKSTİLKENT,Tekstilkent - Giyimkent,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,konum adı yolcu adını içerir (Tekstilkent - Giyimkent); tek aday
+M7-KABATAS-MAHMUTBEY,VEYSELKARANİ BATI,Veysel Karani  - Akşemsettin,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,yazım farkı; konum adı 'Veysel Karani  - Akşemsettin' (M7 projesindeki nokta)
+M7-KABATAS-MAHMUTBEY,VEYSELKARANİ DOĞU,Veysel Karani  - Akşemsettin,M7 Yıldız - Mahmutbey Metro Hattı,elle,eşleşti,VEYSELKARANİ BATI ile aynı istasyon (yön eki)
+M7-KABATAS-MAHMUTBEY,YENİMAHALLE,Yenimahalle,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,YEŞİLPINAR,Yeşilpınar,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,ÇAĞLAYAN BATI,Çağlayan,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,ÇAĞLAYAN DOĞU,Çağlayan,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,ÇIRÇIR BATI,Çırçır,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M7-KABATAS-MAHMUTBEY,ÇIRÇIR DOĞU,Çırçır,M7 Yıldız - Mahmutbey Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,AYŞE KADIN,Ayşe Kadın,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,BOSTANCI,Bostancı,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,DUDULLU,Dudullu,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,EMİN ALİ PAŞA,Emin Ali Paşa,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,HUZUR,Huzur,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,KAYIŞDAĞI,Kayışdağı,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,KOZYATAĞI,Kozyatağı,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,KÜÇÜKBAKKALKÖY,Küçükbakkalköy,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,MEVLANA,Mevlana,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,MODOKO KEYAP,Modoko - Keyap,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,PARSELLER,Parseller,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,İMES,İmes,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M8 DUDULLU - BOSTANCI,İÇERENKÖY,İçerenköy,M8 Dudullu - Bostancı Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,15.Tem,15 Temmuz,M9 Ataköy - Olimpiyat Metro Hattı,elle,eşleşti,kısaltma (Tem = Temmuz)
+M9 ATAKOY-IKITELLI METRO,29 EKİM CUMHURİYET-İHLAS YUVA,29 Ekim - Cumhuriyet,M9 Ataköy - Olimpiyat Metro Hattı,elle,eşleşti,konum adı yolcu adının ilk bölümüdür (29 Ekim - Cumhuriyet); tek aday
+M9 ATAKOY-IKITELLI METRO,ATAKÖY,Ataköy,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,ATATÜRK MAHALLESİ,Atatürk Mahallesi,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,BAHARİYE,Bahariye,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,DOĞU SANAYİ,Doğu Sanayi,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,HALKALI GÜNEY,Halkalı Caddesi,M9 Ataköy - Olimpiyat Metro Hattı,elle,eşleşti,M9'da 'Halkalı' sözcüklü tek konum noktası (Halkalı Caddesi) (doğrulanacak)
+M9 ATAKOY-IKITELLI METRO,HALKALI KUZEY,Halkalı Caddesi,M9 Ataköy - Olimpiyat Metro Hattı,elle,eşleşti,HALKALI GÜNEY ile aynı istasyon (yön eki) (doğrulanacak)
+M9 ATAKOY-IKITELLI METRO,MASKO,Masko,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,MİMAR SİNAN,Mimar Sinan,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,OLİMPİYAT BATI,Olimpiyat,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,OLİMPİYAT DOĞU,Olimpiyat,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,YENİBOSNA,Yenibosna,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,ZİYA GÖKALP MAH,Ziya Gökalp Mahallesi,M9 Ataköy - Olimpiyat Metro Hattı,elle,eşleşti,kısaltma (Mah = Mahallesi)
+M9 ATAKOY-IKITELLI METRO,ÇOBANÇEŞME,Çobançeşme,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+M9 ATAKOY-IKITELLI METRO,İKİTELLİ SANAYİ,İkitelli Sanayi,M9 Ataköy - Olimpiyat Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Aksaray,Aksaray,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Akıncılar,Akıncılar,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Akşemsettin,Akşemsettin,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Atatürk Öğrenci Yurdu,Cevizlibağ,T1 Kabataş - Bağcılar Tramvay Hattı,elle,eşleşti,"kullanıcı kararı (karar 47); kaynak: Vikipedi ve rota siteleri; ad eşleşmesi, veriyle kanıtlanmış değil"
+T1-KABATAS-BAGCILAR,Bağcılar,Bağcılar,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Beyazıt,Beyazıt,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Cami,,,elle,belirsiz,"ad eşleşmesi yok; olası aday Yavuz Selim Camii (adlar farklı), eleme tek adayı göstermiyor; karar 47: dışarıda kalır"
+T1-KABATAS-BAGCILAR,Eminönü 2,Eminönü,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Fındıklı,Fındıklı,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Fındıkzade,Fındıkzade,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Gülhane,Gülhane,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Güneştepe,Güneştepe,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Güngören,Güngören,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Haseki,Haseki,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Kabataş,Kabataş,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Kabataş 2,Kabataş,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Karaköy,Karaköy,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Keresteciler,,,elle,belirsiz,"ad eşleşmesi yok; T1'de eşleşmemiş konum noktaları Cevizlibağ, Merter Tekstil Merkezi, Seyitnizam, Yavuz Selim Camii; eleme tek adayı göstermiyor; karar 47: dışarıda kalır"
+T1-KABATAS-BAGCILAR,Laleli,Üniversite-Laleli,T1 Kabataş - Bağcılar Tramvay Hattı,elle,eşleşti,konum adı yolcu adını içerir (Üniversite-Laleli); tek aday
+T1-KABATAS-BAGCILAR,MehmetAkif,Mehmet Akif,T1 Kabataş - Bağcılar Tramvay Hattı,elle,eşleşti,yazım farkı (bitişik / ayrı yazım)
+T1-KABATAS-BAGCILAR,Merkezefendi,Merkezefendi,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Mithatpaşa,Mithatpaşa,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Pazartekke,Pazartekke,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Sirkeci,Sirkeci,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Soğanlı,Soğanlı,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Sultanahmet,Sultanahmet,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Tophane,Tophane,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Topkapı,Topkapı,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Yusufpaşa,Yusufpaşa,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Zeytinburnu 2,Zeytinburnu,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Çapa,Çapa,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T1-KABATAS-BAGCILAR,Çemberlitaş,Çemberlitaş,T1 Kabataş - Bağcılar Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T3-KADIKOY-MODA,,,,elle,eşleşmedi,yolcu satırlarında istasyon adı boş; konum atanamaz (hat: T3 Kadıköy-Moda)
+T4-TOPKAPI-MESCID-I SELAM,Ali Fuat Başgil,Ali Fuat Başgil,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Baştabya,50.Yıl,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,"kullanıcı kararı (karar 47); kaynak: Vikipedi ve rota siteleri; ad eşleşmesi, veriyle kanıtlanmış değil"
+T4-TOPKAPI-MESCID-I SELAM,Bereç,Uluyol-Bereç,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,konum adı yolcu adını içerir (Uluyol-Bereç); tek aday
+T4-TOPKAPI-MESCID-I SELAM,Cebeci,Cebeci,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Cumhuriyet,Cumhuriyet Mah.,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,konum adı yolcu adını içerir (Cumhuriyet Mah.); tek aday
+T4-TOPKAPI-MESCID-I SELAM,Demirkapı,Demirkapı,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Edirnekapı,Edirnekapı,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Fetihkapı,Fetihkapı,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Hacı Şükrü,Hacı Şükrü,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Karadeniz Mahallesi,Karadeniz,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,konum adı 'Karadeniz'; tek aday
+T4-TOPKAPI-MESCID-I SELAM,Kiptaş Venezia,Metris,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,"kullanıcı kararı (karar 47); kaynak: Vikipedi ve rota siteleri; ad eşleşmesi, veriyle kanıtlanmış değil"
+T4-TOPKAPI-MESCID-I SELAM,Mescidi Selam,Mescid-i Selam,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,yazım farkı (Mescidi Selam / Mescid-i Selam)
+T4-TOPKAPI-MESCID-I SELAM,Rami,Rami,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Sağmalcılar,Sağmalcılar-Pancar Motor,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,konum adı yolcu adını içerir (Sağmalcılar-Pancar Motor); tek aday
+T4-TOPKAPI-MESCID-I SELAM,Sultançiftliği,Sultançifliği,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,yazım farkı (Sultançiftliği / Sultançifliği)
+T4-TOPKAPI-MESCID-I SELAM,T4 KİPTAŞ VENEZİA,Metris,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,"kullanıcı kararı (karar 47); kaynak: Vikipedi ve rota siteleri; ad eşleşmesi, veriyle kanıtlanmış değil"
+T4-TOPKAPI-MESCID-I SELAM,Taşköprü,Taşköprü,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Topkapı,,,elle,eşleşmedi,T4 projesinde 'Topkapı' adlı nokta yok; T1 Topkapı başka hat olduğu için atanmadı; karar 47: dışarıda kalır
+T4-TOPKAPI-MESCID-I SELAM,Topçular,Topçular,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Vatan,Vatan,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Yenimahalle,Yenimahalle,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T4-TOPKAPI-MESCID-I SELAM,Çukurçeşme,Bosna Çukurçeşme,T4 Topkapı - Mescid-i Selam Tramvay Hattı,elle,eşleşti,konum adı yolcu adını içerir (Bosna Çukurçeşme); tek aday
+T4-TOPKAPI-MESCID-I SELAM,Şehitlik,Şehitlik,T4 Topkapı - Mescid-i Selam Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T5 EMINONU-ALIBEYKOY,Alibeyköy,,,elle,belirsiz,T5'te üç Alibeyköy durağı var; konum verilmedi (karar 47)
+T5 EMINONU-ALIBEYKOY,Alibeyköy Metro,Alibeyköy Metro,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T5 EMINONU-ALIBEYKOY,Ayvansaray,Ayvansaray,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T5 EMINONU-ALIBEYKOY,Balat,Balat,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T5 EMINONU-ALIBEYKOY,Cep Otogar,Alibeyköy Cep Otogarı,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,elle,eşleşti,konum adı yolcu adını içerir (Alibeyköy Cep Otogarı)
+T5 EMINONU-ALIBEYKOY,Cibali,Cibali,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T5 EMINONU-ALIBEYKOY,Eminönü,Eminönü,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T5 EMINONU-ALIBEYKOY,Eyüp Devlet Hastanesi,Eyüpsultan Devlet Hastanesi,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,elle,eşleşti,Eyüp / Eyüpsultan ad farkı
+T5 EMINONU-ALIBEYKOY,Eyüp Teleferik,Eyüpsultan Teleferik,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,elle,eşleşti,Eyüp / Eyüpsultan ad farkı
+T5 EMINONU-ALIBEYKOY,Fener,Fener,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T5 EMINONU-ALIBEYKOY,Feshane,Feshane,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T5 EMINONU-ALIBEYKOY,Küçükpazar,Küçükpazar,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+T5 EMINONU-ALIBEYKOY,Silahtarağa,Silahtarağa Mahallesi,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,elle,eşleşti,konum adı yolcu adını içerir (Silahtarağa Mahallesi)
+T5 EMINONU-ALIBEYKOY,Universite,Üniversite,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,ARNAVUTKÖY  GUNEY,Arnavutköy,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,ARNAVUTKÖY  KUZEY,Arnavutköy,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,GAYRETTEPE,Gayrettepe,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,GÖKTÜRK,Göktürk,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,HASDAL,Hasdal,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,HAVALİMANI (KARGO TERMİNALİ ),Kargo Terminali,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,elle,eşleşti,konum adı 'Kargo Terminali'; tek aday
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,HAVALİMANI (TERMİNAL 1),,,elle,belirsiz,"konumda 'Yeni Havalimanı - 1' ve 'Yeni Havalimanı - 2' var (aralarında yaklaşık 2,2 km); hangisi olduğu ad ve numarayla kesinleşmiyor; karar 47: dışarıda kalır"
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,KAĞITHANE,Kağıthane,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,KEMERBURGAZ,Kemerburgaz,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,TAŞOLUK   GUNEY,Taşoluk,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,TAŞOLUK   KUZEY,Taşoluk,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,İHSANİYE,İhsaniye,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD - HALKALI-BASAKSEHIR,Bahçeşehir,,,elle,eşleşmedi,konum verisinde bu hatta ait proje yok (TCDD Halkalı-Başakşehir hattı konum verisinde bulunmuyor)
+TCDD - HALKALI-BASAKSEHIR,Halkalı,,,elle,eşleşmedi,konum verisinde bu hatta ait proje yok (TCDD Halkalı-Başakşehir hattı konum verisinde bulunmuyor)
+TCDD - HALKALI-BASAKSEHIR,Ispartakule,,,elle,eşleşmedi,konum verisinde bu hatta ait proje yok (TCDD Halkalı-Başakşehir hattı konum verisinde bulunmuyor)
+TCDD SIRKECI-KAZLICESME,CANKURTARAN,Cankurtaran,Sirkeci - Kazlıçeşme Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD SIRKECI-KAZLICESME,CERRAHPAŞA,Cerrahpaşa,Sirkeci - Kazlıçeşme Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD SIRKECI-KAZLICESME,KAZLIÇEŞME,Kazlıçeşme,Sirkeci - Kazlıçeşme Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD SIRKECI-KAZLICESME,KOCA MUSTAFA PAŞA,Kocamustafapaşa,Sirkeci - Kazlıçeşme Tramvay Hattı,elle,eşleşti,yazım farkı (ayrı / bitişik yazım)
+TCDD SIRKECI-KAZLICESME,KUMKAPI,Kumkapı,Sirkeci - Kazlıçeşme Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD SIRKECI-KAZLICESME,SİRKECİ,Sirkeci,Sirkeci - Kazlıçeşme Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD SIRKECI-KAZLICESME,YEDİKULE,Yedikule,Sirkeci - Kazlıçeşme Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD SIRKECI-KAZLICESME,YENİKAPI,Yenikapı,Sirkeci - Kazlıçeşme Tramvay Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Ataköy,Ataköy,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Atalar,Atalar,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Aydıntepe,Aydıntepe,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Ayrılıkçeşmesi,Ayrılık Çeşmesi,Halkalı - Gebze (Marmaray) Banliyö Hattı,elle,eşleşti,yazım farkı (Ayrılıkçeşmesi / Ayrılık Çeşmesi)
+TCDD TASIMACILIK A.S.,Bakırköy-1,Bakırköy,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Bakırköy-2,Bakırköy,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Başak,Başak,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Bostancı-1,Bostancı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Bostancı-2,Bostancı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Cevizli-1,Cevizli,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Cevizli-2,Cevizli,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Darıca,Darıca,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Erenköy,Erenköy,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Fatih,Fatih,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Feneryolu,Feneryolu,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Florya,Florya,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Florya aqua,Florya Akvaryum,Halkalı - Gebze (Marmaray) Banliyö Hattı,elle,eşleşti,Florya Akvaryum (aqua = akvaryum); Florya ayrı olarak otomatik eşleşti
+TCDD TASIMACILIK A.S.,Gebze-1,Gebze,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Gebze-2,Gebze,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Göztepe,Göztepe,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Güzelyalı,Güzelyalı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,HUZUR,,,elle,eşleşmedi,"Marmaray hattında Huzur adlı konum noktası yok (Huzur başka hatta); hat kodu hatalı girilmiş olabilir, tahminle başka hatta atanmadı"
+TCDD TASIMACILIK A.S.,Halkalı,Halkalı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Kartal,Kartal,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Kaynarca,Kaynarca,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Kazlıçeşme,Kazlıçeşme,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Küçükyalı-1,Küçükyalı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Küçükyalı-2,Küçükyalı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Küçükçekmece,Küçükçekmece,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,M.kemal,Mustafa Kemal,Halkalı - Gebze (Marmaray) Banliyö Hattı,elle,eşleşti,kısaltma (M.kemal = Mustafa Kemal)
+TCDD TASIMACILIK A.S.,Maltepe,Maltepe,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Osmangazi,Osmangazi,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Pendik,Pendik,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Sirkeci-1,Sirkeci,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Sirkeci-2,Sirkeci,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Sirkeci-3,Sirkeci,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Sirkeci-4,Sirkeci,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Suadiye,Suadiye,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Söğütlüçeşme,Söğütlüçeşme,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Süreyya plajı,Süreyya Plajı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Tersane-1,Tersane,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Tersane-2,Tersane,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Tuzla,Tuzla,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Yenikapı-1,Yenikapı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Yenikapı-2,Yenikapı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Yenikapı-3,Yenikapı,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Yenimahalle,Yenimahalle,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Yeşilköy,Yeşilköy,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Yeşilyurt,Yeşilyurt,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Yunus,Yunus,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Zeytinburnu,Zeytinburnu,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Çayırova,Çayırova,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Ünalan,,,elle,eşleşmedi,Marmaray hattında Ünalan adlı konum noktası yok (Ünalan M4'te); tahminle başka hatta atanmadı
+TCDD TASIMACILIK A.S.,Üsküdar-1,Üsküdar,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Üsküdar-2,Üsküdar,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,Üsküdar-3,Üsküdar,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,İdealtepe,İdealtepe,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TCDD TASIMACILIK A.S.,İçmeler,İçmeler,Halkalı - Gebze (Marmaray) Banliyö Hattı,otomatik ad eşleşmesi,eşleşti,
+TF1-TELEFERIK MACKA - TASKISLA,Maçka,Maçka,TF1 Maçka - Taşkışla Teleferik Hattı,otomatik ad eşleşmesi,eşleşti,
+TF2-TELEFERIK EYUP PIYERLOTI,Eyüp,Eyüp,TF2 Eyüp - Pier Loti Teleferik Hattı,otomatik ad eşleşmesi,eşleşti,
+TF2-TELEFERIK EYUP PIYERLOTI,Pierloti,Pier Loti,TF2 Eyüp - Pier Loti Teleferik Hattı,elle,eşleşti,yazım farkı (Pierloti / Pier Loti)

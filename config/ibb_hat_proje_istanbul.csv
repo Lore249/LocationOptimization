@@ -1,0 +1,23 @@
+yolcu_hat,konum_proje,gerekce
+F1-TAKSIM-KABATAS FUNIKILER HATTI,F1 Taksim - Kabataş Füniküler Hattı,hat adı proje adıyla aynı (F1)
+F4 RUMELI HISARUSTU -ASIYAN,F4 Boğaziçi Üniversitesi / Hisarüstü-Aşiyan Füniküler Hattı,hat adı proje adıyla aynı (F4)
+IETT TUNEL,F2 Karaköy - Beyoğlu Tünel Füniküler Hattı,karar 25: IETT TUNEL <-> F2
+M1-YENIKAPI-HAVALIMANI,M1A Yenikapı - Atatürk Havalimanı Metro Hattı,karar 25: M1 <-> M1A/M1B (yolcu verisinde tek M1 hattı)
+M1-YENIKAPI-HAVALIMANI,M1B Otogar - Kirazlı Metro Hattı,karar 25: M1 <-> M1A/M1B (yolcu verisinde tek M1 hattı)
+M2-YENIKAPI-HACIOSMAN,M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı,hat kodu aynı (M2)
+M3-BASAKSEHIR-OLIMPIYATKOY,M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı,hat kodu aynı (M3)
+M4-KADIKOY-TAVSANTEPE,M4 Kadıköy - SGH Metro Hattı,hat kodu aynı (M4)
+M5-USKUDAR CEKMEKOY METROSU,M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı,hat kodu aynı (M5)
+M6-LEVENT - RUMELI HISARUSTU,M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı,hat kodu aynı (M6)
+M7-KABATAS-MAHMUTBEY,M7 Yıldız - Mahmutbey Metro Hattı,hat kodu aynı (M7)
+M8 DUDULLU - BOSTANCI,M8 Dudullu - Bostancı Metro Hattı,hat kodu aynı (M8)
+M9 ATAKOY-IKITELLI METRO,M9 Ataköy - Olimpiyat Metro Hattı,hat kodu aynı (M9)
+T1-KABATAS-BAGCILAR,T1 Kabataş - Bağcılar Tramvay Hattı,hat kodu aynı (T1)
+T3-KADIKOY-MODA,T3 Kadıköy - Moda Nostaljik Tramvay Hattı,hat kodu aynı (T3); yolcu satırlarında istasyon adı boş
+T4-TOPKAPI-MESCID-I SELAM,T4 Topkapı - Mescid-i Selam Tramvay Hattı,hat kodu aynı (T4)
+T5 EMINONU-ALIBEYKOY,T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı,hat kodu aynı (T5)
+TCDD TASIMACILIK A.S.,Halkalı - Gebze (Marmaray) Banliyö Hattı,"karar 25: Marmaray/TCDD; yolcu hattı işletmeci adıyla verilmiş, istasyon adları (Gebze, Halkalı, Sirkeci...) Marmaray hattıdır (elle varsayım; konumda başka TCDD hattı yok)"
+TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI,M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı,hat adı M11 güzergâhı (Gayrettepe - İstanbul Havalimanı) ile aynı; konumda M11 projesi Halkalı'ya kadar uzanır (elle varsayım)
+TCDD SIRKECI-KAZLICESME,Sirkeci - Kazlıçeşme Tramvay Hattı,hat adı ve istasyon adları aynı (8 istasyon); konumda proje 'Tramvay Hattı' olarak adlandırılmış (elle varsayım)
+TF1-TELEFERIK MACKA - TASKISLA,TF1 Maçka - Taşkışla Teleferik Hattı,hat kodu aynı (TF1)
+TF2-TELEFERIK EYUP PIYERLOTI,TF2 Eyüp - Pier Loti Teleferik Hattı,hat kodu aynı (TF2)

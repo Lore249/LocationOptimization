@@ -104,6 +104,10 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - Yaş katmanı 20-34 (WorldPop beş yıllık grupları; uygulamada "18-35" yazılmaz). Önce ilçe içinde değişip değişmediği ölçülür ve kullanıcıya gösterilir. Değişmiyorsa katman ve hedef kitle filtresi eklenmez. Kartta "bölgede oturanları gösterir" ifadesi yer alır.
 46. **3D altıgen görünümü (kullanıcı, 2026-12-15):** Faz 6'nın isteğe bağlı son işi; bina modeli yok (karar 19).
     - Numara notu: 44-46 sayılı kararlar 67045ba commit'inde 43-45 numarasıyla yazılmıştı; kullanıcı isteğiyle yeniden numaralandı.
+47. **İstasyon eşleme kararı (kullanıcı, 2026-12-15; yolcu sayısı endeksle yan yana getirilmeden önce):**
+    - Eşlenir: T1 Atatürk Öğrenci Yurdu → Cevizlibağ; M1 Kartaltepe → Kocatepe; T4 Kiptaş Venezia (iki yazım) → Metris; T4 Baştabya → 50.Yıl; M3 Bakırköy İdo → Bakırköy Sahil. Kaynak: Vikipedi ve rota siteleri; durak adı eşleşmesidir, veriyle kanıtlanmış değildir.
+    - Dışarıda kalır: T1 Cami, T1 Keresteciler, T5 Alibeyköy (önceki taslakta eşleşmişti; T5'te üç Alibeyköy durağı var), T4 Topkapı, M11 Terminal 1.
+    - 50 istasyon / %80 sınırı değişmez. Eşleme yeniden denetlenir, KABUL gelince commit edilir ve donar.
 
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.

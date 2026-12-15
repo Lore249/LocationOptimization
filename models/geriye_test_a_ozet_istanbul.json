@@ -1,0 +1,4453 @@
+{
+  "satir_sayilari": {
+    "toplam": 135783,
+    "gecerli": 135783,
+    "negatif": 0,
+    "sayiya_cevrilemedi": 0,
+    "tarih_bozuk": 0,
+    "yil_disi": 0
+  },
+  "payda": 1126674595,
+  "pay": 1064135800,
+  "kalan_birim": 244,
+  "eslesmeyenler": [
+    {
+      "hat": "T4-TOPKAPI-MESCID-I SELAM",
+      "istasyon": "Topkapı",
+      "neden": "eşleşmedi",
+      "passage_toplam": 5886134,
+      "pay_orani": 0.0052243425263352105
+    },
+    {
+      "hat": "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+      "istasyon": "HAVALİMANI (TERMİNAL 1)",
+      "neden": "belirsiz",
+      "passage_toplam": 2425769,
+      "pay_orani": 0.0021530342574201736
+    },
+    {
+      "hat": "T1-KABATAS-BAGCILAR",
+      "istasyon": "Cami",
+      "neden": "belirsiz",
+      "passage_toplam": 1699761,
+      "pay_orani": 0.001508652993103124
+    },
+    {
+      "hat": "T3-KADIKOY-MODA",
+      "istasyon": "",
+      "neden": "eşleşmedi",
+      "passage_toplam": 1175997,
+      "pay_orani": 0.0010437769744865864
+    },
+    {
+      "hat": "T5 EMINONU-ALIBEYKOY",
+      "istasyon": "Alibeyköy",
+      "neden": "belirsiz",
+      "passage_toplam": 1132114,
+      "pay_orani": 0.0010048278402869286
+    },
+    {
+      "hat": "T1-KABATAS-BAGCILAR",
+      "istasyon": "Keresteciler",
+      "neden": "belirsiz",
+      "passage_toplam": 935774,
+      "pay_orani": 0.000830562794397614
+    },
+    {
+      "hat": "IETT NOSTALJIK TRAMVAY",
+      "istasyon": "",
+      "neden": "eşleşmedi",
+      "passage_toplam": 612245,
+      "pay_orani": 0.0005434088979347227
+    },
+    {
+      "hat": "TCDD - HALKALI-BASAKSEHIR",
+      "istasyon": "Halkalı",
+      "neden": "eşleşmedi",
+      "passage_toplam": 62230,
+      "pay_orani": 5.523333913462387e-05
+    },
+    {
+      "hat": "TCDD - HALKALI-BASAKSEHIR",
+      "istasyon": "Bahçeşehir",
+      "neden": "eşleşmedi",
+      "passage_toplam": 45385,
+      "pay_orani": 4.028226091314325e-05
+    },
+    {
+      "hat": "TCDD - HALKALI-BASAKSEHIR",
+      "istasyon": "Ispartakule",
+      "neden": "eşleşmedi",
+      "passage_toplam": 6543,
+      "pay_orani": 5.807355583445991e-06
+    },
+    {
+      "hat": "TCDD TASIMACILIK A.S.",
+      "istasyon": "Ünalan",
+      "neden": "eşleşmedi",
+      "passage_toplam": 132,
+      "pay_orani": 1.171589388682364e-07
+    },
+    {
+      "hat": "TCDD TASIMACILIK A.S.",
+      "istasyon": "HUZUR",
+      "neden": "eşleşmedi",
+      "passage_toplam": 2,
+      "pay_orani": 1.7751354373975211e-09
+    }
+  ],
+  "ayni_hucre": {
+    "coklu_hucre_sayisi": 2,
+    "coklu_hucredeki_birim": 4,
+    "en_fazla_birim_bir_hucrede": 2,
+    "kalan_birim_hucre_sayisi": 242
+  },
+  "birim_noktalari": {
+    "Pazartekke": {
+      "noktalar": [
+        [
+          "Pazartekke",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Pazartekke"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Pendik #1": {
+      "noktalar": [
+        [
+          "Pendik",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Pendik (Batı)"
+        ],
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Pendik (Doğu)"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Tünel": {
+      "noktalar": [
+        [
+          "Tünel",
+          "F2 Karaköy - Beyoğlu Tünel Füniküler Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "IETT TUNEL",
+          "Beyoğlu"
+        ]
+      ],
+      "hatlar": "IETT TUNEL"
+    },
+    "Aksaray #1": {
+      "noktalar": [
+        [
+          "Aksaray",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Aksaray"
+        ],
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Aksaray 1"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "İmam Hatip": {
+      "noktalar": [
+        [
+          "İmam Hatip",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "İmam Hatip Lisesi"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Başakşehir - Metrokent": {
+      "noktalar": [
+        [
+          "Başakşehir - Metrokent",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Metrokent"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Atatürk Mahallesi": {
+      "noktalar": [
+        [
+          "Atatürk Mahallesi",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "ATATÜRK MAHALLESİ"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "Demirkapı": {
+      "noktalar": [
+        [
+          "Demirkapı",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Demirkapı"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Fatih": {
+      "noktalar": [
+        [
+          "Fatih",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Fatih"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Çobançeşme": {
+      "noktalar": [
+        [
+          "Çobançeşme",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "ÇOBANÇEŞME"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "Fındıkzade": {
+      "noktalar": [
+        [
+          "Fındıkzade",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Fındıkzade"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Rumeli Hisarüstü": {
+      "noktalar": [
+        [
+          "Rumeli Hisarüstü",
+          "F4 Boğaziçi Üniversitesi / Hisarüstü-Aşiyan Füniküler Hattı"
+        ],
+        [
+          "Rumeli Hisarüstü",
+          "M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "F4 RUMELI HISARUSTU -ASIYAN",
+          "Rumeli Hisarüstü"
+        ],
+        [
+          "M6-LEVENT - RUMELI HISARUSTU",
+          "Boğaziçi"
+        ]
+      ],
+      "hatlar": "F4 RUMELI HISARUSTU -ASIYAN|M6-LEVENT - RUMELI HISARUSTU"
+    },
+    "Kaynarca": {
+      "noktalar": [
+        [
+          "Kaynarca",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Kaynarca"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Olimpiyat": {
+      "noktalar": [
+        [
+          "Olimpiyat",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "OLİMPİYAT BATI"
+        ],
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "OLİMPİYAT DOĞU"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "İlkyuva": {
+      "noktalar": [
+        [
+          "İlkyuva",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "İlkyuva"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "İkitelli Sanayi": {
+      "noktalar": [
+        [
+          "İkitelli Sanayi",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ],
+        [
+          "İkitelli Sanayi",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "İkitelli Sanayi"
+        ],
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "İKİTELLİ SANAYİ"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY|M9 ATAKOY-IKITELLI METRO"
+    },
+    "Mevlana": {
+      "noktalar": [
+        [
+          "Mevlana",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "MEVLANA"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Yedikule": {
+      "noktalar": [
+        [
+          "Yedikule",
+          "Sirkeci - Kazlıçeşme Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD SIRKECI-KAZLICESME",
+          "YEDİKULE"
+        ]
+      ],
+      "hatlar": "TCDD SIRKECI-KAZLICESME"
+    },
+    "Etiler": {
+      "noktalar": [
+        [
+          "Etiler",
+          "M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M6-LEVENT - RUMELI HISARUSTU",
+          "Etiler"
+        ]
+      ],
+      "hatlar": "M6-LEVENT - RUMELI HISARUSTU"
+    },
+    "Levent": {
+      "noktalar": [
+        [
+          "Levent",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ],
+        [
+          "Levent",
+          "M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Levent 2 Kuzey"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Levent Güney"
+        ],
+        [
+          "M6-LEVENT - RUMELI HISARUSTU",
+          "Levent Batı konkors"
+        ],
+        [
+          "M6-LEVENT - RUMELI HISARUSTU",
+          "Levent Doğu konkors"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN|M6-LEVENT - RUMELI HISARUSTU"
+    },
+    "Seyrantepe": {
+      "noktalar": [
+        [
+          "Seyrantepe",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Seyrantepe 1 Batı"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Seyrantepe 2 Doğu"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Seyrantepe 3 Stad Girişi"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Haznedar": {
+      "noktalar": [
+        [
+          "Haznedar",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Haznedar"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Havaalanı": {
+      "noktalar": [
+        [
+          "Havaalanı",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Havaalanı"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Sarıgazi": {
+      "noktalar": [
+        [
+          "Sarıgazi",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Sarıgazı"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Akıncılar": {
+      "noktalar": [
+        [
+          "Akıncılar",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Akıncılar"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Yeşilyurt": {
+      "noktalar": [
+        [
+          "Yeşilyurt",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Yeşilyurt"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Feshane": {
+      "noktalar": [
+        [
+          "Feshane",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Feshane"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Kozyatağı": {
+      "noktalar": [
+        [
+          "Kozyatağı",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ],
+        [
+          "Kozyatağı",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Kozyatağı"
+        ],
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "KOZYATAĞI"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE|M8 DUDULLU - BOSTANCI"
+    },
+    "İmes": {
+      "noktalar": [
+        [
+          "İmes",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "İMES"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Bosna Çukurçeşme": {
+      "noktalar": [
+        [
+          "Bosna Çukurçeşme",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Çukurçeşme"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Molla Gürani": {
+      "noktalar": [
+        [
+          "Molla Gürani",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Molla Gürani"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Yakacık - Adnan Kahveci": {
+      "noktalar": [
+        [
+          "Yakacık - Adnan Kahveci",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Yakacık (Batı)"
+        ],
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Yakacık (Doğu)"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Eyüpsultan Devlet Hastanesi": {
+      "noktalar": [
+        [
+          "Eyüpsultan Devlet Hastanesi",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Eyüp Devlet Hastanesi"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Bostancı #1": {
+      "noktalar": [
+        [
+          "Bostancı",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ],
+        [
+          "Bostancı",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "BOSTANCI"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Bostancı-1"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Bostancı-2"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI|TCDD TASIMACILIK A.S."
+    },
+    "Kirazlı": {
+      "noktalar": [
+        [
+          "Kirazlı",
+          "M1B Otogar - Kirazlı Metro Hattı"
+        ],
+        [
+          "Kirazlı",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Kirazlı"
+        ],
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Kirazlı"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI|M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Sultanahmet": {
+      "noktalar": [
+        [
+          "Sultanahmet",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Sultanahmet"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Tekstilkent - Giyimkent": {
+      "noktalar": [
+        [
+          "Tekstilkent - Giyimkent",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "TEKSTİLKENT"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "İncirli": {
+      "noktalar": [
+        [
+          "İncirli",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "İncirli"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Huzur": {
+      "noktalar": [
+        [
+          "Huzur",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "HUZUR"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Cumhuriyet Mah.": {
+      "noktalar": [
+        [
+          "Cumhuriyet Mah.",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Cumhuriyet"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Yunus": {
+      "noktalar": [
+        [
+          "Yunus",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Yunus"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Modoko - Keyap": {
+      "noktalar": [
+        [
+          "Modoko - Keyap",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "MODOKO KEYAP"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Darüşşafaka": {
+      "noktalar": [
+        [
+          "Darüşşafaka",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Darüşşafaka"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Fındıklı": {
+      "noktalar": [
+        [
+          "Fındıklı",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Fındıklı"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Fetihkapı": {
+      "noktalar": [
+        [
+          "Fetihkapı",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Fetihkapı"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Merter": {
+      "noktalar": [
+        [
+          "Merter",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Merter"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Nurtepe": {
+      "noktalar": [
+        [
+          "Nurtepe",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "NURTEPE BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "NURTEPE DOĞU"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "İdealtepe": {
+      "noktalar": [
+        [
+          "İdealtepe",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "İdealtepe"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Cevizlibağ": {
+      "noktalar": [
+        [
+          "Cevizlibağ",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Atatürk Öğrenci Yurdu"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Hastane - Adliye": {
+      "noktalar": [
+        [
+          "Hastane - Adliye",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Hastane (Batı)"
+        ],
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Hastane (Doğu/Adliye)"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Kadıköy": {
+      "noktalar": [
+        [
+          "Kadıköy",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Kadıköy (Batı)"
+        ],
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Kadıköy (Doğu)"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Yayalar - Şeyhli": {
+      "noktalar": [
+        [
+          "Yayalar - Şeyhli",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Yayalar"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Mehmet Akif": {
+      "noktalar": [
+        [
+          "Mehmet Akif",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "MehmetAkif"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Çarşı": {
+      "noktalar": [
+        [
+          "Çarşı",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Çarşı"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Veysel Karani  - Akşemsettin": {
+      "noktalar": [
+        [
+          "Veysel Karani  - Akşemsettin",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "VEYSELKARANİ BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "VEYSELKARANİ DOĞU"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Kağıthane": {
+      "noktalar": [
+        [
+          "Kağıthane",
+          "M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı"
+        ],
+        [
+          "Kağıthane",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "KAĞITHANE BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "KAĞITHANE DOGU"
+        ],
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "KAĞITHANE"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY|TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI"
+    },
+    "Akşemsettin": {
+      "noktalar": [
+        [
+          "Akşemsettin",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Akşemsettin"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Sağmalcılar": {
+      "noktalar": [
+        [
+          "Sağmalcılar",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Sağmalcılar"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Alibeyköy Cep Otogarı": {
+      "noktalar": [
+        [
+          "Alibeyköy Cep Otogarı",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Cep Otogar"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Çemberlitaş": {
+      "noktalar": [
+        [
+          "Çemberlitaş",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Çemberlitaş"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Güngören": {
+      "noktalar": [
+        [
+          "Güngören",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Güngören"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "50.Yıl": {
+      "noktalar": [
+        [
+          "50.Yıl",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Baştabya"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Cibali": {
+      "noktalar": [
+        [
+          "Cibali",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Cibali"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Yeşilköy": {
+      "noktalar": [
+        [
+          "Yeşilköy",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Yeşilköy"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Atalar": {
+      "noktalar": [
+        [
+          "Atalar",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Atalar"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Gebze": {
+      "noktalar": [
+        [
+          "Gebze",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Gebze-1"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Gebze-2"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Göztepe Mah.": {
+      "noktalar": [
+        [
+          "Göztepe Mah.",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "GÖZTEPE BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "GÖZTEPE DOĞU"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Eminönü": {
+      "noktalar": [
+        [
+          "Eminönü",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ],
+        [
+          "Eminönü",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Eminönü 2"
+        ],
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Eminönü"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR|T5 EMINONU-ALIBEYKOY"
+    },
+    "Cerrahpaşa": {
+      "noktalar": [
+        [
+          "Cerrahpaşa",
+          "Sirkeci - Kazlıçeşme Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD SIRKECI-KAZLICESME",
+          "CERRAHPAŞA"
+        ]
+      ],
+      "hatlar": "TCDD SIRKECI-KAZLICESME"
+    },
+    "Çakmak": {
+      "noktalar": [
+        [
+          "Çakmak",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Çakmak"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Mithatpaşa": {
+      "noktalar": [
+        [
+          "Mithatpaşa",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Mithatpaşa"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Mescid-i Selam": {
+      "noktalar": [
+        [
+          "Mescid-i Selam",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Mescidi Selam"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Yenisahra": {
+      "noktalar": [
+        [
+          "Yenisahra",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Yenisahra"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Ünalan": {
+      "noktalar": [
+        [
+          "Ünalan",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Ünalan"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Vatan": {
+      "noktalar": [
+        [
+          "Vatan",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Vatan"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Ihlamurkuyu": {
+      "noktalar": [
+        [
+          "Ihlamurkuyu",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Ihlamurkuyu"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Yenikapı": {
+      "noktalar": [
+        [
+          "Yenikapı",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ],
+        [
+          "Yenikapı",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ],
+        [
+          "Yenikapı",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ],
+        [
+          "Yenikapı",
+          "Sirkeci - Kazlıçeşme Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Yenikapı"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Yenikapı Güney"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Yenikapı Kuzey"
+        ],
+        [
+          "TCDD SIRKECI-KAZLICESME",
+          "YENİKAPI"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Yenikapı-1"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Yenikapı-2"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Yenikapı-3"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI|M2-YENIKAPI-HACIOSMAN|TCDD SIRKECI-KAZLICESME|TCDD TASIMACILIK A.S."
+    },
+    "Küçükbakkalköy": {
+      "noktalar": [
+        [
+          "Küçükbakkalköy",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "KÜÇÜKBAKKALKÖY"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Fevzi Çakmak - Hastane": {
+      "noktalar": [
+        [
+          "Fevzi Çakmak - Hastane",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Fevzi Çakmak"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Halkalı Caddesi": {
+      "noktalar": [
+        [
+          "Halkalı Caddesi",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "HALKALI GÜNEY"
+        ],
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "HALKALI KUZEY"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "Çapa": {
+      "noktalar": [
+        [
+          "Çapa",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Çapa"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "İçerenköy": {
+      "noktalar": [
+        [
+          "İçerenköy",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "İÇERENKÖY"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Topçular": {
+      "noktalar": [
+        [
+          "Topçular",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Topçular"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Tuzla": {
+      "noktalar": [
+        [
+          "Tuzla",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Tuzla"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Söğütlüçeşme": {
+      "noktalar": [
+        [
+          "Söğütlüçeşme",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Söğütlüçeşme"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Onurkent": {
+      "noktalar": [
+        [
+          "Onurkent",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Onurkent"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Huzurevi": {
+      "noktalar": [
+        [
+          "Huzurevi",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Huzurevi"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Güzelyalı": {
+      "noktalar": [
+        [
+          "Güzelyalı",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Güzelyalı"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Küçükyalı #1": {
+      "noktalar": [
+        [
+          "Küçükyalı",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Küçükyalı-1"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Küçükyalı-2"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Gayrettepe": {
+      "noktalar": [
+        [
+          "Gayrettepe",
+          "M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı"
+        ],
+        [
+          "Gayrettepe",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Gayrettepe"
+        ],
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "GAYRETTEPE"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN|TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI"
+    },
+    "Bağlarbaşı": {
+      "noktalar": [
+        [
+          "Bağlarbaşı",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Bağlarbaşı"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Sancaktepe": {
+      "noktalar": [
+        [
+          "Sancaktepe",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Sancaktepe"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Göztepe #1": {
+      "noktalar": [
+        [
+          "Göztepe",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Göztepe"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Mecidiyeköy": {
+      "noktalar": [
+        [
+          "Mecidiyeköy",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "MECİDİYEKÖY BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "MECİDİYEKÖY DOĞU"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Arnavutköy": {
+      "noktalar": [
+        [
+          "Arnavutköy",
+          "M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "ARNAVUTKÖY  GUNEY"
+        ],
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "ARNAVUTKÖY  KUZEY"
+        ]
+      ],
+      "hatlar": "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI"
+    },
+    "Soğanlık": {
+      "noktalar": [
+        [
+          "Soğanlık",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Soğanlık"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Kısıklı": {
+      "noktalar": [
+        [
+          "Kısıklı",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Kısıklı"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Gülhane": {
+      "noktalar": [
+        [
+          "Gülhane",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Gülhane"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Üsküdar": {
+      "noktalar": [
+        [
+          "Üsküdar",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ],
+        [
+          "Üsküdar",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Üsküdar"
+        ],
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Üsküdar 1"
+        ],
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Üsküdar 2"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Üsküdar-1"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Üsküdar-2"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Üsküdar-3"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU|TCDD TASIMACILIK A.S."
+    },
+    "Kazlıçeşme": {
+      "noktalar": [
+        [
+          "Kazlıçeşme",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ],
+        [
+          "Kazlıçeşme",
+          "Sirkeci - Kazlıçeşme Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD SIRKECI-KAZLICESME",
+          "KAZLIÇEŞME"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Kazlıçeşme"
+        ]
+      ],
+      "hatlar": "TCDD SIRKECI-KAZLICESME|TCDD TASIMACILIK A.S."
+    },
+    "Bağcılar": {
+      "noktalar": [
+        [
+          "Bağcılar",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Bağcılar"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Necip Fazıl": {
+      "noktalar": [
+        [
+          "Necip Fazıl",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Necip Fazıl"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Bakırköy #1": {
+      "noktalar": [
+        [
+          "Bakırköy",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Bakırköy-1"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Bakırköy-2"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Ayrılık Çeşmesi": {
+      "noktalar": [
+        [
+          "Ayrılık Çeşmesi",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ],
+        [
+          "Ayrılık Çeşmesi",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Ayrılıkçeşme"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Ayrılıkçeşmesi"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE|TCDD TASIMACILIK A.S."
+    },
+    "Karadeniz Mah.": {
+      "noktalar": [
+        [
+          "Karadeniz Mah.",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "KARADENİZ MAH. BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "KARADENİZ MAH. DOĞU"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Aşiyan": {
+      "noktalar": [
+        [
+          "Aşiyan",
+          "F4 Boğaziçi Üniversitesi / Hisarüstü-Aşiyan Füniküler Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "F4 RUMELI HISARUSTU -ASIYAN",
+          "Aşiyan"
+        ]
+      ],
+      "hatlar": "F4 RUMELI HISARUSTU -ASIYAN"
+    },
+    "Küçükpazar": {
+      "noktalar": [
+        [
+          "Küçükpazar",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Küçükpazar"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Bakırköy #2": {
+      "noktalar": [
+        [
+          "Bakırköy",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Bakırköy"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Haseki": {
+      "noktalar": [
+        [
+          "Haseki",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Haseki"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Fener": {
+      "noktalar": [
+        [
+          "Fener",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Fener"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Doğu Sanayi": {
+      "noktalar": [
+        [
+          "Doğu Sanayi",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "DOĞU SANAYİ"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "Karaköy": {
+      "noktalar": [
+        [
+          "Karaköy",
+          "F2 Karaköy - Beyoğlu Tünel Füniküler Hattı"
+        ],
+        [
+          "Karaköy",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "IETT TUNEL",
+          "Karaköy"
+        ],
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Karaköy"
+        ]
+      ],
+      "hatlar": "IETT TUNEL|T1-KABATAS-BAGCILAR"
+    },
+    "Feneryolu": {
+      "noktalar": [
+        [
+          "Feneryolu",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Feneryolu"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Suadiye": {
+      "noktalar": [
+        [
+          "Suadiye",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Suadiye"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Özgürlük Meydanı": {
+      "noktalar": [
+        [
+          "Özgürlük Meydanı",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Özgürlük Meydan Kuzey"
+        ],
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Özgürlük Meydanı Güney"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Esenler": {
+      "noktalar": [
+        [
+          "Esenler",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ],
+        [
+          "Esenler",
+          "M1B Otogar - Kirazlı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Esenler"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Hacıosman": {
+      "noktalar": [
+        [
+          "Hacıosman",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Hacıosman"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Sağmalcılar-Pancar Motor": {
+      "noktalar": [
+        [
+          "Sağmalcılar-Pancar Motor",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Sağmalcılar"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Otogar": {
+      "noktalar": [
+        [
+          "Otogar",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Otogar"
+        ],
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Otogar 1"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Eyüpsultan Teleferik": {
+      "noktalar": [
+        [
+          "Eyüpsultan Teleferik",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Eyüp Teleferik"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Yenibosna": {
+      "noktalar": [
+        [
+          "Yenibosna",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ],
+        [
+          "Yenibosna",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Yenibosna"
+        ],
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "YENİBOSNA"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI|M9 ATAKOY-IKITELLI METRO"
+    },
+    "Yenimahalle #1": {
+      "noktalar": [
+        [
+          "Yenimahalle",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "YENİMAHALLE"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Mahmutbey": {
+      "noktalar": [
+        [
+          "Mahmutbey",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ],
+        [
+          "Mahmutbey",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Mahmutbey"
+        ],
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Mahmutbey M7 Hol 1"
+        ],
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Mahmutbey M7 Hol 2"
+        ],
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Mahmutbey M7 Hol 3"
+        ],
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Mahmutbey M7 Hol 4"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "MAHMUTBEY M3 HOL 3"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "MAHMUTBEY M3 HOL 4"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "MAHMUTBEY M7 HOL 1"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "MAHMUTBEY M7 HOL 2"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY|M7-KABATAS-MAHMUTBEY"
+    },
+    "Maltepe #1": {
+      "noktalar": [
+        [
+          "Maltepe",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Maltepe"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Dudullu": {
+      "noktalar": [
+        [
+          "Dudullu",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ],
+        [
+          "Dudullu",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Dudullu"
+        ],
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "DUDULLU"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU|M8 DUDULLU - BOSTANCI"
+    },
+    "Kargo Terminali": {
+      "noktalar": [
+        [
+          "Kargo Terminali",
+          "M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "HAVALİMANI (KARGO TERMİNALİ )"
+        ]
+      ],
+      "hatlar": "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI"
+    },
+    "Hasdal": {
+      "noktalar": [
+        [
+          "Hasdal",
+          "M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "HASDAL"
+        ]
+      ],
+      "hatlar": "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI"
+    },
+    "Haliç": {
+      "noktalar": [
+        [
+          "Haliç",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Haliç güney"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Haliç kuzey"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Topkapı - Ulubatlı": {
+      "noktalar": [
+        [
+          "Topkapı - Ulubatlı",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Ulubatlı"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "İhsaniye": {
+      "noktalar": [
+        [
+          "İhsaniye",
+          "M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "İHSANİYE"
+        ]
+      ],
+      "hatlar": "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI"
+    },
+    "Florya Akvaryum": {
+      "noktalar": [
+        [
+          "Florya Akvaryum",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Florya aqua"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Gülsuyu": {
+      "noktalar": [
+        [
+          "Gülsuyu",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Gülsuyu"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Ataköy": {
+      "noktalar": [
+        [
+          "Ataköy",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ],
+        [
+          "Ataköy",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "ATAKÖY"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Ataköy"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO|TCDD TASIMACILIK A.S."
+    },
+    "Toplu Konutlar": {
+      "noktalar": [
+        [
+          "Toplu Konutlar",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Toplu Konutlar"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Bahariye": {
+      "noktalar": [
+        [
+          "Bahariye",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "BAHARİYE"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "Cankurtaran": {
+      "noktalar": [
+        [
+          "Cankurtaran",
+          "Sirkeci - Kazlıçeşme Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD SIRKECI-KAZLICESME",
+          "CANKURTARAN"
+        ]
+      ],
+      "hatlar": "TCDD SIRKECI-KAZLICESME"
+    },
+    "Parseller": {
+      "noktalar": [
+        [
+          "Parseller",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "PARSELLER"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Bayrampaşa": {
+      "noktalar": [
+        [
+          "Bayrampaşa",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Bayrampaşa"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Vezneciler - İstanbul Ünv.": {
+      "noktalar": [
+        [
+          "Vezneciler - İstanbul Ünv.",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Vezneciler Güney"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Vezneciler Kuzey"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Samandıra Merkez": {
+      "noktalar": [
+        [
+          "Samandıra Merkez",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Samandıra Merkez"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Terazidere": {
+      "noktalar": [
+        [
+          "Terazidere",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Terazidere"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Masko": {
+      "noktalar": [
+        [
+          "Masko",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "MASKO"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "Üniversite": {
+      "noktalar": [
+        [
+          "Üniversite",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Universite"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Cevizli": {
+      "noktalar": [
+        [
+          "Cevizli",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Cevizli-1"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Cevizli-2"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Yıldız": {
+      "noktalar": [
+        [
+          "Yıldız",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "M7 YILDIZ 1"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "M7 YILDIZ 2"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Altınşehir": {
+      "noktalar": [
+        [
+          "Altınşehir",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Altınşehir"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Küçükçekmece": {
+      "noktalar": [
+        [
+          "Küçükçekmece",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Küçükçekmece"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Meclis": {
+      "noktalar": [
+        [
+          "Meclis",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Meclis"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Halkalı": {
+      "noktalar": [
+        [
+          "Halkalı",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Halkalı"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Güneştepe": {
+      "noktalar": [
+        [
+          "Güneştepe",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Güneştepe"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Sanayi Mah.": {
+      "noktalar": [
+        [
+          "Sanayi Mah.",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Sanayi Mah. Güney"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Sanayi Mah. Kuzey"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Altunizade": {
+      "noktalar": [
+        [
+          "Altunizade",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Altunizade 1"
+        ],
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Altunizade 2"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Sultançifliği": {
+      "noktalar": [
+        [
+          "Sultançifliği",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Sultançiftliği"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Küçükyalı #2": {
+      "noktalar": [
+        [
+          "Küçükyalı",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Küçükyalı"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Emin Ali Paşa": {
+      "noktalar": [
+        [
+          "Emin Ali Paşa",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "EMİN ALİ PAŞA"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Turgut Özal": {
+      "noktalar": [
+        [
+          "Turgut Özal",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Turgut Özal"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Bostancı #2": {
+      "noktalar": [
+        [
+          "Bostancı",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Bostancı"
+        ],
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Bostancı (Batı)"
+        ],
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Bostancı (Doğu)"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Şehitlik": {
+      "noktalar": [
+        [
+          "Şehitlik",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Şehitlik"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "29 Ekim - Cumhuriyet": {
+      "noktalar": [
+        [
+          "29 Ekim - Cumhuriyet",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "29 EKİM CUMHURİYET-İHLAS YUVA"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "İçmeler": {
+      "noktalar": [
+        [
+          "İçmeler",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "İçmeler"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Maçka": {
+      "noktalar": [
+        [
+          "Maçka",
+          "TF1 Maçka - Taşkışla Teleferik Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TF1-TELEFERIK MACKA - TASKISLA",
+          "Maçka"
+        ]
+      ],
+      "hatlar": "TF1-TELEFERIK MACKA - TASKISLA"
+    },
+    "Pendik #2": {
+      "noktalar": [
+        [
+          "Pendik",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Pendik"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Kocatepe": {
+      "noktalar": [
+        [
+          "Kocatepe",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Kartaltepe"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Maltepe #2": {
+      "noktalar": [
+        [
+          "Maltepe",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Maltepe"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Esenkent": {
+      "noktalar": [
+        [
+          "Esenkent",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Esenkent Cevizli"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Tavşantepe": {
+      "noktalar": [
+        [
+          "Tavşantepe",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Tavşantepe (Batı)"
+        ],
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Tavşantepe (Doğu)"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "İTÜ Ayazağa": {
+      "noktalar": [
+        [
+          "İTÜ Ayazağa",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "İTÜ Güney"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "İTÜ kuzey"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Dünya  Ticaret Merkezi": {
+      "noktalar": [
+        [
+          "Dünya  Ticaret Merkezi",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "İdtm"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Çekmeköy": {
+      "noktalar": [
+        [
+          "Çekmeköy",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Çekmeköy 1"
+        ],
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Çekmeköy 2"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Kazım Karabekir": {
+      "noktalar": [
+        [
+          "Kazım Karabekir",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "KAZIMKARABEKİR"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Alibeyköy Metro": {
+      "noktalar": [
+        [
+          "Alibeyköy Metro",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Alibeyköy Metro"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Rami": {
+      "noktalar": [
+        [
+          "Rami",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Rami"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Emniyet - Fatih": {
+      "noktalar": [
+        [
+          "Emniyet - Fatih",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Emniyet"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Zeytinburnu #1": {
+      "noktalar": [
+        [
+          "Zeytinburnu",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ],
+        [
+          "Zeytinburnu",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Zeytinburnu"
+        ],
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Zeytinburnu 2"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI|T1-KABATAS-BAGCILAR"
+    },
+    "Bakırköy Sahil": {
+      "noktalar": [
+        [
+          "Bakırköy Sahil",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Bakırköy İdo"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Mimar Sinan": {
+      "noktalar": [
+        [
+          "Mimar Sinan",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "MİMAR SİNAN"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "15 Temmuz": {
+      "noktalar": [
+        [
+          "15 Temmuz",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "15.Tem"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "Ümraniye": {
+      "noktalar": [
+        [
+          "Ümraniye",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Ümraniye"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "İstoç": {
+      "noktalar": [
+        [
+          "İstoç",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "İstoç"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Cebeci": {
+      "noktalar": [
+        [
+          "Cebeci",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Cebeci"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Osmangazi": {
+      "noktalar": [
+        [
+          "Osmangazi",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Osmangazi"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Balat": {
+      "noktalar": [
+        [
+          "Balat",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Balat"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "4. Levent": {
+      "noktalar": [
+        [
+          "4. Levent",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "4 Levent 2 Güney"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "4 Levent Kuzey"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Tophane": {
+      "noktalar": [
+        [
+          "Tophane",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Tophane"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Kayaşehir Merkez": {
+      "noktalar": [
+        [
+          "Kayaşehir Merkez",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Kayaşehir Merkez"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Pier Loti": {
+      "noktalar": [
+        [
+          "Pier Loti",
+          "TF2 Eyüp - Pier Loti Teleferik Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TF2-TELEFERIK EYUP PIYERLOTI",
+          "Pierloti"
+        ]
+      ],
+      "hatlar": "TF2-TELEFERIK EYUP PIYERLOTI"
+    },
+    "Soğanlı": {
+      "noktalar": [
+        [
+          "Soğanlı",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Soğanlı"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Menderes": {
+      "noktalar": [
+        [
+          "Menderes",
+          "M1B Otogar - Kirazlı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Menderes"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Ataköy - Şirinevler": {
+      "noktalar": [
+        [
+          "Ataköy - Şirinevler",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Ataköy"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Erenköy": {
+      "noktalar": [
+        [
+          "Erenköy",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Erenköy"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Sirkeci": {
+      "noktalar": [
+        [
+          "Sirkeci",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ],
+        [
+          "Sirkeci",
+          "Sirkeci - Kazlıçeşme Tramvay Hattı"
+        ],
+        [
+          "Sirkeci",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Sirkeci"
+        ],
+        [
+          "TCDD SIRKECI-KAZLICESME",
+          "SİRKECİ"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Sirkeci-1"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Sirkeci-2"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Sirkeci-3"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Sirkeci-4"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR|TCDD SIRKECI-KAZLICESME|TCDD TASIMACILIK A.S."
+    },
+    "Darıca": {
+      "noktalar": [
+        [
+          "Darıca",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Darıca"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Yamanevler": {
+      "noktalar": [
+        [
+          "Yamanevler",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Yamanevler"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Yenimahalle #2": {
+      "noktalar": [
+        [
+          "Yenimahalle",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Yenimahalle"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Göztepe #2": {
+      "noktalar": [
+        [
+          "Göztepe",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Göztepe"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Merkezefendi": {
+      "noktalar": [
+        [
+          "Merkezefendi",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Merkezefendi"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Bahçelievler": {
+      "noktalar": [
+        [
+          "Bahçelievler",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Bahçelievler"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Kabataş": {
+      "noktalar": [
+        [
+          "Kabataş",
+          "F1 Taksim - Kabataş Füniküler Hattı"
+        ],
+        [
+          "Kabataş",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "F1-TAKSIM-KABATAS FUNIKILER HATTI",
+          "Kabataş"
+        ],
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Kabataş"
+        ],
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Kabataş 2"
+        ]
+      ],
+      "hatlar": "F1-TAKSIM-KABATAS FUNIKILER HATTI|T1-KABATAS-BAGCILAR"
+    },
+    "Nispetiye": {
+      "noktalar": [
+        [
+          "Nispetiye",
+          "M6 Levent - Boğaziçi Ünv./Hisarüstü Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M6-LEVENT - RUMELI HISARUSTU",
+          "Nispetiye"
+        ]
+      ],
+      "hatlar": "M6-LEVENT - RUMELI HISARUSTU"
+    },
+    "Şehir Hastanesi": {
+      "noktalar": [
+        [
+          "Şehir Hastanesi",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Şehir Hastanesi"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Çağlayan": {
+      "noktalar": [
+        [
+          "Çağlayan",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "ÇAĞLAYAN BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "ÇAĞLAYAN DOĞU"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Metris": {
+      "noktalar": [
+        [
+          "Metris",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Kiptaş Venezia"
+        ],
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "T4 KİPTAŞ VENEZİA"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Silahtarağa Mahallesi": {
+      "noktalar": [
+        [
+          "Silahtarağa Mahallesi",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Silahtarağa"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Kumkapı": {
+      "noktalar": [
+        [
+          "Kumkapı",
+          "Sirkeci - Kazlıçeşme Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD SIRKECI-KAZLICESME",
+          "KUMKAPI"
+        ]
+      ],
+      "hatlar": "TCDD SIRKECI-KAZLICESME"
+    },
+    "Kayışdağı": {
+      "noktalar": [
+        [
+          "Kayışdağı",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "KAYIŞDAĞI"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Mustafa Kemal": {
+      "noktalar": [
+        [
+          "Mustafa Kemal",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "M.kemal"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Ayşe Kadın": {
+      "noktalar": [
+        [
+          "Ayşe Kadın",
+          "M8 Dudullu - Bostancı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M8 DUDULLU - BOSTANCI",
+          "AYŞE KADIN"
+        ]
+      ],
+      "hatlar": "M8 DUDULLU - BOSTANCI"
+    },
+    "Üniversite-Laleli": {
+      "noktalar": [
+        [
+          "Üniversite-Laleli",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Laleli"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Acıbadem": {
+      "noktalar": [
+        [
+          "Acıbadem",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Acıbadem (Batı)"
+        ],
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Acıbadem (Doğu)"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Aksaray #2": {
+      "noktalar": [
+        [
+          "Aksaray",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Aksaray"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Siteler": {
+      "noktalar": [
+        [
+          "Siteler",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Siteler"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Yenimahalle #3": {
+      "noktalar": [
+        [
+          "Yenimahalle",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Yenimahalle"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Şişli": {
+      "noktalar": [
+        [
+          "Şişli",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Şişli 2 Kuzey"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Şişli Güney"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Uluyol-Bereç": {
+      "noktalar": [
+        [
+          "Uluyol-Bereç",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Bereç"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Sabiha Gökçen": {
+      "noktalar": [
+        [
+          "Sabiha Gökçen",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Sabiha Gökçen Havalimanı"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Ali Fuat Başgil": {
+      "noktalar": [
+        [
+          "Ali Fuat Başgil",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Ali Fuat Başgil"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Davutpaşa - YTÜ": {
+      "noktalar": [
+        [
+          "Davutpaşa - YTÜ",
+          "M1A Yenikapı - Atatürk Havalimanı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Davutpaşa"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Atatürk Oto Sanayi": {
+      "noktalar": [
+        [
+          "Atatürk Oto Sanayi",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Atatürk Oto Sanayi Güney"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Atatürk Oto Sanayi Kuzey"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Tersane": {
+      "noktalar": [
+        [
+          "Tersane",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Tersane-1"
+        ],
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Tersane-2"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Osmanbey": {
+      "noktalar": [
+        [
+          "Osmanbey",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Osmanbey 2 Güney"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Osmanbey Kuzey"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Çayırova": {
+      "noktalar": [
+        [
+          "Çayırova",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Çayırova"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Alibeyköy": {
+      "noktalar": [
+        [
+          "Alibeyköy",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "ALİBEYKÖY BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "ALİBEYKÖY DOĞU"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Yusufpaşa": {
+      "noktalar": [
+        [
+          "Yusufpaşa",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Yusufpaşa"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Şişhane - Zemin İstanbul": {
+      "noktalar": [
+        [
+          "Şişhane - Zemin İstanbul",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Şişhane Güney"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Şişhane Kuzey"
+        ]
+      ],
+      "hatlar": "M2-YENIKAPI-HACIOSMAN"
+    },
+    "Bulgurlu": {
+      "noktalar": [
+        [
+          "Bulgurlu",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Bulgurlu"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Oruc Reis": {
+      "noktalar": [
+        [
+          "Oruc Reis",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "ORUÇREİS BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "ORUÇREİS DOĞU"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Topkapı": {
+      "noktalar": [
+        [
+          "Topkapı",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Topkapı"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Taşoluk": {
+      "noktalar": [
+        [
+          "Taşoluk",
+          "M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "TAŞOLUK   GUNEY"
+        ],
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "TAŞOLUK   KUZEY"
+        ]
+      ],
+      "hatlar": "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI"
+    },
+    "Başak Konutları": {
+      "noktalar": [
+        [
+          "Başak Konutları",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Başak Konutları"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Göktürk": {
+      "noktalar": [
+        [
+          "Göktürk",
+          "M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "GÖKTÜRK"
+        ]
+      ],
+      "hatlar": "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI"
+    },
+    "Ziya Gökalp Mahallesi": {
+      "noktalar": [
+        [
+          "Ziya Gökalp Mahallesi",
+          "M9 Ataköy - Olimpiyat Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M9 ATAKOY-IKITELLI METRO",
+          "ZİYA GÖKALP MAH"
+        ]
+      ],
+      "hatlar": "M9 ATAKOY-IKITELLI METRO"
+    },
+    "Kartal #1": {
+      "noktalar": [
+        [
+          "Kartal",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Kartal (Batı)"
+        ],
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Kartal (Doğu)"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Edirnekapı": {
+      "noktalar": [
+        [
+          "Edirnekapı",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Edirnekapı"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Karadeniz": {
+      "noktalar": [
+        [
+          "Karadeniz",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Karadeniz Mahallesi"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Eyüp": {
+      "noktalar": [
+        [
+          "Eyüp",
+          "TF2 Eyüp - Pier Loti Teleferik Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TF2-TELEFERIK EYUP PIYERLOTI",
+          "Eyüp"
+        ]
+      ],
+      "hatlar": "TF2-TELEFERIK EYUP PIYERLOTI"
+    },
+    "Zeytinburnu #2": {
+      "noktalar": [
+        [
+          "Zeytinburnu",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Zeytinburnu"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Başak": {
+      "noktalar": [
+        [
+          "Başak",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Başak"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Çırçır": {
+      "noktalar": [
+        [
+          "Çırçır",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "ÇIRÇIR BATI"
+        ],
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "ÇIRÇIR DOĞU"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Fulya": {
+      "noktalar": [
+        [
+          "Fulya",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "M7 FULYA"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Süreyya Plajı": {
+      "noktalar": [
+        [
+          "Süreyya Plajı",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Süreyya plajı"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Ayvansaray": {
+      "noktalar": [
+        [
+          "Ayvansaray",
+          "T5 Eminönü - Alibeyköy Cep Otogarı Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T5 EMINONU-ALIBEYKOY",
+          "Ayvansaray"
+        ]
+      ],
+      "hatlar": "T5 EMINONU-ALIBEYKOY"
+    },
+    "Üçyüzlü": {
+      "noktalar": [
+        [
+          "Üçyüzlü",
+          "M1B Otogar - Kirazlı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Üçyüzlü"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    },
+    "Fıstık Ağacı": {
+      "noktalar": [
+        [
+          "Fıstık Ağacı",
+          "M5 Üsküdar - Çekmeköy - Sultanbeyli Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M5-USKUDAR CEKMEKOY METROSU",
+          "Fıstıkağacı"
+        ]
+      ],
+      "hatlar": "M5-USKUDAR CEKMEKOY METROSU"
+    },
+    "Taksim": {
+      "noktalar": [
+        [
+          "Taksim",
+          "F1 Taksim - Kabataş Füniküler Hattı"
+        ],
+        [
+          "Taksim",
+          "M2 Yenikapı Seyrantepe - Hacıosman Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "F1-TAKSIM-KABATAS FUNIKILER HATTI",
+          "Taksim"
+        ],
+        [
+          "M2-YENIKAPI-HACIOSMAN",
+          "Taksim Güney"
+        ]
+      ],
+      "hatlar": "F1-TAKSIM-KABATAS FUNIKILER HATTI|M2-YENIKAPI-HACIOSMAN"
+    },
+    "Yeşilpınar": {
+      "noktalar": [
+        [
+          "Yeşilpınar",
+          "M7 Yıldız - Mahmutbey Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M7-KABATAS-MAHMUTBEY",
+          "YEŞİLPINAR"
+        ]
+      ],
+      "hatlar": "M7-KABATAS-MAHMUTBEY"
+    },
+    "Taşköprü": {
+      "noktalar": [
+        [
+          "Taşköprü",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Taşköprü"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Kartal #2": {
+      "noktalar": [
+        [
+          "Kartal",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Kartal"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Kocamustafapaşa": {
+      "noktalar": [
+        [
+          "Kocamustafapaşa",
+          "Sirkeci - Kazlıçeşme Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD SIRKECI-KAZLICESME",
+          "KOCA MUSTAFA PAŞA"
+        ]
+      ],
+      "hatlar": "TCDD SIRKECI-KAZLICESME"
+    },
+    "Florya": {
+      "noktalar": [
+        [
+          "Florya",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Florya"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Kurtköy": {
+      "noktalar": [
+        [
+          "Kurtköy",
+          "M4 Kadıköy - SGH Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M4-KADIKOY-TAVSANTEPE",
+          "Kurtköy"
+        ]
+      ],
+      "hatlar": "M4-KADIKOY-TAVSANTEPE"
+    },
+    "Kemerburgaz": {
+      "noktalar": [
+        [
+          "Kemerburgaz",
+          "M11 Halkalı - İstanbul Havalimanı - Gayrettepe Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI",
+          "KEMERBURGAZ"
+        ]
+      ],
+      "hatlar": "TCDD - GAYRETTEPE-ISTANBUL YENI HAVALIMANI"
+    },
+    "Yeni Mahalle": {
+      "noktalar": [
+        [
+          "Yeni Mahalle",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Yeni Mahalle"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Hacı Şükrü": {
+      "noktalar": [
+        [
+          "Hacı Şükrü",
+          "T4 Topkapı - Mescid-i Selam Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T4-TOPKAPI-MESCID-I SELAM",
+          "Hacı Şükrü"
+        ]
+      ],
+      "hatlar": "T4-TOPKAPI-MESCID-I SELAM"
+    },
+    "Beyazıt": {
+      "noktalar": [
+        [
+          "Beyazıt",
+          "T1 Kabataş - Bağcılar Tramvay Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "T1-KABATAS-BAGCILAR",
+          "Beyazıt"
+        ]
+      ],
+      "hatlar": "T1-KABATAS-BAGCILAR"
+    },
+    "Yıldıztepe": {
+      "noktalar": [
+        [
+          "Yıldıztepe",
+          "M3 Bakırköy Sahil - Kayaşehir Merkez Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M3-BASAKSEHIR-OLIMPIYATKOY",
+          "Yıldıztepe"
+        ]
+      ],
+      "hatlar": "M3-BASAKSEHIR-OLIMPIYATKOY"
+    },
+    "Aydıntepe": {
+      "noktalar": [
+        [
+          "Aydıntepe",
+          "Halkalı - Gebze (Marmaray) Banliyö Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "TCDD TASIMACILIK A.S.",
+          "Aydıntepe"
+        ]
+      ],
+      "hatlar": "TCDD TASIMACILIK A.S."
+    },
+    "Bağcılar Meydan": {
+      "noktalar": [
+        [
+          "Bağcılar Meydan",
+          "M1B Otogar - Kirazlı Metro Hattı"
+        ]
+      ],
+      "anahtarlar": [
+        [
+          "M1-YENIKAPI-HAVALIMANI",
+          "Bağcılar Meydan"
+        ]
+      ],
+      "hatlar": "M1-YENIKAPI-HAVALIMANI"
+    }
+  },
+  "kapsama_orani": 0.9444925843916806,
+  "kapsama_orani_kesir": "1064135800/1126674595",
+  "yapilamadi": {
+    "yapilamadi": false,
+    "nedenler": [],
+    "kalan_birim": 244,
+    "kapsama_orani": 0.9444925843916806,
+    "kapsama_pay": 1064135800,
+    "kapsama_payda": 1126674595
+  },
+  "kapsam_gun": {
+    "gun_sayisi": 365,
+    "takvim_gun": 365,
+    "ilk": "2025-01-01",
+    "son": "2025-12-31",
+    "eksik_gunler": []
+  },
+  "yolcu_sha256": "4a29666dd7e2d74e45aee9af46465ad332b73acdb9de8f3f074df471bd9dced9",
+  "konum_nokta_sayisi_mevcut": 313
+}

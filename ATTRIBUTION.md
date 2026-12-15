@@ -41,5 +41,11 @@ Proje şimdilik ticari olmayan (akademik) amaçla yürütülmektedir.
 ## 4. Yazılım
 - H3 (Uber Technologies, Apache 2.0), Earth Engine Python API, overturemaps, numpy, pandas, pyarrow, geopandas, shapely, rasterio, scikit-learn, matplotlib, requests ve pytest kullanılmıştır; her biri kendi lisansıyla.
 
+## 5. Raylı sistem istasyon yolcu ve konum verisi — İstanbul Büyükşehir Belediyesi (İBB) Açık Veri Portalı
+- Veri setleri: "Raylı Sistemler İstasyon Bazlı Yolcu ve Yolculuk Sayıları" (yalnızca 2025 yılı kaynağı) ve "Raylı Sistem İstasyon Noktaları Verisi"; yayıncı: İBB Bilgi İşlem Daire Başkanlığı, https://data.ibb.gov.tr.
+- Lisans: İBB Açık Veri Lisansı (Istanbul Metropolitan Municipality Open Data License), https://data.ibb.gov.tr/license; kullanım ticari ve ticari olmayan amaçlara açıktır, bilgi sağlayıcının atıf bildirimine uyma zorunludur. Lisans onaylama ve garanti vermeme maddeleri içerir; İBB bu projenin çıktılarını onaylamamıştır.
+- Atıf metni: "Bu çalışmada İstanbul Büyükşehir Belediyesi (İBB) Açık Veri Portalı'ndan alınan 'Raylı Sistemler İstasyon Bazlı Yolcu ve Yolculuk Sayıları' (2025) ve 'Raylı Sistem İstasyon Noktaları Verisi' veri setleri, İBB Açık Veri Lisansı kapsamında kullanılmıştır."
+- Yapılan değişiklikler: istasyon adı eşleme tablosu, istasyon birimlerinin kurulması (aynı adlı yakın noktaların birleştirilmesi), günlük ortalamaların hesaplanması ve H3 hücresine atama. Ham veri depoda yoktur (data/ham/ibb/, git dışı); depoda yalnızca türetilmiş birim listesi ve eşleme tablosu bulunur.
+
 ## Bu projenin kodu
 Kod lisansı henüz belirlenmedi (proje sahibinin kararı bekleniyor). Lisans eklenene kadar kod için varsayılan telif hakları geçerlidir.
