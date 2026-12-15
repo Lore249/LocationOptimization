@@ -1,6 +1,6 @@
 # Faz 5 — Overture arşivi: amaç ve kullanım kuralı
 
-Tarih: 2026-12-15. Onay: kullanıcı (karar 41, 42 ve 44). Bu dosya, arşiv dosyaları indirilmeden ve içeriklerine bakılmadan önce commit edilir.
+Tarih: 2026-12-15. Onay: kullanıcı (karar 41, 42 ve 44). Bu dosya, arşiv dosyaları indirilmeden ve içeriklerine bakılmadan önce commit edilir (Ekim sürümü için ilk hâli 67045ba; sonraki değişiklikler en altta).
 
 ## Amaç
 Overture açık sürümleri en fazla 60 gün saklıyor. İleride yapılacak zamansal test için geçmiş görüntüler yerelde biriktirilir. Bu adımda yalnızca indirme ve teknik kontrol yapılır.
@@ -17,7 +17,7 @@ Sonraki ayların sürümleri bu onaya dahil değildir.
 1. `tools/poi_cek.py --sehir <sehir> --surum <sürüm>`; alan şehir yapılandırmasından gelir. Siyasi süzgeç aynen çalışır; süzülmemiş ham dosya diskte kalmaz.
 2. Dosyalar `data/ham/overture/` altında sürüm adıyla durur (git dışı). Mevcut 2026-11-18 dosyaları değişmez; indirmeden önce ve sonra SHA-256 ile gösterilir.
 3. `data/KUNYE.md`'ye sürüm, çekim tarihi, kapsam, kayıt sayısı, SHA-256, lisans notu ve "Faz 5 sonuçlarında kullanılmaz" ifadesi yazılır.
-4. **İzin verilen kontroller:** dosya açılıyor mu, sütun adları, toplam kayıt sayısı, sınır kutusu, boyut, SHA-256, siyasi süzgecin çıkardığı sayı. Araç market sayısı ya da zincir özeti yazdırırsa rapora alınmaz.
+4. **İzin verilen kontroller:** dosya açılıyor mu, sütun adları, toplam kayıt sayısı, sınır kutusu, boyut, SHA-256, siyasi süzgecin çıkardığı sayı. Araç market sayısı ya da zincir özeti yazdırırsa rapora alınmaz. Aralık sürümünden itibaren kontrol betiği `marketler_*` dosyalarının kayıt sayısını ekrana da yazdırmaz.
 5. **Yasak:** sürümleri karşılaştırmak, yeni ya da kaybolan kayıtları saymak, kategori, ad, ilçe veya hücre kırılımına bakmak, endeksle eşlemek.
 
 ## Kullanım kuralı (veriye bakılmadan yazıldı)
