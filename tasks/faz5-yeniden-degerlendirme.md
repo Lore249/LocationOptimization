@@ -26,15 +26,15 @@ Ajan: model-ajani. Denetim: degerlendirici.
    - **Alternatif kategoriler** (`categories.alternate`): iş türünün pozitif kümesinde ya da açıkça aynı türde bir kategori → kanıt; açıkça başka sektör kategorisi → karşı kanıt.
    - **Kaynaklar** (`sources`): yalnızca **varlık** kanıtıdır, tür kanıtı değildir. Kayıt birden fazla bağımsız veri setinde geçiyorsa raporda "varlık doğrulandı" diye işaretlenir; etiketi tek başına değiştirmez.
    - Alanlardan biri veride yoksa ya da boşsa "bilgi yok" sayılır; alan kapsamı (dolu oranı) iş türü başına raporlanır.
-3. **İkinci kaynak B — OpenStreetMap (isteğe bağlı):** yalnızca kullanıcı ayrıca onaylarsa (ODbL lisansı, atıf ATTRIBUTION.md'ye işlenir, türetilmiş veri dağıtılmaz). Kural: 50 m içinde, normalize ad token örtüşmesi ≥ 0,5 olan nesne; `amenity`/`office`/`shop` etiketi türü gösteriyorsa kanıt, başka türü gösteriyorsa karşı kanıt.
-4. **Elle kontrol (kullanıcı) — süre maliyeti önceden bildirilir:** A (ve onaylandıysa B) adımından sonra "bilgi yok" kalan satır sayısı iş türü başına raporlanır. Yönetici bu sayıyı ve tahmini süreyi (satır başına yaklaşık 1 dakika: haritada ad + sokak görüntüsü) kullanıcıya bildirir; **kullanıcı onaylamadan elle kontrol yapılmaz.** Kullanıcı kendi tarayıcısında bakar; ajan web kazıması yapmaz, ücretli API kullanmaz. Onay verilmezse bu satırlar 1. aşama etiketini korur.
+3. **OpenStreetMap kullanılmaz** (kullanıcı kararı, 2026-12-15).
+4. **Elle kontrol (kullanıcı) — süre maliyeti önceden bildirilir:** A adımından sonra "bilgi yok" kalan satır sayısı iş türü başına raporlanır. Yönetici bu sayıyı ve tahmini süreyi (satır başına yaklaşık 1 dakika: haritada ad + sokak görüntüsü) kullanıcıya bildirir; **kullanıcı onaylamadan elle kontrol yapılmaz.** Kullanıcı kendi tarayıcısında bakar; ajan web kazıması yapmaz, ücretli API kullanmaz. Onay verilmezse bu satırlar 1. aşama etiketini korur.
 5. **Birleştirme kuralı (sabit):** karşı kanıt → "uygun değil"; kanıt → "uygun"; ikisi birlikte → "şüpheli"; bilgi yok → 1. aşama etiketi (elle kontrol yapıldıysa kullanıcı kararı). Her satırda etiketi hangi kaynağın belirlediği yazılır.
 6. Kontrol kararları kimin önerisi olduğuyla yazılır ("Claude önerisiyle, kullanıcı onaylı" ya da "kullanıcı"); bağımsız insan doğrulaması diye sunulmaz.
 
 ## Karar kuralı (iş türü başına)
 - Son etiketle **≥ 40/50** → iş türü için 5.4b, aynı kodla (`--is-turu`) ve aynı sabitlerle (`tasks/faz5-esikler.md`, `tasks/faz5-yerlesim.md`, `tasks/faz5-yerlesim-b.md`) çalıştırılmak üzere önerilir; kurulup kurulmayacağına kullanıcı karar verir.
 - **< 40/50** → iş türü "yalnızca endeks, yerleşim modeli yok" olarak kalır; Faz 5'te yeniden deneme yapılmaz.
-- 1. aşama, A sonrası, (B sonrası) ve son etiket sayıları birlikte raporlanır; her kaynağın sayıyı ne kadar değiştirdiği görünür.
+- 1. aşama, A sonrası ve son etiket sayıları birlikte raporlanır; her kaynağın sayıyı ne kadar değiştirdiği görünür.
 
 ## Çıktılar (o zaman)
 - `reports/model-faz5-yeniden-degerlendirme.md` (adsız; yalnızca sayılar ve satır numaraları). Adlı örnek, etiket ve kontrol tabloları git dışı (CLAUDE.md kural 14); web sitesi adresleri de işletme adı içerebileceği için yalnızca git dışı dosyalarda yer alır.
