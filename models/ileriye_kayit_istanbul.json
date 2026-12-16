@@ -1,0 +1,280 @@
+{
+  "surum": 1,
+  "sehir": "istanbul",
+  "kayit_tarihi": "2026-12-16",
+  "commit": "9a8c9382c4292f323ca3be4a38dde424173233b6",
+  "commit_notu": "kayıt yazılırken HEAD; kaydın kendisi bu commit'ten sonra eklenir",
+  "kaynaklar_git_durumu": {
+    "izlenen_degismemis": 5,
+    "izlenen_degismis": [],
+    "git_disi": [
+      "data/ham/overture/marketler_istanbul_bbox_2026-11-18.parquet",
+      "data/ham/overture/places_istanbul_bbox_2026-11-18.parquet",
+      "features/endeks_istanbul_kafe_restoran.parquet",
+      "features/endeks_istanbul_market_indirim.parquet",
+      "features/endeks_istanbul_market_mahalle_market.parquet",
+      "features/endeks_istanbul_market_supermarket.parquet",
+      "features/endeks_istanbul_ticari_ofis.parquet",
+      "features/endeks_istanbul_yazilim_ofisi.parquet",
+      "features/h3_ozellikler_istanbul.parquet",
+      "features/yerlesim_istanbul_market.parquet"
+    ]
+  },
+  "arsiv_dizini": "data/arsiv/2026-12",
+  "en_erken_test_tarihi": "2027-06",
+  "test_kurali": {
+    "dayanak": "tasks/faz5-overture-arsivi.md (Kullanım kuralı) ve tasks/kararlar-faz5.md karar 42 (kullanıcı onaylı yorum: ayıklanmış kayıtlar)",
+    "olcut": "2026-11-18 sürümünde olmayıp yeni sürümde bulunan pozitif kategorili kayıtların, bu kayıttaki sıralamanın ilk %10'unda olma oranı",
+    "esik": 0.2,
+    "temel_cizgi": "yalnızca-nüfus (nufus_10dk) için de aynı ölçü hesaplanır",
+    "ayiklama": "kaynak ekleme ve kimlik değişimi ayıklanır; ayıklanmamış oran yanında gösterilir; ayıklama kuralı testten önce yazılır",
+    "sinirlilik": "yeni kayıt yeni açılış demek değildir (kaynak eklenmesi, kimlik değişimi, geç kayıt)"
+  },
+  "veri_surumleri": {
+    "overture": "2026-11-18.0",
+    "worldpop": "R2025A v1, yıl 2025",
+    "viirs": "V2.1 (2019); V2.2 (2023, 2025)"
+  },
+  "aday_hucre_sayisi": 18071,
+  "ilk10_kurali": "tasks/faz5-esikler.md: n_ust = 0,10*n; sınır skorundaki eşit gruptan (n_ust - kesin_ustte)/grup_boyu kesri sayılır",
+  "dosyalar": [
+    {
+      "yol": "features/endeks_istanbul_kafe_restoran.parquet",
+      "rol": "endeks",
+      "sha256": "3a7dfc2612367ff6af29145cd7c7278091a280136429427118819aa44eac48ca",
+      "satir_sayisi": 18071
+    },
+    {
+      "yol": "features/endeks_istanbul_market_indirim.parquet",
+      "rol": "endeks",
+      "sha256": "339a9efcb83840d59a18bc0d37bc1f3d795d9cd4d6d8208b4de8cfa20f96af72",
+      "satir_sayisi": 18071
+    },
+    {
+      "yol": "features/endeks_istanbul_market_mahalle_market.parquet",
+      "rol": "endeks",
+      "sha256": "54497aa14fd2a4b0a3d75a7fac55799e1f39dc29bd39bc08687d1d506cb00b41",
+      "satir_sayisi": 18071
+    },
+    {
+      "yol": "features/endeks_istanbul_market_supermarket.parquet",
+      "rol": "endeks",
+      "sha256": "b0e9e24d9ca6586b3f29f4affdec73640432d3ae3bffd574b3865f903374f84b",
+      "satir_sayisi": 18071
+    },
+    {
+      "yol": "features/endeks_istanbul_ticari_ofis.parquet",
+      "rol": "endeks",
+      "sha256": "4b680f9aeeadb28ae64186009d4f14226a52962b7d91f4018bd810cb40e6b4aa",
+      "satir_sayisi": 18071
+    },
+    {
+      "yol": "features/endeks_istanbul_yazilim_ofisi.parquet",
+      "rol": "endeks",
+      "sha256": "ba1b3869cb7aa093c7d39a259c60d22d38223f630a04d74aa40a193432f6ec67",
+      "satir_sayisi": 18071
+    },
+    {
+      "yol": "features/yerlesim_istanbul_market.parquet",
+      "rol": "yerlesim",
+      "sha256": "f7036dea617e2b252c71ad59bddd3db1441b337e7350943905984016ee0eca41",
+      "satir_sayisi": 18071
+    },
+    {
+      "yol": "features/h3_ozellikler_istanbul.parquet",
+      "rol": "temel_cizgi_girdisi",
+      "sha256": "1764a3716c205ebf9afe73fe178f1a430f2d8f1d67672a2c7efcd79889cd86ac",
+      "satir_sayisi": 40132
+    },
+    {
+      "yol": "models/profiller/kafe_restoran.json",
+      "rol": "profil",
+      "sha256": "3f2ffc2dd769eded5a4665f51c4a0b661e585f01f6fba16bd71d455363870be6",
+      "satir_sayisi": null
+    },
+    {
+      "yol": "models/profiller/market.json",
+      "rol": "profil",
+      "sha256": "0da5f982b1050c84b3979422edf74c302c38667a33602733be29b709b4f1d082",
+      "satir_sayisi": null
+    },
+    {
+      "yol": "models/profiller/ticari_ofis.json",
+      "rol": "profil",
+      "sha256": "13749014c7c0ad226f7921354419f0c6f2ffce77489eef0c6589382dcfe9e94e",
+      "satir_sayisi": null
+    },
+    {
+      "yol": "models/profiller/yazilim_ofisi.json",
+      "rol": "profil",
+      "sha256": "49253dab999487583e9aea3a710715343bf0362e4427da35ae3d3356c615ec05",
+      "satir_sayisi": null
+    },
+    {
+      "yol": "data/ham/overture/places_istanbul_bbox_2026-11-18.parquet",
+      "rol": "overture_poi",
+      "sha256": "e0217f7f4cdc44d49cb9a92b1e54486b38b2ae71b5ba50506fd4303cedf46eb4",
+      "satir_sayisi": 432226
+    },
+    {
+      "yol": "data/ham/overture/marketler_istanbul_bbox_2026-11-18.parquet",
+      "rol": "overture_poi",
+      "sha256": "b2c8c11323ca1f1d3e2acc57d6aa1f9b5025a1c9e4abb27b533e28f211515918",
+      "satir_sayisi": 9615
+    }
+  ],
+  "skorlar": [
+    {
+      "ad": "endeks_istanbul_kafe_restoran",
+      "dosya": "features/endeks_istanbul_kafe_restoran.parquet",
+      "skor_sutunu": "endeks",
+      "rol": "ana",
+      "ilk10": {
+        "n": 18071,
+        "ilk10_kesirli": 1807.1,
+        "ilk10_hucre_sayisi": 1808,
+        "kesin_ustte": 1807,
+        "sinir_skoru": 90.0,
+        "sinir_grup_boyu": 1,
+        "sinir_kesri": "1/10",
+        "sinir_kesri_ondalik": 0.1
+      }
+    },
+    {
+      "ad": "endeks_istanbul_market_indirim",
+      "dosya": "features/endeks_istanbul_market_indirim.parquet",
+      "skor_sutunu": "endeks",
+      "rol": "ana",
+      "ilk10": {
+        "n": 18071,
+        "ilk10_kesirli": 1807.1,
+        "ilk10_hucre_sayisi": 1808,
+        "kesin_ustte": 1807,
+        "sinir_skoru": 90.0,
+        "sinir_grup_boyu": 1,
+        "sinir_kesri": "1/10",
+        "sinir_kesri_ondalik": 0.1
+      }
+    },
+    {
+      "ad": "endeks_istanbul_market_mahalle_market",
+      "dosya": "features/endeks_istanbul_market_mahalle_market.parquet",
+      "skor_sutunu": "endeks",
+      "rol": "ana",
+      "ilk10": {
+        "n": 18071,
+        "ilk10_kesirli": 1807.1,
+        "ilk10_hucre_sayisi": 1808,
+        "kesin_ustte": 1807,
+        "sinir_skoru": 90.0,
+        "sinir_grup_boyu": 1,
+        "sinir_kesri": "1/10",
+        "sinir_kesri_ondalik": 0.1
+      }
+    },
+    {
+      "ad": "endeks_istanbul_market_supermarket",
+      "dosya": "features/endeks_istanbul_market_supermarket.parquet",
+      "skor_sutunu": "endeks",
+      "rol": "ana",
+      "ilk10": {
+        "n": 18071,
+        "ilk10_kesirli": 1807.1,
+        "ilk10_hucre_sayisi": 1808,
+        "kesin_ustte": 1807,
+        "sinir_skoru": 90.0,
+        "sinir_grup_boyu": 1,
+        "sinir_kesri": "1/10",
+        "sinir_kesri_ondalik": 0.1
+      }
+    },
+    {
+      "ad": "endeks_istanbul_ticari_ofis",
+      "dosya": "features/endeks_istanbul_ticari_ofis.parquet",
+      "skor_sutunu": "endeks",
+      "rol": "ana",
+      "ilk10": {
+        "n": 18071,
+        "ilk10_kesirli": 1807.1,
+        "ilk10_hucre_sayisi": 1808,
+        "kesin_ustte": 1807,
+        "sinir_skoru": 90.0,
+        "sinir_grup_boyu": 1,
+        "sinir_kesri": "1/10",
+        "sinir_kesri_ondalik": 0.1
+      }
+    },
+    {
+      "ad": "endeks_istanbul_yazilim_ofisi",
+      "dosya": "features/endeks_istanbul_yazilim_ofisi.parquet",
+      "skor_sutunu": "endeks",
+      "rol": "ana",
+      "ilk10": {
+        "n": 18071,
+        "ilk10_kesirli": 1807.1,
+        "ilk10_hucre_sayisi": 1808,
+        "kesin_ustte": 1807,
+        "sinir_skoru": 90.0,
+        "sinir_grup_boyu": 1,
+        "sinir_kesri": "1/10",
+        "sinir_kesri_ondalik": 0.1
+      }
+    },
+    {
+      "ad": "yerlesim_istanbul_market",
+      "dosya": "features/yerlesim_istanbul_market.parquet",
+      "skor_sutunu": "skor_ana",
+      "rol": "bilgi",
+      "ilk10": {
+        "n": 18071,
+        "ilk10_kesirli": 1807.1,
+        "ilk10_hucre_sayisi": 1808,
+        "kesin_ustte": 1805,
+        "sinir_skoru": 0.7304108816905841,
+        "sinir_grup_boyu": 4,
+        "sinir_kesri": "21/40",
+        "sinir_kesri_ondalik": 0.525
+      }
+    }
+  ],
+  "temel_cizgi": {
+    "ad": "nufus_10dk",
+    "dosya": "features/h3_ozellikler_istanbul.parquet",
+    "skor_sutunu": "nufus_10dk",
+    "rol": "temel_cizgi",
+    "ilk10": {
+      "n": 18071,
+      "ilk10_kesirli": 1807.1,
+      "ilk10_hucre_sayisi": 1808,
+      "kesin_ustte": 1807,
+      "sinir_skoru": 27560.310634613037,
+      "sinir_grup_boyu": 1,
+      "sinir_kesri": "1/10",
+      "sinir_kesri_ondalik": 0.1
+    }
+  },
+  "pozitif_yeniden_uretim": {
+    "aciklama": "Pozitif kategoriler profillerden; market için üç biçim ayrımı (FORMAT_ESLEME) ve mağaza dışı ad süzgeci (market_sureci) kod olarak tools/poi_cek.py içindedir",
+    "kod": "tools/poi_cek.py",
+    "semboller": [
+      "FORMAT_ESLEME",
+      "market_sureci"
+    ],
+    "kod_sha256": "d16f745d74473c0fc57c07e72e650b916c757e36f3e9ce5e922c67bf8efbb347",
+    "kod_git_blob_sha256": "fc8ea2fafa7eab3905733a1999024c4e2dbbba8e7e778a2e76e3bca19b2f655a",
+    "kod_commit": "9a8c9382c4292f323ca3be4a38dde424173233b6",
+    "kod_head_ile_ayni": true,
+    "kod_sha256_notu": "kod_sha256 çalışma kopyasının baytlarıdır (Windows'ta CRLF olabilir); kod_git_blob_sha256 git'teki (LF) sürümün SHA-256 değeridir",
+    "overture_poi_dosyalari": [
+      "data/ham/overture/places_istanbul_bbox_2026-11-18.parquet",
+      "data/ham/overture/marketler_istanbul_bbox_2026-11-18.parquet"
+    ],
+    "overture_poi_notu": "2026-11-18 sürümü Overture'dan yaklaşık 60 gün sonra yeniden indirilemeyebilir; tek kopya yereldedir (arşivde ve data/ham/ altında)"
+  },
+  "acik_konular": [
+    "(a) ticari ofis ve yazılım ofisinde gelecekteki testte tanım 1 mi tanım 2 mi (karar 34) geçerli: testten önce kullanıcı kararı",
+    "(b) aday hücre dışına düşen yeni kayıtların paydaya girip girmeyeceği: testten önce kullanıcı kararı",
+    "(c) aday kümesi endeks dosyalarından alınır (aday_hucre_sayisi); h3_ozellikler dosyasındaki aday sütunu farklı bir kümedir"
+  ],
+  "uyari": "Sıralama göreli ilgili-insan endeksidir; ciro veya yaya sayısı değildir. Kayıt endeksin doğru olduğunu göstermez."
+}
