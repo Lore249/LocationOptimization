@@ -30,3 +30,5 @@ reports/yerlesim-pozitif-kontrol-tanim2-istanbul.md
 models/yerlesim_ikinci_kaynak_ornek_istanbul.csv
 models/yerlesim_ikinci_kaynak_etiket_istanbul.csv
 reports/yerlesim-ikinci-kaynak-kontrol-istanbul.md
+# İleriye dönük testin dondurulmuş sıralama kopyaları depoya girmez; yalnızca SHA-256 kaydı girer (Adım 5.6 C1)
+data/arsiv/

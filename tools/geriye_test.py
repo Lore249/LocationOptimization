@@ -486,6 +486,218 @@ def calistir_kur(sehir, yil, kok=KOK):
     return y, noktalar, hat_proje, tablo, esleme, satirlar, sonuc
 
 
+# ================================================================== B bölümü: yaya akışı uyumu
+# Tanımlar görev dosyasındadır (tasks/faz5-geriye-test.md, B) ve burada değiştirilmez. Aşağıdakiler saf işlevlerdir; dosya okuma/yazma
+# `tools/geriye_test_b.py` içindedir. A bölümü işlevlerinin davranışı değişmedi.
+SPEARMAN_ESIGI = 0.4          # tasks/faz5-esikler.md (eşik 2); yuvarlanmadan karşılaştırılır
+BOOT_N = 1000
+BOOT_SEED = 20261220
+BLOK_RES = 6
+ARALIK_ALT, ARALIK_UST = 2.5, 97.5
+MARKET_BICIMLERI = ("indirim", "supermarket", "mahalle_market")
+KAPALI = "permanently_closed"
+GECICI_KAPALI = "temporarily_closed"
+
+
+def _sira(x):
+    """Ortalama sıra (eşit değerler için); 1'den başlar."""
+    u, ters, say = np.unique(x, return_inverse=True, return_counts=True)
+    ilk = np.cumsum(say) - say
+    return (ilk + (say + 1) / 2.0)[ters]
+
+
+def spearman(x, y):
+    """Eşit değerlerde ortalama sırayla Spearman (sıralar üzerinde Pearson). Sabit dizi ya da n < 2 ise NaN. NaN girdi hata."""
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    if x.shape != y.shape or x.ndim != 1:
+        raise GeriyeTestHatasi(f"spearman: uzunluk uyuşmuyor ({x.shape} / {y.shape})")
+    if np.isnan(x).any() or np.isnan(y).any():
+        raise GeriyeTestHatasi("spearman: girdide NaN var")
+    if len(x) < 2:
+        return float("nan")
+    rx, ry = _sira(x), _sira(y)
+    if np.all(rx == rx[0]) or np.all(ry == ry[0]):
+        return float("nan")
+    cx, cy = rx - rx.mean(), ry - ry.mean()
+    r = float((cx * cy).sum() / math.sqrt(float((cx * cx).sum()) * float((cy * cy).sum())))
+    return max(-1.0, min(1.0, r))
+
+
+def spearman_karari(deger, esik=SPEARMAN_ESIGI):
+    """Yuvarlanmadan: deger >= esik 'geçti', altı 'geçmedi'; NaN 'yapılamadı'."""
+    if deger is None or (isinstance(deger, float) and math.isnan(deger)):
+        return "yapılamadı"
+    return "geçti" if deger >= esik else "geçmedi"
+
+
+def market_karari(degerler, esik=SPEARMAN_ESIGI):
+    """Karar 43: market 'geçti' yalnızca üç biçimin üçü de >= esik ise. Her biçimin kararı ayrı döner; ortalama yok.
+    1/3 ya da 2/3 'kısmen geçti (k/3)' (eşik dosyası anlamında 'geçmedi'); 0/3 'geçmedi'."""
+    eksik = [b for b in MARKET_BICIMLERI if b not in degerler]
+    if eksik:
+        raise GeriyeTestHatasi(f"market kararı: biçim eksik {eksik}")
+    bk = {b: spearman_karari(degerler[b], esik) for b in MARKET_BICIMLERI}
+    gecen = [b for b in MARKET_BICIMLERI if bk[b] == "geçti"]
+    k = len(gecen)
+    if k == len(MARKET_BICIMLERI):
+        karar = "geçti"
+    elif k == 0:
+        karar = "geçmedi"
+    else:
+        karar = f"kısmen geçti ({k}/{len(MARKET_BICIMLERI)})"
+    return {"karar": karar, "sayi": k, "gecen": gecen, "bicim_kararlari": bk,
+            "esik_dosyasi_anlami": "geçti" if k == len(MARKET_BICIMLERI) else "geçmedi"}
+
+
+def profil_agirliklari(profil):
+    """Profil sözlüğü (models/profiller/*.json) -> {bileşen adı: ağırlık}."""
+    return {b["ad"]: float(b["agirlik"]) for b in profil["bilesenler"]}
+
+
+def ulasimsiz_skor(p, agirlik, ulasim="ulasim"):
+    """Ulaşımsız skor = Σ(w_j × p_j) / (1 − w_ulasim), toplam `ulasim` dışındaki bileşenler üzerinden. p: {ad: dizi} (endeks dosyasındaki
+    p_* sütunları aynen), agirlik: {ad: w}. Ağırlık toplamı 1 değilse ya da ulaşım bileşeni yoksa hata."""
+    if ulasim not in agirlik:
+        raise GeriyeTestHatasi(f"ulaşımsız skor: profilde '{ulasim}' bileşeni yok")
+    if abs(sum(agirlik.values()) - 1.0) > 1e-9:
+        raise GeriyeTestHatasi(f"ulaşımsız skor: ağırlık toplamı 1 değil ({sum(agirlik.values())!r})")
+    w_u = agirlik[ulasim]
+    if not (1.0 - w_u) > 1e-12:
+        raise GeriyeTestHatasi("ulaşımsız skor: ulaşım ağırlığı 1 (payda 0)")
+    eksik = [a for a in agirlik if a not in p]
+    if eksik:
+        raise GeriyeTestHatasi(f"ulaşımsız skor: p sütunu eksik {eksik}")
+    toplam = None
+    for a, w in agirlik.items():
+        if a == ulasim:
+            continue
+        t = w * np.asarray(p[a], dtype=float)
+        toplam = t if toplam is None else toplam + t
+    if toplam is None:
+        raise GeriyeTestHatasi("ulaşımsız skor: ulaşım dışında bileşen yok")
+    return toplam / (1.0 - w_u)
+
+
+def ulasimsiz_karari(ana, ulasimsiz, esik=SPEARMAN_ESIGI):
+    """Karar yalnızca ana değerden gelir. ana >= esik ve ulaşımsız < esik: 'geçti, ama ulaşım bileşenine bağlı'; ana < esik: 'geçmedi'
+    (ulaşımsız ne olursa olsun). İki değer her durumda döner."""
+    if isinstance(ana, float) and math.isnan(ana):
+        karar = "yapılamadı"
+    elif ana < esik:
+        karar = "geçmedi"
+    elif isinstance(ulasimsiz, float) and math.isnan(ulasimsiz):
+        karar = "geçti (ulaşımsız değer tanımsız)"
+    elif ulasimsiz >= esik:
+        karar = "geçti"
+    else:
+        karar = "geçti, ama ulaşım bileşenine bağlı"
+    return {"ana": ana, "ulasimsiz": ulasimsiz, "karar": karar}
+
+
+def fark_yorumu(alt, ust):
+    """Fark (endeks − temel çizgi) yüzdelik aralığına göre etiket. Aralık 0'ı içeriyorsa (alt <= 0 <= ust) 'ayırt edilemiyor'; alt > 0
+    'temel çizgiden yüksek'; ust < 0 'temel çizgiden düşük'. Eşik kararını değiştirmez."""
+    if alt is None or ust is None or math.isnan(alt) or math.isnan(ust):
+        return "yapılamadı"
+    if alt > 0:
+        return "temel çizgiden yüksek"
+    if ust < 0:
+        return "temel çizgiden düşük"
+    return "ayırt edilemiyor"
+
+
+def aralik_yuzdelik(dizi):
+    """NaN çekimler atılır ve sayılır; yüzde 95 aralık = p2,5 – p97,5 (doğrusal yüzdelik)."""
+    d = np.asarray(dizi, dtype=float)
+    nan_say = int(np.isnan(d).sum())
+    g = d[~np.isnan(d)]
+    if len(g) == 0:
+        return {"alt": float("nan"), "ust": float("nan"), "gecerli": 0, "nan": nan_say, "cekim": int(len(d))}
+    return {"alt": float(np.percentile(g, ARALIK_ALT)), "ust": float(np.percentile(g, ARALIK_UST)),
+            "gecerli": int(len(g)), "nan": nan_say, "cekim": int(len(d))}
+
+
+def blok_ata(hucreler, res=BLOK_RES):
+    """Çözünürlük 9 hücre -> çözünürlük `res` ebeveyn (blok) listesi."""
+    return [h3.cell_to_parent(h, res) for h in hucreler]
+
+
+def blok_bootstrap_spearman(y, skorlar, bloklar, farklar=(), n=BOOT_N, seed=BOOT_SEED):
+    """Blok bootstrap (görev B.4). Yeniden çekilen birim: en az bir analiz birimi içeren bloklar; her çekimde blok sayısı kadar blok yerine
+    koymayla çekilir (bir blok birden çok kez gelirse birimleri o kadar tekrarlanır). AYNI çekim bütün skorlar için kullanılır; fark
+    (a − b) her çekimde eşleştirilmiş hesaplanır. Tanımsız (NaN) çekim atılmaz burada; `aralik_yuzdelik` atar ve sayar.
+    skorlar: {ad: dizi}; farklar: [(a, b)]. Döner {'spearman': {ad: dizi(n)}, 'fark': {(a, b): dizi(n)}}.
+    `tools/dogrulama.py::blok_bootstrap` ikili etiket beklediği için kullanılmaz."""
+    y = np.asarray(y, dtype=float)
+    bl = np.asarray(bloklar).astype(str)
+    sk = {k: np.asarray(v, dtype=float) for k, v in skorlar.items()}
+    if len(bl) != len(y) or any(len(v) != len(y) for v in sk.values()):
+        raise GeriyeTestHatasi("bootstrap: y, skorlar ve bloklar aynı uzunlukta olmalı")
+    for a, b in farklar:
+        if a not in sk or b not in sk:
+            raise GeriyeTestHatasi(f"bootstrap: fark için skor yok ({a!r}, {b!r})")
+    benz, ters = np.unique(bl, return_inverse=True)
+    idx = [np.flatnonzero(ters == i) for i in range(len(benz))]
+    rng = np.random.default_rng(seed)
+    sp = {k: np.full(n, np.nan) for k in sk}
+    for t in range(n):
+        sec = rng.integers(0, len(benz), size=len(benz))
+        ii = np.concatenate([idx[j] for j in sec])
+        yy = y[ii]
+        for k, s in sk.items():
+            sp[k][t] = spearman(s[ii], yy)
+    fark = {(a, b): sp[a] - sp[b] for a, b in farklar}
+    return {"spearman": sp, "fark": fark}
+
+
+# ---- alternatif yolcu ölçüleri (duyarlılık; karara girmez)
+def satir_coz_kolon(satir, yil, kolon="passage_cnt"):
+    """`satir_coz` ile aynı kurallar, ölçü sütunu seçilebilir (tarih ve yıl denetimi, sayıya çevrilemeyen ya da negatif satır, 0 geçerli)."""
+    s = dict(satir)
+    s["passage_cnt"] = satir.get(kolon)
+    return satir_coz(s, yil)
+
+
+def birim_olcusu(satirlar, birim_anahtarlari, yil, kolon="passage_cnt", hafta_ici=False):
+    """{birim: {gun_sayisi, gunluk_ortalama, yillik_toplam}}. birim_anahtarlari: {birim: [(hat, istasyon)]}. Birimin bir gündeki değeri
+    o güne ait bütün satırlarının toplamıdır; ortalama en az bir satırı olan günler üzerindendir. hafta_ici=True: yalnızca pazartesi-cuma
+    (resmî tatiller ayrılmaz). Kayıtlı günü olmayan birim hata verir (sessizce atılmaz)."""
+    anahtar_birim = {}
+    for b, anahtarlar in birim_anahtarlari.items():
+        for k in anahtarlar:
+            anahtar_birim[tuple(k)] = b
+    kayit = {b: [] for b in birim_anahtarlari}
+    for s in satirlar:
+        b = anahtar_birim.get((s["line"], s["station_name"]))
+        if b is None:
+            continue
+        gun, deger, neden = satir_coz_kolon(s, yil, kolon)
+        if neden:
+            continue
+        if hafta_ici and gun.weekday() >= 5:
+            continue
+        kayit[b].append((gun, deger))
+    return {b: birim_ozeti(gun_toplamlari(k)) for b, k in kayit.items()}
+
+
+# ---- Test 3 (kapanış) sayımı
+def kapali_sayilari(kategori, durum, kumeler):
+    """kategori, durum: eşit uzunlukta diziler; kumeler: {ad: kategori demeti}. Toplam kayıt, toplam `permanently_closed` ve her kümede
+    kategorili kayıt / kalıcı kapalı / geçici kapalı sayısı."""
+    kat = np.asarray(kategori, dtype=object)
+    dur = np.asarray(durum, dtype=object)
+    if len(kat) != len(dur):
+        raise GeriyeTestHatasi("kapalı sayımı: kategori ve durum uzunlukları farklı")
+    kal = dur == KAPALI
+    ge = dur == GECICI_KAPALI
+    out = {"toplam_kayit": int(len(dur)), "toplam_kalici_kapali": int(kal.sum()), "kumeler": {}}
+    for ad, kume in kumeler.items():
+        m = np.isin(kat, list(kume))
+        out["kumeler"][ad] = {"kategorili_kayit": int(m.sum()), "kalici_kapali": int((m & kal).sum()), "gecici_kapali": int((m & ge).sum())}
+    return out
+
+
 def _json_uygun(o):
     if isinstance(o, (np.integer,)):
         return int(o)

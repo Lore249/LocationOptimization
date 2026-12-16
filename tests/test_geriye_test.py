@@ -430,3 +430,409 @@ def test_konum_noktalari_yalniz_mevcut_hat():
          "properties": {"ISTASYON": "Beta", "PROJE_ADI": "P2", "PROJE_ASAMA": "İnşaat Aşamasında"}}]}
     n = gt.konum_noktalari(gj)
     assert n == [{"ad": "Alfa", "proje": "P1", "lat": 41.0, "lon": 29.0}]
+
+
+# =============================================================== B bölümü (yaya akışı uyumu)
+import numpy as np  # noqa: E402
+
+
+def test_spearman_esit_siralarla_ortalama_sira():
+    # x'te iki eşit değer: sıralar [1; 2,5; 2,5; 4]; el hesabı 4,5 / sqrt(22,5) = 0,948683...
+    r = gt.spearman([1, 2, 2, 3], [1, 2, 3, 4])
+    assert r == pytest.approx(4.5 / math.sqrt(22.5), abs=1e-12)
+
+
+def test_spearman_tam_sira_ters_sira_ve_monoton_donusum():
+    assert gt.spearman([1, 2, 3, 4, 5], [10, 20, 30, 40, 50]) == pytest.approx(1.0)
+    assert gt.spearman([1, 2, 3, 4, 5], [5, 4, 3, 2, 1]) == pytest.approx(-1.0)
+    assert gt.spearman([1, 2, 3, 4], [1, 8, 27, 1000]) == pytest.approx(1.0)  # doğrusal olmayan ama monoton
+
+
+def test_spearman_sabit_dizi_ve_kisa_dizi_nan_uzunluk_hatasi():
+    assert math.isnan(gt.spearman([1, 1, 1], [1, 2, 3]))
+    assert math.isnan(gt.spearman([1], [1]))
+    with pytest.raises(gt.GeriyeTestHatasi):
+        gt.spearman([1, 2, 3], [1, 2])
+    with pytest.raises(gt.GeriyeTestHatasi):
+        gt.spearman([1, float("nan"), 3], [1, 2, 3])
+
+
+def test_spearman_tum_esit_sirada_ikili_esit():
+    # iki dizi aynı eşit yapıda -> 1
+    assert gt.spearman([5, 5, 7, 7], [1, 1, 2, 2]) == pytest.approx(1.0)
+
+
+def test_karar_tam_esik_gecti_ve_yuvarlanmadan():
+    assert gt.spearman_karari(0.4) == "geçti"
+    assert gt.spearman_karari(0.40000000001) == "geçti"
+    assert gt.spearman_karari(0.3999) == "geçmedi"
+    assert gt.spearman_karari(0.39999999999) == "geçmedi"
+    # üç ondalığa yuvarlanınca 0,400 olacak değer yine "geçmedi"
+    assert round(0.39996, 3) == 0.4
+    assert gt.spearman_karari(0.39996) == "geçmedi"
+    assert gt.spearman_karari(float("nan")) == "yapılamadı"
+    assert gt.SPEARMAN_ESIGI == 0.4
+
+
+def test_market_karari_uc_biçimin_ucu_iki_bir_sifir():
+    m3 = gt.market_karari({"indirim": 0.5, "supermarket": 0.4, "mahalle_market": 0.9})
+    assert m3["karar"] == "geçti" and m3["sayi"] == 3 and m3["esik_dosyasi_anlami"] == "geçti"
+    m2 = gt.market_karari({"indirim": 0.5, "supermarket": 0.39, "mahalle_market": 0.9})
+    assert m2["karar"] == "kısmen geçti (2/3)" and m2["gecen"] == ["indirim", "mahalle_market"]
+    assert m2["esik_dosyasi_anlami"] == "geçmedi"
+    m1 = gt.market_karari({"indirim": 0.1, "supermarket": 0.39, "mahalle_market": 0.41})
+    assert m1["karar"] == "kısmen geçti (1/3)" and m1["gecen"] == ["mahalle_market"]
+    assert m1["esik_dosyasi_anlami"] == "geçmedi"
+    m0 = gt.market_karari({"indirim": 0.1, "supermarket": 0.39, "mahalle_market": -0.2})
+    assert m0["karar"] == "geçmedi" and m0["sayi"] == 0 and m0["gecen"] == []
+    # her biçimin kararı ayrıca var, ortalama yok
+    assert m2["bicim_kararlari"] == {"indirim": "geçti", "supermarket": "geçmedi", "mahalle_market": "geçti"}
+    assert "ortalama" not in m2
+
+
+def test_market_karari_yuvarlanmadan_ve_eksik_bicim_hata():
+    m = gt.market_karari({"indirim": 0.39996, "supermarket": 0.4, "mahalle_market": 0.4})
+    assert m["karar"] == "kısmen geçti (2/3)"
+    with pytest.raises(gt.GeriyeTestHatasi):
+        gt.market_karari({"indirim": 0.5, "supermarket": 0.5})
+
+
+def test_market_karari_nan_biçim_yapilamadi_sayilir_gecmis_degil():
+    m = gt.market_karari({"indirim": float("nan"), "supermarket": 0.5, "mahalle_market": 0.5})
+    assert m["bicim_kararlari"]["indirim"] == "yapılamadı"
+    assert m["sayi"] == 2 and m["karar"] == "kısmen geçti (2/3)"
+
+
+def test_ulasimsiz_skor_formul_ve_profil_agirliklari():
+    p = {"a": np.array([0.2, 0.8]), "b": np.array([0.4, 0.6]), "ulasim": np.array([1.0, 0.0])}
+    w = {"a": 0.5, "b": 0.3, "ulasim": 0.2}
+    s = gt.ulasimsiz_skor(p, w)
+    beklenen = np.array([(0.5 * 0.2 + 0.3 * 0.4) / 0.8, (0.5 * 0.8 + 0.3 * 0.6) / 0.8])
+    assert np.allclose(s, beklenen, atol=1e-15)
+    # ulaşım değeri sonucu değiştirmez
+    p2 = dict(p, ulasim=np.array([0.0, 1.0]))
+    assert np.allclose(gt.ulasimsiz_skor(p2, w), s)
+    profil = {"bilesenler": [{"ad": "a", "agirlik": 0.5}, {"ad": "b", "agirlik": 0.3}, {"ad": "ulasim", "agirlik": 0.2}]}
+    assert gt.profil_agirliklari(profil) == w
+
+
+def test_ulasimsiz_skor_hatalar():
+    p = {"a": np.array([0.2, 0.8]), "b": np.array([0.4, 0.6])}
+    with pytest.raises(gt.GeriyeTestHatasi):  # ulaşım bileşeni yok (market)
+        gt.ulasimsiz_skor(p, {"a": 0.6, "b": 0.4})
+    with pytest.raises(gt.GeriyeTestHatasi):  # ağırlık toplamı 1 değil
+        gt.ulasimsiz_skor(dict(p, ulasim=np.array([0.1, 0.2])), {"a": 0.5, "b": 0.3, "ulasim": 0.3})
+    with pytest.raises(gt.GeriyeTestHatasi):  # p sütunu eksik
+        gt.ulasimsiz_skor(dict(p), {"a": 0.5, "b": 0.3, "ulasim": 0.2})
+    with pytest.raises(gt.GeriyeTestHatasi):  # ulaşım ağırlığı 1
+        gt.ulasimsiz_skor({"ulasim": np.array([1.0])}, {"ulasim": 1.0})
+
+
+def test_ulasimsiz_karari_dallar():
+    assert gt.ulasimsiz_karari(0.5, 0.45)["karar"] == "geçti"
+    d = gt.ulasimsiz_karari(0.5, 0.39)
+    assert d["karar"] == "geçti, ama ulaşım bileşenine bağlı"
+    assert gt.ulasimsiz_karari(0.4, 0.4)["karar"] == "geçti"                       # tam sınır
+    assert gt.ulasimsiz_karari(0.4, 0.3999)["karar"] == "geçti, ama ulaşım bileşenine bağlı"
+    # ana < 0,4 ise ulaşımsız ne olursa olsun geçmedi
+    g = gt.ulasimsiz_karari(0.39, 0.9)
+    assert g["karar"] == "geçmedi"
+    assert gt.ulasimsiz_karari(0.2, float("nan"))["karar"] == "geçmedi"
+    # ana geçti, ulaşımsız tanımsız: sessizce "geçti" yazılmaz
+    t = gt.ulasimsiz_karari(0.5, float("nan"))
+    assert t["karar"] == "geçti (ulaşımsız değer tanımsız)"
+    # iki değer her durumda yan yana
+    assert d["ana"] == 0.5 and d["ulasimsiz"] == 0.39
+
+
+def test_fark_yorumu_etiketleri():
+    assert gt.fark_yorumu(-0.1, 0.2) == "ayırt edilemiyor"
+    assert gt.fark_yorumu(0.0, 0.2) == "ayırt edilemiyor"     # alt sınır tam 0: aralık 0'ı içerir
+    assert gt.fark_yorumu(-0.2, 0.0) == "ayırt edilemiyor"
+    assert gt.fark_yorumu(0.01, 0.2) == "temel çizgiden yüksek"
+    assert gt.fark_yorumu(-0.2, -0.01) == "temel çizgiden düşük"
+    assert gt.fark_yorumu(float("nan"), float("nan")) == "yapılamadı"
+
+
+def test_aralik_yuzdelik_p2_5_p97_5_ve_nan_sayimi():
+    d = np.arange(0, 1001, dtype=float)
+    d_nan = np.concatenate([d, [np.nan, np.nan, np.nan]])
+    a = gt.aralik_yuzdelik(d_nan)
+    assert a["alt"] == pytest.approx(25.0) and a["ust"] == pytest.approx(975.0)
+    assert a["gecerli"] == 1001 and a["nan"] == 3 and a["cekim"] == 1004
+    bos = gt.aralik_yuzdelik(np.array([np.nan, np.nan]))
+    assert math.isnan(bos["alt"]) and bos["gecerli"] == 0 and bos["nan"] == 2
+
+
+def _cekim_tekrari(n_blok, n, seed):
+    rng = np.random.default_rng(seed)
+    return [rng.integers(0, n_blok, size=n_blok) for _ in range(n)]
+
+
+def _bootstrap_veri():
+    # 6 blok, her blokta 3 birim; y ve iki skor (biri y ile ilişkili)
+    rng = np.random.default_rng(1)
+    bloklar = np.repeat(["b0", "b1", "b2", "b3", "b4", "b5"], 3)
+    y = rng.normal(size=18)
+    x = y + rng.normal(scale=0.5, size=18)
+    z = rng.normal(size=18)
+    return y, {"x": x, "z": z}, bloklar
+
+
+def test_bootstrap_tekrarlanabilir_ve_seed_degisince_degisir():
+    y, sk, bl = _bootstrap_veri()
+    a = gt.blok_bootstrap_spearman(y, sk, bl, farklar=[("x", "z")], n=60, seed=20261220)
+    b = gt.blok_bootstrap_spearman(y, sk, bl, farklar=[("x", "z")], n=60, seed=20261220)
+    c = gt.blok_bootstrap_spearman(y, sk, bl, farklar=[("x", "z")], n=60, seed=20261221)
+    assert np.array_equal(a["spearman"]["x"], b["spearman"]["x"], equal_nan=True)
+    assert np.array_equal(a["fark"][("x", "z")], b["fark"][("x", "z")], equal_nan=True)
+    assert not np.array_equal(a["spearman"]["x"], c["spearman"]["x"], equal_nan=True)
+    assert gt.BOOT_SEED == 20261220 and gt.BOOT_N == 1000 and gt.BLOK_RES == 6
+
+
+def test_bootstrap_ayni_cekim_tum_skorlar_icin_ve_fark_eslestirilmis():
+    y, sk, bl = _bootstrap_veri()
+    n, seed = 40, 7
+    out = gt.blok_bootstrap_spearman(y, sk, bl, farklar=[("x", "z")], n=n, seed=seed)
+    # bağımsız yeniden kurulum: bloklar sıralı benzersiz; her çekimde blok sayısı kadar yerine koymayla
+    benz = np.unique(bl)
+    idx = [np.flatnonzero(bl == b) for b in benz]
+    cek = _cekim_tekrari(len(benz), n, seed)
+    for t in range(n):
+        ii = np.concatenate([idx[j] for j in cek[t]])
+        assert out["spearman"]["x"][t] == pytest.approx(gt.spearman(sk["x"][ii], y[ii]), abs=1e-12)
+        assert out["spearman"]["z"][t] == pytest.approx(gt.spearman(sk["z"][ii], y[ii]), abs=1e-12)
+    ark = out["spearman"]["x"] - out["spearman"]["z"]
+    assert np.allclose(out["fark"][("x", "z")], ark, atol=1e-15, equal_nan=True)
+
+
+def test_bootstrap_nan_cekim_sayimi_ve_fark_nan_tasir():
+    # iki blok; her blokta y sabit -> AA ve BB çekimlerinde y sabit -> tanımsız
+    bl = np.array(["A", "A", "B", "B"])
+    y = np.array([5.0, 5.0, 7.0, 7.0])
+    sk = {"x": np.array([1.0, 2.0, 3.0, 4.0]), "z": np.array([4.0, 3.0, 2.0, 1.0])}
+    n, seed = 200, 3
+    out = gt.blok_bootstrap_spearman(y, sk, bl, farklar=[("x", "z")], n=n, seed=seed)
+    cek = _cekim_tekrari(2, n, seed)
+    beklenen_nan = sum(1 for c in cek if c[0] == c[1])
+    assert 0 < beklenen_nan < n
+    assert int(np.isnan(out["spearman"]["x"]).sum()) == beklenen_nan
+    assert int(np.isnan(out["fark"][("x", "z")]).sum()) == beklenen_nan
+    a = gt.aralik_yuzdelik(out["spearman"]["x"])
+    assert a["nan"] == beklenen_nan and a["gecerli"] == n - beklenen_nan and a["cekim"] == n
+
+
+def test_bootstrap_hatalar_ve_birim_sayisi_uyumu():
+    y, sk, bl = _bootstrap_veri()
+    with pytest.raises(gt.GeriyeTestHatasi):
+        gt.blok_bootstrap_spearman(y[:-1], sk, bl, n=5, seed=1)
+    with pytest.raises(gt.GeriyeTestHatasi):
+        gt.blok_bootstrap_spearman(y, sk, bl, farklar=[("x", "yok")], n=5, seed=1)
+
+
+def test_blok_atama_ust_hucre_cozunurluk_6():
+    hucre = h3.latlng_to_cell(41.0, 29.0, 9)
+    assert gt.blok_ata([hucre]) == [h3.cell_to_parent(hucre, 6)]
+    iki = h3.latlng_to_cell(41.0001, 29.0001, 9)
+    assert gt.blok_ata([hucre, iki])[0] == gt.blok_ata([hucre, iki])[1]  # çok yakın hücreler aynı blokta
+
+
+# ---- alternatif yolcu ölçüleri (duyarlılık)
+def _satir_kolon(i, hat, ad, passage, passanger):
+    s = _satir(i, hat, ad, passage)
+    s["passanger_cnt"] = str(passanger)
+    return s
+
+
+def test_satir_coz_kolon_ve_varsayilan_ayni():
+    s = _satir_kolon(0, "H", "A", 100, 80)
+    assert gt.satir_coz_kolon(s, 2025, "passage_cnt")[:2] == gt.satir_coz(s, 2025)[:2]
+    assert gt.satir_coz_kolon(s, 2025, "passanger_cnt")[1] == 80
+    bozuk = dict(s, passanger_cnt="x")
+    assert gt.satir_coz_kolon(bozuk, 2025, "passanger_cnt")[2] == "sayiya_cevrilemedi"
+    assert gt.satir_coz_kolon(dict(s, passanger_cnt="-1"), 2025, "passanger_cnt")[2] == "negatif"
+
+
+def test_birim_olcusu_tum_gunler_hafta_ici_ve_passanger():
+    # 2025-01-01 Çarşamba; 14 gün (iki tam hafta): hafta içi 10 gün, hafta sonu 4 gün
+    satirlar = []
+    for i in range(14):
+        g = _gun(i)
+        satirlar.append(_satir_kolon(i, "H", "A", 100 if g.weekday() < 5 else 10, 50))
+        satirlar.append(_satir_kolon(i, "H", "A", 1, 1))       # aynı gün ikinci satır toplanır
+    b = {"X": [("H", "A")]}
+    tum = gt.birim_olcusu(satirlar, b, 2025)["X"]
+    assert tum["gun_sayisi"] == 14
+    assert tum["gunluk_ortalama"] == pytest.approx((10 * 101 + 4 * 11) / 14)
+    hi = gt.birim_olcusu(satirlar, b, 2025, hafta_ici=True)["X"]
+    assert hi["gun_sayisi"] == 10 and hi["gunluk_ortalama"] == pytest.approx(101.0)
+    ps = gt.birim_olcusu(satirlar, b, 2025, kolon="passanger_cnt")["X"]
+    assert ps["gunluk_ortalama"] == pytest.approx(51.0)
+    # varsayılan ölçü, A'nın birim_ozeti sonucuyla aynı
+    oz = gt.birim_ozeti(gt.gun_toplamlari([(gt.satir_coz(s, 2025)[0], gt.satir_coz(s, 2025)[1]) for s in satirlar]))
+    assert tum["gunluk_ortalama"] == oz["gunluk_ortalama"] and tum["yillik_toplam"] == oz["yillik_toplam"]
+
+
+def test_birim_olcusu_birden_cok_anahtar_ayni_gun_toplanir_ve_bozuk_satir_cikar():
+    satirlar = [_satir_kolon(0, "H1", "A", 10, 5), _satir_kolon(0, "H2", "A", 20, 6), _satir_kolon(1, "H1", "A", 30, 7),
+                _satir_kolon(2, "H1", "A", -4, 7), _satir_kolon(2, "H3", "Z", 999, 9)]
+    o = gt.birim_olcusu(satirlar, {"U": [("H1", "A"), ("H2", "A")]}, 2025)["U"]
+    assert o["gun_sayisi"] == 2 and o["yillik_toplam"] == 60 and o["gunluk_ortalama"] == 30.0
+
+
+def test_kapali_sayilari_toplam_ve_kumeler():
+    kat = np.array(["a", "a", "b", "c", None, "a"], dtype=object)
+    dur = np.array(["permanently_closed", None, "permanently_closed", "temporarily_closed", "permanently_closed", "open"], dtype=object)
+    s = gt.kapali_sayilari(kat, dur, {"t1": ("a",), "t2": ("a", "b"), "t3": ("c",)})
+    assert s["toplam_kayit"] == 6 and s["toplam_kalici_kapali"] == 3
+    assert s["kumeler"]["t1"] == {"kategorili_kayit": 3, "kalici_kapali": 1, "gecici_kapali": 0}
+    assert s["kumeler"]["t2"]["kalici_kapali"] == 2
+    assert s["kumeler"]["t3"] == {"kategorili_kayit": 1, "kalici_kapali": 0, "gecici_kapali": 1}
+
+
+# ---- rapor üretici (tools/geriye_test_rapor.py): koşullu cümleler ve diskteki rapor = kod çıktısı
+import copy  # noqa: E402
+import json  # noqa: E402
+
+import geriye_test_rapor as rp  # noqa: E402
+
+_KOK = pathlib.Path(__file__).resolve().parents[1]
+_JSON = _KOK / "models" / "geriye_test_istanbul.json"
+_RAPOR = _KOK / "reports" / "geriye-test.md"
+
+
+def _j():
+    return json.loads(_JSON.read_text(encoding="utf-8"))
+
+
+def test_diskteki_rapor_kod_ciktisi_ve_zorunlu_icerik():
+    j = _j()
+    metin = rp.rapor_uret(j)
+    # dış denetim satırları (pytest, ad taraması, korunan SHA) rapora komut satırından girer, JSON'a girmez; karşılaştırmada atlanır
+    def _ic(m):
+        return [s for s in m.splitlines() if not s.startswith(("- pytest:", "- ad taramasi:", "- korunan dosyalar sha256:"))]
+    assert _ic(_RAPOR.read_text(encoding="utf-8")) == _ic(metin)
+    assert rp.ZORUNLU_CUMLE in metin
+    assert rp.ZORUNLU_CUMLE == ("İstasyon yolcu sayısı nüfus ve yoğunlukla zaten ilişkilidir; bu yüzden testi geçmek endeksin nüfusa ek bir şey "
+                                "bildiğini kanıtlamaz.")
+    dusuk = metin.lower()
+    for s in rp.YASAK_SOZCUKLER:
+        assert s not in dusuk
+    # en üstteki tabloda market üç satır; tek bir "market" satırı yok
+    ust = metin.split("## 2. Özet")[0]
+    assert ust.count("| Market, ") == 3
+    assert "| Market |" not in ust
+    # her satırın değeri JSON'dan gelir: Spearman nokta değerleri tabloda
+    for ek, ad in rp.SATIRLAR:
+        assert rp.s4(j["yaya_akisi"]["endeks"][ek]["spearman"]) in ust
+    assert j["meta"]["seed"] == 20261220 and j["meta"]["esik"] == 0.4
+
+
+def test_json_kararlari_esikle_tutarli_ve_yuvarlanmadan():
+    j = _j()
+    for ek, e in j["yaya_akisi"]["endeks"].items():
+        assert e["karar"] == ("geçti" if e["spearman"] >= 0.4 else "geçmedi")
+        for c, t in e["temel_cizgi"].items():
+            assert t["fark_yorumu"] == gt.fark_yorumu(t["fark_aralik"]["alt"], t["fark_aralik"]["ust"])
+    m = j["yaya_akisi"]["market"]
+    gecen = [b for b in gt.MARKET_BICIMLERI if j["yaya_akisi"]["endeks"]["market_" + b]["spearman"] >= 0.4]
+    assert m["gecen"] == gecen
+    assert j["birimler"]["analiz_birimi"] == 244
+
+
+def test_rapor_kosullu_cumleler_karar_degisince_degisir():
+    j = _j()
+    k = copy.deepcopy(j)
+    for b in gt.MARKET_BICIMLERI:
+        e = k["yaya_akisi"]["endeks"]["market_" + b]
+        e["spearman"], e["karar"] = 0.45, "geçti"
+    k["yaya_akisi"]["market"] = gt.market_karari({b: 0.45 for b in gt.MARKET_BICIMLERI})
+    metin = rp.rapor_uret(k)
+    assert "Market: **geçti**" in metin
+    k2 = copy.deepcopy(j)
+    e = k2["yaya_akisi"]["endeks"]["market_indirim"]
+    e["spearman"], e["karar"] = 0.45, "geçti"
+    k2["yaya_akisi"]["market"] = gt.market_karari({"indirim": 0.45, "supermarket": 0.1, "mahalle_market": 0.1})
+    t2 = rp.rapor_uret(k2)
+    assert "**kısmen geçti (1/3)**" in t2 and "Market, indirim" in t2.split("## 2. Özet")[1].split("geçmedi: ")[0]
+    # duyarlılıkta karar değişirse özet bunu söyler
+    k3 = copy.deepcopy(j)
+    k3["duyarlilik"]["hafta_ici"]["kararlar"]["kafe_restoran"] = "geçti"
+    assert "karar değişen satırlar" in rp.rapor_uret(k3)
+    assert "hiçbir satırın kararı değişmedi" in rp.rapor_uret(j) or rp.duyarlilik_degisenler(j)
+    # aralık 0,4'ü içermiyorsa söylenir
+    k4 = copy.deepcopy(j)
+    for ek, _ in rp.SATIRLAR:
+        k4["yaya_akisi"]["endeks"][ek]["aralik"] = {"alt": 0.0, "ust": 0.3, "gecerli": 1000, "nan": 0, "cekim": 1000}
+    assert "Hiçbir satırın %95 aralığı" in rp.rapor_uret(k4)
+
+
+def test_ust_tablo_sira_kaniti_ve_aralik_yardimcilari():
+    j = _j()
+    adimlar, sirali = rp.sira_kaniti(j)
+    assert sirali and adimlar[0][1] == "2fbe531" and adimlar[2][1] == "7208190" and adimlar[4][1] == "ae55db0"
+    assert rp._icerir({"alt": 0.2, "ust": 0.4}, 0.4) and not rp._icerir({"alt": 0.2, "ust": 0.39}, 0.4)
+    assert rp.s4(0.39996) == "0,4000"  # gösterim 4 ondalık; karar yine yuvarlanmadan verilir
+    assert gt.spearman_karari(0.39996) == "geçmedi"
+
+
+def _ilk_tablo(metin):
+    """'## 1. Testlerin durumu' altındaki ilk tablo (yalnızca ilk tablo)."""
+    govde = metin.split("## 1. Testlerin durumu")[1].split("\n\n")
+    tablo = [b for b in govde if b.lstrip().startswith("| Test |")][0]
+    return tablo.splitlines()
+
+
+def test_ilk_tablo_test4_alti_satir_json_degerleriyle_ve_test1_markete_genel_karar_degil():
+    j = _j()
+    satirlar = _ilk_tablo(rp.rapor_uret(j))
+    t4 = [s for s in satirlar if s.startswith("| 4. Yaya akışı")]
+    assert len(t4) == 6
+    assert sum(1 for s in t4 if "market" in s.split("|")[1]) == 3
+    assert not any(s.startswith("| 4. Yaya akışı, market |") or s.startswith("| 4. Yaya akışı (market") for s in satirlar)
+    assert not any("aşağıdaki tablo" in s for s in satirlar)
+    for (ek, ad), s in zip(rp.SATIRLAR, t4):
+        e = j["yaya_akisi"]["endeks"][ek]
+        assert f"**{e['karar']}**" in s and rp.s4(e["spearman"]) in s and "eşik 0,4" in s
+    assert all("geçmedi" in s for s in t4)
+    t1 = [s for s in satirlar if s.startswith("| 1. Mekânsal blok doğrulama, market")][0]
+    assert "nüfusa göre sıralamadan ayırt edilemedi" in t1 and "markete genel bir karar değildir" in t1
+    assert "Bölüm 5.2" in [s for s in satirlar if s.startswith("| 3. Kapanış")][0]
+    assert "Bölüm 5.3" not in "\n".join(satirlar)
+
+
+def test_ilk_tablo_degerleri_degisirse_satir_degisir():
+    j = copy.deepcopy(_j())
+    e = j["yaya_akisi"]["endeks"]["kafe_restoran"]
+    e["spearman"], e["karar"] = 0.4123, "geçti"
+    t4 = [s for s in _ilk_tablo(rp.rapor_uret(j)) if s.startswith("| 4. Yaya akışı, kafe")][0]
+    assert "**geçti**" in t4 and "0,4123" in t4
+
+
+def test_ozet_yuksek_grup_bossa_cumle_cikar_doluysa_cikmaz_ve_en_cok_8_madde():
+    j = _j()
+    ozet = "\n".join(rp.ozet(j))
+    assert ("Hiçbir endeks, yalnızca-nüfus ya da toplam POI yoğunluğu çizgisinden ayırt edilebilir biçimde yüksek değil. "
+            "Market üç biçimde toplam POI yoğunluğundan, iki biçimde (süpermarket, mahalle market) yalnızca-nüfustan da düşük.") in ozet
+    assert len(rp.ozet(j)) <= 8
+    assert rp.ZORUNLU_CUMLE in ozet
+    k = copy.deepcopy(j)
+    k["yaya_akisi"]["endeks"]["kafe_restoran"]["temel_cizgi"]["nufus_10dk"]["fark_yorumu"] = "temel çizgiden yüksek"
+    ozet2 = "\n".join(rp.ozet(k))
+    assert "Hiçbir endeks, yalnızca-nüfus" not in ozet2 and rp.market_temel_cumlesi(k) is None
+    assert "temel çizgiden yüksek: Kafe-restoran" in ozet2
+    # market düşük sayısı JSON'dan gelir
+    m = copy.deepcopy(j)
+    for ek in ("market_indirim", "market_supermarket", "market_mahalle_market"):
+        m["yaya_akisi"]["endeks"][ek]["temel_cizgi"]["nufus_10dk"]["fark_yorumu"] = "ayırt edilemiyor"
+    m["yaya_akisi"]["endeks"]["market_mahalle_market"]["temel_cizgi"]["poi_10dk"]["fark_yorumu"] = "ayırt edilemiyor"
+    assert "Market iki biçimde toplam POI yoğunluğundan düşük." in rp.market_temel_cumlesi(m)
+
+
+def test_rapor_kucuk_duzeltmeler_ayrac_ve_ek_alan_notu():
+    metin = rp.rapor_uret(_j())
+    assert "%4,31'sini" not in metin and "kadarını taşır" in metin
+    assert "Market, indirim (0,1652); Market, süpermarket" in metin
+    assert "fark_cekim_pozitif_pay" in metin and "raporlanmadı" in metin
+    assert "ajan beyanı" in metin and "Karar 29" in metin
+    assert "Değerlendirici denemesi" in metin
