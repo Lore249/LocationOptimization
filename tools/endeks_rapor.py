@@ -204,7 +204,7 @@ def ilk20_rapor(ozet, sehir, ad_tr):
     L.append("- " + KARAR29_CUMLE + " İş türüne özgü fark ayrıca gösterilir: `reports/endeks-ozgu-fark-" + sehir + ".md` (endeksin yerine geçmez).\n")
     L.append("- **Sıra aralığı yalnızca ağırlık belirsizliğini içerir** (±%20). Kümeleşme formunun veya eşiğin seçimi (karar 28) ve geçici onaylı ağırlıkların kesinleşmesi sıra aralığına dahil değildir; form/eşik değişirse ilk 20 listesi büyük ölçüde değişebilir (`reports/model-faz5-endeks.md` Bölüm 2.3, `reports/endeks-kafe-esik-duyarlilik-" + sehir + ".md`).\n"
              "- **Vekil sınırlılığı:** nüfus yerleşik nüfus vekilidir; gündüz nüfusu, hane ve gelir verisi yoktur. Ofis, okul, ulaşım ve kümeleşme sayıları Overture POI kapsamına bağlıdır; kapsam doğrulanmadı (Maslak, Levent gibi bilinen iş bölgeleri kontrol edilmedi). Hücreler kuş uçuşu 10 dk yürüme eşiğiyle sayılır; yol ağı yoktur.\n"
-             "- **Kalibrasyon yok:** ağırlıklar ve Huff alfa'sı kalibre edilmedi; vekil doğrulaması (Adım 5.4) henüz yapılmadı. Endeksin gerçek ilgili-insan yoğunluğunu yansıttığına dair kanıt bu raporda yoktur.\n"
+             "- **Kalibrasyon yok:** ağırlıklar ve Huff alfa'sı kalibre edilmedi; vekil doğrulaması (Adım 5.4) yalnızca market için yapıldı. Endeksin gerçek ilgili-insan yoğunluğunu yansıttığına dair kanıt bu raporda yoktur.\n"
              "- İlçe, hücrenin `adm2_pcode` atamasından gelir (kategori tablosu, karar 7); kısmi kapsamlı ilçelerde (işaretli) liste ilçenin yalnızca kapsanan bölümünü yansıtır.\n"
              "- Çıktı göreli ilgili-insan endeksidir; ciro, satış veya gerçek yaya sayısı değildir; kira ve bütçe bilgisi içermez. Her sıra iddiası sıra aralığıyla birlikte okunmalıdır; bu listeler yer önerisi değildir.\n")
     return "\n".join(L)

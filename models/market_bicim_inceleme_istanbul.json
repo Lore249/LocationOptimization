@@ -1,0 +1,1755 @@
+{
+ "meta": {
+  "sehir": "istanbul",
+  "overture_surum": "2026-11-18.0",
+  "alfa": 1.8,
+  "yaricap_m": 615.3846153846154,
+  "uyari": "Göreli endeks incelemesi; ciro, satış, yaya sayısı veya model sonucu değildir. alfa, d_max, d_min, çekicilik, yürüme hızı ve dolaşım katsayısı kalibre edilmedi. Hiçbir veri, özellik, endeks, profil veya ağırlık dosyası değiştirilmedi.",
+  "ilk_yuzde10_kurali": "ham skora göre azalan sıra, bağlarda hücre sırası; ilk 1807 hücre (kesirli değer 1807.1); sınırdaki bağlı grup A2'de ayrıca yazılı",
+  "s1_esleme": {
+   "BİM": "indirim",
+   "A101": "indirim",
+   "ŞOK": "indirim",
+   "Migros": "süpermarket",
+   "Macrocenter": "süpermarket",
+   "CarrefourSA": "süpermarket"
+  }
+ },
+ "girdi": {
+  "hucre": 40132,
+  "aday_hucre": 18071,
+  "market_noktasi": 9615,
+  "magaza": 9560,
+  "toptan": 55
+ },
+ "s0_saglama": {
+  "tuttu": true,
+  "en_buyuk_mutlak_fark": 0.0,
+  "tolerans": 1e-09,
+  "karsilastirilan_dizi_sayisi": 45,
+  "kosul": "rakip, çekim, bileşen ham ve yüzdelik değerleri, ham skor, endeks ve sıra: hepsi için en büyük mutlak fark <= tolerans",
+  "fark_anahtar_basina": {
+   "rakip_10dk_indirim": 0.0,
+   "cekim_indirim_a18": 0.0,
+   "indirim:ham_skor": 0.0,
+   "indirim:endeks": 0.0,
+   "indirim:sira": 0.0,
+   "indirim:ham_nufus": 0.0,
+   "indirim:p_nufus": 0.0,
+   "indirim:ham_isik": 0.0
+  },
+  "hucre_karsilastirilan": 40132,
+  "aday_karsilastirilan": 18071
+ },
+ "a1": {
+  "zincir_sirasi": [
+   "A101",
+   "ŞOK",
+   "BİM",
+   "Migros",
+   "CarrefourSA",
+   "Ekomini",
+   "Happy Center",
+   "Macrocenter",
+   "Onur Market",
+   "File",
+   "Hakmar",
+   "Bizim Toptan",
+   "Metro",
+   "Kim Market",
+   "bilinmiyor"
+  ],
+  "zincir_format_magaza": {
+   "A101": {
+    "indirim": 0,
+    "süpermarket": 2,
+    "mahalle market": 2393
+   },
+   "ŞOK": {
+    "indirim": 0,
+    "süpermarket": 1,
+    "mahalle market": 2039
+   },
+   "BİM": {
+    "indirim": 0,
+    "süpermarket": 2,
+    "mahalle market": 73
+   },
+   "Migros": {
+    "indirim": 0,
+    "süpermarket": 3,
+    "mahalle market": 607
+   },
+   "CarrefourSA": {
+    "indirim": 0,
+    "süpermarket": 3,
+    "mahalle market": 329
+   },
+   "Ekomini": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 183
+   },
+   "Happy Center": {
+    "indirim": 0,
+    "süpermarket": 2,
+    "mahalle market": 95
+   },
+   "Macrocenter": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 80
+   },
+   "Onur Market": {
+    "indirim": 0,
+    "süpermarket": 2,
+    "mahalle market": 60
+   },
+   "File": {
+    "indirim": 0,
+    "süpermarket": 5,
+    "mahalle market": 42
+   },
+   "Hakmar": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 26
+   },
+   "Bizim Toptan": {
+    "indirim": 0,
+    "süpermarket": 1,
+    "mahalle market": 1
+   },
+   "Metro": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 7
+   },
+   "Kim Market": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 11
+   },
+   "bilinmiyor": {
+    "indirim": 126,
+    "süpermarket": 227,
+    "mahalle market": 3240
+   }
+  },
+  "tax_zincir_magaza": {
+   "convenience_store": {
+    "A101": 5,
+    "ŞOK": 2,
+    "BİM": 6,
+    "Migros": 6,
+    "CarrefourSA": 106,
+    "Ekomini": 173,
+    "Happy Center": 9,
+    "Macrocenter": 0,
+    "Onur Market": 5,
+    "File": 0,
+    "Hakmar": 10,
+    "Bizim Toptan": 0,
+    "Metro": 3,
+    "Kim Market": 4,
+    "bilinmiyor": 877
+   },
+   "discount_store": {
+    "A101": 0,
+    "ŞOK": 0,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "Ekomini": 0,
+    "Happy Center": 0,
+    "Macrocenter": 0,
+    "Onur Market": 0,
+    "File": 0,
+    "Hakmar": 0,
+    "Bizim Toptan": 0,
+    "Metro": 0,
+    "Kim Market": 0,
+    "bilinmiyor": 126
+   },
+   "grocery_store": {
+    "A101": 2388,
+    "ŞOK": 2037,
+    "BİM": 67,
+    "Migros": 601,
+    "CarrefourSA": 223,
+    "Ekomini": 10,
+    "Happy Center": 86,
+    "Macrocenter": 80,
+    "Onur Market": 55,
+    "File": 42,
+    "Hakmar": 16,
+    "Bizim Toptan": 1,
+    "Metro": 4,
+    "Kim Market": 7,
+    "bilinmiyor": 2363
+   },
+   "superstore": {
+    "A101": 2,
+    "ŞOK": 1,
+    "BİM": 2,
+    "Migros": 3,
+    "CarrefourSA": 3,
+    "Ekomini": 0,
+    "Happy Center": 2,
+    "Macrocenter": 0,
+    "Onur Market": 2,
+    "File": 5,
+    "Hakmar": 0,
+    "Bizim Toptan": 1,
+    "Metro": 0,
+    "Kim Market": 0,
+    "bilinmiyor": 227
+   }
+  },
+  "zincir_format_toptan": {
+   "A101": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "ŞOK": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "BİM": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "Migros": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 2
+   },
+   "CarrefourSA": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "Ekomini": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "Happy Center": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "Macrocenter": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "Onur Market": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "File": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "Hakmar": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 1
+   },
+   "Bizim Toptan": {
+    "indirim": 0,
+    "süpermarket": 12,
+    "mahalle market": 3
+   },
+   "Metro": {
+    "indirim": 0,
+    "süpermarket": 4,
+    "mahalle market": 6
+   },
+   "Kim Market": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "bilinmiyor": {
+    "indirim": 2,
+    "süpermarket": 0,
+    "mahalle market": 25
+   }
+  },
+  "tax_zincir_toptan": {
+   "convenience_store": {
+    "A101": 0,
+    "ŞOK": 0,
+    "BİM": 0,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "Ekomini": 0,
+    "Happy Center": 0,
+    "Macrocenter": 0,
+    "Onur Market": 0,
+    "File": 0,
+    "Hakmar": 1,
+    "Bizim Toptan": 1,
+    "Metro": 1,
+    "Kim Market": 0,
+    "bilinmiyor": 4
+   },
+   "discount_store": {
+    "A101": 0,
+    "ŞOK": 0,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "Ekomini": 0,
+    "Happy Center": 0,
+    "Macrocenter": 0,
+    "Onur Market": 0,
+    "File": 0,
+    "Hakmar": 0,
+    "Bizim Toptan": 0,
+    "Metro": 0,
+    "Kim Market": 0,
+    "bilinmiyor": 2
+   },
+   "grocery_store": {
+    "A101": 0,
+    "ŞOK": 0,
+    "BİM": 0,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "Ekomini": 0,
+    "Happy Center": 0,
+    "Macrocenter": 0,
+    "Onur Market": 0,
+    "File": 0,
+    "Hakmar": 0,
+    "Bizim Toptan": 2,
+    "Metro": 5,
+    "Kim Market": 0,
+    "bilinmiyor": 21
+   },
+   "superstore": {
+    "A101": 0,
+    "ŞOK": 0,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "Ekomini": 0,
+    "Happy Center": 0,
+    "Macrocenter": 0,
+    "Onur Market": 0,
+    "File": 0,
+    "Hakmar": 0,
+    "Bizim Toptan": 12,
+    "Metro": 4,
+    "Kim Market": 0,
+    "bilinmiyor": 0
+   }
+  },
+  "bicim_toplam": {
+   "indirim": {
+    "magaza": 126,
+    "zinciri_bilinen": 0,
+    "zinciri_bilinmeyen": 126,
+    "toptan": 2,
+    "toptan_zinciri_bilinen": 0
+   },
+   "süpermarket": {
+    "magaza": 248,
+    "zinciri_bilinen": 21,
+    "zinciri_bilinmeyen": 227,
+    "toptan": 16,
+    "toptan_zinciri_bilinen": 16
+   },
+   "mahalle market": {
+    "magaza": 9186,
+    "zinciri_bilinen": 5946,
+    "zinciri_bilinmeyen": 3240,
+    "toptan": 37,
+    "toptan_zinciri_bilinen": 12
+   }
+  },
+  "format_kategori_magaza": {
+   "convenience_store": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 1206
+   },
+   "discount_store": {
+    "indirim": 126,
+    "süpermarket": 0,
+    "mahalle market": 0
+   },
+   "grocery_store": {
+    "indirim": 0,
+    "süpermarket": 0,
+    "mahalle market": 7980
+   },
+   "superstore": {
+    "indirim": 0,
+    "süpermarket": 248,
+    "mahalle market": 0
+   }
+  }
+ },
+ "a2": {
+  "indirim": {
+   "aday": {
+    "sayi": 17112,
+    "taban": 18071,
+    "oran": 0.9469315477837419
+   },
+   "ilk_yuzde10": {
+    "sayi": 1788,
+    "taban": 1807,
+    "oran": 0.9894853348090759,
+    "sinir_ham_skor": 0.8131073602656336,
+    "sinirda_bagli_hucre": 1,
+    "sinirin_ustunde": 1806,
+    "tum_bagli_dahil_hucre": 1807,
+    "tum_bagli_dahil_rakip_sifir": 1788
+   },
+   "ilk10": {
+    "sayi": 10,
+    "taban": 10,
+    "oran": 1.0,
+    "rakip_sayilari": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "10_ve_11_sira_bagli": false
+   }
+  },
+  "supermarket": {
+   "aday": {
+    "sayi": 16099,
+    "taban": 18071,
+    "oran": 0.8908748824082785
+   },
+   "ilk_yuzde10": {
+    "sayi": 1682,
+    "taban": 1807,
+    "oran": 0.9308245711123408,
+    "sinir_ham_skor": 0.8039817376867736,
+    "sinirda_bagli_hucre": 1,
+    "sinirin_ustunde": 1806,
+    "tum_bagli_dahil_hucre": 1807,
+    "tum_bagli_dahil_rakip_sifir": 1682
+   },
+   "ilk10": {
+    "sayi": 10,
+    "taban": 10,
+    "oran": 1.0,
+    "rakip_sayilari": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "10_ve_11_sira_bagli": false
+   }
+  },
+  "mahalle_market": {
+   "aday": {
+    "sayi": 9005,
+    "taban": 18071,
+    "oran": 0.4983122129378562
+   },
+   "ilk_yuzde10": {
+    "sayi": 113,
+    "taban": 1807,
+    "oran": 0.06253458771444383,
+    "sinir_ham_skor": 0.7499211400110681,
+    "sinirda_bagli_hucre": 1,
+    "sinirin_ustunde": 1806,
+    "tum_bagli_dahil_hucre": 1807,
+    "tum_bagli_dahil_rakip_sifir": 113
+   },
+   "ilk10": {
+    "sayi": 1,
+    "taban": 10,
+    "oran": 0.1,
+    "rakip_sayilari": [
+     0,
+     9,
+     8,
+     9,
+     9,
+     9,
+     11,
+     4,
+     8,
+     4
+    ],
+    "10_ve_11_sira_bagli": false
+   }
+  }
+ },
+ "a3": {
+  "yaricap_m": 615.3846153846154,
+  "hucreler": [
+   {
+    "bicim": "indirim",
+    "sira": 1,
+    "h3": "891ec91114fffff",
+    "ilce": "Bağcılar",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 10,
+    "ŞOK": 13,
+    "BİM": 0,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "diğer zincir": 1,
+    "bilinmiyor": 21,
+    "format:indirim": 0,
+    "format:süpermarket": 0,
+    "format:mahalle market": 46,
+    "toplam": 46,
+    "toptan": 0
+   },
+   {
+    "bicim": "indirim",
+    "sira": 2,
+    "h3": "891ec91114bffff",
+    "ilce": "Bağcılar",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 10,
+    "ŞOK": 10,
+    "BİM": 0,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "diğer zincir": 1,
+    "bilinmiyor": 19,
+    "format:indirim": 0,
+    "format:süpermarket": 2,
+    "format:mahalle market": 39,
+    "toplam": 41,
+    "toptan": 0
+   },
+   {
+    "bicim": "indirim",
+    "sira": 3,
+    "h3": "891ec911187ffff",
+    "ilce": "Esenler",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 9,
+    "ŞOK": 4,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "diğer zincir": 2,
+    "bilinmiyor": 3,
+    "format:indirim": 0,
+    "format:süpermarket": 0,
+    "format:mahalle market": 18,
+    "toplam": 18,
+    "toptan": 0
+   },
+   {
+    "bicim": "indirim",
+    "sira": 4,
+    "h3": "891ec9113b3ffff",
+    "ilce": "Bağcılar",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 13,
+    "ŞOK": 12,
+    "BİM": 0,
+    "Migros": 2,
+    "CarrefourSA": 0,
+    "diğer zincir": 2,
+    "bilinmiyor": 23,
+    "format:indirim": 0,
+    "format:süpermarket": 1,
+    "format:mahalle market": 51,
+    "toplam": 52,
+    "toptan": 0
+   },
+   {
+    "bicim": "indirim",
+    "sira": 5,
+    "h3": "891ec911183ffff",
+    "ilce": "Esenler",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 10,
+    "ŞOK": 4,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "diğer zincir": 3,
+    "bilinmiyor": 8,
+    "format:indirim": 0,
+    "format:süpermarket": 0,
+    "format:mahalle market": 25,
+    "toplam": 25,
+    "toptan": 0
+   },
+   {
+    "bicim": "indirim",
+    "sira": 6,
+    "h3": "891ec911a2bffff",
+    "ilce": "Zeytinburnu",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 4,
+    "ŞOK": 6,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "diğer zincir": 0,
+    "bilinmiyor": 21,
+    "format:indirim": 0,
+    "format:süpermarket": 1,
+    "format:mahalle market": 30,
+    "toplam": 31,
+    "toptan": 1
+   },
+   {
+    "bicim": "indirim",
+    "sira": 7,
+    "h3": "891ec9c5e2fffff",
+    "ilce": "Esenyurt",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 12,
+    "ŞOK": 5,
+    "BİM": 0,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "diğer zincir": 2,
+    "bilinmiyor": 19,
+    "format:indirim": 0,
+    "format:süpermarket": 0,
+    "format:mahalle market": 39,
+    "toplam": 39,
+    "toptan": 0
+   },
+   {
+    "bicim": "indirim",
+    "sira": 8,
+    "h3": "891ec9111abffff",
+    "ilce": "Esenler",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 11,
+    "ŞOK": 11,
+    "BİM": 1,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "diğer zincir": 0,
+    "bilinmiyor": 12,
+    "format:indirim": 0,
+    "format:süpermarket": 1,
+    "format:mahalle market": 34,
+    "toplam": 35,
+    "toptan": 0
+   },
+   {
+    "bicim": "indirim",
+    "sira": 9,
+    "h3": "891ec911a23ffff",
+    "ilce": "Zeytinburnu",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 2,
+    "ŞOK": 7,
+    "BİM": 0,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "diğer zincir": 0,
+    "bilinmiyor": 21,
+    "format:indirim": 0,
+    "format:süpermarket": 1,
+    "format:mahalle market": 30,
+    "toplam": 31,
+    "toptan": 1
+   },
+   {
+    "bicim": "indirim",
+    "sira": 10,
+    "h3": "891ec9113b7ffff",
+    "ilce": "Bağcılar",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 12,
+    "ŞOK": 8,
+    "BİM": 0,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "diğer zincir": 0,
+    "bilinmiyor": 21,
+    "format:indirim": 0,
+    "format:süpermarket": 0,
+    "format:mahalle market": 42,
+    "toplam": 42,
+    "toptan": 1
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 1,
+    "h3": "891ec910c2fffff",
+    "ilce": "Kağıthane",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 9,
+    "ŞOK": 6,
+    "BİM": 1,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "diğer zincir": 0,
+    "bilinmiyor": 8,
+    "format:indirim": 1,
+    "format:süpermarket": 0,
+    "format:mahalle market": 24,
+    "toplam": 25,
+    "toptan": 0
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 2,
+    "h3": "891ec911e97ffff",
+    "ilce": "Esenler",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 11,
+    "ŞOK": 8,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "diğer zincir": 1,
+    "bilinmiyor": 18,
+    "format:indirim": 2,
+    "format:süpermarket": 0,
+    "format:mahalle market": 36,
+    "toplam": 38,
+    "toptan": 0
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 3,
+    "h3": "891ec910d5bffff",
+    "ilce": "Kağıthane",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 7,
+    "ŞOK": 6,
+    "BİM": 1,
+    "Migros": 2,
+    "CarrefourSA": 1,
+    "diğer zincir": 0,
+    "bilinmiyor": 8,
+    "format:indirim": 1,
+    "format:süpermarket": 0,
+    "format:mahalle market": 24,
+    "toplam": 25,
+    "toptan": 0
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 4,
+    "h3": "891ec910cafffff",
+    "ilce": "Kağıthane",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 7,
+    "ŞOK": 6,
+    "BİM": 0,
+    "Migros": 1,
+    "CarrefourSA": 2,
+    "diğer zincir": 1,
+    "bilinmiyor": 6,
+    "format:indirim": 1,
+    "format:süpermarket": 0,
+    "format:mahalle market": 22,
+    "toplam": 23,
+    "toptan": 0
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 5,
+    "h3": "891ec911c4bffff",
+    "ilce": "Esenler",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 7,
+    "ŞOK": 5,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 1,
+    "diğer zincir": 0,
+    "bilinmiyor": 14,
+    "format:indirim": 2,
+    "format:süpermarket": 0,
+    "format:mahalle market": 25,
+    "toplam": 27,
+    "toptan": 0
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 6,
+    "h3": "891ec910c2bffff",
+    "ilce": "Kağıthane",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 7,
+    "ŞOK": 4,
+    "BİM": 1,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "diğer zincir": 0,
+    "bilinmiyor": 12,
+    "format:indirim": 1,
+    "format:süpermarket": 0,
+    "format:mahalle market": 24,
+    "toplam": 25,
+    "toptan": 0
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 7,
+    "h3": "891ec911c5bffff",
+    "ilce": "Esenler",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 9,
+    "ŞOK": 6,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "diğer zincir": 1,
+    "bilinmiyor": 13,
+    "format:indirim": 1,
+    "format:süpermarket": 0,
+    "format:mahalle market": 28,
+    "toplam": 29,
+    "toptan": 0
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 8,
+    "h3": "891ec910dcbffff",
+    "ilce": "Kağıthane",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 11,
+    "ŞOK": 9,
+    "BİM": 0,
+    "Migros": 1,
+    "CarrefourSA": 0,
+    "diğer zincir": 1,
+    "bilinmiyor": 9,
+    "format:indirim": 2,
+    "format:süpermarket": 0,
+    "format:mahalle market": 29,
+    "toplam": 31,
+    "toptan": 0
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 9,
+    "h3": "891ec91ad07ffff",
+    "ilce": "Bahçelievler",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 4,
+    "ŞOK": 5,
+    "BİM": 0,
+    "Migros": 3,
+    "CarrefourSA": 0,
+    "diğer zincir": 3,
+    "bilinmiyor": 10,
+    "format:indirim": 1,
+    "format:süpermarket": 0,
+    "format:mahalle market": 24,
+    "toplam": 25,
+    "toptan": 0
+   },
+   {
+    "bicim": "supermarket",
+    "sira": 10,
+    "h3": "891ec911e93ffff",
+    "ilce": "Esenler",
+    "rakip_10dk_kendi_bicimi": 0,
+    "A101": 13,
+    "ŞOK": 14,
+    "BİM": 0,
+    "Migros": 0,
+    "CarrefourSA": 0,
+    "diğer zincir": 0,
+    "bilinmiyor": 23,
+    "format:indirim": 2,
+    "format:süpermarket": 0,
+    "format:mahalle market": 48,
+    "toplam": 50,
+    "toptan": 1
+   }
+  ],
+  "ozet": {
+   "hucre_sayisi": 20,
+   "benzersiz_hucre": 20,
+   "toplam_min": 18,
+   "toplam_maks": 52,
+   "toplam_ortanca": 31.0,
+   "sifir_magazali_hucre": 0,
+   "zincir_dagilimi": {
+    "A101": 178,
+    "ŞOK": 149,
+    "BİM": 4,
+    "Migros": 16,
+    "CarrefourSA": 4,
+    "diğer zincir": 18,
+    "bilinmiyor": 289
+   },
+   "bicim_dagilimi": {
+    "indirim": 14,
+    "süpermarket": 6,
+    "mahalle market": 638
+   },
+   "toplam_magaza_sayimi": 658,
+   "toptan_toplam": 4,
+   "indirim": {
+    "toplam_min": 18,
+    "toplam_maks": 52,
+    "zincir_dagilimi": {
+     "A101": 93,
+     "ŞOK": 80,
+     "BİM": 1,
+     "Migros": 7,
+     "CarrefourSA": 0,
+     "diğer zincir": 11,
+     "bilinmiyor": 168
+    },
+    "bicim_dagilimi": {
+     "indirim": 0,
+     "süpermarket": 6,
+     "mahalle market": 354
+    },
+    "kendi_bicimi_rakip_toplam": 0
+   },
+   "supermarket": {
+    "toplam_min": 23,
+    "toplam_maks": 50,
+    "zincir_dagilimi": {
+     "A101": 85,
+     "ŞOK": 69,
+     "BİM": 3,
+     "Migros": 9,
+     "CarrefourSA": 4,
+     "diğer zincir": 7,
+     "bilinmiyor": 121
+    },
+    "bicim_dagilimi": {
+     "indirim": 14,
+     "süpermarket": 0,
+     "mahalle market": 284
+    },
+    "kendi_bicimi_rakip_toplam": 0
+   }
+  }
+ },
+ "a4": {
+  "kayitlar": [
+   {
+    "dosya": "tools/poi_cek.py",
+    "aranan": "Etiket kuralları: format yalnızca kaynağın kategori alanından",
+    "satir": 5,
+    "bulundu": true,
+    "not": "Kod başlığı: biçim yalnızca taxonomy.primary'den, zincirden biçim çıkarılmaz"
+   },
+   {
+    "dosya": "tools/poi_cek.py",
+    "aranan": "FORMAT_ESLEME = {",
+    "satir": 35,
+    "bulundu": true,
+    "not": "Biçim eşlemesi: discount_store -> indirim; convenience_store, grocery_store -> mahalle market; superstore, supermarket -> süpermarket"
+   },
+   {
+    "dosya": "tools/poi_cek.py",
+    "aranan": "def format_etiketi",
+    "satir": 246,
+    "bulundu": true,
+    "not": "Biçimin atandığı işlev (yalnızca kategori)"
+   },
+   {
+    "dosya": "tasks/faz1-araclar.md",
+    "aranan": "`format` sütunu: YALNIZCA kaynağın kategori alanından",
+    "satir": 37,
+    "bulundu": true,
+    "not": "Faz 1 görev tanımı (model-ajani, kullanıcı isteği; satır 3): 'Zincir adından format ÇIKARMA' kuralı burada"
+   },
+   {
+    "dosya": "tasks/faz1-araclar-degisiklik1.md",
+    "aranan": "**Format:** değişmiyor (seçenek a)",
+    "satir": 13,
+    "bulundu": true,
+    "not": "Kullanıcının yazılı kararı (2026-11-28, dosya başlığı): biçim yalnızca kategoriden, 'seçenek a'"
+   },
+   {
+    "dosya": "tasks/faz1-araclar-degisiklik1.md",
+    "aranan": "**superstore → \"süpermarket\"**",
+    "satir": 14,
+    "bulundu": true,
+    "not": "Aynı karar listesi: superstore süpermarket olur"
+   },
+   {
+    "dosya": "reports/degerlendirme-kapi1.md",
+    "aranan": "Market POI'leri zincir ve format sütunlarıyla etiketli",
+    "satir": 38,
+    "bulundu": true,
+    "not": "Kapı 1 kontrol maddesi 3: zincir ve biçim sütunlarının varlığı ve 'bilinmiyor' oranı denetlendi"
+   },
+   {
+    "dosya": "tasks/faz2-kararlar.md",
+    "aranan": "Durum: ONAYLANDI (kullanıcı, 2026-11-29)",
+    "satir": 3,
+    "bulundu": true,
+    "not": "Faz 2 kararlarının onayı (kullanıcı, 2026-11-29)"
+   },
+   {
+    "dosya": "tasks/faz2-kararlar.md",
+    "aranan": "| K5 |",
+    "satir": 14,
+    "bulundu": true,
+    "not": "K5: üç biçim ayrı; her biçim yalnızca kendi biçimindeki rakiplerle; kullanıcı: 'üç format da kalsın'"
+   },
+   {
+    "dosya": "tasks/faz2-huff-izokron.md",
+    "aranan": "Format: ÜÇ FORMAT AYRI AYRI",
+    "satir": 14,
+    "bulundu": true,
+    "not": "Huff görevi: rakip yalnızca aynı biçimdeki mağazalar"
+   },
+   {
+    "dosya": "tasks/faz2-ozellikler.md",
+    "aranan": "`rakip_10dk_<format>`",
+    "satir": 17,
+    "bulundu": true,
+    "not": "Rakip sütunu tanımı: o biçimdeki market noktası sayısı, toptan hariç (K4)"
+   },
+   {
+    "dosya": "models/profiller/market.json",
+    "aranan": "format eşlemesi tools/poi_cek.py FORMAT_ESLEME'dedir",
+    "satir": 83,
+    "bulundu": true,
+    "not": "Faz 5 market profili (onay 2026-12-08, onaylayan kullanıcı): biçim eşlemesi koda atıf"
+   },
+   {
+    "dosya": "models/profiller/market.json",
+    "aranan": "\"onay_tarihi\"",
+    "satir": 4,
+    "bulundu": true,
+    "not": "Market profilinin onay tarihi (2026-12-08)"
+   },
+   {
+    "dosya": "models/profiller/market.json",
+    "aranan": "\"onaylayan\"",
+    "satir": 5,
+    "bulundu": true,
+    "not": "Market profilini onaylayan: kullanıcı"
+   },
+   {
+    "dosya": "reports/model-araclar.md",
+    "aranan": "Format yalnızca kategoriden geldiği için çapraz tablodan zincir-format bağı çıkmaz",
+    "satir": 1340,
+    "bulundu": true,
+    "not": "Faz 1 raporunda zincir x biçim tablosunun yorumu (eski sayılarla; A101'in indirimde 0 olduğu tabloda görünür, cümle olarak yazılı değil)"
+   },
+   {
+    "dosya": "reports/rapor-taslak.md",
+    "aranan": "Rakip bileşeni seyrek.",
+    "satir": 181,
+    "bulundu": true,
+    "not": "Rapor taslağı sınırlılığı: indirimde %94,9, süpermarkette %89,4 hücrede aynı biçimde rakip yok (Faz 2 aday kümesi 19.405 hücre; bu raporda aday_f5 18.071); nedeni (zincirlerin başka biçimde olması) yazılı değil"
+   },
+   {
+    "dosya": "reports/veri-faz5-sakarya-poi.md",
+    "aranan": "Zinciri bilinmeyen 481 kaydın \"mahalle market\" etiketi kategoriye dayanır",
+    "satir": 57,
+    "bulundu": true,
+    "not": "Sakarya: biçimin kategoriye dayandığı, gerçek mağaza biçiminin doğrulanmadığı yazılı (zinciri bilinmeyenler için)"
+   },
+   {
+    "dosya": "tasks/kararlar-faz5.md",
+    "aranan": "49. **Kapı 5 beklemede",
+    "satir": 115,
+    "bulundu": true,
+    "not": "Kapı 5 bu inceleme için bekletiliyor (kullanıcı, 2026-12-16)"
+   }
+  ],
+  "acik_ifade_satirlari": [
+   "tasks/faz1-h3-arac.md:30",
+   "reports/degerlendirme-faz1-h3-arac.md:122",
+   "reports/degerlendirme-kapi1.md:132",
+   "reports/model-araclar.md:93",
+   "reports/model-araclar.md:1340"
+  ],
+  "git_kapilar": {
+   "a6b484a": "a6b484a 2026-11-29 Faz 1 (Veri): Kapı 1 kullanıcı onayıyla geçildi",
+   "7cb0458": "7cb0458 2026-11-29 Faz 2 (Skorlama): Kapı 2 kullanıcı onayıyla geçildi"
+  }
+ },
+ "senaryolar": {
+  "S0": {
+   "indirim": {
+    "magaza_sayisi": 126,
+    "aday_hucre": 18071,
+    "rakip_sifir_aday": {
+     "sayi": 17112,
+     "taban": 18071,
+     "oran": 0.9469315477837419
+    },
+    "rakip_sifir_yeni_ilk_yuzde10": {
+     "sayi": 1788,
+     "taban": 1807,
+     "oran": 0.9894853348090759
+    },
+    "rakip_sifir_yeni_ilk10": 10,
+    "spearman": 0.9999999999999998,
+    "ortaklik_ilk10": 1.0,
+    "ortaklik_ilk20": 1.0,
+    "ortaklik_ilk_yuzde10": 1.0,
+    "ilk_yuzde10_hucre": 1807,
+    "yeni_ilk10_ilce": {
+     "Bağcılar": 4,
+     "Esenler": 3,
+     "Zeytinburnu": 2,
+     "Esenyurt": 1
+    },
+    "yeni_ilk10_rakip_sayilari": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "s0_ilk10_yeni_siralar": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "yeni_ilk10_s0_siralari": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "supermarket": {
+    "magaza_sayisi": 248,
+    "aday_hucre": 18071,
+    "rakip_sifir_aday": {
+     "sayi": 16099,
+     "taban": 18071,
+     "oran": 0.8908748824082785
+    },
+    "rakip_sifir_yeni_ilk_yuzde10": {
+     "sayi": 1682,
+     "taban": 1807,
+     "oran": 0.9308245711123408
+    },
+    "rakip_sifir_yeni_ilk10": 10,
+    "spearman": 1.0,
+    "ortaklik_ilk10": 1.0,
+    "ortaklik_ilk20": 1.0,
+    "ortaklik_ilk_yuzde10": 1.0,
+    "ilk_yuzde10_hucre": 1807,
+    "yeni_ilk10_ilce": {
+     "Kağıthane": 5,
+     "Esenler": 4,
+     "Bahçelievler": 1
+    },
+    "yeni_ilk10_rakip_sayilari": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "s0_ilk10_yeni_siralar": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "yeni_ilk10_s0_siralari": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "mahalle_market": {
+    "magaza_sayisi": 9186,
+    "aday_hucre": 18071,
+    "rakip_sifir_aday": {
+     "sayi": 9005,
+     "taban": 18071,
+     "oran": 0.4983122129378562
+    },
+    "rakip_sifir_yeni_ilk_yuzde10": {
+     "sayi": 113,
+     "taban": 1807,
+     "oran": 0.06253458771444383
+    },
+    "rakip_sifir_yeni_ilk10": 1,
+    "spearman": 1.0,
+    "ortaklik_ilk10": 1.0,
+    "ortaklik_ilk20": 1.0,
+    "ortaklik_ilk_yuzde10": 1.0,
+    "ilk_yuzde10_hucre": 1807,
+    "yeni_ilk10_ilce": {
+     "Güngören": 6,
+     "Bağcılar": 2,
+     "Bayrampaşa": 1,
+     "Esenyurt": 1
+    },
+    "yeni_ilk10_rakip_sayilari": [
+     0,
+     9,
+     8,
+     9,
+     9,
+     9,
+     11,
+     4,
+     8,
+     4
+    ],
+    "s0_ilk10_yeni_siralar": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "yeni_ilk10_s0_siralari": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  },
+  "S1": {
+   "indirim": {
+    "magaza_sayisi": 4636,
+    "aday_hucre": 18071,
+    "rakip_sifir_aday": {
+     "sayi": 10357,
+     "taban": 18071,
+     "oran": 0.5731282164794422
+    },
+    "rakip_sifir_yeni_ilk_yuzde10": {
+     "sayi": 305,
+     "taban": 1807,
+     "oran": 0.16878804648588822
+    },
+    "rakip_sifir_yeni_ilk10": 9,
+    "spearman": 0.9572794836589383,
+    "ortaklik_ilk10": 0.0,
+    "ortaklik_ilk20": 0.0,
+    "ortaklik_ilk_yuzde10": 0.5124515771997786,
+    "ilk_yuzde10_hucre": 1807,
+    "yeni_ilk10_ilce": {
+     "Zeytinburnu": 4,
+     "Bahçelievler": 2,
+     "Bakırköy": 1,
+     "Bağcılar": 1,
+     "Fatih": 1,
+     "Güngören": 1
+    },
+    "yeni_ilk10_rakip_sayilari": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "s0_ilk10_yeni_siralar": [
+     1832,
+     1637,
+     643,
+     1073,
+     280,
+     190,
+     1350,
+     618,
+     90,
+     1400
+    ],
+    "yeni_ilk10_s0_siralari": [
+     1102,
+     1114,
+     548,
+     1229,
+     1241,
+     3766,
+     2061,
+     766,
+     782,
+     897
+    ]
+   },
+   "supermarket": {
+    "magaza_sayisi": 1259,
+    "aday_hucre": 18071,
+    "rakip_sifir_aday": {
+     "sayi": 12869,
+     "taban": 18071,
+     "oran": 0.7121354656632173
+    },
+    "rakip_sifir_yeni_ilk_yuzde10": {
+     "sayi": 1007,
+     "taban": 1807,
+     "oran": 0.5572772551189817
+    },
+    "rakip_sifir_yeni_ilk10": 10,
+    "spearman": 0.972299079800735,
+    "ortaklik_ilk10": 0.3,
+    "ortaklik_ilk20": 0.25,
+    "ortaklik_ilk_yuzde10": 0.5323741007194245,
+    "ilk_yuzde10_hucre": 1807,
+    "yeni_ilk10_ilce": {
+     "Esenler": 10
+    },
+    "yeni_ilk10_rakip_sayilari": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "s0_ilk10_yeni_siralar": [
+     636,
+     1,
+     1413,
+     1418,
+     249,
+     688,
+     2,
+     542,
+     1367,
+     3
+    ],
+    "yeni_ilk10_s0_siralari": [
+     2,
+     7,
+     10,
+     17,
+     1098,
+     100,
+     15,
+     1276,
+     87,
+     48
+    ]
+   },
+   "mahalle_market": {
+    "magaza_sayisi": 3665,
+    "aday_hucre": 18071,
+    "rakip_sifir_aday": {
+     "sayi": 10759,
+     "taban": 18071,
+     "oran": 0.5953738033313043
+    },
+    "rakip_sifir_yeni_ilk_yuzde10": {
+     "sayi": 296,
+     "taban": 1807,
+     "oran": 0.16380741560597675
+    },
+    "rakip_sifir_yeni_ilk10": 10,
+    "spearman": 0.9812420349147662,
+    "ortaklik_ilk10": 0.0,
+    "ortaklik_ilk20": 0.2,
+    "ortaklik_ilk_yuzde10": 0.7548422800221362,
+    "ilk_yuzde10_hucre": 1807,
+    "yeni_ilk10_ilce": {
+     "Bahçelievler": 3,
+     "Bağcılar": 1,
+     "Eyüpsultan": 1,
+     "Güngören": 1,
+     "Kağıthane": 1,
+     "Sultanbeyli": 1,
+     "Zeytinburnu": 1,
+     "Çekmeköy": 1
+    },
+    "yeni_ilk10_rakip_sayilari": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "s0_ilk10_yeni_siralar": [
+     22,
+     31,
+     38,
+     19,
+     20,
+     11,
+     57,
+     313,
+     26,
+     307
+    ],
+    "yeni_ilk10_s0_siralari": [
+     57,
+     22,
+     111,
+     277,
+     694,
+     1601,
+     34,
+     93,
+     180,
+     341
+    ]
+   }
+  },
+  "S2": {
+   "indirim": {
+    "magaza_sayisi": 9560,
+    "aday_hucre": 18071,
+    "rakip_sifir_aday": {
+     "sayi": 8964,
+     "taban": 18071,
+     "oran": 0.4960433844280892
+    },
+    "rakip_sifir_yeni_ilk_yuzde10": {
+     "sayi": 112,
+     "taban": 1807,
+     "oran": 0.06198118428334256
+    },
+    "rakip_sifir_yeni_ilk10": 1,
+    "spearman": 0.9565475065200951,
+    "ortaklik_ilk10": 0.0,
+    "ortaklik_ilk20": 0.0,
+    "ortaklik_ilk_yuzde10": 0.557830658550083,
+    "ilk_yuzde10_hucre": 1807,
+    "yeni_ilk10_ilce": {
+     "Güngören": 7,
+     "Bağcılar": 1,
+     "Esenyurt": 1,
+     "Zeytinburnu": 1
+    },
+    "yeni_ilk10_rakip_sayilari": [
+     0,
+     10,
+     9,
+     11,
+     7,
+     11,
+     11,
+     10,
+     13,
+     10
+    ],
+    "s0_ilk10_yeni_siralar": [
+     1590,
+     1057,
+     201,
+     1461,
+     186,
+     825,
+     2640,
+     253,
+     125,
+     1229
+    ],
+    "yeni_ilk10_s0_siralari": [
+     1760,
+     344,
+     782,
+     2637,
+     280,
+     2197,
+     76,
+     3326,
+     3736,
+     537
+    ]
+   },
+   "supermarket": {
+    "magaza_sayisi": 9560,
+    "aday_hucre": 18071,
+    "rakip_sifir_aday": {
+     "sayi": 8964,
+     "taban": 18071,
+     "oran": 0.4960433844280892
+    },
+    "rakip_sifir_yeni_ilk_yuzde10": {
+     "sayi": 112,
+     "taban": 1807,
+     "oran": 0.06198118428334256
+    },
+    "rakip_sifir_yeni_ilk10": 1,
+    "spearman": 0.9557692702348193,
+    "ortaklik_ilk10": 0.0,
+    "ortaklik_ilk20": 0.0,
+    "ortaklik_ilk_yuzde10": 0.5285002767017155,
+    "ilk_yuzde10_hucre": 1807,
+    "yeni_ilk10_ilce": {
+     "Güngören": 7,
+     "Bağcılar": 1,
+     "Esenyurt": 1,
+     "Zeytinburnu": 1
+    },
+    "yeni_ilk10_rakip_sayilari": [
+     0,
+     10,
+     9,
+     11,
+     7,
+     11,
+     11,
+     10,
+     13,
+     10
+    ],
+    "s0_ilk10_yeni_siralar": [
+     1254,
+     150,
+     711,
+     339,
+     116,
+     167,
+     139,
+     294,
+     37,
+     324
+    ],
+    "yeni_ilk10_s0_siralari": [
+     2052,
+     1371,
+     1335,
+     1332,
+     215,
+     1511,
+     290,
+     94,
+     69,
+     1642
+    ]
+   },
+   "mahalle_market": {
+    "magaza_sayisi": 9560,
+    "aday_hucre": 18071,
+    "rakip_sifir_aday": {
+     "sayi": 8964,
+     "taban": 18071,
+     "oran": 0.4960433844280892
+    },
+    "rakip_sifir_yeni_ilk_yuzde10": {
+     "sayi": 112,
+     "taban": 1807,
+     "oran": 0.06198118428334256
+    },
+    "rakip_sifir_yeni_ilk10": 1,
+    "spearman": 0.999714625587191,
+    "ortaklik_ilk10": 0.7,
+    "ortaklik_ilk20": 0.75,
+    "ortaklik_ilk_yuzde10": 0.9717764250138351,
+    "ilk_yuzde10_hucre": 1807,
+    "yeni_ilk10_ilce": {
+     "Güngören": 7,
+     "Bağcılar": 1,
+     "Esenyurt": 1,
+     "Zeytinburnu": 1
+    },
+    "yeni_ilk10_rakip_sayilari": [
+     0,
+     10,
+     9,
+     11,
+     7,
+     11,
+     11,
+     10,
+     13,
+     10
+    ],
+    "s0_ilk10_yeni_siralar": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     8,
+     9,
+     26,
+     19,
+     31
+    ],
+    "yeni_ilk10_s0_siralari": [
+     1,
+     2,
+     3,
+     4,
+     12,
+     5,
+     15,
+     6,
+     7,
+     13
+    ]
+   }
+  }
+ },
+ "s1_bicim_sayilari": {
+  "indirim": {
+   "bugun": 126,
+   "s1": 4636
+  },
+  "süpermarket": {
+   "bugun": 248,
+   "s1": 1259
+  },
+  "mahalle market": {
+   "bugun": 9186,
+   "s1": 3665
+  },
+  "s1_zincirle_yeniden_atanan": 5526
+ },
+ "s2_uc_bicim_ayni_endeks": true,
+ "etkilenen_isler": [
+  {
+   "is": "İleriye dönük kayıt (models/ileriye_kayit_istanbul.json, 14 dosya)",
+   "neden": "Kayıt, endeks dosyalarının ve poi_cek.py'nin (FORMAT_ESLEME) SHA-256 değerlerini ve ilk %10 sınırlarını dondurdu; tanım değişirse üç market endeksi ve sınırları farklı olur."
+  },
+  {
+   "is": "5.4 etiketleri (yerleşim pozitif/negatif etiket dosyaları)",
+   "neden": "Pozitif küme market kategorilerinden kurulur; biçim ayrımı kullanılmaz, ancak market endeksiyle karşılaştırmalar (Spearman, ilk %10 Jaccard) endeks değişirse yeniden hesaplanırdı."
+  },
+  {
+   "is": "Yaya akışı testi (geriye test A/B)",
+   "neden": "Üç market endeksi ayrı ayrı sınandı; endeks tanımı değişirse üç satır da yeniden üretilirdi."
+  },
+  {
+   "is": "Kapı 5 paketi (ilk 10 ve ayrışma haritaları, ön değerlendirme)",
+   "neden": "Haritalar ve ilk 10 tabloları üç market endeksinden üretildi."
+  },
+  {
+   "is": "Faz 2-4 raporu (rapor taslağı, uzman paketleri, Kapı 2-4 belgeleri)",
+   "neden": "Üç biçimin skorları, Huff çekimi ve 'rakip bileşeni seyrek' sınırlılığı biçim tanımına dayanıyor."
+  }
+ ],
+ "dogrulama": {
+  "huff_satir_toplami_1_maks_sapma": 8.881784197001252e-16,
+  "negatif_deger": 0,
+  "nan": 0,
+  "hucre_sayisi_girdi_ile_ayni": true,
+  "hucre_sayisi": 40132,
+  "aday_hucre": 18071,
+  "endeks_aralik": {
+   "S0": [
+    0.0,
+    100.0
+   ],
+   "S1": [
+    0.0,
+    100.0
+   ],
+   "S2": [
+    0.0,
+    100.0
+   ]
+  },
+  "yaricap_birimi": "metre (10 dk = 615,4 m; 80 m/dk, dolaşım 1,3)",
+  "huff_d_max_m": 1500.0,
+  "huff_d_min_m": 50.0,
+  "alfa": 1.8,
+  "magaza_toplamlari": {
+   "S0": {
+    "indirim": 126,
+    "supermarket": 248,
+    "mahalle_market": 9186
+   },
+   "S1": {
+    "indirim": 4636,
+    "supermarket": 1259,
+    "mahalle_market": 3665
+   },
+   "S2": {
+    "indirim": 9560,
+    "supermarket": 9560,
+    "mahalle_market": 9560
+   }
+  },
+  "magaza_toplam_magaza_noktasi": 9560,
+  "toptan_noktasi": 55,
+  "s1_her_magaza_tek_bicimde": true,
+  "s0_her_magaza_tek_bicimde": true
+ },
+ "dis_dogrulama": {
+  "pytest": "772 passed (761 önceki + 11 yeni test; tam pytest, 2 dk 49 sn)",
+  "ad_taramasi": "TEMİZ (bulgu yok); taranan tekil ad 424",
+  "ileriye_kayit": "DOĞRULAMA: TAMAM (14 dosya, kayıt commit 9a8c938)"
+ }
+}

@@ -4,7 +4,7 @@
 
 **Ne değildir:** Bu gösterim endeksin yerine geçmez. Endeks, ağırlıklar, profiller ve sıralar değişmedi (karar 29, seçenek c); bu rapor onları yalnızca okur. Açıklayıcı bir ayrıştırmadır; kanıt veya doğrulama değildir. Çıktılar göreli sıralamadır; ciro, satış veya gerçek yaya sayısı değildir.
 
-Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma Adım 5.4 yerleşim modelinden gelecek.
+Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (altı endeksin hiçbiri); göreli, doğrulanmamış bir ön eleme göstergesidir.
 
 **Tanımlar.** *Ortak bileşen:* ham sütun değerleri, üç profilden birinin başka bir bileşeniyle birebir aynı olan bileşendir (sütun adı değil değer eşitliği; ör. ofis sayımı iki profilde farklı adla aynı sütundur). *Özgü bileşen:* hiçbir diğer profilde birebir aynı sütunu olmayan bileşendir. *Özgü alt skor:* yalnızca özgü bileşenlerin, profildeki ağırlıklar bu alt küme içinde 1'e normalize edilerek hesaplanan ağırlıklı toplamının aday hücreler içindeki yüzdeliği (0-100). *Göreli fark:* endeks_i − ortalama(diğer iki profilin endeksi), endeks puanı olarak (0-100 ölçeğinde fark; yüzdelik değil).
 
@@ -163,11 +163,11 @@ Göreli fark ilk 20 listeleri, tek bir POI'nin endeks puanını bu kadar değiş
 
 ## Sınırlılık
 
-- Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma Adım 5.4 yerleşim modelinden gelecek.
+- Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (altı endeksin hiçbiri); göreli, doğrulanmamış bir ön eleme göstergesidir.
 - Bu gösterim endeksin yerine geçmez; ağırlıklar ve endeks değişmedi. Açıklayıcı bir ayrıştırmadır; kanıt veya doğrulama değildir.
 - Ortak/özgü ayrımı yalnızca ham sütun değeri eşitliğine dayanır. Özdeş olmayan ama yüksek ilişkili sütunlar (ör. kafe kümeleşme ile yazılım `kafe_ortak_calisma`) özgü sayılır; özgü alt skor bu yüzden tam anlamıyla ayrışmış bilgi taşımaz.
 - Özgü alt kümenin ağırlıkları geçici onaylı profil ağırlıklarından türetilmiş ve 1'e normalize edilmiştir; kalibre edilmemiştir. Özgü ağırlık payı profile göre değişir (Bölüm 1); payı küçük olan profilde liste az sayıda bileşene dayanır.
-- Sıra aralıkları yalnızca ±%20 ağırlık belirsizliğini içerir. Özgü bileşenler Overture POI sayımlarına dayanır; kapsam doğrulanmamıştır; vekil doğrulaması (Adım 5.4) yapılmadı.
+- Sıra aralıkları yalnızca ±%20 ağırlık belirsizliğini içerir. Özgü bileşenler Overture POI sayımlarına dayanır; kapsam doğrulanmamıştır; vekil doğrulaması (Adım 5.4) yalnızca market için yapıldı.
 - Göreli fark bir yer önerisi değildir; üç endeksin birbirinden sapmalarını gösterir. Bu çalıştırmada göreli fark ilk 20'lerinin endeksteki sıra ortancaları Kafe-restoran 11.264, Ticari ofis 4.415, Yazılım ofisi 7.908 (toplam 18.071 aday) ve üç listedeki 60 hücrenin 38'i kısmi kapsamlı ilçelerdedir: fark, endeks sıralamasında üst sırada olmayan, çevre ve kısmi kapsamlı bölgelerdeki hücrelere yönelebilir (nedeni incelenmedi). Fark listesi endeks sırası ve özgü alt skorla birlikte okunmalıdır; tek başına aday göstermek için kullanılmamalıdır.
 - İlçe, hücrenin `adm2_pcode` atamasından gelir; `kısmi` işareti ilçenin analiz dikdörtgeninde kısmen kapsandığını gösterir.
 - Çıktı göreli ilgili-insan endeksinin bir ayrıştırmasıdır; ciro, satış veya gerçek yaya sayısı değildir.

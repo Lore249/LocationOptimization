@@ -199,10 +199,10 @@ Kümeleşme formu: D: g(x) = log(1 + x).
 
 ## Sınırlılık (tüm tablolar için)
 
-- Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma Adım 5.4 yerleşim modelinden gelecek. İş türüne özgü fark ayrıca gösterilir: `reports/endeks-ozgu-fark-istanbul.md` (endeksin yerine geçmez).
+- Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (altı endeksin hiçbiri); göreli, doğrulanmamış bir ön eleme göstergesidir. İş türüne özgü fark ayrıca gösterilir: `reports/endeks-ozgu-fark-istanbul.md` (endeksin yerine geçmez).
 
 - **Sıra aralığı yalnızca ağırlık belirsizliğini içerir** (±%20). Kümeleşme formunun veya eşiğin seçimi (karar 28) ve geçici onaylı ağırlıkların kesinleşmesi sıra aralığına dahil değildir; form/eşik değişirse ilk 20 listesi büyük ölçüde değişebilir (`reports/model-faz5-endeks.md` Bölüm 2.3, `reports/endeks-kafe-esik-duyarlilik-istanbul.md`).
 - **Vekil sınırlılığı:** nüfus yerleşik nüfus vekilidir; gündüz nüfusu, hane ve gelir verisi yoktur. Ofis, okul, ulaşım ve kümeleşme sayıları Overture POI kapsamına bağlıdır; kapsam doğrulanmadı (Maslak, Levent gibi bilinen iş bölgeleri kontrol edilmedi). Hücreler kuş uçuşu 10 dk yürüme eşiğiyle sayılır; yol ağı yoktur.
-- **Kalibrasyon yok:** ağırlıklar ve Huff alfa'sı kalibre edilmedi; vekil doğrulaması (Adım 5.4) henüz yapılmadı. Endeksin gerçek ilgili-insan yoğunluğunu yansıttığına dair kanıt bu raporda yoktur.
+- **Kalibrasyon yok:** ağırlıklar ve Huff alfa'sı kalibre edilmedi; vekil doğrulaması (Adım 5.4) yalnızca market için yapıldı. Endeksin gerçek ilgili-insan yoğunluğunu yansıttığına dair kanıt bu raporda yoktur.
 - İlçe, hücrenin `adm2_pcode` atamasından gelir (kategori tablosu, karar 7); kısmi kapsamlı ilçelerde (işaretli) liste ilçenin yalnızca kapsanan bölümünü yansıtır.
 - Çıktı göreli ilgili-insan endeksidir; ciro, satış veya gerçek yaya sayısı değildir; kira ve bütçe bilgisi içermez. Her sıra iddiası sıra aralığıyla birlikte okunmalıdır; bu listeler yer önerisi değildir.

@@ -24,8 +24,11 @@ import sehir as sh
 from siralama import spearman, yuzdelik_sira
 from skor import agirlik_oynat, sira_min
 
-KARAR29_CUMLE = ("Kafe, ofis ve yazılım endeksleri şu an büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; "
-                 "iş türüne özgü ayrışma Adım 5.4 yerleşim modelinden gelecek.")
+# Metin karar 48 ile güncellendi (karar 29'un eski cümlesinin yerine geçer).
+KARAR29_CUMLE = ("Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; "
+                 "iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). "
+                 "Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (altı endeksin hiçbiri); "
+                 "göreli, doğrulanmamış bir ön eleme göstergesidir.")
 UC = ["kafe_restoran", "ticari_ofis", "yazilim_ofisi"]
 K = 20
 TEK_POI_YUZDELIKLER = (20, 90)
@@ -364,7 +367,7 @@ def rapor(s, ad_tr):
     L.append("- Bu gösterim endeksin yerine geçmez; ağırlıklar ve endeks değişmedi. Açıklayıcı bir ayrıştırmadır; kanıt veya doğrulama değildir.")
     L.append("- Ortak/özgü ayrımı yalnızca ham sütun değeri eşitliğine dayanır. Özdeş olmayan ama yüksek ilişkili sütunlar (ör. kafe kümeleşme ile yazılım `kafe_ortak_calisma`) özgü sayılır; özgü alt skor bu yüzden tam anlamıyla ayrışmış bilgi taşımaz.")
     L.append("- Özgü alt kümenin ağırlıkları geçici onaylı profil ağırlıklarından türetilmiş ve 1'e normalize edilmiştir; kalibre edilmemiştir. Özgü ağırlık payı profile göre değişir (Bölüm 1); payı küçük olan profilde liste az sayıda bileşene dayanır.")
-    L.append("- Sıra aralıkları yalnızca ±%20 ağırlık belirsizliğini içerir. Özgü bileşenler Overture POI sayımlarına dayanır; kapsam doğrulanmamıştır; vekil doğrulaması (Adım 5.4) yapılmadı.")
+    L.append("- Sıra aralıkları yalnızca ±%20 ağırlık belirsizliğini içerir. Özgü bileşenler Overture POI sayımlarına dayanır; kapsam doğrulanmamıştır; vekil doğrulaması (Adım 5.4) yalnızca market için yapıldı.")
     med_f = {ad: float(np.median([r["endeks_sirasi"] for r in s["fark"][ad]["ilk20"]])) for ad in prof}
     kismi_f = sum(1 for ad in prof for r in s["fark"][ad]["ilk20"] if r["ilce_kapsam"] == "kismi")
     L.append("- Göreli fark bir yer önerisi değildir; üç endeksin birbirinden sapmalarını gösterir. Bu çalıştırmada göreli fark ilk 20'lerinin endeksteki sıra ortancaları "
