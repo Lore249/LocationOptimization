@@ -1,0 +1,119 @@
+{
+  "is_turu": "market",
+  "durum": "onayli",
+  "onay_tarihi": "2026-12-16",
+  "onaylayan": "kullanıcı",
+  "ilgili_kitle": "Yerleşik nüfus ve yoldan geçenler",
+  "bilesenler": [
+    {
+      "ad": "nufus",
+      "aile": "talep",
+      "tanim": "nufus_10dk (10 dk yürüme izokronundaki nüfus)",
+      "veri_kaynagi": "WorldPop (models/agirliklar.json'dan türetildi)",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.35,
+      "agirlik_durumu": "gerekceli",
+      "gerekce": "models/agirliklar.json'dan türetildi. Yürüme erişimindeki nüfus talebin temel ölçüsüdür; en büyük ağırlık. Hane verisi yok, nüfus vekil.",
+      "vekil": true,
+      "vekil_neyin_yerine": "hane sayısı"
+    },
+    {
+      "ad": "isik",
+      "aile": "refah",
+      "tanim": "isik (VIIRS gece ışığı)",
+      "veri_kaynagi": "VIIRS (models/agirliklar.json'dan türetildi)",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.15,
+      "agirlik_durumu": "gerekceli",
+      "gerekce": "models/agirliklar.json'dan türetildi. Gece ışığı (VIIRS) refah/ekonomik faaliyet vekilidir; doğrulanmadı, yardımcı ağırlık.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "poi",
+      "aile": "hareketlilik",
+      "tanim": "poi_10dk",
+      "veri_kaynagi": "Overture places (models/agirliklar.json'dan türetildi)",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "gerekceli",
+      "gerekce": "models/agirliklar.json'dan türetildi. 10 dk içindeki POI sayısı hareketlilik vekilidir; çok çarpık ve rakip ile aynı kaynak (Overture), bu yüzden en düşük ağırlık.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "rakip",
+      "aile": "rakip",
+      "tanim": "rakip_10dk_market (10 dk yürüme yarıçapındaki bütün market mağazaları; dört kategori, toptan hariç)",
+      "veri_kaynagi": "Overture places (models/agirliklar.json'dan türetildi)",
+      "veri_durumu": "mevcut",
+      "isaret": "-",
+      "agirlik": 0.15,
+      "agirlik_durumu": "gerekceli",
+      "gerekce": "Ağırlık models/agirliklar.json'dakiyle aynıdır. Bütün market mağazalarının sayısı arz baskısıdır (negatif yön). Biçim ayrımı karar 50 ile kaldırıldı.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    },
+    {
+      "ad": "cekim",
+      "aile": "rakip",
+      "tanim": "cekim_market_a18 (Huff beklenen çekim, alfa 1,8; bütün market mağazaları, toptan hariç)",
+      "veri_kaynagi": "Overture places + WorldPop (models/agirliklar.json'dan türetildi)",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.25,
+      "agirlik_durumu": "gerekceli",
+      "gerekce": "Ağırlık models/agirliklar.json'dakiyle aynıdır. Huff beklenen çekim (nüfus birimi, alfa 1,8; kalibre edilmedi) arzı mesafe azalımıyla birlikte dikkate alır; yürüme nüfusuyla kısmen örtüşür.",
+      "vekil": false,
+      "vekil_neyin_yerine": null
+    }
+  ],
+  "agirlik_toplami": 1.0,
+  "rakip_kumelesme": {
+    "tur": "huff_azalan",
+    "kategoriler": [
+      "grocery_store",
+      "convenience_store",
+      "discount_store",
+      "superstore"
+    ],
+    "kural": "Dört market kategorisindeki bütün mağazalar (toptan hariç, K4) rakiptir; biçim ve zincir ayrımı yok (karar 50).",
+    "esik": null,
+    "esik_durumu": "varsayilan",
+    "gerekce": "Kümeleşme bileşeni market için tanımlı değil (models/agirliklar.json'da yok).",
+    "not": "Bu Overture sürümünde (2026-11-18) `supermarket` kategorisinde kayıt yoktur. Mağaza dışı ad süzgeci ve toptan ayrımı tools/poi_cek.py'deki gibidir."
+  },
+  "bekleyen_bilesenler": [
+    {
+      "ad": "durak_yakinligi",
+      "neden": "yeni bileşen önerisi; mevcut ağırlıklar değiştirilmeden bekletiliyor; İBB verisi doğrulanmadı",
+      "agirlik": null
+    }
+  ],
+  "dislanan_ozellikler": [
+    {
+      "ad": "yaya_yolu_yogunlugu",
+      "neden": "karar 1 (OSM): OSM yol ağına dayanır"
+    },
+    {
+      "ad": "yol_agi_ozellikleri",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "osm_bina_arazi_kullanimi",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "kira",
+      "neden": "karar 8: kira ilk sürümde yok"
+    },
+    {
+      "ad": "butce_alan",
+      "neden": "karar 8: bütçe ve alan girdisi yok"
+    }
+  ],
+  "onay_notu": "Tanım: tasks/kararlar-faz5.md karar 50 (2026-12-16). Ağırlıklar ve alfa değişmedi. Üç biçimli eski profil (models/profiller/market.json) dondurulmuştur ve değişmez."
+}
