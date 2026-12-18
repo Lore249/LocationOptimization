@@ -1,3 +1,7 @@
+<!-- EK: karar 50 -->
+> **Karar 50 eki:** bu dosyadaki üç market biçimi (indirim, süpermarket, mahalle market) bölümleri, ilçe dağılımı ve ayrışma haritasındaki mahalle market endeksi tanım hatası nedeniyle yanıltıcı (A101, ŞOK, BİM mahalle market etiketli). Yeni tek Market endeksiyle ve dört iş türüyle hazırlanan ikinci sürüm: [kapi5-ilk10-istanbul-2.md](kapi5-ilk10-istanbul-2.md). Bu cümle eski üç market biçimini kapsar; yeni Market endeksinin sonucu ayrıca verilir. Bu dosyanın alttaki metni değişmedi; ilk sürümün kaydı olarak kalır.
+<!-- /EK -->
+
 # Kapı 5 görsel paketi: ilk 10 hücre ve iki skorun ayrıştığı hücreler (İstanbul)
 
 Durum: üretildi (bu dosya `tools/kapi5_gorsel.py` ile koddan üretilir; yeni skor ya da model hesabı yoktur, yalnızca hazır dosyalar okunmuştur).

@@ -1,5 +1,9 @@
 # İlk 20 hücre ve ilçe dağılımı (İstanbul), her iş türü
 
+<!-- EK: karar 50 -->
+> **Ek (karar 50, 2026-12-18):** Bu dosyadaki üç market biçimi tablosu **tanım hatası nedeniyle yanıltıcıdır (A101, ŞOK, BİM mahalle market etiketli)**. Tek "Market" endeksinin ilk 20'si: `reports/model-faz5-market-tek.md`. Diğer iş türleri etkilenmez. Aşağıdaki metin değiştirilmedi (`tools/endeks_rapor.py` yeniden çalıştırılırsa bu blok elle yeniden eklenmelidir). Bu dosyadaki karar 48 sınırlılık cümlesi ("altı endeksin hiçbiri") eski üç market biçimini kapsar; yeni Market endeksinin sonucu ayrıca verilir (`reports/geriye-test-market-tek.md`).
+<!-- /EK -->
+
 Üretici: `tools/endeks_rapor.py` (kaynak: `models/endeks_ozet_istanbul.json`). Hücre = H3 çözünürlük 9; sıra 1 = en yüksek göreli endeks; ham skoru eşit hücreler aynı sırayı alır (bağlarda en küçük sıra). Sıra aralığı: ağırlıklar çarpan U(0,8; 1,2) ile 1.000 kez oynatıldığında sırasının 5. ve 95. yüzdeliği (p5 aşağı, p95 yukarı tam sayıya yuvarlandı; seed 20261208). `kısmi` = ilçe analiz dikdörtgeninde kısmen kapsanıyor. `İlk 20'de kalma` = oynatmalarda hücrenin ilk 20'de kalma oranı.
 
 **Ne değildir:** sıralama ciro, satış veya gerçek yaya sayısı tahmini değildir; aday hücreler içinde göreli sıradır. Kafe-restoran, ticari ofis ve yazılım ofisi ağırlıkları geçici onaylıdır; market ağırlıkları onaylıdır. Kümeleşme formları kullanıcı kararıdır (karar 28): kafe-restoran C (plato, T = sayımı > 0 olan hücrelerde p75, "varsayılan eşik"), ticari ofis ve yazılım ofisi D (log(1 + x)).

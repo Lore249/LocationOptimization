@@ -1,5 +1,9 @@
 # Rapor: model-faz5-endeks (Faz 5 Adım 5.3b, İstanbul ilgili-insan endeksi)
 
+<!-- EK: karar 50 -->
+> **Ek (karar 50, 2026-12-18):** Bu rapordaki üç market biçimi (indirim, süpermarket, mahalle market) **tanım hatası nedeniyle yanıltıcıdır (A101, ŞOK, BİM mahalle market etiketli)**. Faz 5'ten itibaren tek "Market" endeksi geçerlidir: `reports/model-faz5-market-tek.md`. Kafe-restoran, ticari ofis ve yazılım ofisi bölümleri etkilenmez. Aşağıdaki metin değiştirilmedi. Bu dosyadaki karar 48 sınırlılık cümlesi ("altı endeksin hiçbiri") eski üç market biçimini kapsar; yeni Market endeksinin sonucu ayrıca verilir (`reports/geriye-test-market-tek.md`).
+<!-- /EK -->
+
 Ajan: model-ajani. Görev: `tasks/faz5-endeks.md`. Denetim: degerlendirici (bekliyor). Bu rapor yalnızca sonuçları ve ölçümleri aktarır; sonucun yeterli olup olmadığına değerlendirici ve kullanıcı karar verir.
 
 **Ne değildir:** endeks göreli bir sıralama ölçüsüdür (aday hücreler içinde yüzdelik, 0-100). Ciro, satış veya gerçek yaya sayısı değildir. Ağırlıklar kalibre edilmemiştir; Kafe-restoran, ticari ofis ve yazılım ofisi ağırlıkları kullanıcının **geçici onayındadır** (karar 11), market ağırlıkları onaylıdır. Kümeleşme eşiği T kullanıcı seçene kadar **kesinleşmemiştir**; ana çalıştırmadaki 75. yüzdelik yalnızca "varsayılan başlangıç" değeridir (karar 12). Ağırlıklar ve eşik bu adımda değiştirilmedi.

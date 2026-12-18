@@ -1,5 +1,9 @@
 # Faz 5, Adım 5.6 C1: bugünkü sıralamanın dondurulması (İstanbul)
 
+<!-- EK: karar 50 -->
+> **Ek (karar 50, 2026-12-18):** Bu kayıttaki üç market biçimi **tanım hatası nedeniyle yanıltıcıdır (A101, ŞOK, BİM mahalle market etiketli)**. Market için esas sıralama ikinci kayıttadır: `models/ileriye_kayit_market_tek_istanbul.json` (`reports/model-faz5-market-tek.md` bölüm 7). Bu ilk kayıt değişmedi; diğer iş türleri için geçerliliğini korur.
+<!-- /EK -->
+
 Üretici: `tools/ileriye_kayit.py`, `tests/test_ileriye_kayit.py`. Görev: `tasks/faz5-geriye-test.md` C bölümü madde 1. Çıktı: `models/ileriye_kayit_istanbul.json` (git'e girer), `data/arsiv/2026-12/` (git dışı kopyalar).
 Kayıt tarihi 2026-12-16. Kayıt yazılırken HEAD: `9a8c938`; kaydın kendisi bu commit'ten sonra eklenir.
 
