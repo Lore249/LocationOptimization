@@ -1,5 +1,9 @@
 # Faz 5, Adım 5.4b: vekil etiketli yerleşim modeli, yalnızca market (İstanbul)
 
+<!-- EK: karar 50 -->
+> **Ek (karar 50, 2026-12-18):** Bu rapordaki market endeksi karşılaştırmaları eski üç biçime (indirim, süpermarket, mahalle market) dayanır ve **tanım hatası nedeniyle yanıltıcı (A101, ŞOK, BİM mahalle market etiketli)**. Yerleşim modelinin kendisi etkilenmez: pozitif küme zaten dört market kategorisidir. Yeni tek Market endeksiyle model `skor_ana` sütununun Spearman değeri 0,9309'dur (`reports/model-faz5-market-tek.md`). Aşağıdaki metin değiştirilmedi.
+<!-- /EK -->
+
 Üretici: `tools/yerlesim.py`, `tools/yerlesim_calistir.py`, `tools/yerlesim_rapor.py`, `tools/dogrulama.py` (5.4b eklemeleri). Görev: `tasks/faz5-yerlesim-b.md` (onaylı), dayanak `tasks/faz5-yerlesim.md` 5.4b bölümü, eşikler `tasks/faz5-esikler.md`. Overture sürümü 2026-11-18.0; hücre = H3 çözünürlük 9; sayılar kodla üretildi (`models/yerlesim_istanbul_market.json`). Komut: `python tools/yerlesim_calistir.py --sehir istanbul --is-turu market`.
 
 **Eşik dosyası ve görev sırası:** eşik dosyası `tasks/faz5-esikler.md` commit 2fbe531 ve 7ac7d2e (2026-12-10); yerleşim görevi dc4b18f (2026-12-10); 5.4b görevi 38b633a (2026-12-15); 5.4b sonuç dosyaları 4c97882 (2026-12-15); gece ışığı ek inceleme görevi 015354c (2026-12-15). Sıra `git log` ile doğrulandı: eşik ve görev commit'leri sonuç dosyalarından önceydi. Bu sürümün commit kimliği dosyanın içinde yer alamaz; `git log -- reports/model-faz5-yerlesim.md` ile görülür.

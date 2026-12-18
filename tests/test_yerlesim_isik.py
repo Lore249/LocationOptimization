@@ -15,7 +15,7 @@ import yerlesim as ym
 import yerlesim_calistir as yc
 import yerlesim_isik as yi
 import yerlesim_rapor as yr
-from test_yerlesim import _rapor_yasaklari, hafif, uydurma_girdi, uydurma_sonuc  # noqa: F401  (fixture)
+from test_yerlesim import _ek_cikar, _rapor_yasaklari, hafif, uydurma_girdi, uydurma_sonuc  # noqa: F401  (fixture)
 
 
 def uydurma_deger(n=3000, seed=11, simpson=True):
@@ -238,7 +238,7 @@ def test_diskteki_rapor_ve_json_isik_alani():
         pytest.skip("5.4b çıktıları yok")
     s = json.loads(j.read_text(encoding="utf-8"))
     assert "isik_inceleme" in s, "models/yerlesim_istanbul_market.json içinde isik_inceleme yok: ek inceleme silinmiş ya da çalıştırılmamış (`--asama isik`)"
-    disk = r.read_text(encoding="utf-8")
+    disk = _ek_cikar(r.read_text(encoding="utf-8"))   # karar 50 ek bloğu çıkarılır; alttaki metin koddan üretilenle aynı olmalı
     assert yr.rapor_uret(s) == disk
     assert "## 13. Ek inceleme" in disk and "Karşılaştırma: 5.6 ana model" in disk and "656'sı" in disk and "656'i" not in disk
     assert "10'inde" not in disk and "--asama isik" in disk and "commit 015354c" in disk and "4c97882" in disk

@@ -428,6 +428,11 @@ def test_is_turu_dogrula():
             ym.is_turu_dogrula(k)
 
 
+def _ek_cikar(metin):
+    """Karar 50 ek bloğunu (`<!-- EK: karar 50 -->` ... `<!-- /EK -->` ve ardındaki boş satır) çıkarır; metne başka hiçbir şey yapmaz."""
+    return re.sub(r"<!-- EK: karar 50 -->.*?<!-- /EK -->\n\n", "", metin, flags=re.S)
+
+
 # ---------------- diskteki rapor = kod çıktısı ----------------
 def test_diskteki_rapor_kod_ciktisi():
     j = KOK / "models" / "yerlesim_istanbul_market.json"
@@ -435,7 +440,7 @@ def test_diskteki_rapor_kod_ciktisi():
     if not (j.exists() and r.exists()):
         pytest.skip("5.4b çıktıları henüz üretilmedi")
     s = json.loads(j.read_text(encoding="utf-8"))
-    disk = r.read_text(encoding="utf-8")
+    disk = _ek_cikar(r.read_text(encoding="utf-8"))   # karar 50 ek bloğu çıkarılır; alttaki metin koddan üretilenle aynı olmalı
     assert yr.rapor_uret(s) == disk
     _rapor_yasaklari(disk)
     for ifade in ("Sonuçlar yalnızca market içindir; diğer iş türlerine genellenemez.",

@@ -1,5 +1,9 @@
 # Faz 5, Adım 5.6, B bölümü: yaya akışı uyumu ve geriye dönük test paketi
 
+<!-- EK: karar 50 -->
+> **Ek (karar 50, 2026-12-18):** Bu rapordaki üç market biçimi (indirim, süpermarket, mahalle market) **tanım hatası nedeniyle yanıltıcı (A101, ŞOK, BİM mahalle market etiketli)**. Yeni tek "Market" endeksiyle yaya akışı testi ikinci kez çalıştırıldı (aynı birimler, eşik 0,4, seed ve yöntem): Spearman 0,0797 (%95 aralık [-0,0624; 0,2396]), karar **geçmedi**. Bu sonuç eskisinin yerine geçmez; ikisi birlikte okunur: `reports/geriye-test-market-tek.md`. Kafe-restoran, ticari ofis ve yazılım ofisi satırları etkilenmez. Aşağıdaki metin değiştirilmedi.
+<!-- /EK -->
+
 Durum: B bölümü hesaplandı (istanbul); sonuçlar `models/geriye_test_istanbul.json` dosyasından koddan üretildi. Çalışma zamanı: 2026-12-15T21:47:33+03:00. C bölümü (ileriye dönük kayıt) bu raporun konusu değildir. Eşik 0,4 ve "yapılamadı" sınırları (50 birim, yolculuğun %80'i) görev dosyasından alındı; kalibre edilmedi.
 
 ## 1. Testlerin durumu

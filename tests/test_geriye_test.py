@@ -693,6 +693,7 @@ def test_kapali_sayilari_toplam_ve_kumeler():
 # ---- rapor üretici (tools/geriye_test_rapor.py): koşullu cümleler ve diskteki rapor = kod çıktısı
 import copy  # noqa: E402
 import json  # noqa: E402
+import re  # noqa: E402
 
 import geriye_test_rapor as rp  # noqa: E402
 
@@ -711,7 +712,8 @@ def test_diskteki_rapor_kod_ciktisi_ve_zorunlu_icerik():
     # dış denetim satırları (pytest, ad taraması, korunan SHA) rapora komut satırından girer, JSON'a girmez; karşılaştırmada atlanır
     def _ic(m):
         return [s for s in m.splitlines() if not s.startswith(("- pytest:", "- ad taramasi:", "- korunan dosyalar sha256:"))]
-    assert _ic(_RAPOR.read_text(encoding="utf-8")) == _ic(metin)
+    disk = re.sub(r"<!-- EK: karar 50 -->.*?<!-- /EK -->\n\n", "", _RAPOR.read_text(encoding="utf-8"), flags=re.S)   # karar 50 ek bloğu çıkarılır
+    assert _ic(disk) == _ic(metin)
     assert rp.ZORUNLU_CUMLE in metin
     assert rp.ZORUNLU_CUMLE == ("İstasyon yolcu sayısı nüfus ve yoğunlukla zaten ilişkilidir; bu yüzden testi geçmek endeksin nüfusa ek bir şey "
                                 "bildiğini kanıtlamaz.")
