@@ -2,6 +2,7 @@
 import os
 import subprocess
 import sys
+import tempfile
 
 import pytest
 
@@ -126,3 +127,102 @@ def test_atlanan_sehir_sayisi_ciktida(tmp_path, monkeypatch, capsys):
     csvy.write_text("no,ad\n1,Istanbul\n", encoding="utf-8")
     assert t.main([]) == 2
     assert "TEMİZ" not in capsys.readouterr().out
+
+
+# --- karar 51: geçici ad listesi proje içi git dışı klasöre yazılır, sistem temp'ine değil ---
+
+def _gecici_dosyalar():
+    klasor = os.path.join(t.PROJE_KOKU, t.GECICI_GOREL)
+    return set(os.listdir(klasor)) if os.path.isdir(klasor) else set()
+
+
+def test_gecici_dosya_proje_icinde_olusur_ve_silinir():
+    once = _gecici_dosyalar()
+    with t.ad_listesi_dosyasi(["Örnek Kuruyemiş", "Uydurma Pastanesi"]) as yol:
+        yol_tam = os.path.realpath(yol)
+        klasor = os.path.realpath(os.path.join(t.PROJE_KOKU, t.GECICI_GOREL))
+        assert os.path.dirname(yol_tam) == klasor
+        assert os.path.commonpath([yol_tam, os.path.realpath(t.PROJE_KOKU)]) == os.path.realpath(t.PROJE_KOKU)
+        assert os.path.isfile(yol)
+        assert open(yol, encoding="utf-8").read() == "Örnek Kuruyemiş\nUydurma Pastanesi\n"
+    assert not os.path.exists(yol)
+    assert _gecici_dosyalar() == once
+
+
+def test_gecici_dosya_hata_olsa_da_silinir():
+    once = _gecici_dosyalar()
+    yollar = []
+    with pytest.raises(ValueError):
+        with t.ad_listesi_dosyasi(["Örnek Kuruyemiş"]) as yol:
+            yollar.append(yol)
+            assert os.path.exists(yol)
+            raise ValueError("deneme hatası")
+    assert not os.path.exists(yollar[0])
+    assert _gecici_dosyalar() == once
+
+
+def test_tara_git_hatasinda_dosya_silinir(monkeypatch):
+    once = _gecici_dosyalar()
+
+    class R:
+        returncode = 2
+        stderr = "uydurma git hatası"
+        stdout = ""
+    monkeypatch.setattr(t, "_git", lambda *a, **k: R())
+    with pytest.raises(RuntimeError):
+        t.tara(["Örnek Kuruyemiş"], [])
+    assert _gecici_dosyalar() == once
+
+
+def test_sistem_tempdir_kullanilmaz(tmp_path, monkeypatch):
+    # sistem temp klasörü yerine tuzak klasör: oraya hiçbir şey yazılmamalı
+    tuzak = tmp_path / "sistem_temp"
+    tuzak.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(tuzak))
+    with t.ad_listesi_dosyasi(["Örnek Kuruyemiş"]) as yol:
+        assert not os.path.realpath(yol).startswith(os.path.realpath(tempfile.gettempdir()) + os.sep)
+        assert os.listdir(tuzak) == []
+    assert os.listdir(tuzak) == []
+
+
+def test_tara_gecici_dosyayi_proje_iciden_kullanir(tmp_path, monkeypatch):
+    g = _repo(tmp_path)
+    (tmp_path / "rapor.md").write_text("Örnek Kuruyemiş\n", encoding="utf-8")
+    g("add", ".")
+    monkeypatch.setattr(t, "KOK", str(tmp_path))
+    gorulen = []
+    gercek_git = t._git
+
+    def izle(*a, **k):
+        if a and a[0] == "grep":
+            gorulen.append(a[a.index("-f") + 1])
+        return gercek_git(*a, **k)
+    monkeypatch.setattr(t, "_git", izle)
+    once = _gecici_dosyalar()
+    assert t.tara(["Örnek Kuruyemiş"], []) == {("Örnek Kuruyemiş", "rapor.md")}
+    klasor = os.path.realpath(os.path.join(t.PROJE_KOKU, t.GECICI_GOREL))
+    assert len(gorulen) == 1 and os.path.dirname(os.path.realpath(gorulen[0])) == klasor
+    assert _gecici_dosyalar() == once
+
+
+def test_gecici_klasor_git_disi_degilse_durur(tmp_path, monkeypatch):
+    _repo(tmp_path)  # .gitignore yok: gecici/ git dışı değil
+    monkeypatch.setattr(t, "PROJE_KOKU", str(tmp_path))
+    with pytest.raises(RuntimeError, match="git dışı"):
+        with t.ad_listesi_dosyasi(["Örnek Kuruyemiş"]):
+            pytest.fail("git dışı olmayan klasöre yazılmamalı")
+    assert os.listdir(tmp_path / "gecici" / "ad_taramasi") == []
+
+
+def test_gecici_klasor_yoksa_olusturulur_ve_cwd_bagimsiz(tmp_path, monkeypatch):
+    _repo(tmp_path)
+    (tmp_path / ".gitignore").write_text("gecici/\n", encoding="utf-8")
+    monkeypatch.setattr(t, "PROJE_KOKU", str(tmp_path))
+    baska = tmp_path / "baska_dizin"
+    baska.mkdir()
+    monkeypatch.chdir(baska)
+    assert not (tmp_path / "gecici").exists()
+    with t.ad_listesi_dosyasi(["Örnek Kuruyemiş"]) as yol:
+        assert os.path.dirname(os.path.realpath(yol)) == os.path.realpath(tmp_path / "gecici" / "ad_taramasi")
+    assert not os.path.exists(yol)
+    assert not (baska / "gecici").exists()

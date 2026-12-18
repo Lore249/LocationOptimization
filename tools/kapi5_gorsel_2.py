@@ -15,12 +15,16 @@ ayrışma: iki yüzdelikten en az biri 90'dan büyük adaylar, fark en büyük/e
 """
 import argparse
 import pathlib
+import re
 import sys
 
 import pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import kapi5_gorsel as kg  # noqa: E402
+from endeks_ozgu import KARAR29_CUMLE as KARAR_51  # noqa: E402  (karar 51 sınırlılık metni; tek kaynak)
+
+MARKET_SATIRI_CUMLESI = "Market satırı yeni tek Market endeksinin sonucudur (reports/geriye-test-market-tek.md)."
 
 KOK = kg.KOK
 EK_BASLA = "<!-- EK: karar 50 -->"
@@ -38,7 +42,7 @@ RAKIP_SUTUN = "rakip_10dk_market"
 
 
 def _metinler():
-    """Karar 48 / 50 metinleri tek kaynaktan (tools/market_tek.py)."""
+    """Karar 48 / 50 metinleri (dondurulan kayıtla gelen tools/market_tek.py; yalnızca EK bloğu ve rakip notu için). Sınırlılık notu karar 51 metnidir (KARAR_51)."""
     import market_tek as mt
     return mt.KARAR_48, mt.KARAR_48_EK, mt.RAKIP_NOTU, mt.ESKI_YANILTICI_NOT
 
@@ -123,10 +127,9 @@ def ek_blogunu_cikar(metin):
     if j < 0:
         raise ValueError("EK bloğu kapanmamış")
     son = j + len(EK_BITIR)
-    if metin[son:son + 2] == "\n\n":
-        son += 2
-    elif metin[son:son + 1] == "\n":
-        son += 1
+    m = re.compile(r"(?:\r?\n){2}").match(metin, son) or re.compile(r"\r?\n").match(metin, son)
+    if m:
+        son = m.end()
     return metin[:i] + metin[son:]
 
 
@@ -158,7 +161,7 @@ def _satir(i, r, ilceler, rakip, tur):
 
 def rapor_yaz(sehir, ilk10, ayr, ilceler, n_aday, n_ikisi, n_hucre, png_ilk, png_ayr, eski, kok=KOK, rakip=None, ilce_tr=False):
     """ilk10: {tür: DataFrame}; ayr: (A, B); eski: {eski market türü: ilk 10 DataFrame}. Rapor yolunu döner."""
-    kar48, kar48_ek, _, yaniltici = _metinler()
+    _, _, _, yaniltici = _metinler()
     L = []
     a = L.append
     a(f"# Kapı 5 görsel paketi, ikinci sürüm: ilk 10 hücre ve iki skorun ayrıştığı hücreler ({kg.sehir_basligi(sehir)})")
@@ -181,7 +184,7 @@ def rapor_yaz(sehir, ilk10, ayr, ilceler, n_aday, n_ikisi, n_hucre, png_ilk, png
     a("## Notlar (her okumada geçerli)")
     a("")
     a("- Endeks **göreli** bir \"ilgili insan yoğunluğu\" göstergesidir; ciro, satış ya da gerçek yaya sayısı değildir. Sıra aralığı (p5-p95) ağırlık oynatmaya göre sıranın hangi aralıkta kaldığını gösterir.")
-    a(f"- **Sınırlılık notu (karar 48):** {kar48} **{kar48_ek}**")
+    a(f"- **Sınırlılık notu (karar 51):** {KARAR_51} {MARKET_SATIRI_CUMLESI}")
     a("- Yaya akışı testinin yeni Market endeksi için sonucu bu belgede yoktur; ayrı raporda verilir.")
     a(f"- **Rakip notu (karar 50):** {rakip_notu(sehir)}")
     a("- Market (karar 50): dört market kategorisinin bütün mağazaları tek rakip kümesidir; indirim, süpermarket ve mahalle market ayrımı yoktur. "

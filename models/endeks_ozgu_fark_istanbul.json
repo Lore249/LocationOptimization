@@ -10,7 +10,7 @@
   "k": 20,
   "aday": 18071,
   "uyari": "Endeksin yerine geçmez; ağırlıklar ve endeks değişmedi; açıklayıcı ayrıştırmadır, kanıt veya doğrulama değildir. Ciro/satış/yaya sayısı değildir.",
-  "karar29": "Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (altı endeksin hiçbiri); göreli, doğrulanmamış bir ön eleme göstergesidir."
+  "karar29": "Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi); göreli, doğrulanmamış bir ön eleme göstergesidir."
  },
  "ayrim": {
   "kafe_restoran": [

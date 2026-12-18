@@ -26,8 +26,13 @@ import os
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Geçici ad listesi sistem temp klasörüne DEĞİL, proje içindeki git dışı klasöre yazılır (karar 51).
+# Yol bu dosyanın konumundan çözülür (çalışma dizininden bağımsız); KOK (git çalışma dizini) ile ayrı tutulur.
+PROJE_KOKU = KOK
+GECICI_GOREL = os.path.join("gecici", "ad_taramasi")
 sys.path.insert(0, os.path.join(KOK, "tools"))
 from poi_cek import ZINCIR_ADLARI, normalize  # noqa: E402
 
@@ -40,6 +45,37 @@ def _git(*args, girdi=None):
     r = subprocess.run(["git", *args], cwd=KOK, capture_output=True, text=True,
                        encoding="utf-8", input=girdi)
     return r
+
+
+def gecici_klasor():
+    """Proje içi git dışı geçici klasörü (yoksa oluşturur) döndürür; git dışı değilse RuntimeError."""
+    klasor = os.path.join(PROJE_KOKU, GECICI_GOREL)
+    os.makedirs(klasor, exist_ok=True)
+    r = subprocess.run(["git", "check-ignore", "-q", os.path.join(klasor, "ad_listesi.txt")],
+                       cwd=PROJE_KOKU, capture_output=True, text=True, encoding="utf-8")
+    if r.returncode != 0:
+        raise RuntimeError(f"{GECICI_GOREL}/ git dışı doğrulanamadı (git check-ignore çıkış {r.returncode}); "
+                           "ad listesi yazılmadı. .gitignore'a gecici/ ekleyin.")
+    return klasor
+
+
+@contextmanager
+def ad_listesi_dosyasi(adlar):
+    """Ad listesini proje içi git dışı geçici dosyaya yazar, yolunu verir; çıkışta (hata olsa bile) siler."""
+    klasor = gecici_klasor()
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", dir=klasor, delete=False, encoding="utf-8") as f:
+        yol = f.name
+        try:
+            f.write("\n".join(adlar) + "\n")
+        except BaseException:
+            f.close()
+            os.unlink(yol)
+            raise
+    try:
+        yield yol
+    finally:
+        if os.path.exists(yol):
+            os.unlink(yol)
 
 
 def zincir_mi(ad):
@@ -103,13 +139,8 @@ def tara(adlar, hedefler):
     Dönüş: {(ad, konum)} kümesi; konum 'commit:yol' ya da 'yol'."""
     if not adlar:
         return set()
-    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
-        f.write("\n".join(adlar) + "\n")
-        desen = f.name
-    try:
+    with ad_listesi_dosyasi(adlar) as desen:
         r = _git("grep", "-I", "-o", "-F", "-f", desen, *hedefler)
-    finally:
-        os.unlink(desen)
     if r.returncode not in (0, 1):
         raise RuntimeError(r.stderr)
     bulgu = set()

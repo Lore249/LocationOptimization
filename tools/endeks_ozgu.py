@@ -24,10 +24,10 @@ import sehir as sh
 from siralama import spearman, yuzdelik_sira
 from skor import agirlik_oynat, sira_min
 
-# Metin karar 48 ile güncellendi (karar 29'un eski cümlesinin yerine geçer).
+# Metin karar 51 ile güncellendi (karar 48 metninin yerine geçer; karar 29'un eski cümlesi de değişmişti).
 KARAR29_CUMLE = ("Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; "
                  "iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). "
-                 "Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (altı endeksin hiçbiri); "
+                 "Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi); "
                  "göreli, doğrulanmamış bir ön eleme göstergesidir.")
 UC = ["kafe_restoran", "ticari_ofis", "yazilim_ofisi"]
 K = 20

@@ -1,7 +1,7 @@
 # İlk 20 hücre ve ilçe dağılımı (İstanbul), her iş türü
 
 <!-- EK: karar 50 -->
-> **Ek (karar 50, 2026-12-18):** Bu dosyadaki üç market biçimi tablosu **tanım hatası nedeniyle yanıltıcıdır (A101, ŞOK, BİM mahalle market etiketli)**. Tek "Market" endeksinin ilk 20'si: `reports/model-faz5-market-tek.md`. Diğer iş türleri etkilenmez. Aşağıdaki metin değiştirilmedi (`tools/endeks_rapor.py` yeniden çalıştırılırsa bu blok elle yeniden eklenmelidir). Bu dosyadaki karar 48 sınırlılık cümlesi ("altı endeksin hiçbiri") eski üç market biçimini kapsar; yeni Market endeksinin sonucu ayrıca verilir (`reports/geriye-test-market-tek.md`).
+> **Ek (karar 50, 2026-12-18; karar 51 ile güncellendi):** Bu dosyadaki üç market biçimi tablosu **tanım hatası nedeniyle yanıltıcıdır (A101, ŞOK, BİM mahalle market etiketli)**. Tek "Market" endeksinin ilk 20'si: `reports/model-faz5-market-tek.md`. Diğer iş türleri etkilenmez. Alttaki metin `tools/endeks_rapor.py` tarafından 2026-12-18'de yeniden üretildi; değişen tek şey sınırlılık cümlesidir (karar 51: "dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi"). Sayılar değişmedi. Araç yeniden çalıştırılırsa bu blok elle yeniden eklenmelidir.
 <!-- /EK -->
 
 Üretici: `tools/endeks_rapor.py` (kaynak: `models/endeks_ozet_istanbul.json`). Hücre = H3 çözünürlük 9; sıra 1 = en yüksek göreli endeks; ham skoru eşit hücreler aynı sırayı alır (bağlarda en küçük sıra). Sıra aralığı: ağırlıklar çarpan U(0,8; 1,2) ile 1.000 kez oynatıldığında sırasının 5. ve 95. yüzdeliği (p5 aşağı, p95 yukarı tam sayıya yuvarlandı; seed 20261208). `kısmi` = ilçe analiz dikdörtgeninde kısmen kapsanıyor. `İlk 20'de kalma` = oynatmalarda hücrenin ilk 20'de kalma oranı.
@@ -203,7 +203,7 @@ Kümeleşme formu: D: g(x) = log(1 + x).
 
 ## Sınırlılık (tüm tablolar için)
 
-- Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (altı endeksin hiçbiri); göreli, doğrulanmamış bir ön eleme göstergesidir. İş türüne özgü fark ayrıca gösterilir: `reports/endeks-ozgu-fark-istanbul.md` (endeksin yerine geçmez).
+- Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi); göreli, doğrulanmamış bir ön eleme göstergesidir. İş türüne özgü fark ayrıca gösterilir: `reports/endeks-ozgu-fark-istanbul.md` (endeksin yerine geçmez).
 
 - **Sıra aralığı yalnızca ağırlık belirsizliğini içerir** (±%20). Kümeleşme formunun veya eşiğin seçimi (karar 28) ve geçici onaylı ağırlıkların kesinleşmesi sıra aralığına dahil değildir; form/eşik değişirse ilk 20 listesi büyük ölçüde değişebilir (`reports/model-faz5-endeks.md` Bölüm 2.3, `reports/endeks-kafe-esik-duyarlilik-istanbul.md`).
 - **Vekil sınırlılığı:** nüfus yerleşik nüfus vekilidir; gündüz nüfusu, hane ve gelir verisi yoktur. Ofis, okul, ulaşım ve kümeleşme sayıları Overture POI kapsamına bağlıdır; kapsam doğrulanmadı (Maslak, Levent gibi bilinen iş bölgeleri kontrol edilmedi). Hücreler kuş uçuşu 10 dk yürüme eşiğiyle sayılır; yol ağı yoktur.

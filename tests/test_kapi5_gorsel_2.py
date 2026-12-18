@@ -55,6 +55,18 @@ def test_gercek_metinler_karar_48_50():
     assert yan == "tanım hatası nedeniyle yanıltıcı (A101, ŞOK, BİM mahalle market etiketli)"
 
 
+def test_ek_blogunu_cikar_crlf():
+    blok = k2.EK_BASLA + "\r\n> x\r\n" + k2.EK_BITIR
+    assert k2.ek_blogunu_cikar(blok + "\r\n\r\nalt\r\nmetin\r\n") == "alt\r\nmetin\r\n"
+    assert k2.ek_blogunu_cikar(blok + "\r\nalt") == "alt"
+    assert k2.ek_blogunu_cikar(blok + "\n\nalt") == "alt"
+
+
+def test_karar_51_metni():
+    assert k2.KARAR_51.endswith("(dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi); göreli, doğrulanmamış bir ön eleme göstergesidir.")
+    assert "altı endeksin" not in k2.KARAR_51
+
+
 # ---- Uçtan uca (sentetik şehir) ----
 
 def _sentetik(kok, sehir="deneme"):
@@ -106,7 +118,9 @@ def test_calistir_sentetik(tmp_path):
     assert all(len(d) == 10 for d in r["ilk10"].values())
     assert list(r["eski"]) == ["market_indirim", "market_supermarket", "market_mahalle_market"]
     # metin: sınırlılık, rakip, yanıltıcı not, bağlantı, tablolar
-    assert "Bu cümle eski üç market biçimini kapsar; yeni Market endeksinin sonucu ayrıca verilir." in rapor
+    assert k2.KARAR_51 in rapor and "(dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi)" in rapor
+    assert "Market satırı yeni tek Market endeksinin sonucudur (reports/geriye-test-market-tek.md)." in rapor
+    assert "altı endeksin hiçbiri" not in rapor and "Bu cümle eski üç market biçimini kapsar" not in rapor
     assert "Rakip notu (karar 50)" in rapor and "Sakarya" not in rapor
     assert "tanım hatası nedeniyle yanıltıcı (A101, ŞOK, BİM mahalle market etiketli)" in rapor
     assert "(kapi5-ilk10-deneme.md)" in rapor
