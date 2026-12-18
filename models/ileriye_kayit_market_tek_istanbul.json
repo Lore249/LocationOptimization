@@ -1,0 +1,167 @@
+{
+  "surum": 1,
+  "sehir": "istanbul",
+  "kayit_turu": "ikinci kayıt: tek market endeksi (karar 50)",
+  "kayit_tarihi": "2026-12-17",
+  "commit": "c47808be3c4ab60dc63b3326a4e3ab7309dd1c7c",
+  "commit_notu": "kayıt yazılırken HEAD; kaydın kendisi ve yeni dosyalar bu commit'ten sonra eklenir",
+  "kaynaklar_git_durumu": {
+    "izlenen_degismemis": 1,
+    "izlenen_degismis": [],
+    "git_disi": [
+      "features/endeks_market_tek_istanbul.parquet",
+      "features/market_tek_ozellik_istanbul.parquet"
+    ]
+  },
+  "esas_siralama_notu": "market için esas sıralama (karar 50): bu kayıttaki yeni market endeksidir; ilk kayıttaki üç biçimli market endeksleri yanında bilgi olarak kalır ve değişmez",
+  "ilk_kayit_atif": {
+    "kayit_dosyasi": "models/ileriye_kayit_istanbul.json",
+    "kayit_sha256": "48497d75febf01c82c760da36f93e98a26c692a18d1b44d1e4cc5152436e7f4d",
+    "kayit_tarihi": "2026-12-16",
+    "kayit_commit": "9a8c9382c4292f323ca3be4a38dde424173233b6",
+    "arsiv_dizini": "data/arsiv/2026-12"
+  },
+  "arsiv_dizini": "data/arsiv/2026-12-market-tek",
+  "en_erken_test_tarihi": "2027-06",
+  "test_kurali": {
+    "dayanak": "tasks/faz5-overture-arsivi.md (Kullanım kuralı) ve tasks/kararlar-faz5.md karar 42 (kullanıcı onaylı yorum: ayıklanmış kayıtlar)",
+    "olcut": "2026-11-18 sürümünde olmayıp yeni sürümde bulunan pozitif kategorili kayıtların, bu kayıttaki sıralamanın ilk %10'unda olma oranı",
+    "esik": 0.2,
+    "temel_cizgi": "yalnızca-nüfus (nufus_10dk) için de aynı ölçü hesaplanır",
+    "ayiklama": "kaynak ekleme ve kimlik değişimi ayıklanır; ayıklanmamış oran yanında gösterilir; ayıklama kuralı testten önce yazılır",
+    "sinirlilik": "yeni kayıt yeni açılış demek değildir (kaynak eklenmesi, kimlik değişimi, geç kayıt)",
+    "ek": "karar 42 aynen geçerli; temel çizgi ve POI dosyaları ilk kayıttaki SHA-256 değerleriyle atıflıdır (bu kayıtta yeniden kopyalanmadı)"
+  },
+  "veri_surumleri": {
+    "overture": "2026-11-18.0",
+    "worldpop": "R2025A v1, yıl 2025",
+    "viirs": "V2.1 (2019); V2.2 (2023, 2025)"
+  },
+  "aday_hucre_sayisi": 18071,
+  "ilk10_kurali": "ilk kayıttakiyle aynı (kesirli): tasks/faz5-esikler.md: n_ust = 0,10*n; sınır skorundaki eşit gruptan (n_ust - kesin_ustte)/grup_boyu kesri sayılır",
+  "dosyalar": [
+    {
+      "yol": "features/endeks_market_tek_istanbul.parquet",
+      "rol": "endeks",
+      "sha256": "36c19416e840d6d50dc03d6cb0788aff4a069dc4c2613e28df9ba62ea2f379f1",
+      "satir_sayisi": 18071
+    },
+    {
+      "yol": "features/market_tek_ozellik_istanbul.parquet",
+      "rol": "ozellik",
+      "sha256": "7287c2316e1ea0d838ce65dabf6f1c7a23bd80c9196e6bc325c821c5e42348bc",
+      "satir_sayisi": 40132
+    },
+    {
+      "yol": "models/profiller_v2/market.json",
+      "rol": "profil",
+      "sha256": "e86a67a4057a613f3df876f65ad97eee4ed7845dfd656dca688158b858be1b55",
+      "satir_sayisi": null
+    }
+  ],
+  "skorlar": [
+    {
+      "ad": "endeks_market_tek_istanbul",
+      "dosya": "features/endeks_market_tek_istanbul.parquet",
+      "skor_sutunu": "endeks",
+      "rol": "ana",
+      "ilk10": {
+        "n": 18071,
+        "ilk10_kesirli": 1807.1,
+        "ilk10_hucre_sayisi": 1808,
+        "kesin_ustte": 1807,
+        "sinir_skoru": 90.0,
+        "sinir_grup_boyu": 1,
+        "sinir_kesri": "1/10",
+        "sinir_kesri_ondalik": 0.1
+      }
+    }
+  ],
+  "temel_cizgi": {
+    "yol": "features/h3_ozellikler_istanbul.parquet",
+    "sha256": "1764a3716c205ebf9afe73fe178f1a430f2d8f1d67672a2c7efcd79889cd86ac",
+    "satir_sayisi": 40132,
+    "skor_sutunu": "nufus_10dk",
+    "ilk10": {
+      "n": 18071,
+      "ilk10_kesirli": 1807.1,
+      "ilk10_hucre_sayisi": 1808,
+      "kesin_ustte": 1807,
+      "sinir_skoru": 27560.310634613037,
+      "sinir_grup_boyu": 1,
+      "sinir_kesri": "1/10",
+      "sinir_kesri_ondalik": 0.1
+    }
+  },
+  "temel_cizgi_notu": "ilk kayıttaki nufus_10dk temel çizgisi (aynı aday kümesi, aynı dosya SHA-256); yeniden hesaplanmadı",
+  "overture_poi_atif": [
+    {
+      "yol": "data/ham/overture/places_istanbul_bbox_2026-11-18.parquet",
+      "sha256": "e0217f7f4cdc44d49cb9a92b1e54486b38b2ae71b5ba50506fd4303cedf46eb4",
+      "satir_sayisi": 432226
+    },
+    {
+      "yol": "data/ham/overture/marketler_istanbul_bbox_2026-11-18.parquet",
+      "sha256": "b2c8c11323ca1f1d3e2acc57d6aa1f9b5025a1c9e4abb27b533e28f211515918",
+      "satir_sayisi": 9615
+    }
+  ],
+  "eski_uc_bicim_bilgi": {
+    "aciklama": "ilk kayıttaki üç biçimli market endekslerinin ilk %10 özetleri (bilgi; tanım hatası nedeniyle yanıltıcı (A101, ŞOK, BİM mahalle market etiketli))",
+    "skorlar": [
+      {
+        "ad": "endeks_istanbul_market_indirim",
+        "ilk10": {
+          "n": 18071,
+          "ilk10_kesirli": 1807.1,
+          "ilk10_hucre_sayisi": 1808,
+          "kesin_ustte": 1807,
+          "sinir_skoru": 90.0,
+          "sinir_grup_boyu": 1,
+          "sinir_kesri": "1/10",
+          "sinir_kesri_ondalik": 0.1
+        }
+      },
+      {
+        "ad": "endeks_istanbul_market_mahalle_market",
+        "ilk10": {
+          "n": 18071,
+          "ilk10_kesirli": 1807.1,
+          "ilk10_hucre_sayisi": 1808,
+          "kesin_ustte": 1807,
+          "sinir_skoru": 90.0,
+          "sinir_grup_boyu": 1,
+          "sinir_kesri": "1/10",
+          "sinir_kesri_ondalik": 0.1
+        }
+      },
+      {
+        "ad": "endeks_istanbul_market_supermarket",
+        "ilk10": {
+          "n": 18071,
+          "ilk10_kesirli": 1807.1,
+          "ilk10_hucre_sayisi": 1808,
+          "kesin_ustte": 1807,
+          "sinir_skoru": 90.0,
+          "sinir_grup_boyu": 1,
+          "sinir_kesri": "1/10",
+          "sinir_kesri_ondalik": 0.1
+        }
+      }
+    ]
+  },
+  "yeni_tanim": {
+    "dosya": "models/profiller_v2/market.json",
+    "profil_sha256": "e86a67a4057a613f3df876f65ad97eee4ed7845dfd656dca688158b858be1b55",
+    "rakip_kumesi": "nokta_turu == magaza (dört kategori; toptan hariç); zincir ve biçim kullanılmaz; çift kayıt ayıklanmadı",
+    "kod": "tools/market_tek.py",
+    "kod_sha256": "9819486116fc5916e52539984cf07a1d745fcaa878608d8a2b671a5a9de72708",
+    "poi_cek_kod_sha256_ilk_kayit": "d16f745d74473c0fc57c07e72e650b916c757e36f3e9ce5e922c67bf8efbb347",
+    "ozet_dosyasi": "models/endeks_ozet_market_tek_istanbul.json"
+  },
+  "acik_konular": [
+    "(a) aday hücre dışına düşen yeni kayıtların paydaya girip girmeyeceği: testten önce kullanıcı kararı (ilk kayıt açık konu b)",
+    "(b) market için pozitif kümenin ayıklama kuralı testten önce yazılır (karar 42)"
+  ],
+  "uyari": "Sıralama göreli ilgili-insan endeksidir; ciro veya yaya sayısı değildir. Kayıt endeksin doğru olduğunu göstermez. Rakip sayısı yalnızca veri kaynağındaki mağazaları sayar; 0, çevrede market olmadığı anlamına gelmez. İstanbul'da BİM için yalnızca 75 kayıt var; 3.593 mağazanın zinciri bilinmiyor."
+}
