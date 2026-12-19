@@ -145,6 +145,10 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - **Yaş katmanı ölçütü (6.2c), veriye bakılmadan sabitlendi:** ilçelerin en az yarısında, **yalnızca aday hücrelerde** 20-34 yaş payının %10-%90 aralığı 2 yüzde puandan darsa "değişmiyor" sayılır; katman ve hedef kitle filtresi eklenmez. **2 puan keyfi bir varsayımdır, veriye bakmadan sabitlenmiştir ve kaynağı yoktur.** Kaynak: WorldPop R2025A yaş-cinsiyet, 100 m, 2025, CC BY 4.0 (atıf zorunlu); `data/KUNYE.md`'ye kaydedilir. Uygulama ayrıntısı: `tasks/faz6-yas-katmani.md`.
     - **gecici/scratchpad-tasinan/** silinmez; proje içinde git dışı kalır. Proje bitiminde kullanıcıya yeniden sorulur.
 
+54. **Spor salonu ağırlıkları ve DOI düzeltmesi (kullanıcı, 2026-12-19):**
+    - Spor salonu ağırlıkları onaylandı: nüfus 0,35 (+), ofis yoğunluğu 0,15 (+), ulaşım 0,10 (+), gece ışığı 0,15 (+), çevredeki spor salonu sayısı 0,25 (−). **Varsayılan, kaynaksız; ev yakınlığı varsayımı.** Uygulamada ağırlık etiketi "varsayılan" kalır. Okul yoğunluğu profilde yok. Yaş katmanı eklenmez (6.2c sonucu "değişmiyor", karar 53).
+    - Mevcut nüfus rasterının DOI kaydı WP00840 (1 km ürünü) yerine WP00839 (100 m ürünü) olarak düzeltildi: `data/KUNYE.md`, `ATTRIBUTION.md`, `tools/nufus_cek.py` (yorum), `tasks/faz1-araclar.md`. Eski raporlardaki WP00840 geçişleri tarihsel kayıttır. Veri ve sonuçlar değişmez.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
