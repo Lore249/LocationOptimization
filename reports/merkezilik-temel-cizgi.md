@@ -2,7 +2,7 @@
 
 ## Durum
 
-Hesaplandı (istanbul); sayılar `models/merkezilik_temel_cizgi_istanbul.json` dosyasından koddan üretildi. Çalışma zamanı: 2026-12-19T10:57:29+03:00. **Sonradan eklenen bilgi amaçlı karşılaştırma:** bu hesap yaya akışı sonuçları bilindikten sonra istendi; eşik kararını değiştirmez (karar 51: dört iş türünün hiçbiri 0,4'ü geçmedi) ve yeni bir eşik ya da karar kuralı getirmez. Eşik, birim listesi, seed ve yöntem değişmedi; kalibre edilmedi. Yaya sayısı, gelir ya da talep tahmini içermez. Kapıyı yalnızca kullanıcı geçirir.
+Hesaplandı (istanbul); sayılar `models/merkezilik_temel_cizgi_istanbul.json` dosyasından koddan üretildi. Çalışma zamanı: 2026-12-19T11:09:57+03:00. **Sonradan eklenen bilgi amaçlı karşılaştırma:** bu hesap yaya akışı sonuçları bilindikten sonra istendi; eşik kararını değiştirmez (karar 51: dört iş türünün hiçbiri 0,4'ü geçmedi) ve yeni bir eşik ya da karar kuralı getirmez. Eşik, birim listesi, seed ve yöntem değişmedi; kalibre edilmedi. Yaya sayısı, gelir ya da talep tahmini içermez. Kapıyı yalnızca kullanıcı geçirir.
 
 Test 4, yaya akışı uyumu: 244 analiz birimi (istasyon), 30 çözünürlük 6 blok; aralık %95 yüzdelik, 1.000 çekim, seed 20261220. Fark = endeks Spearman'ı eksi temel çizgi Spearman'ı, her çekimde eşleştirilmiş; aralığı 0'ı içeriyorsa "ayırt edilemiyor", tümü 0'ın üstündeyse "temel çizgiden yüksek", tümü altındaysa "temel çizgiden düşük". Market satırı yeni tek Market endeksidir (karar 50).
 
@@ -21,7 +21,7 @@ Bu tablo sonradan eklenen bilgi amaçlı karşılaştırmadır; yaya akışı so
 - **Kafe-restoran:** endeks 0,3926 (geçmedi); yalnızca merkezilik 0,4066, yalnızca nüfus 0,2622. Endeks − merkezilik farkı -0,0139 [-0,0569; 0,0490]: ayırt edilemiyor. Endeks − nüfus farkı +0,1304 [-0,0156; 0,2469]: ayırt edilemiyor.
 - **Ticari ofis:** endeks 0,3642 (geçmedi); yalnızca merkezilik 0,4102, yalnızca nüfus 0,2622. Endeks − merkezilik farkı -0,0460 [-0,1055; 0,0059]: ayırt edilemiyor. Endeks − nüfus farkı +0,1020 [-0,0765; 0,2315]: ayırt edilemiyor.
 - **Yazılım ofisi:** endeks 0,3524 (geçmedi); yalnızca merkezilik 0,4085, yalnızca nüfus 0,2622. Endeks − merkezilik farkı -0,0561 [-0,1130; 0,0099]: ayırt edilemiyor. Endeks − nüfus farkı +0,0902 [-0,0936; 0,2398]: ayırt edilemiyor.
-- **Çizginin kendisi eşik 0,4 ile karşılaştırıldığında:** yalnızca merkezilik çizgisi 0,4 ve üstünde olan iş türleri: Market; Kafe-restoran; Ticari ofis; Yazılım ofisi; aralığı 0,4'ü içerenler: Market; Kafe-restoran; Ticari ofis; Yazılım ofisi. Bu bir karar kuralı değildir (temel çizgiye eşik uygulanmaz); yalnızca çizginin yaya akışıyla uyumunun endeksinkinden yüksek ya da düşük olduğunu gösterir.
+- **Çizginin kendisi eşik 0,4 ile karşılaştırıldığında:** yalnızca merkezilik çizgisi 0,4 ve üstünde olan iş türleri: Market; Kafe-restoran; Ticari ofis; Yazılım ofisi; aralığı 0,4'ü içerenler: Market; Kafe-restoran; Ticari ofis; Yazılım ofisi. Bu bir karar kuralı değildir (temel çizgiye eşik uygulanmaz); yalnızca çizginin kendi düzeyini gösterir; endeksle karşılaştırma fark sütunlarındadır. Dört merkezilik çizgisi toplam POI çizgisine çok yakın olduğundan endeks − merkezilik ve endeks − toplam POI farkları iki bağımsız kanıt sayılmamalıdır.
 
 **İstasyon yolcu sayısı nüfus ve yoğunlukla zaten ilişkilidir; bu yüzden testi geçmek endeksin nüfusa ek bir şey bildiğini kanıtlamaz.** Turnike geçişi yaya sayısı değildir. Spearman'ın temel çizgiden yüksek olması da bir başarı ya da kanıt anlamına gelmez; düşük olması endeksin yaya akışıyla ilgisiz olduğunu göstermez.
 
@@ -83,7 +83,7 @@ Fark aralığının bir ucu 0'a 0,02 ya da daha yakın olan çiftler: Kafe-resto
 - bootstrap: her seri için geçerli çekim sayısı: nufus_10dk 1000, poi_10dk 1000, market_tek:endeks 1000, merkezilik:market 1000, kafe_restoran:endeks 1000, merkezilik:kafe_restoran 1000, ticari_ofis:endeks 1000, merkezilik:ticari_ofis 1000, yazilim_ofisi:endeks 1000, merkezilik:yazilim_ofisi 1000
 - Girdi dosyalarının SHA-256 değerleri başta ve sonda aynı: evet (15 dosya); birim listesi dondurma commit'indeki içerikle aynı: evet.
 - Olasılık değeri yoktur (toplamı 1 denetimi uygulanmaz); Spearman değerleri [-1, 1] aralığında; merkezilik, yolcu ölçüsü ve endeks negatif ya da NaN değil; uzaklıklar yalnızca metre cinsindendir (615,4 m; BallTree yarıçapı radyana, Dünya yarıçapıyla bölünerek çevrilir), kilometre karışıklığı yok; hücre ve birim sayıları girdiyle aynıdır.
-- pytest (tam, düz): 845 geçti, 0 başarısız (bu aracın 20 testi dahil)
+- pytest (tam, düz): 850 geçti, 0 başarısız (bu aracın 25 testi dahil)
 - ad taraması: TEMİZ (bulgu yok)
 - ileriye_kayit --dogrula: TAMAM
 - market_tek --dogrula: TAMAM

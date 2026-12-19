@@ -378,7 +378,8 @@ def _yorum_cumleleri(j):
     ust = [ad for ad, o in mc if o["spearman"] >= rp.ESIK]
     ic = [ad for ad, o in mc if rp._icerir(o["aralik"], rp.ESIK)]
     out.append(f"- **Çizginin kendisi eşik 0,4 ile karşılaştırıldığında:** yalnızca merkezilik çizgisi 0,4 ve üstünde olan iş türleri: {liste(ust)}; aralığı 0,4'ü içerenler: {liste(ic)}. "
-               "Bu bir karar kuralı değildir (temel çizgiye eşik uygulanmaz); yalnızca çizginin yaya akışıyla uyumunun endeksinkinden yüksek ya da düşük olduğunu gösterir.")
+               "Bu bir karar kuralı değildir (temel çizgiye eşik uygulanmaz); yalnızca çizginin kendi düzeyini gösterir; endeksle karşılaştırma fark sütunlarındadır. "
+               "Dört merkezilik çizgisi toplam POI çizgisine çok yakın olduğundan endeks − merkezilik ve endeks − toplam POI farkları iki bağımsız kanıt sayılmamalıdır.")
     return out
 
 
@@ -515,6 +516,11 @@ def main(argv=None):
     ap.add_argument("--dis", action="append", default=[], help="Doğrulama bölümüne eklenecek 'ad=metin' (yalnızca rapor)")
     a = ap.parse_args(argv)
     yol = KOK / "models" / f"merkezilik_temel_cizgi_{a.sehir}.json"
+    cikis_rapor = KOK / a.rapor_yolu
+    if not a.sadece_rapor:                 # ezme denetimi, hiçbir şey yazılmadan ve hesap başlamadan ÖNCE: biri varsa hiçbiri yazılmaz
+        var = [x.relative_to(KOK).as_posix() for x in (yol, cikis_rapor) if x.exists()]
+        if var:
+            raise MerkezilikHatasi(f"{', '.join(var)} var; ezilmez (hiçbir dosya yazılmadı)")
     if a.sadece_rapor:
         cikti = json.loads(yol.read_text(encoding="utf-8"))
     else:
@@ -527,9 +533,6 @@ def main(argv=None):
     if dis:
         cikti = dict(cikti)
         cikti["dis_denetim"] = dis
-    cikis_rapor = KOK / a.rapor_yolu
-    if cikis_rapor.exists() and not a.sadece_rapor:
-        raise MerkezilikHatasi(f"{a.rapor_yolu} var; ezilmez")
     cikis_rapor.write_text(rapor_uret(cikti), encoding="utf-8")
     ya = cikti["yaya_akisi"]
     print(f"birim {cikti['birimler']['analiz_birimi']}; sağlama fark sayısı {cikti['saglama']['fark_sayisi']}; json {yol.name}")

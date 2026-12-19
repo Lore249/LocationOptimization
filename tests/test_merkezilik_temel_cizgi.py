@@ -242,6 +242,42 @@ def test_rapor_sonradan_eklenen_bilgi_amacli_ifadesini_tasir():
     assert any(l.startswith("- **Önceden bilinenler:** " + cumle) for l in satirlar)
 
 
+def test_rapor_cizgi_cumlesi_duzeltilmis_ve_bagimsiz_kanit_uyarisi_var():
+    r = mt.rapor_uret(_sahte_json())
+    assert "yalnızca çizginin kendi düzeyini gösterir; endeksle karşılaştırma fark sütunlarındadır." in r
+    assert "yaya akışıyla uyumunun endeksinkinden" not in r
+    assert "iki bağımsız kanıt sayılmamalıdır." in r
+
+
+@pytest.mark.parametrize("var", ["json", "rapor", "ikisi"])
+def test_main_ezme_denetimi_yazmadan_once_biri_varsa_hicbiri_yazilmaz(tmp_path, monkeypatch, var):
+    (tmp_path / "models").mkdir()
+    (tmp_path / "reports").mkdir()
+    yj, yr = tmp_path / "models" / "merkezilik_temel_cizgi_uydurma.json", tmp_path / "reports" / "merkezilik-temel-cizgi.md"
+    if var in ("json", "ikisi"):
+        yj.write_text("ESKI-JSON", encoding="utf-8")
+    if var in ("rapor", "ikisi"):
+        yr.write_text("ESKI-RAPOR", encoding="utf-8")
+    cagri = []
+    monkeypatch.setattr(mt, "KOK", tmp_path)
+    monkeypatch.setattr(mt, "calistir", lambda sehir: cagri.append(sehir) or _sahte_json())
+    with pytest.raises(mt.MerkezilikHatasi):
+        mt.main(["--sehir", "uydurma"])
+    assert cagri == []                                              # hesap bile başlamadı
+    assert (yj.read_text(encoding="utf-8") if yj.exists() else None) == ("ESKI-JSON" if var in ("json", "ikisi") else None)
+    assert (yr.read_text(encoding="utf-8") if yr.exists() else None) == ("ESKI-RAPOR" if var in ("rapor", "ikisi") else None)
+
+
+def test_main_hicbiri_yoksa_ikisini_de_yazar(tmp_path, monkeypatch):
+    (tmp_path / "models").mkdir()
+    (tmp_path / "reports").mkdir()
+    monkeypatch.setattr(mt, "KOK", tmp_path)
+    monkeypatch.setattr(mt, "calistir", lambda sehir: _sahte_json())
+    assert mt.main(["--sehir", "uydurma"]) == 0
+    assert (tmp_path / "models" / "merkezilik_temel_cizgi_uydurma.json").exists()
+    assert (tmp_path / "reports" / "merkezilik-temel-cizgi.md").exists()
+
+
 @pytest.mark.skipif(not _JSON.exists(), reason="sonuç dosyası yok")
 def test_disk_sonuc_244_birim_dort_tur_ve_saglama_birebir():
     j = json.loads(_JSON.read_text(encoding="utf-8"))

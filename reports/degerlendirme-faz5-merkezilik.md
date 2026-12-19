@@ -77,3 +77,26 @@ Proje dışına dosya yazılmadı. pytest'in kendi geçici dosyaları istisna ka
 1. Dört iş türünde de yalnızca-merkezilik çizgisi 0,4'ün üstünde (0,4065–0,4102), endeksler ise altında. Bu bir eşik sonucu değil, sonradan eklenen bilgi amaçlı karşılaştırma; çizgilerin aralıkları da 0,4'ü içeriyor. Kapı 5 kararında bu farkın nasıl okunacağı sizin kararınız.
 2. Market endeksi merkezilik çizgisinden açıkça düşük (fark −0,3269 [−0,4685; −0,1480]). Kafe-restoran, ticari ofis ve yazılım ofisinde fark ayırt edilemiyor. Ofis ve yazılım aralıklarının üst ucu 0'a çok yakın (0,0059; 0,0099), yani etiket sınırda.
 3. Rapordaki "0,4 ile karşılaştırıldığında" maddesinin son cümlesi (bulgu 1) yanlış okunmaya açık. Tabloyu size iletmeden önce bu cümlenin düzeltilip düzeltilmeyeceğine bakın.
+
+## Düzeltme denetimi (Tur 2)
+
+Tarih: 2026-12-19. Kapsam: 469ea1a üzerine yapılan ve commit edilmemiş düzeltmeler (yukarıdaki bulgu 1 ve 2). Karar: **KABUL**.
+
+| Kontrol | Kanıt | Sonuç |
+|---|---|---|
+| Değişen dosyalar | `git diff --numstat`: JSON 1/1, rapor 3/3, test +36/−0, araç +7/−4; başka değişiklik yok | tamam |
+| Bulgu 1 (hatalı cümle) | Rapordaki ve `_yorum_cumleleri` içindeki cümle "…yalnızca çizginin kendi düzeyini gösterir; endeksle karşılaştırma fark sütunlarındadır." oldu. Arkasına "Dört merkezilik çizgisi toplam POI çizgisine çok yakın olduğundan endeks − merkezilik ve endeks − toplam POI farkları iki bağımsız kanıt sayılmamalıdır." eklendi (bulgu 3 de karşılandı). Eski ifade raporda yok. | tamam |
+| Bulgu 2 (yazma sırası) | `main()`: ezme denetimi artık `calistir` çağrısından ve her yazmadan önce yapılıyor; JSON ya da rapordan biri varsa hata verip hiçbir şey yazmıyor. `--sadece-rapor` davranışı değişmedi. | tamam |
+| Yeni testler | 5 test: cümle testi 1, ezme denetimi 3 (json / rapor / ikisi; `calistir` hiç çağrılmıyor, eski içerik korunuyor), ikisi de yoksa iki dosyanın da yazıldığını gösteren test 1. Hepsi `tmp_path` ve uydurma şehir adıyla çalışıyor. | tamam |
+| Sayısal satırlar | JSON'u HEAD sürümüyle karşılaştırdım (`git show HEAD:...`): `calisma_zamani` dışındaki bütün içerik tam eşit (`True`). Raporda değişen 3 satır: çalışma zamanı, düzeltilen madde, pytest satırı (845/20 → 850/25). Tablo ve sayı satırları değişmedi. Tur 1'deki bağımsız yeniden hesap bu yüzden hâlâ geçerli. | tamam |
+| pytest | `.venv/Scripts/python.exe -I -m pytest -q` → `850 passed in 247.40s` | tamam |
+| Ad taraması | `AD TARAMASI: TEMİZ (bulgu yok)` | tamam |
+| `--dogrula` | `ileriye_kayit` → `DOĞRULAMA: TAMAM`; `market_tek` → `DOĞRULAMA: TAMAM` | tamam |
+| Korunan dosyalar | `git diff --quiet HEAD -- tools/market_tek.py tools/geriye_test_market_tek.py models/ileriye_kayit_istanbul.json models/ileriye_kayit_market_tek_istanbul.json models/geriye_test_market_tek_istanbul.json models/geriye_test_birimler_istanbul.csv` → değişiklik yok | tamam |
+| Proje dışı yazma | Bu turda proje dışına dosya yazılmadı. Proje kökünde `C:` klasörü yok. Testlerin `tmp_path` dosyaları pytest istisnası kapsamında ve yalnızca uydurma veri içeriyor. | tamam |
+
+Engelleyici bulgu yok. Ciro, siyasi veri ya da işletme adı eklenmedi; eşik, seed ve kararlar aynı.
+
+### Kullanıcıya bakılacaklar (Tur 2)
+
+1. Düzeltilmiş "0,4 ile karşılaştırıldığında" maddesini gözle okuyun; ayrıca "iki bağımsız kanıt sayılmamalıdır" cümlesinin istediğiniz anlamı verip vermediğine bakın.
