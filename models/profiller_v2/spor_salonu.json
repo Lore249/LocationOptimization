@@ -1,0 +1,140 @@
+{
+  "is_turu": "spor_salonu",
+  "durum": "taslak, kullanıcı onayı bekliyor",
+  "onay_tarihi": null,
+  "onaylayan": null,
+  "ilgili_kitle": "Yerleşik nüfus ve çalışanlar (evine ya da işine yakın salonu seçenler)",
+  "bilesenler": [
+    {
+      "ad": "nufus",
+      "aile": "talep",
+      "tanim": "nufus_10dk (10 dk yürüme izokronundaki nüfus)",
+      "veri_kaynagi": "WorldPop",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.35,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Üyelerin büyük bölümünün evine yakın salonu seçtiği varsayımıyla yürüme erişimindeki yerleşik nüfus talebin ana ölçüsüdür (varsayım, atıf yok).",
+      "vekil": true,
+      "vekil_neyin_yerine": "hane sayısı",
+      "ozellik_sutunu": "nufus_10dk",
+      "ozellik_dosyasi": "features/h3_ozellikler_istanbul.parquet"
+    },
+    {
+      "ad": "ofis_yogunlugu",
+      "aile": "talep",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['coworking_space', 'corporate_or_business_office'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.15,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Gündüz nüfusu verisi olmadığından ofis POI sayısı, işine yakın salon arayan çalışan kitlesinin vekilidir (varsayım, atıf yok).",
+      "vekil": true,
+      "vekil_neyin_yerine": "gündüz nüfusu",
+      "ozellik_sutunu": "kat10_spor_salonu_ofis_yogunlugu (üretilecek; küme ticari ofis profilindeki kat10_ticari_ofis_ofis_yogunlugu ile aynı, onaydan sonra yeniden kullanılabilir)",
+      "ozellik_dosyasi": "features/kategori_10dk_istanbul.parquet"
+    },
+    {
+      "ad": "ulasim",
+      "aile": "ulaşım",
+      "tanim": "10 dk eşiğinde taxonomy.primary ∈ ['bus_station', 'metro_station', 'train_station'] sayısı",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "+",
+      "agirlik": 0.1,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Duraklara yakınlık işe gidiş-dönüş yolunda salona uğranabilirliğin vekilidir; Overture durak kapsamı eksik olabileceğinden düşük ağırlık (varsayım, atıf yok).",
+      "vekil": false,
+      "vekil_neyin_yerine": null,
+      "ozellik_sutunu": "kat10_spor_salonu_ulasim (üretilecek; küme kat10_ticari_ofis_ulasim ile aynı, onaydan sonra yeniden kullanılabilir)",
+      "ozellik_dosyasi": "features/kategori_10dk_istanbul.parquet"
+    },
+    {
+      "ad": "isik",
+      "aile": "refah",
+      "tanim": "isik (VIIRS gece ışığı)",
+      "veri_kaynagi": "VIIRS",
+      "veri_durumu": "mevcut",
+      "isaret": "+",
+      "agirlik": 0.15,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Üyelik ücreti ödeme gücü için doğrulanmamış bir refah vekili olarak gece ışığı kullanılır; market profilindeki 0,15 ağırlık örnek alındı (varsayım).",
+      "vekil": false,
+      "vekil_neyin_yerine": null,
+      "ozellik_sutunu": "isik",
+      "ozellik_dosyasi": "features/h3_ozellikler_istanbul.parquet"
+    },
+    {
+      "ad": "rakip",
+      "aile": "rakip",
+      "tanim": "10 dk eşiğinde taxonomy.primary = gym sayısı (yalnızca spor salonu; pilates, yoga, dövüş ve yüzme dışarıda)",
+      "veri_kaynagi": "Overture places",
+      "veri_durumu": "uretilecek",
+      "isaret": "-",
+      "agirlik": 0.25,
+      "agirlik_durumu": "varsayilan",
+      "gerekce": "Üyeler yürüme mesafesindeki salonlar arasında paylaşıldığı için (kullanıcı kararı, 2026-12-19) aynı tanımdaki salon sayısı negatif yönlü arz baskısıdır; ağırlık varsayımdır.",
+      "vekil": false,
+      "vekil_neyin_yerine": null,
+      "ozellik_sutunu": "kat10_spor_salonu_rakip (üretilecek; onaydan sonra)",
+      "ozellik_dosyasi": "features/kategori_10dk_istanbul.parquet"
+    }
+  ],
+  "agirlik_toplami": 1.0,
+  "rakip_kumelesme": {
+    "tur": "rakip_sayisi_negatif",
+    "kategoriler": [
+      "gym"
+    ],
+    "kural": "Aynı tanımdaki (yalnızca gym) salonların 10 dk yürüme eşiği içi sayısı ters işaretle (1 - yüzdelik) kullanılır; kümeleşme bileşeni yoktur, eşik ve plato dönüşümü uygulanmaz.",
+    "esik": null,
+    "esik_durumu": "esik_yok",
+    "gerekce": "Kullanıcı kararı (2026-12-19): rakip işareti negatif. Kümeleşmenin olumlu etkisi (aynı caddede salon kümeleri) bu taslakta modellenmedi; bilinen sınırlılık."
+  },
+  "bekleyen_bilesenler": [
+    {
+      "ad": "cekim_huff",
+      "neden": "Huff beklenen çekim bileşeni (market profilinde var) yeni hesap ve alfa seçimi gerektirir; taslakta yok, kullanıcı isterse eklenir",
+      "agirlik": null
+    },
+    {
+      "ad": "poi_hareketlilik",
+      "neden": "poi_10dk diğer profillerle ortak ve çarpık; taslakta yok, benzerlik riskini artırmamak için",
+      "agirlik": null
+    },
+    {
+      "ad": "yas_katmani_20_34",
+      "neden": "Faz 6.2c ölçümü bitmedi; ilçe içinde değişmiyorsa eklenmeyecek (karar 45, 53)",
+      "agirlik": null
+    },
+    {
+      "ad": "sport_or_fitness_facility",
+      "neden": "Overture'da 'sport_or_fitness_facility' ayrı kategoridir; tanım yalnızca gym olduğundan sayılmaz (kullanıcı kararı), kapsam eksikliği riski raporda",
+      "agirlik": null
+    }
+  ],
+  "dislanan_ozellikler": [
+    {
+      "ad": "yaya_yolu_yogunlugu",
+      "neden": "karar 1 (OSM): OSM yol ağına dayanır"
+    },
+    {
+      "ad": "yol_agi_ozellikleri",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "osm_bina_arazi_kullanimi",
+      "neden": "karar 1 (OSM)"
+    },
+    {
+      "ad": "kira",
+      "neden": "karar 8: kira ilk sürümde yok"
+    },
+    {
+      "ad": "butce_alan",
+      "neden": "karar 8: bütçe ve alan girdisi yok"
+    }
+  ],
+  "onay_notu": "TASLAK; ağırlıklar kullanıcı onayına gelir ve onaydan önce kesin sayılmaz (karar 53). Endeks bu dosyadan hesaplanmadı. Onaydan sonra yöntem mevcut profillerle aynıdır: bileşenler aday hücrelerde yüzdelik sırasına çevrilir ('-' için 1 - yüzdelik), ağırlıklı toplam alınır; sıra aralığı 1.000 deneme, seed 20261208, çarpan 0,8-1,2 (geniş duyarlılık 0,5-1,5). Tanım: yalnızca Overture taxonomy.primary = gym (tasks/kararlar-faz5.md karar 45, 53). Kalite kontrolü kuralı: tasks/faz6-spor-salonu-kalite-kurali.md; 40/50 geçilmezse iş türü yalnızca endeks ve Zayıf etiketle çıkar."
+}

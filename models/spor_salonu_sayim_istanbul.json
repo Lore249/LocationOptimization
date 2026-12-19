@@ -1,0 +1,48 @@
+{
+ "hedef_kategori": "gym",
+ "kayit": 4426,
+ "operating_status": {
+  "bos": 4426
+ },
+ "yakin_kategori_kayit": {
+  "fitness_center": 0,
+  "sports_club": 0,
+  "sport_or_fitness_facility": 436,
+  "pilates_studio": 858,
+  "yoga_studio": 141,
+  "martial_arts_club": 203,
+  "boxing_gym": 2,
+  "boxing_class": 45,
+  "fitness_trainer": 96,
+  "health_and_wellness_club": 2,
+  "gymnastics_center": 60,
+  "dance_studio": 351,
+  "swimming_pool": 455,
+  "sport_or_recreation_club": 19,
+  "sports_school": 2
+ },
+ "aday_hucre": 18071,
+ "aday_10dk_sifir": 10755,
+ "aday_10dk_sifir_orani": 0.5951524542084002,
+ "aday_10dk_ortalama": 2.416136351059709,
+ "aday_10dk_medyan": 0.0,
+ "aday_10dk_maks": 72,
+ "aday_10dk_yuzdelik": {
+  "50": 0.0,
+  "75": 3.0,
+  "90": 8.0,
+  "95": 13.0
+ },
+ "aday_10dk_pozitif_75_yuzdelik": 8.0,
+ "sehir": "istanbul",
+ "overture_surum": "2026-11-18.0",
+ "esik_m": 615.3846153846154,
+ "poi_kaynak": 432226,
+ "hucre": 40132,
+ "ad_sutunu_okundu": false,
+ "kapali_olmayan_kayit": 4426,
+ "kayit_h3_tabloda": 4426,
+ "kayit_aday_hucrede": 4341,
+ "kayit_dolu_hucre": 2485,
+ "kayit_hucre_basina_en_cok": 14
+}
