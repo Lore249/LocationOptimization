@@ -1,5 +1,5 @@
 """WorldPop R2025A (Global2) nüfus rasteri: indir ve bbox'a kırp.
-Kaynak: WorldPop Global2, R2025A v1, constrained, 100 m. Lisans CC-BY-4.0, DOI 10.5258/SOTON/WP00840.
+Kaynak: WorldPop Global2, R2025A v1, constrained, 100 m. Lisans CC-BY-4.0, DOI 10.5258/SOTON/WP00839 (100 m ürün; 2026-12-19 düzeltildi).
 UYARI: 100 m dosyası BM toplamına göre DÜZELTİLMEMİŞTİR.
 Kullanım: python tools/nufus_cek.py --sehir istanbul --yil 2025 [--bbox 28.5 40.8 29.5 41.3]
 --sehir zorunlu; --bbox verilmezse config/sehirler.json'daki bbox okunur (null ise çıkış kodu 2).

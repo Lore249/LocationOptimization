@@ -7,7 +7,7 @@ Proje şimdilik ticari olmayan (akademik) amaçla yürütülmektedir.
 ## 1. Nüfus — WorldPop
 - Ürün: WorldPop Global2, sürüm R2025A v1, Türkiye 2025, 100 m, constrained (`tur_pop_2025_CN_100m_R2025A_v1.tif`).
 - Lisans: Creative Commons Attribution 4.0 International (CC BY 4.0) — kaynak: WorldPop STAC kataloğu (https://api.stac.worldpop.org/collections/TUR).
-- Atıf: WorldPop (www.worldpop.org), University of Southampton. DOI: 10.5258/SOTON/WP00840.
+- Atıf: WorldPop (www.worldpop.org), University of Southampton. DOI: 10.5258/SOTON/WP00839 (100 m ürün; 2026-12-19 düzeltildi, önceki kayıttaki WP00840 1 km ürünüdür).
 - Yapılan değişiklikler: bbox'a kırpma; H3 res-9 hücrelerine ve yarıçap tabanlı toplamlara indirgeme.
 
 ## 2. Mekânlar (POI) — Overture Maps Foundation, Places

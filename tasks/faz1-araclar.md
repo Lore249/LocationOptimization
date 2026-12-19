@@ -15,7 +15,7 @@ tools/ altına iki indirme betiği yazmak, birim testleriyle doğrulamak ve bbox
 ### Nüfus kaynağı (doğrulandı, 2026-11-28)
 - WorldPop Global2, sürüm R2025A v1, constrained, 100 m, yıl 2025.
 - URL: https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2025/TUR/v1/100m/constrained/tur_pop_2025_CN_100m_R2025A_v1.tif (≈73.8 MB, tüm Türkiye)
-- Katalog: https://api.stac.worldpop.org/collections/TUR (lisans CC-BY-4.0), DOI 10.5258/SOTON/WP00840
+- Katalog: https://api.stac.worldpop.org/collections/TUR (lisans CC-BY-4.0), DOI 10.5258/SOTON/WP00839 (100 m ürün; 2026-12-19 düzeltildi, önceki kayıt WP00840 1 km ürünüydü)
 - Yıl ve sürüm CLI parametresi olsun (`--yil`, varsayılan 2025); URL kalıbı yukarıdaki gibi.
 - Yöntem: requests ile tam dosyayı data/ham/worldpop/ altına indir (varsa tekrar indirme), rasterio ile bbox'a kırp, data/ham/worldpop/tur_pop_2025_100m_istanbul_bbox.tif olarak yaz. Nodata değerlerini toplamdan hariç tut.
 - 100 m dosyası BM toplamına göre DÜZELTİLMEMİŞTİR; raporda belirt.
