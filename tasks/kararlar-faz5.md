@@ -133,6 +133,13 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - İkinci kaydın ilk taslağı git dışı `data/arsiv/2026-12-market-tek-taslak/` altında saklanır.
     - Ajanlar proje klasörü dışına hiçbir dosya yazmaz, kopyalamaz ya da taşımaz; geçici dosyalar proje içinde git dışı `gecici/` altına yazılır (`.claude/agents/` tanımlarına eklendi; `uzman.md` değiştirilmedi). İstisna: pytest'in kendi açıp sildiği geçici dosyalar (yalnızca uydurma test verisi) sistem geçici klasöründe kalabilir. `tools/ad_taramasi.py` ad listesini proje içinde `gecici/ad_taramasi/` altına yazar. Proje kökündeki `pytest.ini` pytest'in `gecici`, `.venv`, `data` ve `.git` klasörlerine inmesini engeller.
 
+52. **Kapı 5 GEÇTİ, sınırlı kapsamla (kullanıcı, 2026-12-19; seçenek 1):**
+    - **Kapsam:** endeks "açıklanabilir ön eleme ve sıralama aracı" olarak geçti; doğrulanmış tahmin ya da yaya akışı doğrulaması olarak geçmedi.
+    - **Dayanak:** yaya akışı uyumu dört iş türünde de 0,4'ü geçmedi (Market 0,0797; Kafe-restoran 0,3926; Ticari ofis 0,3642; Yazılım ofisi 0,3524; `reports/geriye-test-market-tek.md`). Endeks yalnızca toplam POI ve yalnızca merkezilik çizgilerinden ayrışmıyor; Market bu çizgilerin açıkça altında (`reports/merkezilik-temel-cizgi.md`, sonradan eklenen bilgi amaçlı karşılaştırma). Merkezilik çizgisinin 0,4'ün üstünde olması bir geçme sonucu değildir. Model "yalnızca endeks" etiketiyle kalır; karar 40, 48 ve 51 değişmez.
+    - **Uygulama:** Market için kalite etiketi diğer iş türlerinden daha zayıf gösterilir; etiket sonuç dosyasından okunur, elle yazılmaz (`tasks/faz6-gorevler.md` 6.2).
+    - **Yasak ifadeler:** "doğrulandı", "güven", "olasılık", "doğruluk yüzdesi", "model destekli". Kapsam (yönetici kararı): sonuç ekranı, dışa aktarım ve Faz 6'da yeni yazılan kullanıcıya dönük belgeler; eski raporlar tarihsel kayıttır. Test kuralı `tasks/faz6-gorevler.md` 6.2'de.
+    - Faz 6 başlar; karar 49'daki "Kapı 5 geçmeden Faz 6 kodu yazılmaz" koşulu kalkar.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.

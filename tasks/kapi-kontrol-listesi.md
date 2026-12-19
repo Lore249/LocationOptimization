@@ -54,6 +54,7 @@ Kaynak: reports/rapor4.md Kapı 5 önerisi; tasks/kararlar-faz5.md karar 8 gere�
 - Kararlar tasks/kararlar-faz5.md içinde yazılı (OSM, ilçe sınırı, çözünürlük, ücretli kaynak, ağırlık onayı); mevcut 174 test geçmeye devam ediyor.
 - Ciro tahmini yok; siyasi veri yok; data/firma kullanılmamış.
 - Kullanıcının gözle bakacakları: her iş türünde ilk 10 hücrenin harita üzerinde mantığı; iki skorun ayrıştığı hücreler.
+- **Durum: GEÇTİ, sınırlı kapsamla (kullanıcı, 2026-12-19; karar 52).** Endeks açıklanabilir ön eleme ve sıralama aracı olarak geçti; doğrulanmış tahmin ya da yaya akışı doğrulaması olarak değil. Yaya akışı uyumu dört iş türünde de 0,4'ün altında (Market 0,0797; Kafe-restoran 0,3926; Ticari ofis 0,3642; Yazılım ofisi 0,3524); endeks yalnızca toplam POI ve yalnızca merkezilik çizgilerinden ayrışmıyor, Market bu çizgilerin açıkça altında. Merkezilik çizgisinin 0,4 üstünde olması bir geçme sonucu değildir. Model "yalnızca endeks" etiketiyle kalır (karar 40, 48, 51 değişmez).
 
 ## Kapı 6 — Uygulama ve Sakarya (Faz 6)
 Kaynak: reports/rapor4.md Kapı 6 önerisi; karar 8 gereği bütçe maddeleri çıkarıldı, karar 43-45 maddeleri eklendi (2026-12-15), market maddesi karar 50 ile güncellendi (2026-12-16).
@@ -61,7 +62,8 @@ Kaynak: reports/rapor4.md Kapı 6 önerisi; karar 8 gereği bütçe maddeleri ç
 - streamlit run app/uygulama.py çalışıyor; üç örnek sorgu reports/uygulama-ornekleri.md içinde.
 - Hatalı girdide (ör. seçili ilçede veri yok) açık mesaj var; hiç kapsanmayan ilçe seçilemiyor.
 - Üç bilgi her sonuç ekranında görünüyor ve testi var: sıra aralığı, kapsam uyarısı (kısmi kapsamda), iş türü kalite etiketi (market tek sektör, karar 50).
-- "Güven", "olasılık", "doğruluk yüzdesi" ve "model destekli" ifadeleri sonuç ekranında ve dışa aktarımda yok; testi var.
+- "Doğrulandı", "güven", "olasılık", "doğruluk yüzdesi" ve "model destekli" ifadeleri sonuç ekranında, dışa aktarımda ve Faz 6'da yeni yazılan kullanıcıya dönük belgelerde yok; testi var (karar 52; kapsam `tasks/faz6-gorevler.md` 6.2).
+- Market kalite etiketi diğer iş türlerinden daha zayıf gösteriliyor ve sonuç dosyasından okunuyor (karar 52); testi var.
 - Her sonuçta sınırlılık notu, veri sürümü ve atıflar görünüyor; ciro ve siyasi veri yok.
 - Spor salonu: profil ağırlıkları kullanıcı onaylı; kalite kontrolü sonucu etikete yansımış. Yaş katmanı: ilçe içi ölçüm raporlanmış ve karar 45 uygulanmış.
 - Sakarya: POI kapsam eksikliği raporlanmış; yaya sayımı Spearman'ı var; şehirler arası aktarım sonucu ya da "yapılamadı" gerekçesi yazılı.

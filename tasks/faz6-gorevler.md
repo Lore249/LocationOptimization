@@ -1,7 +1,7 @@
 # Faz 6 — Görev taslağı (uygulama ve Sakarya)
 
-Tarih: 2026-12-15; görev düzeyinde genişletildi 2026-12-16. **Durum: TASLAK.** Kapsam onayı: karar 44-46. Yanında karar numarası olmayan her satır yöneticinin önerisidir, onaylı değildir.
-**Kapı 5 geçmeden Faz 6 kodu yazılmaz** (karar 49). Her adım başlarken kendi `tasks/faz6-<ad>.md` dosyası yazılır; bu dosya sıra ve kapsam içindir.
+Tarih: 2026-12-15; görev düzeyinde genişletildi 2026-12-16; Kapı 5 sonrası güncellendi 2026-12-19. **Durum: Kapı 5 GEÇTİ, sınırlı kapsamla (karar 52); Faz 6 başladı.** Kapsam onayı: karar 44-46, 52. "Yönetici kararı" diye işaretli satırlar teknik ayrıntıdır (karar 33 A); yanında karar numarası ya da bu işaret olmayan satır önerdir.
+Endeks, açıklanabilir ön eleme ve sıralama aracıdır; doğrulanmış tahmin ya da yaya akışı doğrulaması değildir (karar 52). Her adım başlarken kendi `tasks/faz6-<ad>.md` dosyası yazılır; bu dosya sıra ve kapsam içindir.
 Dayanak: `reports/rapor4.md` Bölüm 5 ve Faz 6; çelişen yerde `tasks/kararlar-faz5.md` geçerlidir (kira ve bütçe yok: karar 8; market sıralaması endeksten: karar 39).
 
 ## Sıra ve bağımlılık
@@ -22,10 +22,12 @@ Her adımdan sonra `degerlendirici` çağrılır. 6.2b ve 6.2c, 6.2'yi bekletmez
 ## 6.0 Faz başında kullanıcıya sorulacaklar
 En fazla üç soruluk mesajlar hâlinde sorulur (karar 33).
 1. **Market biçimi ve rakip tanımı:** karara bağlandı (karar 50): tek "Market" sektörü, bütün market mağazaları rakip. Soru kalmadı.
-2. **Bölge toplama kuralı.** Öneri: bölge skoru = çözünürlük 8 hücresinin içindeki aday hücrelerin endeks ortalaması; en az 4 aday hücresi olmayan bölge sıralanmaz ve bu sayı kartta yazılır.
-3. **Rakip toleransının anlamı.** Öneri: ağırlıkları değiştirmeyen bir süzgeç; kullanıcı "düşük" seçerse çevresinde rakibi çok olan bölgeler listelenmez ve kaç bölgenin elendiği yazılır. Sınırlar görev dosyasında, sonuçlara bakmadan sabitlenir.
-4. **Üç profilin ağırlıkları** (kafe-restoran, ticari ofis, yazılım ofisi) hâlâ geçici onaylı (karar 11). Öneri: değiştirmeden sürdür, uygulamada "varsayılan ağırlıklar" yaz.
+2. **Bölge toplama kuralı.** Yönetici kararı (2026-12-19): bölge skoru = çözünürlük 8 hücresinin içindeki aday hücrelerin endeks ortalaması; en az 4 aday hücresi olmayan bölge sıralanmaz ve bu sayı kartta yazılır.
+3. **Rakip toleransının anlamı.** Yönetici kararı (2026-12-19): ağırlıkları değiştirmeyen bir süzgeç; kullanıcı "düşük" seçerse çevresinde rakibi çok olan bölgeler listelenmez ve kaç bölgenin elendiği yazılır. Sınırlar görev dosyasında, sonuçlara bakmadan sabitlenir.
+4. **Üç profilin ağırlıkları** (kafe-restoran, ticari ofis, yazılım ofisi) hâlâ geçici onaylı (karar 11). Yönetici kararı (2026-12-19): değiştirmeden sürdürülür, uygulamada "varsayılan ağırlıklar" yazılır.
 5. **`CLAUDE.md` kapsam satırı** "dört iş türü" diyor; karar 45 beşincisini ekliyor. Değişiklik metni kullanıcı onayına gelir.
+6. **Teknik yığın.** Yönetici kararı (2026-12-19): Streamlit + folium (`streamlit-folium` ile). Kurulumdan önce Python 3.15 uyumu denenir (6.2 Hazırlık kontrolü).
+7. **Kullanıcıya sorulan ürün tanımı kararları:** spor salonu ağırlıkları ve kalite eşiği (6.2b), yaş katmanı "değişmiyor" ölçütü (6.2c).
 
 ## 6.1 Bölge birleştirici
 - **Girdi:** şehir, iş türü, ilçe listesi (isteğe bağlı), rakip toleransı. Hazır endeks dosyaları (market için yalnızca `features/endeks_market_tek_<sehir>.parquet`; eski üç biçim dosyası kullanılmaz) ve `data/islenmis/hucre_ilce_<sehir>.parquet`.
@@ -43,21 +45,25 @@ En fazla üç soruluk mesajlar hâlinde sorulur (karar 33).
   - Altında: "Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez."
   - "Neden önerildi": en etkili üç etken, sade Türkçe adlarla.
   - Rakip sayısı ve neyin sayıldığı. Sayı 0 ise "rakip yok" yazılmaz, "veri kaynağında kayıtlı rakip yok" yazılır. Market kartında not (karar 50): "Rakip sayısı yalnızca veri kaynağındaki mağazaları sayar; 0, çevrede market olmadığı anlamına gelmez. İstanbul'da BİM için yalnızca 75 kayıt var; 3.593 mağazanın zinciri bilinmiyor." Sayılar şehre göre veri dosyasından okunur.
-- **Yasak sözcükler:** sonuç ekranında ve dışa aktarılan dosyalarda "güven", "olasılık", "doğruluk yüzdesi" (karar 44) ve "model destekli" (karar 39) kullanılmaz.
+- **Yasak ifadeler:** sonuç ekranında, dışa aktarılan dosyalarda (CSV, KML) ve Faz 6'da yeni yazılan kullanıcıya dönük belgelerde (ör. `reports/uygulama-ornekleri.md`) "doğrulandı" (karar 52), "güven", "olasılık", "doğruluk yüzdesi" (karar 44) ve "model destekli" (karar 39) kullanılmaz. Eski raporlar tarihsel kayıttır, değiştirilmez (yönetici kararı, 2026-12-19). Otomatik test, metni küçük harfe çevirip (Türkçe İ/ı dahil) şu kökleri arar: `doğrulandı`, `güven`, `olasılı`, `doğruluk yüzdesi`, `model destekli`. "Doğrulanmamış" (karar 51'in zorunlu notu) bu köklerle eşleşmez ve izinlidir; test bunu da sınar.
 - **Kapsam uyarısı:** kısmi kapsamlı ilçede kapsama oranıyla uyarı; hiç kapsanmayan ilçe seçilemez (karar 6, 17). Bilinen veri eksikleri (BİM: Sakarya'da 3, İstanbul'da 75 kayıt) yazılır.
-- **İş türü kalite etiketi** (sonuç dosyasından okunur, koda elle yazılmaz):
-  - Market: "Endeks; yerleşim modeli nüfusa göre sıralamadan ayırt edilemedi." Yaya akışı sonucu tek satırdır (karar 50; karar 43'ün üç biçim kuralı yalnızca eski sonuçlar için geçerlidir). Değer, yeni market endeksinin sonuç dosyasından okunur. "Geçti" başarı ya da kanıt anlamına gelmez.
-  - Kafe-restoran, ticari ofis, yazılım ofisi: "Yalnızca endeks, yerleşim modeli yok."
-  - Yaya akışı sonucu **bütün iş türlerinde** gösterilir (karar 48).
-  - Kalite kontrolü henüz yapılmamış iş türü: "Henüz sınanmadı."
+- **İş türü kalite etiketi** (karar 52; sonuç dosyasından okunur, koda elle yazılmaz). Bütün iş türleri "yalnızca endeks" etiketlidir. Yönetici kararı (2026-12-19):
+  - **Kaynak ve anahtarlar:** düzey yalnızca `models/geriye_test_market_tek_istanbul.json` içindeki, sonuçlardan önce kayıtlı temel çizgilere (yalnızca nüfus, yalnızca toplam POI) göre fark etiketlerinden çıkarılır (yol: `yaya_akisi.endeks.<anahtar>.temel_cizgi.{nufus_10dk,poi_10dk}.fark_yorumu`). Anahtarlar: Market = `market_tek`; kafe-restoran, ticari ofis, yazılım ofisi kendi anahtarlarıyla. Eski üç biçimin anahtarları (`market_indirim` vb.) okunmaz. `models/merkezilik_temel_cizgi_istanbul.json` düzeyi belirlemez; yalnızca bilgi olarak gösterilir (sonradan eklenen bilgi amaçlı karşılaştırma).
+  - **Zayıf** (en az bir fark "temel çizgiden düşük"; bugünkü sonuçla Market): "Yalnızca endeks. İstasyon yolcu sayısıyla uyumu şu basit temel çizgilerin altında kaldı: {çizgi adları}." Çizgi adları dosyadan üretilir.
+  - **Sınırlı** (hiçbir fark "temel çizgiden düşük" değil ve en az biri "ayırt edilemiyor"; bugünkü sonuçla kafe-restoran, ticari ofis, yazılım ofisi): "Yalnızca endeks. İstasyon yolcu sayısıyla uyumu şu basit temel çizgilerden ayırt edilemedi: {çizgi adları}."
+  - **Orta** (bütün farklar "temel çizgiden yüksek"; bugün hiçbir iş türü): "Yalnızca endeks. İstasyon yolcu sayısıyla uyumu basit temel çizgilerden yüksek." Spearman 0,4'ün altındaysa "0,4 eşiğini geçmedi" eki zorunludur.
+  - **Henüz sınanmadı** (sonuç dosyasında anahtarı olmayan iş türü, ör. spor salonu; Sakarya ekranının etiketi 6.4 sonucuna göre belirlenir). Tanınmayan bir `fark_yorumu` değeri gelirse uygulama etiket göstermez, açık hata verir.
+  - Yaya akışı Spearman değeri ve aralığı **bütün iş türlerinde** etiketin yanında gösterilir (karar 48); Market tek satırdır (karar 50; karar 43'ün üç biçim kuralı yalnızca eski sonuçlar için geçerlidir). Market kartında ek satır: "Yerleşim modeli nüfusa göre sıralamadan ayırt edilemedi." Kaynak: `models/yerlesim_istanbul_market.json` → `bootstrap.fark.ana_eksi_nufus` (aralık 0'ı içeriyorsa bu metin; içermiyorsa metin dosyadan üretilir).
+  - Zayıf etiket görsel olarak da Sınırlı'dan ayrılır (ör. farklı renk); test, bugünkü dosyalarla Market'in Zayıf, diğer üçünün Sınırlı çıktığını, uydurma dosyalarla dört düzeyin ve hata durumunun doğru seçildiğini sınar.
 - **Sınırlılık notu** her sonuçta görünür (karar 51, aynen): "Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi); göreli, doğrulanmamış bir ön eleme göstergesidir." Buna karar 39'daki not, "kira ve bütçe bilgisi içermez" (karar 8), veri sürümü ve atıflar eklenir. Öneri (kullanıcıya sorulacak): Sakarya ekranına "bu test İstanbul'da yapıldı", spor salonuna "bu endeks teste girmedi" eki.
 - **Kullanım kaydı:** sorgular yalnızca yerelde, tarih, iş türü ve bölgeyle tutulur (ileriye dönük test için; `reports/rapor4.md` Bölüm 6). Öneri: varsayılan açık, git dışı, kişisel bilgi yok.
 - **Hazırlık kontrolü:** `streamlit` ve `streamlit-folium` kurulu değil (`folium` kurulu). Projenin Python sürümüyle (3.15) çalıştıkları kurulumdan önce denenir; çalışmazsa kullanıcıya bildirilir.
 - **Çıktı:** `app/uygulama.py`, `app/sorgu.py`, `app/harita.py`, `tests/test_sorgu.py`, `requirements.txt`, `reports/uygulama-ornekleri.md` (üç örnek sorgu).
-- **Başarı ölçütü:** uygulama açılıyor; hatalı girdide açık mesaj var; sıra aralığı, kapsam uyarısı, kalite etiketi, sınırlılık notu ve yasak sözcükler için otomatik test var; CSV ve KML aynı notları taşıyor; işletme adı hiçbir çıktıda yok.
+- **Her sonuç ekranında üç madde** (Kapı 6): sıra aralığı kartı, kapsam uyarısı (kısmi kapsamda), iş türü kalite etiketi. Her biri için ekran düzeyinde otomatik test vardır; biri eksikse ekran sonuç göstermez.
+- **Başarı ölçütü:** uygulama açılıyor; hatalı girdide açık mesaj var; sıra aralığı, kapsam uyarısı, kalite etiketi, sınırlılık notu ve yasak ifadeler için otomatik test var; CSV ve KML aynı notları taşıyor; işletme adı hiçbir çıktıda yok.
 
 ## 6.2b Spor salonu: beşinci iş türü (karar 45)
-- Önce yalnızca endeks. Tanım: yalnızca Overture `taxonomy.primary = gym`. Pilates ve yoga stüdyoları dışarıda.
+- Önce yalnızca endeks. Tanım: yalnızca Overture `taxonomy.primary = gym` (yalnızca spor salonu). Pilates ve yoga stüdyoları dışarıda. Ağırlıklar ve kalite kontrolü eşiği kullanıcı onayıyla kesinleşir.
 - **Sıra:**
   1. Profil taslağı: bileşenler, işaretler ve "varsayılan" ağırlıklar; her biri gerekçeli. Nüfus, ulaşım, ofis ve okul yoğunluğu ile rakip ya da kümeleşme bileşeninin yönü açıkça sorulur.
   2. Kullanıcı onayı.
@@ -88,7 +94,7 @@ En fazla üç soruluk mesajlar hâlinde sorulur (karar 33).
 - **Çıktı:** `data/uygulama/sakarya/`, `reports/sakarya-rapor.md`; uygulamada şehir listesine eklenir.
 
 ## 6.5 İsteğe bağlı son iş: 3D altıgen görünümü (karar 46)
-- Altıgen yüksekliği endeksi gösterir. Bina modeli yok (karar 19). Yeni bilgi eklemez; Kapı 6'nın koşulu değildir.
+- En sonda yapılır; diğer adımların hiçbiri buna bağlı değildir. Altıgen yüksekliği endeksi gösterir. Bina modeli yok (karar 19). Yeni bilgi eklemez; Kapı 6'nın koşulu değildir.
 
 ## Faz 6 boyunca
 - Ciro ve siyasi veri yok; `data/firma/` uygulamaya girmez.
