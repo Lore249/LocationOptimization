@@ -1,0 +1,333 @@
+{
+ "meta": {
+  "sehir": "istanbul",
+  "bolge_cozunurlugu": 8,
+  "asgari_aday_hucre": 4,
+  "deneme": 1000,
+  "seed": 20261208,
+  "agirlik_araligi": [
+   0.8,
+   1.2
+  ],
+  "yuvarlama_ondalik": 9,
+  "uyari": "Göreli endeks; ciro, satış veya yaya sayısı değildir. Kira ve bütçe bilgisi içermez.",
+  "aralik_notu": "Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.",
+  "sinirlilik_notu": "Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi); göreli, doğrulanmamış bir ön eleme göstergesidir.",
+  "not": "Yalnızca özet: bölge ya da hücre kimliği listesi içermez. Katmanlar data/uygulama/<şehir>/ altındadır (git dışı)."
+ },
+ "is_turleri": {
+  "market": {
+   "profil": "models/profiller_v2/market.json",
+   "profil_durumu": "onayli",
+   "agirliklar": {
+    "nufus": 0.35,
+    "isik": 0.15,
+    "poi": 0.1,
+    "rakip": 0.15,
+    "cekim": 0.25
+   },
+   "bolge_sayisi": 3395,
+   "siralanan": 2600,
+   "siralanmayan": 795,
+   "aday_hucre_toplami": 18071,
+   "siralanan_aday_hucre_dagilimi": {
+    "min": 4.0,
+    "p5": 4.0,
+    "ortanca": 7.0,
+    "ortalama": 6.350384615384615,
+    "p95": 7.0,
+    "maks": 7.0
+   },
+   "siralanmayan_aday_hucre_dagilimi": {
+    "1": 270,
+    "2": 285,
+    "3": 240
+   },
+   "aralik_genisligi_p95_p5": {
+    "min": 0.0,
+    "p5": 12.0,
+    "ortanca": 53.0,
+    "ortalama": 65.76840384615383,
+    "p95": 162.0025,
+    "maks": 335.0
+   },
+   "aralik_genisligi_ilk10": {
+    "min": 1.0,
+    "p5": 1.0,
+    "ortanca": 4.5,
+    "ortalama": 8.3,
+    "p95": 28.89999999999996,
+    "maks": 46.0
+   },
+   "nokta_sira_aralik_icinde": 2600,
+   "ilce_coklu_bolge": 377,
+   "kismi_kapsamli_ilcede_siralanan_bolge": 995,
+   "ilce_sayisi_siralanan_bolgeli": 38,
+   "ilk_etken_dagilimi": {
+    "nufus": 1577,
+    "rakip": 710,
+    "cekim": 305,
+    "isik": 8
+   },
+   "rakip_toleransi": "rakip bileşeni var: yuksek (süzgeç yok), orta (> 90. yüzdelik elenir), dusuk (> 75. yüzdelik elenir)",
+   "rakip_esikleri": {
+    "orta": 18.0,
+    "dusuk": 7.0
+   },
+   "rakip_degeri_dagilimi": {
+    "min": 0.0,
+    "p5": 0.0,
+    "ortanca": 1.0,
+    "ortalama": 5.110192307692308,
+    "p95": 24.0,
+    "maks": 57.0
+   },
+   "rakip_notu_sayilari": {
+    "bim_kayit": 75,
+    "zinciri_bilinmeyen_magaza": 3593,
+    "magaza": 9560,
+    "veri_surumu": "2026-11-18.0"
+   },
+   "elenen_bolge_sayisi": {
+    "orta": 240,
+    "dusuk": 630
+   },
+   "saglama": {
+    "nokta_endeks_en_buyuk_fark": 0.0,
+    "nokta_ham_skor_en_buyuk_fark": 0.0,
+    "hucre_sira_p5_en_buyuk_fark": 0.0,
+    "hucre_sira_p95_en_buyuk_fark": 0.0,
+    "katki_en_buyuk_fark": 0.0,
+    "bolge_skor_groupby_en_buyuk_fark": 4.263256414560601e-14,
+    "ilce_uyumsuz_hucre": 0,
+    "ilce_hucre_toplami_tutuyor": true,
+    "hucre_toplami_aday": true,
+    "tolerans": 1e-09,
+    "tuttu": true
+   }
+  },
+  "kafe_restoran": {
+   "profil": "models/profiller/kafe_restoran.json",
+   "profil_durumu": "gecici_onay",
+   "agirliklar": {
+    "ofis_okul_yogunlugu": 0.25,
+    "nufus": 0.2,
+    "isik": 0.1,
+    "ulasim": 0.1,
+    "cekim_noktalari": 0.1,
+    "kumelesme": 0.25
+   },
+   "bolge_sayisi": 3395,
+   "siralanan": 2600,
+   "siralanmayan": 795,
+   "aday_hucre_toplami": 18071,
+   "siralanan_aday_hucre_dagilimi": {
+    "min": 4.0,
+    "p5": 4.0,
+    "ortanca": 7.0,
+    "ortalama": 6.350384615384615,
+    "p95": 7.0,
+    "maks": 7.0
+   },
+   "siralanmayan_aday_hucre_dagilimi": {
+    "1": 270,
+    "2": 285,
+    "3": 240
+   },
+   "aralik_genisligi_p95_p5": {
+    "min": 0.0,
+    "p5": 9.0,
+    "ortanca": 35.0,
+    "ortalama": 40.21046153846154,
+    "p95": 89.04999999999995,
+    "maks": 243.0999999999999
+   },
+   "aralik_genisligi_ilk10": {
+    "min": 0.0,
+    "p5": 0.0,
+    "ortanca": 1.0,
+    "ortalama": 1.4,
+    "p95": 3.549999999999999,
+    "maks": 4.0
+   },
+   "nokta_sira_aralik_icinde": 2599,
+   "ilce_coklu_bolge": 377,
+   "kismi_kapsamli_ilcede_siralanan_bolge": 995,
+   "ilce_sayisi_siralanan_bolgeli": 38,
+   "ilk_etken_dagilimi": {
+    "ofis_okul_yogunlugu": 1307,
+    "kumelesme": 1022,
+    "nufus": 261,
+    "isik": 9,
+    "ulasim": 1
+   },
+   "rakip_toleransi": "uygulanmaz (profilde rakip bileşeni yok)",
+   "rakip_esikleri": null,
+   "rakip_degeri_dagilimi": null,
+   "rakip_notu_sayilari": null,
+   "elenen_bolge_sayisi": null,
+   "saglama": {
+    "nokta_endeks_en_buyuk_fark": 0.0,
+    "nokta_ham_skor_en_buyuk_fark": 0.0,
+    "hucre_sira_p5_en_buyuk_fark": 0.0,
+    "hucre_sira_p95_en_buyuk_fark": 0.0,
+    "katki_en_buyuk_fark": 0.0,
+    "bolge_skor_groupby_en_buyuk_fark": 4.263256414560601e-14,
+    "ilce_uyumsuz_hucre": 0,
+    "ilce_hucre_toplami_tutuyor": true,
+    "hucre_toplami_aday": true,
+    "tolerans": 1e-09,
+    "tuttu": true
+   }
+  },
+  "ticari_ofis": {
+   "profil": "models/profiller/ticari_ofis.json",
+   "profil_durumu": "gecici_onay",
+   "agirliklar": {
+    "ofis_yogunlugu": 0.3,
+    "ulasim": 0.2,
+    "nufus": 0.15,
+    "poi": 0.15,
+    "isik": 0.1,
+    "okul_universite": 0.1
+   },
+   "bolge_sayisi": 3395,
+   "siralanan": 2600,
+   "siralanmayan": 795,
+   "aday_hucre_toplami": 18071,
+   "siralanan_aday_hucre_dagilimi": {
+    "min": 4.0,
+    "p5": 4.0,
+    "ortanca": 7.0,
+    "ortalama": 6.350384615384615,
+    "p95": 7.0,
+    "maks": 7.0
+   },
+   "siralanmayan_aday_hucre_dagilimi": {
+    "1": 270,
+    "2": 285,
+    "3": 240
+   },
+   "aralik_genisligi_p95_p5": {
+    "min": 0.0,
+    "p5": 9.0,
+    "ortanca": 33.0,
+    "ortalama": 37.63880769230769,
+    "p95": 81.14499999999973,
+    "maks": 177.0
+   },
+   "aralik_genisligi_ilk10": {
+    "min": 0.0,
+    "p5": 0.45,
+    "ortanca": 3.0,
+    "ortalama": 2.5,
+    "p95": 3.549999999999999,
+    "maks": 4.0
+   },
+   "nokta_sira_aralik_icinde": 2598,
+   "ilce_coklu_bolge": 377,
+   "kismi_kapsamli_ilcede_siralanan_bolge": 995,
+   "ilce_sayisi_siralanan_bolgeli": 38,
+   "ilk_etken_dagilimi": {
+    "ofis_yogunlugu": 2401,
+    "ulasim": 119,
+    "nufus": 61,
+    "poi": 19
+   },
+   "rakip_toleransi": "uygulanmaz (profilde rakip bileşeni yok)",
+   "rakip_esikleri": null,
+   "rakip_degeri_dagilimi": null,
+   "rakip_notu_sayilari": null,
+   "elenen_bolge_sayisi": null,
+   "saglama": {
+    "nokta_endeks_en_buyuk_fark": 0.0,
+    "nokta_ham_skor_en_buyuk_fark": 0.0,
+    "hucre_sira_p5_en_buyuk_fark": 0.0,
+    "hucre_sira_p95_en_buyuk_fark": 0.0,
+    "katki_en_buyuk_fark": 0.0,
+    "bolge_skor_groupby_en_buyuk_fark": 4.263256414560601e-14,
+    "ilce_uyumsuz_hucre": 0,
+    "ilce_hucre_toplami_tutuyor": true,
+    "hucre_toplami_aday": true,
+    "tolerans": 1e-09,
+    "tuttu": true
+   }
+  },
+  "yazilim_ofisi": {
+   "profil": "models/profiller/yazilim_ofisi.json",
+   "profil_durumu": "gecici_onay",
+   "agirliklar": {
+    "sektor_kumesi": 0.25,
+    "universite": 0.15,
+    "diger_ofisler": 0.15,
+    "ulasim": 0.15,
+    "kafe_ortak_calisma": 0.1,
+    "nufus": 0.1,
+    "isik": 0.1
+   },
+   "bolge_sayisi": 3395,
+   "siralanan": 2600,
+   "siralanmayan": 795,
+   "aday_hucre_toplami": 18071,
+   "siralanan_aday_hucre_dagilimi": {
+    "min": 4.0,
+    "p5": 4.0,
+    "ortanca": 7.0,
+    "ortalama": 6.350384615384615,
+    "p95": 7.0,
+    "maks": 7.0
+   },
+   "siralanmayan_aday_hucre_dagilimi": {
+    "1": 270,
+    "2": 285,
+    "3": 240
+   },
+   "aralik_genisligi_p95_p5": {
+    "min": 0.0,
+    "p5": 7.0,
+    "ortanca": 36.0,
+    "ortalama": 40.42776923076923,
+    "p95": 88.14499999999973,
+    "maks": 213.0
+   },
+   "aralik_genisligi_ilk10": {
+    "min": 1.0,
+    "p5": 1.0,
+    "ortanca": 3.0,
+    "ortalama": 2.6,
+    "p95": 3.549999999999999,
+    "maks": 4.0
+   },
+   "nokta_sira_aralik_icinde": 2600,
+   "ilce_coklu_bolge": 377,
+   "kismi_kapsamli_ilcede_siralanan_bolge": 995,
+   "ilce_sayisi_siralanan_bolgeli": 38,
+   "ilk_etken_dagilimi": {
+    "sektor_kumesi": 2366,
+    "universite": 104,
+    "ulasim": 67,
+    "diger_ofisler": 56,
+    "isik": 6,
+    "nufus": 1
+   },
+   "rakip_toleransi": "uygulanmaz (profilde rakip bileşeni yok)",
+   "rakip_esikleri": null,
+   "rakip_degeri_dagilimi": null,
+   "rakip_notu_sayilari": null,
+   "elenen_bolge_sayisi": null,
+   "saglama": {
+    "nokta_endeks_en_buyuk_fark": 0.0,
+    "nokta_ham_skor_en_buyuk_fark": 0.0,
+    "hucre_sira_p5_en_buyuk_fark": 0.0,
+    "hucre_sira_p95_en_buyuk_fark": 0.0,
+    "katki_en_buyuk_fark": 0.0,
+    "bolge_skor_groupby_en_buyuk_fark": 4.263256414560601e-14,
+    "ilce_uyumsuz_hucre": 0,
+    "ilce_hucre_toplami_tutuyor": true,
+    "hucre_toplami_aday": true,
+    "tolerans": 1e-09,
+    "tuttu": true
+   }
+  }
+ }
+}
