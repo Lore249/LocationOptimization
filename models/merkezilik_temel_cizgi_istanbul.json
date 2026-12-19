@@ -1,0 +1,785 @@
+{
+  "meta": {
+    "sehir": "istanbul",
+    "calisma_zamani": "2026-12-19T10:57:29+03:00",
+    "gorev_dosyasi": "tasks/faz5-merkezilik-temel-cizgi.md",
+    "yontem": "tasks/faz5-geriye-test.md B; tanım tasks/faz5-esikler.md (yalnızca-merkezilik)",
+    "esik": 0.4,
+    "seed": 20261220,
+    "boot_n": 1000,
+    "blok_res": 6,
+    "aralik": "yüzde 95, yüzdelik (p2,5 - p97,5)",
+    "yaricap_m": 615.3846153846154,
+    "yurume_dk": 10,
+    "hiz_m_dk": 80.0,
+    "dolasim": 1.3,
+    "kalibre_edilmedi": true,
+    "overture_surum": "2026-11-18.0",
+    "dondurma_commit": "ae55db0",
+    "bilgi_amacli": "Sonradan eklenen bilgi amaçlı karşılaştırma; yaya akışı sonuçları bilindikten sonra hesaplandı; eşik kararını değiştirmez; yeni eşik ya da karar kuralı yoktur"
+  },
+  "birimler": {
+    "analiz_birimi": 244,
+    "farkli_hucre": 242,
+    "blok_sayisi": 30,
+    "toplam_birim": 257,
+    "kapsama_orani": 0.9444925843916806
+  },
+  "girdiler": {
+    "sha256_basta": {
+      "birimler": {
+        "yol": "models/geriye_test_birimler_istanbul.csv",
+        "sha256": "47272ab969b9318f70b84595d85500be6abee7d634f53063486a4c84f060eab9"
+      },
+      "onceki_sonuc": {
+        "yol": "models/geriye_test_market_tek_istanbul.json",
+        "sha256": "bb87f75257f9d13ab1db1fa198fe32359d386ee68472f4fffb87a272f6e23bc9"
+      },
+      "ozellik": {
+        "yol": "features/h3_ozellikler_istanbul.parquet",
+        "sha256": "1764a3716c205ebf9afe73fe178f1a430f2d8f1d67672a2c7efcd79889cd86ac"
+      },
+      "pozitif_json": {
+        "yol": "models/yerlesim_pozitif_istanbul.json",
+        "sha256": "49b223cc03de97fbb4119e051d6ef1f4daeca80ee04fbb6512bad26a3a58b539"
+      },
+      "endeks:market": {
+        "yol": "features/endeks_market_tek_istanbul.parquet",
+        "sha256": "36c19416e840d6d50dc03d6cb0788aff4a069dc4c2613e28df9ba62ea2f379f1"
+      },
+      "endeks:kafe_restoran": {
+        "yol": "features/endeks_istanbul_kafe_restoran.parquet",
+        "sha256": "3a7dfc2612367ff6af29145cd7c7278091a280136429427118819aa44eac48ca"
+      },
+      "endeks:ticari_ofis": {
+        "yol": "features/endeks_istanbul_ticari_ofis.parquet",
+        "sha256": "4b680f9aeeadb28ae64186009d4f14226a52962b7d91f4018bd810cb40e6b4aa"
+      },
+      "endeks:yazilim_ofisi": {
+        "yol": "features/endeks_istanbul_yazilim_ofisi.parquet",
+        "sha256": "ba1b3869cb7aa093c7d39a259c60d22d38223f630a04d74aa40a193432f6ec67"
+      },
+      "profil:market": {
+        "yol": "models/profiller/market.json",
+        "sha256": "0da5f982b1050c84b3979422edf74c302c38667a33602733be29b709b4f1d082"
+      },
+      "profil:kafe_restoran": {
+        "yol": "models/profiller/kafe_restoran.json",
+        "sha256": "3f2ffc2dd769eded5a4665f51c4a0b661e585f01f6fba16bd71d455363870be6"
+      },
+      "profil:ticari_ofis": {
+        "yol": "models/profiller/ticari_ofis.json",
+        "sha256": "13749014c7c0ad226f7921354419f0c6f2ffce77489eef0c6589382dcfe9e94e"
+      },
+      "profil:yazilim_ofisi": {
+        "yol": "models/profiller/yazilim_ofisi.json",
+        "sha256": "49253dab999487583e9aea3a710715343bf0362e4427da35ae3d3356c615ec05"
+      },
+      "ham:places": {
+        "yol": "data/ham/overture/places_istanbul_bbox_2026-11-18.parquet",
+        "sha256": "e0217f7f4cdc44d49cb9a92b1e54486b38b2ae71b5ba50506fd4303cedf46eb4"
+      },
+      "ham:marketler": {
+        "yol": "data/ham/overture/marketler_istanbul_bbox_2026-11-18.parquet",
+        "sha256": "b2c8c11323ca1f1d3e2acc57d6aa1f9b5025a1c9e4abb27b533e28f211515918"
+      },
+      "ham:h3_tablo": {
+        "yol": "data/islenmis/h3_istanbul.parquet",
+        "sha256": "74c6f2da3daa0328c72610168c20b3920c47343622f7a2a4920cf098a53b22fc"
+      }
+    },
+    "sha256_sonda": {
+      "birimler": {
+        "yol": "models/geriye_test_birimler_istanbul.csv",
+        "sha256": "47272ab969b9318f70b84595d85500be6abee7d634f53063486a4c84f060eab9"
+      },
+      "onceki_sonuc": {
+        "yol": "models/geriye_test_market_tek_istanbul.json",
+        "sha256": "bb87f75257f9d13ab1db1fa198fe32359d386ee68472f4fffb87a272f6e23bc9"
+      },
+      "ozellik": {
+        "yol": "features/h3_ozellikler_istanbul.parquet",
+        "sha256": "1764a3716c205ebf9afe73fe178f1a430f2d8f1d67672a2c7efcd79889cd86ac"
+      },
+      "pozitif_json": {
+        "yol": "models/yerlesim_pozitif_istanbul.json",
+        "sha256": "49b223cc03de97fbb4119e051d6ef1f4daeca80ee04fbb6512bad26a3a58b539"
+      },
+      "endeks:market": {
+        "yol": "features/endeks_market_tek_istanbul.parquet",
+        "sha256": "36c19416e840d6d50dc03d6cb0788aff4a069dc4c2613e28df9ba62ea2f379f1"
+      },
+      "endeks:kafe_restoran": {
+        "yol": "features/endeks_istanbul_kafe_restoran.parquet",
+        "sha256": "3a7dfc2612367ff6af29145cd7c7278091a280136429427118819aa44eac48ca"
+      },
+      "endeks:ticari_ofis": {
+        "yol": "features/endeks_istanbul_ticari_ofis.parquet",
+        "sha256": "4b680f9aeeadb28ae64186009d4f14226a52962b7d91f4018bd810cb40e6b4aa"
+      },
+      "endeks:yazilim_ofisi": {
+        "yol": "features/endeks_istanbul_yazilim_ofisi.parquet",
+        "sha256": "ba1b3869cb7aa093c7d39a259c60d22d38223f630a04d74aa40a193432f6ec67"
+      },
+      "profil:market": {
+        "yol": "models/profiller/market.json",
+        "sha256": "0da5f982b1050c84b3979422edf74c302c38667a33602733be29b709b4f1d082"
+      },
+      "profil:kafe_restoran": {
+        "yol": "models/profiller/kafe_restoran.json",
+        "sha256": "3f2ffc2dd769eded5a4665f51c4a0b661e585f01f6fba16bd71d455363870be6"
+      },
+      "profil:ticari_ofis": {
+        "yol": "models/profiller/ticari_ofis.json",
+        "sha256": "13749014c7c0ad226f7921354419f0c6f2ffce77489eef0c6589382dcfe9e94e"
+      },
+      "profil:yazilim_ofisi": {
+        "yol": "models/profiller/yazilim_ofisi.json",
+        "sha256": "49253dab999487583e9aea3a710715343bf0362e4427da35ae3d3356c615ec05"
+      },
+      "ham:places": {
+        "yol": "data/ham/overture/places_istanbul_bbox_2026-11-18.parquet",
+        "sha256": "e0217f7f4cdc44d49cb9a92b1e54486b38b2ae71b5ba50506fd4303cedf46eb4"
+      },
+      "ham:marketler": {
+        "yol": "data/ham/overture/marketler_istanbul_bbox_2026-11-18.parquet",
+        "sha256": "b2c8c11323ca1f1d3e2acc57d6aa1f9b5025a1c9e4abb27b533e28f211515918"
+      },
+      "ham:h3_tablo": {
+        "yol": "data/islenmis/h3_istanbul.parquet",
+        "sha256": "74c6f2da3daa0328c72610168c20b3920c47343622f7a2a4920cf098a53b22fc"
+      }
+    },
+    "esit": {
+      "birimler": true,
+      "onceki_sonuc": true,
+      "ozellik": true,
+      "pozitif_json": true,
+      "endeks:market": true,
+      "endeks:kafe_restoran": true,
+      "endeks:ticari_ofis": true,
+      "endeks:yazilim_ofisi": true,
+      "profil:market": true,
+      "profil:kafe_restoran": true,
+      "profil:ticari_ofis": true,
+      "profil:yazilim_ofisi": true,
+      "ham:places": true,
+      "ham:marketler": true,
+      "ham:h3_tablo": true
+    },
+    "birim_listesi_dondurma_commit_ile_ayni": true,
+    "aday_hucre_sayisi": 18071
+  },
+  "kategoriler": {
+    "market": {
+      "kume": [
+        "convenience_store",
+        "discount_store",
+        "grocery_store",
+        "superstore"
+      ],
+      "kaynak": "tanim1",
+      "pozitif_poi": 9560,
+      "birim_kendi_ortanca": 14.0,
+      "birim_merkezilik_ortanca": 765.5,
+      "birim_merkezilik_en_kucuk": 5.0,
+      "birim_merkezilik_en_buyuk": 7013.0,
+      "birim_kendi_sifirdan_buyuk": 238,
+      "kaynak_dosya": "marketler parquet (nokta_turu == 'magaza'; tax_primary, operating_status)"
+    },
+    "kafe_restoran": {
+      "kume": [
+        "cafe",
+        "coffee_shop",
+        "fast_food_restaurant",
+        "restaurant",
+        "turkish_restaurant"
+      ],
+      "kaynak": "tanim1",
+      "pozitif_poi": 35562,
+      "birim_kendi_ortanca": 58.5,
+      "birim_merkezilik_ortanca": 730.0,
+      "birim_merkezilik_en_kucuk": 5.0,
+      "birim_merkezilik_en_buyuk": 6706.0,
+      "birim_kendi_sifirdan_buyuk": 242,
+      "kaynak_dosya": "places parquet (taxonomy.primary, operating_status)"
+    },
+    "ticari_ofis": {
+      "kume": [
+        "corporate_or_business_office"
+      ],
+      "kaynak": "tanim2",
+      "pozitif_poi": 1402,
+      "birim_kendi_ortanca": 2.0,
+      "birim_merkezilik_ortanca": 776.5,
+      "birim_merkezilik_en_kucuk": 5.0,
+      "birim_merkezilik_en_buyuk": 7037.0,
+      "birim_kendi_sifirdan_buyuk": 178,
+      "kaynak_dosya": "places parquet (taxonomy.primary, operating_status)"
+    },
+    "yazilim_ofisi": {
+      "kume": [
+        "software_development"
+      ],
+      "kaynak": "tanim2",
+      "pozitif_poi": 1986,
+      "birim_kendi_ortanca": 2.0,
+      "birim_merkezilik_ortanca": 776.0,
+      "birim_merkezilik_en_kucuk": 5.0,
+      "birim_merkezilik_en_buyuk": 6979.0,
+      "birim_kendi_sifirdan_buyuk": 187,
+      "kaynak_dosya": "places parquet (taxonomy.primary, operating_status)"
+    }
+  },
+  "profil_kume_farki": [
+    {
+      "tur": "ticari_ofis",
+      "kesin": [
+        "corporate_or_business_office"
+      ],
+      "profil": [
+        "corporate_or_business_office",
+        "coworking_space"
+      ]
+    },
+    {
+      "tur": "yazilim_ofisi",
+      "kesin": [
+        "software_development"
+      ],
+      "profil": [
+        "information_technology_company",
+        "software_development"
+      ]
+    }
+  ],
+  "yaya_akisi": {
+    "nokta": {
+      "nufus_10dk": 0.262162605340016,
+      "poi_10dk": 0.40956068402698187,
+      "market_tek:endeks": 0.07966704239291345,
+      "merkezilik:market": 0.40651750054926516,
+      "kafe_restoran:endeks": 0.392606384978033,
+      "merkezilik:kafe_restoran": 0.4065502985165415,
+      "ticari_ofis:endeks": 0.36416711653312833,
+      "merkezilik:ticari_ofis": 0.4101836307477135,
+      "yazilim_ofisi:endeks": 0.35240216282841014,
+      "merkezilik:yazilim_ofisi": 0.4084971943348852
+    },
+    "aralik": {
+      "nufus_10dk": {
+        "alt": 0.13667744076142896,
+        "ust": 0.3962335280364027,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      },
+      "poi_10dk": {
+        "alt": 0.2631084834787118,
+        "ust": 0.5186585688841364,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      },
+      "market_tek:endeks": {
+        "alt": -0.062389897905674264,
+        "ust": 0.23955214870198757,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      },
+      "merkezilik:market": {
+        "alt": 0.25567266596142635,
+        "ust": 0.5178840674498023,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      },
+      "kafe_restoran:endeks": {
+        "alt": 0.26765992548081646,
+        "ust": 0.4985101935784421,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      },
+      "merkezilik:kafe_restoran": {
+        "alt": 0.2555872013914481,
+        "ust": 0.5187352936404369,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      },
+      "ticari_ofis:endeks": {
+        "alt": 0.198534438320613,
+        "ust": 0.47518243821519235,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      },
+      "merkezilik:ticari_ofis": {
+        "alt": 0.26378630946640114,
+        "ust": 0.5190060728539252,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      },
+      "yazilim_ofisi:endeks": {
+        "alt": 0.19146070094002637,
+        "ust": 0.48018308031498064,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      },
+      "merkezilik:yazilim_ofisi": {
+        "alt": 0.26076202586129454,
+        "ust": 0.5179802357978701,
+        "gecerli": 1000,
+        "nan": 0,
+        "cekim": 1000
+      }
+    },
+    "bootstrap": {
+      "n": 1000,
+      "seed": 20261220,
+      "blok_res": 6,
+      "blok_sayisi": 30,
+      "birim_sayisi": 244
+    },
+    "endeks": {
+      "market_tek": {
+        "is_turu": "market",
+        "spearman": 0.07966704239291345,
+        "aralik": {
+          "alt": -0.062389897905674264,
+          "ust": 0.23955214870198757,
+          "gecerli": 1000,
+          "nan": 0,
+          "cekim": 1000
+        },
+        "karar": "geçmedi",
+        "temel_cizgi": {
+          "nufus_10dk": {
+            "spearman": 0.262162605340016,
+            "aralik": {
+              "alt": 0.13667744076142896,
+              "ust": 0.3962335280364027,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": -0.18249556294710256,
+            "fark_aralik": {
+              "alt": -0.2731483180020024,
+              "ust": -0.08918215973509573,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "temel çizgiden düşük",
+            "fark_cekim_en_kucuk": -0.325126639756128,
+            "fark_cekim_en_buyuk": -0.04359937055431229,
+            "fark_cekim_pozitif_pay": 0.0
+          },
+          "poi_10dk": {
+            "spearman": 0.40956068402698187,
+            "aralik": {
+              "alt": 0.2631084834787118,
+              "ust": 0.5186585688841364,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": -0.3298936416340684,
+            "fark_aralik": {
+              "alt": -0.4713205336015683,
+              "ust": -0.1520566572001878,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "temel çizgiden düşük",
+            "fark_cekim_en_kucuk": -0.5486276219158222,
+            "fark_cekim_en_buyuk": -0.03649597174479716,
+            "fark_cekim_pozitif_pay": 0.0
+          },
+          "merkezilik": {
+            "spearman": 0.40651750054926516,
+            "aralik": {
+              "alt": 0.25567266596142635,
+              "ust": 0.5178840674498023,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": -0.3268504581563517,
+            "fark_aralik": {
+              "alt": -0.4684673748665794,
+              "ust": -0.1479506110230865,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "temel çizgiden düşük",
+            "fark_cekim_en_kucuk": -0.5481302127792992,
+            "fark_cekim_en_buyuk": -0.02869882761467843,
+            "fark_cekim_pozitif_pay": 0.0
+          }
+        }
+      },
+      "kafe_restoran": {
+        "is_turu": "kafe_restoran",
+        "spearman": 0.392606384978033,
+        "aralik": {
+          "alt": 0.26765992548081646,
+          "ust": 0.4985101935784421,
+          "gecerli": 1000,
+          "nan": 0,
+          "cekim": 1000
+        },
+        "karar": "geçmedi",
+        "temel_cizgi": {
+          "nufus_10dk": {
+            "spearman": 0.262162605340016,
+            "aralik": {
+              "alt": 0.13667744076142896,
+              "ust": 0.3962335280364027,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": 0.130443779638017,
+            "fark_aralik": {
+              "alt": -0.01561845598532745,
+              "ust": 0.24693273570243754,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "ayırt edilemiyor",
+            "fark_cekim_en_kucuk": -0.06442942174768507,
+            "fark_cekim_en_buyuk": 0.348470310446339,
+            "fark_cekim_pozitif_pay": 0.961
+          },
+          "poi_10dk": {
+            "spearman": 0.40956068402698187,
+            "aralik": {
+              "alt": 0.2631084834787118,
+              "ust": 0.5186585688841364,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": -0.01695429904894885,
+            "fark_aralik": {
+              "alt": -0.05746420194058593,
+              "ust": 0.04302331438660262,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "ayırt edilemiyor",
+            "fark_cekim_en_kucuk": -0.0848730126731751,
+            "fark_cekim_en_buyuk": 0.09734570467185985,
+            "fark_cekim_pozitif_pay": 0.266
+          },
+          "merkezilik": {
+            "spearman": 0.4065502985165415,
+            "aralik": {
+              "alt": 0.2555872013914481,
+              "ust": 0.5187352936404369,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": -0.01394391353850849,
+            "fark_aralik": {
+              "alt": -0.05691076590321776,
+              "ust": 0.0489942791107128,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "ayırt edilemiyor",
+            "fark_cekim_en_kucuk": -0.08099972945114603,
+            "fark_cekim_en_buyuk": 0.10945102083548769,
+            "fark_cekim_pozitif_pay": 0.316
+          }
+        }
+      },
+      "ticari_ofis": {
+        "is_turu": "ticari_ofis",
+        "spearman": 0.36416711653312833,
+        "aralik": {
+          "alt": 0.198534438320613,
+          "ust": 0.47518243821519235,
+          "gecerli": 1000,
+          "nan": 0,
+          "cekim": 1000
+        },
+        "karar": "geçmedi",
+        "temel_cizgi": {
+          "nufus_10dk": {
+            "spearman": 0.262162605340016,
+            "aralik": {
+              "alt": 0.13667744076142896,
+              "ust": 0.3962335280364027,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": 0.10200451119311232,
+            "fark_aralik": {
+              "alt": -0.07653401211656635,
+              "ust": 0.23150355660061808,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "ayırt edilemiyor",
+            "fark_cekim_en_kucuk": -0.2362611274294031,
+            "fark_cekim_en_buyuk": 0.304590111179718,
+            "fark_cekim_pozitif_pay": 0.875
+          },
+          "poi_10dk": {
+            "spearman": 0.40956068402698187,
+            "aralik": {
+              "alt": 0.2631084834787118,
+              "ust": 0.5186585688841364,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": -0.04539356749385354,
+            "fark_aralik": {
+              "alt": -0.1045996777089697,
+              "ust": 0.006800197444958596,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "ayırt edilemiyor",
+            "fark_cekim_en_kucuk": -0.1616731363914703,
+            "fark_cekim_en_buyuk": 0.050346792133056234,
+            "fark_cekim_pozitif_pay": 0.044
+          },
+          "merkezilik": {
+            "spearman": 0.4101836307477135,
+            "aralik": {
+              "alt": 0.26378630946640114,
+              "ust": 0.5190060728539252,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": -0.04601651421458519,
+            "fark_aralik": {
+              "alt": -0.1055334333193373,
+              "ust": 0.005914125622697547,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "ayırt edilemiyor",
+            "fark_cekim_en_kucuk": -0.1632925146539419,
+            "fark_cekim_en_buyuk": 0.04958270580274332,
+            "fark_cekim_pozitif_pay": 0.043
+          }
+        }
+      },
+      "yazilim_ofisi": {
+        "is_turu": "yazilim_ofisi",
+        "spearman": 0.35240216282841014,
+        "aralik": {
+          "alt": 0.19146070094002637,
+          "ust": 0.48018308031498064,
+          "gecerli": 1000,
+          "nan": 0,
+          "cekim": 1000
+        },
+        "karar": "geçmedi",
+        "temel_cizgi": {
+          "nufus_10dk": {
+            "spearman": 0.262162605340016,
+            "aralik": {
+              "alt": 0.13667744076142896,
+              "ust": 0.3962335280364027,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": 0.09023955748839413,
+            "fark_aralik": {
+              "alt": -0.09356965714854655,
+              "ust": 0.2397583087808205,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "ayırt edilemiyor",
+            "fark_cekim_en_kucuk": -0.18704408702865635,
+            "fark_cekim_en_buyuk": 0.3386147720562781,
+            "fark_cekim_pozitif_pay": 0.846
+          },
+          "poi_10dk": {
+            "spearman": 0.40956068402698187,
+            "aralik": {
+              "alt": 0.2631084834787118,
+              "ust": 0.5186585688841364,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": -0.05715852119857173,
+            "fark_aralik": {
+              "alt": -0.11336381815791054,
+              "ust": 0.007711959623087184,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "ayırt edilemiyor",
+            "fark_cekim_en_kucuk": -0.1502167070409663,
+            "fark_cekim_en_buyuk": 0.06824527356653287,
+            "fark_cekim_pozitif_pay": 0.044
+          },
+          "merkezilik": {
+            "spearman": 0.4084971943348852,
+            "aralik": {
+              "alt": 0.26076202586129454,
+              "ust": 0.5179802357978701,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_nokta": -0.056095031506475046,
+            "fark_aralik": {
+              "alt": -0.11304742105970503,
+              "ust": 0.009888615096842612,
+              "gecerli": 1000,
+              "nan": 0,
+              "cekim": 1000
+            },
+            "fark_yorumu": "ayırt edilemiyor",
+            "fark_cekim_en_kucuk": -0.1487522259655048,
+            "fark_cekim_en_buyuk": 0.07012600899899252,
+            "fark_cekim_pozitif_pay": 0.05
+          }
+        }
+      }
+    }
+  },
+  "saglama": {
+    "karsilastirilan": "models/geriye_test_market_tek_istanbul.json",
+    "karsilastirilan_seri": [
+      "kafe_restoran:endeks",
+      "market_tek:endeks",
+      "nufus_10dk",
+      "poi_10dk",
+      "ticari_ofis:endeks",
+      "yazilim_ofisi:endeks"
+    ],
+    "fark_sayisi": 0,
+    "birebir": true,
+    "saglama_5_4a": {
+      "market": {
+        "pozitif_poi": 9560,
+        "pozitif_poi_5_4a": 9560,
+        "kendi_toplam": 93834.0,
+        "duzeltilmis_toplam": 4109567.0,
+        "kendi_toplam_5_4a": 93834.0,
+        "duzeltilmis_toplam_5_4a": 4109567.0
+      },
+      "kafe_restoran": {
+        "pozitif_poi": 35562,
+        "pozitif_poi_5_4a": 35562,
+        "kendi_toplam": 337563.0,
+        "duzeltilmis_toplam": 3865838.0,
+        "not": "5.4a poi_duzeltme kaydında bu iş türü yok; yalnızca pozitif POI sayısı karşılaştırıldı"
+      },
+      "ticari_ofis": {
+        "pozitif_poi": 1402,
+        "pozitif_poi_5_4a": 1402,
+        "kendi_toplam": 13776.0,
+        "duzeltilmis_toplam": 4189625.0,
+        "kendi_toplam_5_4a": 13776.0,
+        "duzeltilmis_toplam_5_4a": 4189625.0
+      },
+      "yazilim_ofisi": {
+        "pozitif_poi": 1986,
+        "pozitif_poi_5_4a": 1986,
+        "kendi_toplam": 19772.0,
+        "duzeltilmis_toplam": 4183629.0,
+        "not": "5.4a poi_duzeltme kaydında bu iş türü yok; yalnızca pozitif POI sayısı karşılaştırıldı"
+      }
+    },
+    "toplam_poi_uyumsuz_hucre": 0
+  },
+  "denetimler": [
+    {
+      "ad": "kalan birim sayısı = önceki sonuçtaki analiz birimi sayısı (244)",
+      "sonuc": true,
+      "deger": 244
+    },
+    {
+      "ad": "birim adları tekil; birim hücreleri dört endeks dosyasında var",
+      "sonuc": true,
+      "deger": 244
+    },
+    {
+      "ad": "merkezilik negatif değil (bütün aday hücreler, dört tür)",
+      "sonuc": true,
+      "deger": 18071
+    },
+    {
+      "ad": "merkezilik NaN değil (birimler)",
+      "sonuc": true,
+      "deger": 244
+    },
+    {
+      "ad": "yolcu ölçüsü negatif/NaN değil",
+      "sonuc": true,
+      "deger": 180.16712328767125
+    },
+    {
+      "ad": "endeks 0-100 aralığında (birimler, dört dosya)",
+      "sonuc": true,
+      "deger": null
+    },
+    {
+      "ad": "yeniden sayılan toplam POI = h3_ozellikler.poi_10dk (bütün aday hücreler; uyumsuz hücre sayısı)",
+      "sonuc": true,
+      "deger": 0
+    },
+    {
+      "ad": "pozitif POI sayıları 5.4a ile aynı (dört tür)",
+      "sonuc": true,
+      "deger": {
+        "market": 9560,
+        "kafe_restoran": 35562,
+        "ticari_ofis": 1402,
+        "yazilim_ofisi": 1986
+      }
+    },
+    {
+      "ad": "Spearman değerleri [-1, 1] aralığında",
+      "sonuc": true,
+      "deger": null
+    },
+    {
+      "ad": "bootstrap: her seri için geçerli çekim sayısı",
+      "sonuc": {
+        "nufus_10dk": 1000,
+        "poi_10dk": 1000,
+        "market_tek:endeks": 1000,
+        "merkezilik:market": 1000,
+        "kafe_restoran:endeks": 1000,
+        "merkezilik:kafe_restoran": 1000,
+        "ticari_ofis:endeks": 1000,
+        "merkezilik:ticari_ofis": 1000,
+        "yazilim_ofisi:endeks": 1000,
+        "merkezilik:yazilim_ofisi": 1000
+      },
+      "deger": null
+    }
+  ]
+}
