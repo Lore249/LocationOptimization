@@ -36,3 +36,5 @@ data/arsiv/
 gecici/
 # Tasks: kullanıcıya özel bekleyen soru listesi git dışı (kullanıcı kararı 2026-12-18)
 tasks/bekleyen-sorular.md
+# Faz 6 uygulama katmanları (türetilmiş; bölge skoru ve aralıkları) depoya girmez (yönetici kararı 2026-12-19)
+data/uygulama/

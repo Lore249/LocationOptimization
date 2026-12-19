@@ -34,7 +34,7 @@ En fazla üç soruluk mesajlar hâlinde sorulur (karar 33).
 - **İş:** çözünürlük 9 hücreleri çözünürlük 8 bölgelerine toplanır (karar 3). Toplama kuralı görev dosyasında, sonuçtan önce yazılır. En iyi 3 bölge döner.
 - **Sıra aralığı:** her bölge için sıra ve %5-%95 sıra aralığı. Aralık, ağırlık denemelerinin her birinde bölgeler yeniden sıralanarak hesaplanır; hücre aralıklarının ortalaması alınmaz. İlçe ya da rakip süzgeci seçilince sıranın bütün şehirdeki mi, seçilenler içindeki mi olduğu görev dosyasında tanımlanır ve kartta yazılır.
 - **İlçe sınırını aşan bölge:** bölge, aday hücrelerinin çoğunun bulunduğu ilçeye yazılır; birden çok ilçe varsa kartta belirtilir (öneri).
-- **Çıktı:** `tools/bolge_birlestir.py`, `tests/test_bolge.py`, `data/uygulama/<sehir>/` altında hazır katmanlar (git dışı önerilir), kısa rapor.
+- **Çıktı:** `tools/bolge_birlestir.py`, `tests/test_bolge.py`, `data/uygulama/<sehir>/` altında hazır katmanlar (git dışı), kısa rapor. Görev: `tasks/faz6-bolge-birlestir.md`.
 - **Başarı ölçütü:** testler boş sonucu, tek hücreli bölgeyi, ilçe süzgecini, eşit skorları ve kısmi kapsamı içerir; İstanbul için elle seçilen 3 bölgenin skoru değerlendirici tarafından bağımsız hesapla doğrulanır; aynı girdi her zaman aynı sonucu verir.
 
 ## 6.2 Streamlit uygulaması (yerel)
@@ -49,7 +49,7 @@ En fazla üç soruluk mesajlar hâlinde sorulur (karar 33).
 - **Kapsam uyarısı:** kısmi kapsamlı ilçede kapsama oranıyla uyarı; hiç kapsanmayan ilçe seçilemez (karar 6, 17). Bilinen veri eksikleri (BİM: Sakarya'da 3, İstanbul'da 75 kayıt) yazılır.
 - **İş türü kalite etiketi** (karar 52; sonuç dosyasından okunur, koda elle yazılmaz). Bütün iş türleri "yalnızca endeks" etiketlidir. Yönetici kararı (2026-12-19):
   - **Kaynak ve anahtarlar:** düzey yalnızca `models/geriye_test_market_tek_istanbul.json` içindeki, sonuçlardan önce kayıtlı temel çizgilere (yalnızca nüfus, yalnızca toplam POI) göre fark etiketlerinden çıkarılır (yol: `yaya_akisi.endeks.<anahtar>.temel_cizgi.{nufus_10dk,poi_10dk}.fark_yorumu`). Anahtarlar: Market = `market_tek`; kafe-restoran, ticari ofis, yazılım ofisi kendi anahtarlarıyla. Eski üç biçimin anahtarları (`market_indirim` vb.) okunmaz. `models/merkezilik_temel_cizgi_istanbul.json` düzeyi belirlemez; yalnızca bilgi olarak gösterilir (sonradan eklenen bilgi amaçlı karşılaştırma).
-  - **Zayıf** (en az bir fark "temel çizgiden düşük"; bugünkü sonuçla Market): "Yalnızca endeks. İstasyon yolcu sayısıyla uyumu şu basit temel çizgilerin altında kaldı: {çizgi adları}." Çizgi adları dosyadan üretilir.
+  - **Zayıf** (en az bir fark "temel çizgiden düşük"; bugünkü sonuçla Market; ayrıca 6.2b kalite kontrolü 40/50'yi geçmeyen iş türü, karar 53): "Yalnızca endeks. İstasyon yolcu sayısıyla uyumu şu basit temel çizgilerin altında kaldı: {çizgi adları}." Çizgi adları dosyadan üretilir.
   - **Sınırlı** (hiçbir fark "temel çizgiden düşük" değil ve en az biri "ayırt edilemiyor"; bugünkü sonuçla kafe-restoran, ticari ofis, yazılım ofisi): "Yalnızca endeks. İstasyon yolcu sayısıyla uyumu şu basit temel çizgilerden ayırt edilemedi: {çizgi adları}."
   - **Orta** (bütün farklar "temel çizgiden yüksek"; bugün hiçbir iş türü): "Yalnızca endeks. İstasyon yolcu sayısıyla uyumu basit temel çizgilerden yüksek." Spearman 0,4'ün altındaysa "0,4 eşiğini geçmedi" eki zorunludur.
   - **Henüz sınanmadı** (sonuç dosyasında anahtarı olmayan iş türü, ör. spor salonu; Sakarya ekranının etiketi 6.4 sonucuna göre belirlenir). Tanınmayan bir `fark_yorumu` değeri gelirse uygulama etiket göstermez, açık hata verir.
@@ -69,14 +69,14 @@ En fazla üç soruluk mesajlar hâlinde sorulur (karar 33).
   2. Kullanıcı onayı.
   3. Endeks, ağırlık duyarlılığı ve diğer endekslerle benzerlik (ilk 20 ortaklığı, Spearman).
   4. Kalite kontrolü: kural ve seed örnekten önce commit edilir; 50 örnek, eşik 40/50. Elle bakış gerekirse satır sayısı ve süre önce bildirilir. Adlı dosyalar git dışı (kural 14).
-- 40/50 geçilmezse "yalnızca endeks" etiketiyle kalır. Yerleşim modeli ayrıca onay ister.
+- 40/50 geçilmezse "yalnızca endeks" ve **Zayıf** etiketle çıkar ve bu raporlanır (karar 53). Yerleşim modeli ayrıca onay ister. Taslak görevi: `tasks/faz6-spor-salonu-profil.md`.
 - Öneri: istasyon yolcu testi spor salonu için çalıştırılırsa eşik (0,4) ve birim listesi değişmez; sonuç ne olursa olsun yazılır.
 
 ## 6.2c Yaş katmanı ölçümü: 20-34 (karar 45)
 - **Kaynak:** WorldPop R2025A yaş-cinsiyet, 100 m, 2025, CC BY 4.0. Gruplar: 20-24, 25-29, 30-34. Dosya adları, boyutlar ve yaş oranlarının idari düzeyi indirmeden önce doğrulanır.
 - **Bilinen erişim sorunu:** `data.worldpop.org` bağlantıyı zaman zaman kesiyor; indirme yeniden deneyen araçla yapılır, olmazsa kullanıcıya bildirilir.
 - **Önce ölçüm:** hücre başına 20-34 payının (20-34 nüfusu / toplam nüfus) ilçe içinde değişip değişmediği.
-- **"Değişmiyor" ölçütü** görev dosyasında, veriye bakılmadan yazılır ve kullanıcı onaylar. Öneri: ilçelerin en az yarısında hücre payının %10-%90 aralığı 2 yüzde puandan darsa "değişmiyor" sayılır. 2 puan bir varsayımdır; kaynağı yoktur.
+- **"Değişmiyor" ölçütü (kullanıcı onayı, karar 53):** ilçelerin en az yarısında, yalnızca aday hücrelerde, 20-34 payının %10-%90 aralığı 2 yüzde puandan darsa "değişmiyor" sayılır. 2 puan keyfi bir varsayımdır, veriye bakmadan sabitlenmiştir ve kaynağı yoktur. Görev: `tasks/faz6-yas-katmani.md`.
 - Sonuç kullanıcıya gösterilir. Değişmiyorsa katman eklenmez ve uygulamada hedef kitle filtresi olmaz.
 - Eklenirse uygulamada "20-34" yazılır ("18-35" değil) ve kartta şu ifade yer alır: "Bölgede oturanları gösterir; orada çalışanları veya gezenleri göstermez."
 

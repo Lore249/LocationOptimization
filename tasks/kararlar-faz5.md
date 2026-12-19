@@ -140,6 +140,11 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - **Yasak ifadeler:** "doğrulandı", "güven", "olasılık", "doğruluk yüzdesi", "model destekli". Kapsam (yönetici kararı): sonuç ekranı, dışa aktarım ve Faz 6'da yeni yazılan kullanıcıya dönük belgeler; eski raporlar tarihsel kayıttır. Test kuralı `tasks/faz6-gorevler.md` 6.2'de.
     - Faz 6 başlar; karar 49'daki "Kapı 5 geçmeden Faz 6 kodu yazılmaz" koşulu kalkar.
 
+53. **Faz 6 başlangıç kararları (kullanıcı, 2026-12-19):**
+    - **Spor salonu (6.2b):** profil taslağı hazırlanır; tanım yalnızca `gym`. Ağırlıklar ayrıca kullanıcı onayına gelir. Kalite kontrolü 40/50'yi geçmezse iş türü "yalnızca endeks" ve **Zayıf** etiketle çıkar ve bu raporlanır.
+    - **Yaş katmanı ölçütü (6.2c), veriye bakılmadan sabitlendi:** ilçelerin en az yarısında, **yalnızca aday hücrelerde** 20-34 yaş payının %10-%90 aralığı 2 yüzde puandan darsa "değişmiyor" sayılır; katman ve hedef kitle filtresi eklenmez. **2 puan keyfi bir varsayımdır, veriye bakmadan sabitlenmiştir ve kaynağı yoktur.** Kaynak: WorldPop R2025A yaş-cinsiyet, 100 m, 2025, CC BY 4.0 (atıf zorunlu); `data/KUNYE.md`'ye kaydedilir. Uygulama ayrıntısı: `tasks/faz6-yas-katmani.md`.
+    - **gecici/scratchpad-tasinan/** silinmez; proje içinde git dışı kalır. Proje bitiminde kullanıcıya yeniden sorulur.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
