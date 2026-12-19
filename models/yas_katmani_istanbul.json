@@ -1,0 +1,767 @@
+{
+ "sehir": "istanbul",
+ "bbox": [
+  28.5,
+  40.8,
+  29.5,
+  41.3
+ ],
+ "h3_cozunurluk": 9,
+ "yil": 2025,
+ "kaynak": "WorldPop R2025A v1 yaş-cinsiyet, constrained (CN), 100 m; DOI 10.5258/SOTON/WP00841; CC BY 4.0",
+ "yas_gruplari": "20-24, 25-29, 30-34 (kadın + erkek); toplam = T_F + T_M",
+ "olcut": {
+  "esik_puan": 2.0,
+  "esik_kosulu": "genislik < esik (kesin)",
+  "yuzdelik": [
+   10,
+   90
+  ],
+  "min_hucre": 10,
+  "karar_kurali": "dar ilçe sayısı x 2 >= sayılan ilçe -> değişmiyor",
+  "yuzdelik_yontemi": "numpy.percentile doğrusal aradeğerleme",
+  "not": "2 puan keyfi bir varsayımdır, veriye bakmadan sabitlenmiştir ve kaynağı yoktur."
+ },
+ "aday_hucre_sayisi": 18071,
+ "dislanan_toplam_sifir_hucre": 248,
+ "kullanilan_hucre": 17823,
+ "sayilan_ilce": 38,
+ "dar_ilce": 38,
+ "karar": "değişmiyor",
+ "ilceler": [
+  {
+   "adm2_pcode": "TUR034001",
+   "hucre": 89,
+   "p10": 18.81759018440522,
+   "p90": 18.817631956753278,
+   "genislik_puan": 4.177234805879948e-05,
+   "dar": true,
+   "ilce": "Adalar"
+  },
+  {
+   "adm2_pcode": "TUR034002",
+   "hucre": 2256,
+   "p10": 26.615589121469945,
+   "p90": 26.615693394094784,
+   "genislik_puan": 0.00010427262483858613,
+   "dar": true,
+   "ilce": "Arnavutkoy"
+  },
+  {
+   "adm2_pcode": "TUR034003",
+   "hucre": 217,
+   "p10": 23.186352360601592,
+   "p90": 23.398838575930657,
+   "genislik_puan": 0.21248621532906498,
+   "dar": true,
+   "ilce": "Atasehir"
+  },
+  {
+   "adm2_pcode": "TUR034004",
+   "hucre": 320,
+   "p10": 24.416366937481502,
+   "p90": 24.416395353625052,
+   "genislik_puan": 2.8416143550202833e-05,
+   "dar": true,
+   "ilce": "Avcilar"
+  },
+  {
+   "adm2_pcode": "TUR034005",
+   "hucre": 193,
+   "p10": 25.20975474845186,
+   "p90": 25.210994989082685,
+   "genislik_puan": 0.0012402406308247294,
+   "dar": true,
+   "ilce": "Bagcilar"
+  },
+  {
+   "adm2_pcode": "TUR034006",
+   "hucre": 142,
+   "p10": 25.218714222471966,
+   "p90": 25.223906894502072,
+   "genislik_puan": 0.0051926720301054274,
+   "dar": true,
+   "ilce": "Bahcelievler"
+  },
+  {
+   "adm2_pcode": "TUR034007",
+   "hucre": 255,
+   "p10": 19.260366813601895,
+   "p90": 19.676468886989827,
+   "genislik_puan": 0.4161020733879326,
+   "dar": true,
+   "ilce": "Bakirkoy"
+  },
+  {
+   "adm2_pcode": "TUR034008",
+   "hucre": 790,
+   "p10": 23.94601394297585,
+   "p90": 23.94612463569126,
+   "genislik_puan": 0.00011069271540975478,
+   "dar": true,
+   "ilce": "Basaksehir"
+  },
+  {
+   "adm2_pcode": "TUR034009",
+   "hucre": 81,
+   "p10": 23.95756010948108,
+   "p90": 24.187704907998484,
+   "genislik_puan": 0.23014479851740433,
+   "dar": true,
+   "ilce": "Bayrampasa"
+  },
+  {
+   "adm2_pcode": "TUR034010",
+   "hucre": 153,
+   "p10": 21.688340837676915,
+   "p90": 21.99765286685325,
+   "genislik_puan": 0.30931202917633627,
+   "dar": true,
+   "ilce": "Besiktas"
+  },
+  {
+   "adm2_pcode": "TUR034011",
+   "hucre": 1677,
+   "p10": 22.39287110848353,
+   "p90": 22.392967720064608,
+   "genislik_puan": 9.66115810783208e-05,
+   "dar": true,
+   "ilce": "Beykoz"
+  },
+  {
+   "adm2_pcode": "TUR034012",
+   "hucre": 325,
+   "p10": 21.950664537997667,
+   "p90": 21.950665996967334,
+   "genislik_puan": 1.4589696668565466e-06,
+   "dar": true,
+   "ilce": "Beylikduzu"
+  },
+  {
+   "adm2_pcode": "TUR034013",
+   "hucre": 74,
+   "p10": 25.497899148156385,
+   "p90": 25.58616617801501,
+   "genislik_puan": 0.08826702985862411,
+   "dar": true,
+   "ilce": "Beyoglu"
+  },
+  {
+   "adm2_pcode": "TUR034014",
+   "hucre": 833,
+   "p10": 21.61752836604364,
+   "p90": 21.61763109024233,
+   "genislik_puan": 0.00010272419869039595,
+   "dar": true,
+   "ilce": "Buyukcekmece"
+  },
+  {
+   "adm2_pcode": "TUR034015",
+   "hucre": 682,
+   "p10": 20.49153404621986,
+   "p90": 20.491775437352416,
+   "genislik_puan": 0.00024139113255472466,
+   "dar": true,
+   "ilce": "Catalca"
+  },
+  {
+   "adm2_pcode": "TUR034016",
+   "hucre": 780,
+   "p10": 24.967131657284092,
+   "p90": 24.967210795811173,
+   "genislik_puan": 7.913852708085756e-05,
+   "dar": true,
+   "ilce": "Cekmekoy"
+  },
+  {
+   "adm2_pcode": "TUR034017",
+   "hucre": 149,
+   "p10": 25.681349834946364,
+   "p90": 26.230365316533028,
+   "genislik_puan": 0.5490154815866646,
+   "dar": true,
+   "ilce": "Esenler"
+  },
+  {
+   "adm2_pcode": "TUR034018",
+   "hucre": 370,
+   "p10": 26.76605213977617,
+   "p90": 26.92286864543971,
+   "genislik_puan": 0.15681650566353866,
+   "dar": true,
+   "ilce": "Esenyurt"
+  },
+  {
+   "adm2_pcode": "TUR034019",
+   "hucre": 1232,
+   "p10": 24.61939751828636,
+   "p90": 24.619543322389262,
+   "genislik_puan": 0.0001458041029032131,
+   "dar": true,
+   "ilce": "Eyupsultan"
+  },
+  {
+   "adm2_pcode": "TUR034020",
+   "hucre": 130,
+   "p10": 23.87542674305548,
+   "p90": 23.8754272463167,
+   "genislik_puan": 5.032612193645036e-07,
+   "dar": true,
+   "ilce": "Fatih"
+  },
+  {
+   "adm2_pcode": "TUR034021",
+   "hucre": 99,
+   "p10": 24.074602573365354,
+   "p90": 24.132724350246423,
+   "genislik_puan": 0.058121776881069565,
+   "dar": true,
+   "ilce": "Gaziosmanpasa"
+  },
+  {
+   "adm2_pcode": "TUR034022",
+   "hucre": 60,
+   "p10": 25.21171534029884,
+   "p90": 25.27007111472035,
+   "genislik_puan": 0.05835577442150708,
+   "dar": true,
+   "ilce": "Gungoren"
+  },
+  {
+   "adm2_pcode": "TUR034023",
+   "hucre": 213,
+   "p10": 20.048488390263437,
+   "p90": 20.048489015631368,
+   "genislik_puan": 6.25367931661458e-07,
+   "dar": true,
+   "ilce": "Kadikoy"
+  },
+  {
+   "adm2_pcode": "TUR034024",
+   "hucre": 124,
+   "p10": 26.89630302888469,
+   "p90": 27.209393363914014,
+   "genislik_puan": 0.3130903350293224,
+   "dar": true,
+   "ilce": "Kagithane"
+  },
+  {
+   "adm2_pcode": "TUR034025",
+   "hucre": 308,
+   "p10": 23.027531382756592,
+   "p90": 23.059994846608376,
+   "genislik_puan": 0.03246346385178356,
+   "dar": true,
+   "ilce": "Kartal"
+  },
+  {
+   "adm2_pcode": "TUR034026",
+   "hucre": 329,
+   "p10": 24.841636976923358,
+   "p90": 24.8416381499766,
+   "genislik_puan": 1.1730532420983764e-06,
+   "dar": true,
+   "ilce": "Kucukcekmece"
+  },
+  {
+   "adm2_pcode": "TUR034027",
+   "hucre": 422,
+   "p10": 24.66567489790753,
+   "p90": 24.66570171129004,
+   "genislik_puan": 2.6813382511647887e-05,
+   "dar": true,
+   "ilce": "Maltepe"
+  },
+  {
+   "adm2_pcode": "TUR034028",
+   "hucre": 991,
+   "p10": 24.475130099669606,
+   "p90": 24.47519488431675,
+   "genislik_puan": 6.478464714376742e-05,
+   "dar": true,
+   "ilce": "Pendik"
+  },
+  {
+   "adm2_pcode": "TUR034029",
+   "hucre": 388,
+   "p10": 26.618221726834786,
+   "p90": 26.618263986165665,
+   "genislik_puan": 4.225933087909084e-05,
+   "dar": true,
+   "ilce": "Sancaktepe"
+  },
+  {
+   "adm2_pcode": "TUR034030",
+   "hucre": 1022,
+   "p10": 23.37075159882455,
+   "p90": 23.370810333833425,
+   "genislik_puan": 5.873500887432215e-05,
+   "dar": true,
+   "ilce": "Sariyer"
+  },
+  {
+   "adm2_pcode": "TUR034032",
+   "hucre": 229,
+   "p10": 26.681852945405996,
+   "p90": 26.68186533541735,
+   "genislik_puan": 1.2390011352891861e-05,
+   "dar": true,
+   "ilce": "Sultanbeyli"
+  },
+  {
+   "adm2_pcode": "TUR034033",
+   "hucre": 284,
+   "p10": 25.481653774642147,
+   "p90": 25.481689347598618,
+   "genislik_puan": 3.5572956470275585e-05,
+   "dar": true,
+   "ilce": "Sultangazi"
+  },
+  {
+   "adm2_pcode": "TUR034034",
+   "hucre": 726,
+   "p10": 20.67395253003754,
+   "p90": 20.674289467999138,
+   "genislik_puan": 0.00033693796159894873,
+   "dar": true,
+   "ilce": "Sile"
+  },
+  {
+   "adm2_pcode": "TUR034035",
+   "hucre": 94,
+   "p10": 26.71096867234114,
+   "p90": 27.209393409797478,
+   "genislik_puan": 0.49842473745633953,
+   "dar": true,
+   "ilce": "Sisli"
+  },
+  {
+   "adm2_pcode": "TUR034036",
+   "hucre": 996,
+   "p10": 24.686579604715448,
+   "p90": 24.686627239854268,
+   "genislik_puan": 4.763513882011239e-05,
+   "dar": true,
+   "ilce": "Tuzla"
+  },
+  {
+   "adm2_pcode": "TUR034037",
+   "hucre": 386,
+   "p10": 24.444785155090027,
+   "p90": 24.464996312180027,
+   "genislik_puan": 0.020211157089999432,
+   "dar": true,
+   "ilce": "Umraniye"
+  },
+  {
+   "adm2_pcode": "TUR034038",
+   "hucre": 305,
+   "p10": 23.805799884474215,
+   "p90": 23.805800699647087,
+   "genislik_puan": 8.151728714267392e-07,
+   "dar": true,
+   "ilce": "Uskudar"
+  },
+  {
+   "adm2_pcode": "TUR034039",
+   "hucre": 99,
+   "p10": 26.446564170145365,
+   "p90": 27.185755209978613,
+   "genislik_puan": 0.7391910398332477,
+   "dar": true,
+   "ilce": "Zeytinburnu"
+  }
+ ],
+ "sayilmayan_ilceler": [],
+ "genel_pay_ozeti_yuzde": {
+  "hucre": 17823,
+  "min": 18.81749010240589,
+  "p10": 20.674146684237556,
+  "medyan": 24.47516306047365,
+  "p90": 26.615658836021606,
+  "maks": 27.209395012265414
+ },
+ "duyarlilik_toplam_50_alti_cikarildi": {
+  "esik_toplam": 50.0,
+  "not": "yalnızca bilgi; karar değişmez",
+  "kullanilan_hucre": 10195,
+  "sayilan_ilce": 38,
+  "dar_ilce": 38,
+  "karar": "değişmiyor",
+  "sayilmayan_ilceler": [],
+  "ilceler": [
+   {
+    "adm2_pcode": "TUR034001",
+    "hucre": 39,
+    "p10": 18.81760741597807,
+    "p90": 18.817610602796883,
+    "genislik_puan": 3.1868188123951313e-06,
+    "dar": true,
+    "ilce": "Adalar"
+   },
+   {
+    "adm2_pcode": "TUR034002",
+    "hucre": 687,
+    "p10": 26.615648266614222,
+    "p90": 26.615653376813885,
+    "genislik_puan": 5.110199662539117e-06,
+    "dar": true,
+    "ilce": "Arnavutkoy"
+   },
+   {
+    "adm2_pcode": "TUR034003",
+    "hucre": 217,
+    "p10": 23.186352360601592,
+    "p90": 23.398838575930657,
+    "genislik_puan": 0.21248621532906498,
+    "dar": true,
+    "ilce": "Atasehir"
+   },
+   {
+    "adm2_pcode": "TUR034004",
+    "hucre": 244,
+    "p10": 24.4163777985744,
+    "p90": 24.416380733476313,
+    "genislik_puan": 2.9349019143865007e-06,
+    "dar": true,
+    "ilce": "Avcilar"
+   },
+   {
+    "adm2_pcode": "TUR034005",
+    "hucre": 193,
+    "p10": 25.20975474845186,
+    "p90": 25.210994989082685,
+    "genislik_puan": 0.0012402406308247294,
+    "dar": true,
+    "ilce": "Bagcilar"
+   },
+   {
+    "adm2_pcode": "TUR034006",
+    "hucre": 142,
+    "p10": 25.218714222471966,
+    "p90": 25.223906894502072,
+    "genislik_puan": 0.0051926720301054274,
+    "dar": true,
+    "ilce": "Bahcelievler"
+   },
+   {
+    "adm2_pcode": "TUR034007",
+    "hucre": 245,
+    "p10": 19.260366945228217,
+    "p90": 19.788227391385764,
+    "genislik_puan": 0.5278604461575469,
+    "dar": true,
+    "ilce": "Bakirkoy"
+   },
+   {
+    "adm2_pcode": "TUR034008",
+    "hucre": 577,
+    "p10": 23.94601970664353,
+    "p90": 23.946026561186034,
+    "genislik_puan": 6.854542505152494e-06,
+    "dar": true,
+    "ilce": "Basaksehir"
+   },
+   {
+    "adm2_pcode": "TUR034009",
+    "hucre": 81,
+    "p10": 23.95756010948108,
+    "p90": 24.187704907998484,
+    "genislik_puan": 0.23014479851740433,
+    "dar": true,
+    "ilce": "Bayrampasa"
+   },
+   {
+    "adm2_pcode": "TUR034010",
+    "hucre": 153,
+    "p10": 21.688340837676915,
+    "p90": 21.99765286685325,
+    "genislik_puan": 0.30931202917633627,
+    "dar": true,
+    "ilce": "Besiktas"
+   },
+   {
+    "adm2_pcode": "TUR034011",
+    "hucre": 523,
+    "p10": 22.392911838564885,
+    "p90": 22.392917909358943,
+    "genislik_puan": 6.070794057677631e-06,
+    "dar": true,
+    "ilce": "Beykoz"
+   },
+   {
+    "adm2_pcode": "TUR034012",
+    "hucre": 325,
+    "p10": 21.950664537997667,
+    "p90": 21.950665996967334,
+    "genislik_puan": 1.4589696668565466e-06,
+    "dar": true,
+    "ilce": "Beylikduzu"
+   },
+   {
+    "adm2_pcode": "TUR034013",
+    "hucre": 74,
+    "p10": 25.497899148156385,
+    "p90": 25.58616617801501,
+    "genislik_puan": 0.08826702985862411,
+    "dar": true,
+    "ilce": "Beyoglu"
+   },
+   {
+    "adm2_pcode": "TUR034014",
+    "hucre": 472,
+    "p10": 21.617596432193935,
+    "p90": 21.617601221903602,
+    "genislik_puan": 4.7897096671079e-06,
+    "dar": true,
+    "ilce": "Buyukcekmece"
+   },
+   {
+    "adm2_pcode": "TUR034015",
+    "hucre": 43,
+    "p10": 20.491629595103547,
+    "p90": 20.491640875325707,
+    "genislik_puan": 1.1280222160792164e-05,
+    "dar": true,
+    "ilce": "Catalca"
+   },
+   {
+    "adm2_pcode": "TUR034016",
+    "hucre": 367,
+    "p10": 24.967162518329165,
+    "p90": 24.967167710071838,
+    "genislik_puan": 5.191742673105182e-06,
+    "dar": true,
+    "ilce": "Cekmekoy"
+   },
+   {
+    "adm2_pcode": "TUR034017",
+    "hucre": 129,
+    "p10": 25.681349834946364,
+    "p90": 26.230365188047095,
+    "genislik_puan": 0.5490153531007316,
+    "dar": true,
+    "ilce": "Esenler"
+   },
+   {
+    "adm2_pcode": "TUR034018",
+    "hucre": 370,
+    "p10": 26.76605213977617,
+    "p90": 26.92286864543971,
+    "genislik_puan": 0.15681650566353866,
+    "dar": true,
+    "ilce": "Esenyurt"
+   },
+   {
+    "adm2_pcode": "TUR034019",
+    "hucre": 390,
+    "p10": 24.619449796475305,
+    "p90": 24.61945763816129,
+    "genislik_puan": 7.841685984999458e-06,
+    "dar": true,
+    "ilce": "Eyupsultan"
+   },
+   {
+    "adm2_pcode": "TUR034020",
+    "hucre": 130,
+    "p10": 23.87542674305548,
+    "p90": 23.8754272463167,
+    "genislik_puan": 5.032612193645036e-07,
+    "dar": true,
+    "ilce": "Fatih"
+   },
+   {
+    "adm2_pcode": "TUR034021",
+    "hucre": 99,
+    "p10": 24.074602573365354,
+    "p90": 24.132724350246423,
+    "genislik_puan": 0.058121776881069565,
+    "dar": true,
+    "ilce": "Gaziosmanpasa"
+   },
+   {
+    "adm2_pcode": "TUR034022",
+    "hucre": 60,
+    "p10": 25.21171534029884,
+    "p90": 25.27007111472035,
+    "genislik_puan": 0.05835577442150708,
+    "dar": true,
+    "ilce": "Gungoren"
+   },
+   {
+    "adm2_pcode": "TUR034023",
+    "hucre": 213,
+    "p10": 20.048488390263437,
+    "p90": 20.048489015631368,
+    "genislik_puan": 6.25367931661458e-07,
+    "dar": true,
+    "ilce": "Kadikoy"
+   },
+   {
+    "adm2_pcode": "TUR034024",
+    "hucre": 121,
+    "p10": 27.067173933106023,
+    "p90": 27.209393367160835,
+    "genislik_puan": 0.1422194340548124,
+    "dar": true,
+    "ilce": "Kagithane"
+   },
+   {
+    "adm2_pcode": "TUR034025",
+    "hucre": 265,
+    "p10": 23.027531474066596,
+    "p90": 23.047283872100422,
+    "genislik_puan": 0.01975239803382678,
+    "dar": true,
+    "ilce": "Kartal"
+   },
+   {
+    "adm2_pcode": "TUR034026",
+    "hucre": 315,
+    "p10": 24.841637125502945,
+    "p90": 24.841637957204796,
+    "genislik_puan": 8.317018505010765e-07,
+    "dar": true,
+    "ilce": "Kucukcekmece"
+   },
+   {
+    "adm2_pcode": "TUR034027",
+    "hucre": 325,
+    "p10": 24.665688201708953,
+    "p90": 24.665691043353306,
+    "genislik_puan": 2.8416443527135016e-06,
+    "dar": true,
+    "ilce": "Maltepe"
+   },
+   {
+    "adm2_pcode": "TUR034028",
+    "hucre": 578,
+    "p10": 24.475162497678465,
+    "p90": 24.475166059044916,
+    "genislik_puan": 3.561366451521053e-06,
+    "dar": true,
+    "ilce": "Pendik"
+   },
+   {
+    "adm2_pcode": "TUR034029",
+    "hucre": 308,
+    "p10": 26.618255492862893,
+    "p90": 26.618257887932785,
+    "genislik_puan": 2.3950698917474256e-06,
+    "dar": true,
+    "ilce": "Sancaktepe"
+   },
+   {
+    "adm2_pcode": "TUR034030",
+    "hucre": 543,
+    "p10": 23.370780449293406,
+    "p90": 23.37078460262771,
+    "genislik_puan": 4.153334305811995e-06,
+    "dar": true,
+    "ilce": "Sariyer"
+   },
+   {
+    "adm2_pcode": "TUR034032",
+    "hucre": 207,
+    "p10": 26.68186339031969,
+    "p90": 26.681865238236917,
+    "genislik_puan": 1.847917225461515e-06,
+    "dar": true,
+    "ilce": "Sultanbeyli"
+   },
+   {
+    "adm2_pcode": "TUR034033",
+    "hucre": 225,
+    "p10": 25.48168301181453,
+    "p90": 25.481687905700653,
+    "genislik_puan": 4.89388612479047e-06,
+    "dar": true,
+    "ilce": "Sultangazi"
+   },
+   {
+    "adm2_pcode": "TUR034034",
+    "hucre": 47,
+    "p10": 20.674091161008846,
+    "p90": 20.674100769453176,
+    "genislik_puan": 9.608444329956e-06,
+    "dar": true,
+    "ilce": "Sile"
+   },
+   {
+    "adm2_pcode": "TUR034035",
+    "hucre": 94,
+    "p10": 26.71096867234114,
+    "p90": 27.209393409797478,
+    "genislik_puan": 0.49842473745633953,
+    "dar": true,
+    "ilce": "Sisli"
+   },
+   {
+    "adm2_pcode": "TUR034036",
+    "hucre": 621,
+    "p10": 24.686612236712115,
+    "p90": 24.68661637537444,
+    "genislik_puan": 4.1386623266248534e-06,
+    "dar": true,
+    "ilce": "Tuzla"
+   },
+   {
+    "adm2_pcode": "TUR034037",
+    "hucre": 369,
+    "p10": 24.437737384429518,
+    "p90": 24.464996263101334,
+    "genislik_puan": 0.027258878671815978,
+    "dar": true,
+    "ilce": "Umraniye"
+   },
+   {
+    "adm2_pcode": "TUR034038",
+    "hucre": 305,
+    "p10": 23.805799884474215,
+    "p90": 23.805800699647087,
+    "genislik_puan": 8.151728714267392e-07,
+    "dar": true,
+    "ilce": "Uskudar"
+   },
+   {
+    "adm2_pcode": "TUR034039",
+    "hucre": 99,
+    "p10": 26.446564170145365,
+    "p90": 27.185755209978613,
+    "genislik_puan": 0.7391910398332477,
+    "dar": true,
+    "ilce": "Zeytinburnu"
+   }
+  ]
+ },
+ "nufus_karsilastirma": {
+  "bbox_nufus_mevcut_toplam": 16423820.922176229,
+  "bbox_yas_dosyalari_toplam_T_F_T_M": 16423820.864997061,
+  "bbox_20_34_toplam": 4042469.106047856,
+  "aday_nufus_mevcut_toplam": 15951863.324734166,
+  "aday_yas_dosyalari_toplam": 15951863.270976746,
+  "aday_goreli_fark_yuzde": -3.369977457514037e-07,
+  "fark_esigi_yuzde": 2.0,
+  "fark_esigi_asildi": false,
+  "aday_20_34_toplam": 3926889.6027762387,
+  "aday_toplam_sifir_hucre": 248,
+  "aday_mevcut_nufus_sifir_hucre": 248,
+  "aday_toplam_ve_mevcut_nufus_ikisi_sifir": 248,
+  "aday_hucre_basi_korelasyon_mevcut_nufus_ve_yas_toplam": 1.0,
+  "aday_hucre_basi_mutlak_fark_maks": 0.00016021728515625,
+  "pay_yuzde_maks_tum_hucre": 27.209395012265414,
+  "yas_rasteri_kaynak_toplamlari_kirpik": {
+   "f_20": 594743.3787756287,
+   "f_25": 705804.4807050427,
+   "f_30": 695158.6865427819,
+   "m_20": 614378.3264245563,
+   "m_25": 723117.907602825,
+   "m_30": 709266.3259970215
+  },
+  "toplam_rasteri_kaynak_toplamlari_kirpik": {
+   "T_F": 8244659.308378015,
+   "T_M": 8179161.556619044
+  },
+  "h3_tablosu_disina_dusen_hucre": 0
+ }
+}
