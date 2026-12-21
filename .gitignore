@@ -38,3 +38,8 @@ gecici/
 tasks/bekleyen-sorular.md
 # Faz 6 uygulama katmanları (türetilmiş; bölge skoru ve aralıkları) depoya girmez (yönetici kararı 2026-12-19)
 data/uygulama/
+
+# Spor salonu kalite kontrolü (6.2b): adlı kontrol tablosu git dışı (kural 14)
+reports/spor-salonu-kontrol-istanbul.md
+# Spor salonu kalite kontrolü örneği (ad içerir): git dışı; ad taraması bu dosyayı kaynak olarak okur (kural 14)
+models/spor_salonu_ornek_istanbul.csv

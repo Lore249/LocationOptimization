@@ -1,8 +1,8 @@
 {
   "is_turu": "spor_salonu",
-  "durum": "taslak, kullanıcı onayı bekliyor",
-  "onay_tarihi": null,
-  "onaylayan": null,
+  "durum": "onayli",
+  "onay_tarihi": "2026-12-19",
+  "onaylayan": "kullanıcı",
   "ilgili_kitle": "Yerleşik nüfus ve çalışanlar (evine ya da işine yakın salonu seçenler)",
   "bilesenler": [
     {
@@ -14,7 +14,7 @@
       "isaret": "+",
       "agirlik": 0.35,
       "agirlik_durumu": "varsayilan",
-      "gerekce": "Üyelerin büyük bölümünün evine yakın salonu seçtiği varsayımıyla yürüme erişimindeki yerleşik nüfus talebin ana ölçüsüdür (varsayım, atıf yok).",
+      "gerekce": "Üyelerin büyük bölümünün evine yakın salonu seçtiği varsayımıyla yürüme erişimindeki yerleşik nüfus talebin ana ölçüsüdür (varsayım, atıf yok). Varsayılan, kaynaksız; ev yakınlığı varsayımı (karar 54).",
       "vekil": true,
       "vekil_neyin_yerine": "hane sayısı",
       "ozellik_sutunu": "nufus_10dk",
@@ -29,11 +29,11 @@
       "isaret": "+",
       "agirlik": 0.15,
       "agirlik_durumu": "varsayilan",
-      "gerekce": "Gündüz nüfusu verisi olmadığından ofis POI sayısı, işine yakın salon arayan çalışan kitlesinin vekilidir (varsayım, atıf yok).",
+      "gerekce": "Gündüz nüfusu verisi olmadığından ofis POI sayısı, işine yakın salon arayan çalışan kitlesinin vekilidir (varsayım, atıf yok). Varsayılan, kaynaksız; ev yakınlığı varsayımı (karar 54).",
       "vekil": true,
       "vekil_neyin_yerine": "gündüz nüfusu",
-      "ozellik_sutunu": "kat10_spor_salonu_ofis_yogunlugu (üretilecek; küme ticari ofis profilindeki kat10_ticari_ofis_ofis_yogunlugu ile aynı, onaydan sonra yeniden kullanılabilir)",
-      "ozellik_dosyasi": "features/kategori_10dk_istanbul.parquet"
+      "ozellik_sutunu": "kat10_spor_salonu_ofis_yogunlugu",
+      "ozellik_dosyasi": "features/spor_salonu_ozellik_istanbul.parquet"
     },
     {
       "ad": "ulasim",
@@ -44,11 +44,11 @@
       "isaret": "+",
       "agirlik": 0.1,
       "agirlik_durumu": "varsayilan",
-      "gerekce": "Duraklara yakınlık işe gidiş-dönüş yolunda salona uğranabilirliğin vekilidir; Overture durak kapsamı eksik olabileceğinden düşük ağırlık (varsayım, atıf yok).",
+      "gerekce": "Duraklara yakınlık işe gidiş-dönüş yolunda salona uğranabilirliğin vekilidir; Overture durak kapsamı eksik olabileceğinden düşük ağırlık (varsayım, atıf yok). Varsayılan, kaynaksız; ev yakınlığı varsayımı (karar 54).",
       "vekil": false,
       "vekil_neyin_yerine": null,
-      "ozellik_sutunu": "kat10_spor_salonu_ulasim (üretilecek; küme kat10_ticari_ofis_ulasim ile aynı, onaydan sonra yeniden kullanılabilir)",
-      "ozellik_dosyasi": "features/kategori_10dk_istanbul.parquet"
+      "ozellik_sutunu": "kat10_spor_salonu_ulasim",
+      "ozellik_dosyasi": "features/spor_salonu_ozellik_istanbul.parquet"
     },
     {
       "ad": "isik",
@@ -59,7 +59,7 @@
       "isaret": "+",
       "agirlik": 0.15,
       "agirlik_durumu": "varsayilan",
-      "gerekce": "Üyelik ücreti ödeme gücü için doğrulanmamış bir refah vekili olarak gece ışığı kullanılır; market profilindeki 0,15 ağırlık örnek alındı (varsayım).",
+      "gerekce": "Üyelik ücreti ödeme gücü için doğrulanmamış bir refah vekili olarak gece ışığı kullanılır; market profilindeki 0,15 ağırlık örnek alındı (varsayım). Varsayılan, kaynaksız; ev yakınlığı varsayımı (karar 54).",
       "vekil": false,
       "vekil_neyin_yerine": null,
       "ozellik_sutunu": "isik",
@@ -74,11 +74,11 @@
       "isaret": "-",
       "agirlik": 0.25,
       "agirlik_durumu": "varsayilan",
-      "gerekce": "Üyeler yürüme mesafesindeki salonlar arasında paylaşıldığı için (kullanıcı kararı, 2026-12-19) aynı tanımdaki salon sayısı negatif yönlü arz baskısıdır; ağırlık varsayımdır.",
+      "gerekce": "Üyeler yürüme mesafesindeki salonlar arasında paylaşıldığı için (kullanıcı kararı, 2026-12-19) aynı tanımdaki salon sayısı negatif yönlü arz baskısıdır; ağırlık varsayımdır. Varsayılan, kaynaksız; ev yakınlığı varsayımı (karar 54).",
       "vekil": false,
       "vekil_neyin_yerine": null,
-      "ozellik_sutunu": "kat10_spor_salonu_rakip (üretilecek; onaydan sonra)",
-      "ozellik_dosyasi": "features/kategori_10dk_istanbul.parquet"
+      "ozellik_sutunu": "kat10_spor_salonu_rakip",
+      "ozellik_dosyasi": "features/spor_salonu_ozellik_istanbul.parquet"
     }
   ],
   "agirlik_toplami": 1.0,
@@ -105,7 +105,7 @@
     },
     {
       "ad": "yas_katmani_20_34",
-      "neden": "Faz 6.2c ölçümü bitmedi; ilçe içinde değişmiyorsa eklenmeyecek (karar 45, 53)",
+      "neden": "Faz 6.2c ölçümü sonucu 'değişmiyor' (38/38 ilçe dar); katman eklenmez (karar 53)",
       "agirlik": null
     },
     {
@@ -136,5 +136,5 @@
       "neden": "karar 8: bütçe ve alan girdisi yok"
     }
   ],
-  "onay_notu": "TASLAK; ağırlıklar kullanıcı onayına gelir ve onaydan önce kesin sayılmaz (karar 53). Endeks bu dosyadan hesaplanmadı. Onaydan sonra yöntem mevcut profillerle aynıdır: bileşenler aday hücrelerde yüzdelik sırasına çevrilir ('-' için 1 - yüzdelik), ağırlıklı toplam alınır; sıra aralığı 1.000 deneme, seed 20261208, çarpan 0,8-1,2 (geniş duyarlılık 0,5-1,5). Tanım: yalnızca Overture taxonomy.primary = gym (tasks/kararlar-faz5.md karar 45, 53). Kalite kontrolü kuralı: tasks/faz6-spor-salonu-kalite-kurali.md; 40/50 geçilmezse iş türü yalnızca endeks ve Zayıf etiketle çıkar."
+  "onay_notu": "Ağırlıklar kullanıcı tarafından 2026-12-19'da onaylandı (karar 54): nüfus 0,35, ofis yoğunluğu 0,15, ulaşım 0,10, gece ışığı 0,15, çevredeki salon sayısı 0,25 (negatif). Varsayılan, kaynaksız; ev yakınlığı varsayımı; her bileşenin ağırlık durumu 'varsayilan' kalır. Yöntem mevcut profillerle aynıdır: bileşenler aday hücrelerde yüzdelik sırasına çevrilir ('-' için 1 - yüzdelik), ağırlıklı toplam alınır; sıra aralığı 1.000 deneme, seed 20261208, çarpan 0,8-1,2 (geniş duyarlılık 0,5-1,5). Tanım: yalnızca Overture taxonomy.primary = gym (karar 45, 53). Kalite kontrolü kuralı: tasks/faz6-spor-salonu-kalite-kurali.md; 40/50 geçilmezse iş türü yalnızca endeks ve Zayıf etiketle çıkar. Bu endeks yaya akışı testine girmedi; göreli, doğrulanmamış bir ön eleme göstergesidir."
 }

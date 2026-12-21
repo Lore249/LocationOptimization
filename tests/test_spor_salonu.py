@@ -20,11 +20,14 @@ def _profil():
 
 
 # ---------------- profil taslağı ----------------
-def test_taslak_durumu_ve_ad_yok():
+def test_onayli_durum():
+    """Karar 54 (2026-12-19): ağırlıklar kullanıcı tarafından onaylandı; ağırlık durumu 'varsayilan' kalır."""
     p = _profil()
     assert p["is_turu"] == "spor_salonu"
-    assert p["durum"] == "taslak, kullanıcı onayı bekliyor"
-    assert p["onay_tarihi"] is None and p["onaylayan"] is None
+    assert p["durum"] == "onayli"
+    assert p["onay_tarihi"] == "2026-12-19" and p["onaylayan"] == "kullanıcı"
+    w = {b["ad"]: b["agirlik"] for b in p["bilesenler"]}
+    assert w == {"nufus": 0.35, "ofis_yogunlugu": 0.15, "ulasim": 0.10, "isik": 0.15, "rakip": 0.25}
 
 
 def test_agirlik_toplami_isaret_ve_durum():
@@ -35,14 +38,21 @@ def test_agirlik_toplami_isaret_ve_durum():
     assert all(b["agirlik_durumu"] == "varsayilan" for b in p["bilesenler"])
     isaret = {b["ad"]: b["isaret"] for b in p["bilesenler"]}
     assert isaret["rakip"] == "-" and sum(v == "-" for v in isaret.values()) == 1
-    for b in p["bilesenler"]:  # her ağırlığın tek cümle gerekçesi
-        assert b["gerekce"].strip().endswith(".") and b["gerekce"].count(". ") == 0
+    for b in p["bilesenler"]:  # her ağırlığın gerekçesi: tek cümle + karar 54 notu
+        assert b["gerekce"].endswith(" Varsayılan, kaynaksız; ev yakınlığı varsayımı (karar 54).")
+        assert b["gerekce"].count(". ") == 1
 
 
-def test_profil_oku_taslagi_reddeder():
-    """Onaylanmamış ağırlık endekse girmez: mevcut okuyucu taslak durumunu kabul etmez."""
+def test_profil_oku_onayli_profili_okur_taslagi_reddeder(tmp_path):
+    """Mevcut okuyucu onaylı profili olduğu gibi okur (okuyucu değişmedi); onaysız durumu hâlâ reddeder."""
+    p = en.profil_oku(PROFIL)
+    assert p["durum"] in en.KABUL_DURUM
+    taslak = _profil()
+    taslak["durum"] = "taslak, kullanıcı onayı bekliyor"
+    y = tmp_path / "taslak.json"
+    y.write_text(json.dumps(taslak, ensure_ascii=False), encoding="utf-8")
     with pytest.raises(en.EndeksHatasi):
-        en.profil_oku(PROFIL)
+        en.profil_oku(y)
 
 
 def test_sutun_cozumu_mevcut_okuyucuyla():
