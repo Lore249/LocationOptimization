@@ -149,6 +149,14 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - Spor salonu ağırlıkları onaylandı: nüfus 0,35 (+), ofis yoğunluğu 0,15 (+), ulaşım 0,10 (+), gece ışığı 0,15 (+), çevredeki spor salonu sayısı 0,25 (−). **Varsayılan, kaynaksız; ev yakınlığı varsayımı.** Uygulamada ağırlık etiketi "varsayılan" kalır. Okul yoğunluğu profilde yok. Yaş katmanı eklenmez (6.2c sonucu "değişmiyor", karar 53).
     - Mevcut nüfus rasterının DOI kaydı WP00840 (1 km ürünü) yerine WP00839 (100 m ürünü) olarak düzeltildi: `data/KUNYE.md`, `ATTRIBUTION.md`, `tools/nufus_cek.py` (yorum), `tasks/faz1-araclar.md`. Eski raporlardaki WP00840 geçişleri tarihsel kayıttır. Veri ve sonuçlar değişmez.
 
+55. **Spor salonu kalite kontrolü geçmedi (kullanıcı, 2026-12-21):**
+    - Kontrol tablosunun 13 satırı (1, 10, 13, 14, 16, 19, 21, 24, 28, 32, 44, 47, 49) "uygun değil" etiketlendi. **Kullanıcı adına vekil etiketi; insan elle kontrolü yapılmadı.** Etiketleri kullanıcı adına Claude (sohbet asistanı) verdi; yalnızca tablodaki ad, kategori ve confidence alanlarına baktı, web araması yapmadı. İnsan kontrolü gibi sunulmaz.
+    - Kalan 37 satır etiketlenmedi: en çok 37/50 uygun çıkabileceği için 40/50 eşiği geçilemez. Kural dosyasındaki "kullanıcı kontrolünden sonra kesinleşir" koşulu, kullanıcının bu yazılı kararıyla karşılandı sayılır.
+    - Sonuç: iş türü "yalnızca endeks" ve **Zayıf** etiketle çıkar (karar 53); metin sonuç dosyasından (`models/kalite_kontrol_spor_salonu_istanbul.json`) okunur.
+    - Kalite kontrolü bir makullük testidir, kanıt değildir; sonuç ileride insan kontrolüyle değişebilir.
+    - Spor salonu kartına not: "Bu endeks nüfus sıralamasına çok yakın (Spearman 0,939)." Değer sonuç dosyasından okunur.
+    - Görev: `tasks/faz6-spor-salonu-bolge.md`.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
