@@ -13,7 +13,8 @@ Dayanak: `reports/rapor4.md` Bölüm 5 ve Faz 6; çelişen yerde `tasks/kararlar
 | 3 | 6.2 Streamlit uygulaması (İstanbul, dört iş türü) | model-ajani | 6.1 |
 | 4 | 6.2b Spor salonu | model-ajani | Kapı 5; profil ağırlıklarına kullanıcı onayı |
 | 5 | 6.2c Yaş katmanı ölçümü (20-34) | veri-ajani, hesaplama-ajani | Kapı 5; "değişmiyor" ölçütüne kullanıcı onayı |
-| 6 | 6.3 Sakarya veri hattı | veri-ajani | Kapı 5 |
+| 5b | 6.2d Sade arayüz (karar 56; `tasks/faz6-sade-arayuz.md`) | model-ajani | 6.2; 6.3'ten önce biter, kota sıkışırsa önceliklidir |
+| 6 | 6.3 Sakarya veri hattı | veri-ajani | Kapı 5; 6.2d'ye paralel başlayabilir |
 | 7 | 6.4 Sakarya endeksi ve testleri | model-ajani | 6.3; kullanıcının yaya sayımı |
 | 8 | 6.5 3D altıgen (isteğe bağlı) | veri-ajani | 6.2; en son |
 
@@ -58,7 +59,7 @@ En fazla üç soruluk mesajlar hâlinde sorulur (karar 33).
   - Zayıf etiket görsel olarak da Sınırlı'dan ayrılır (ör. farklı renk); test, bugünkü dosyalarla Market'in Zayıf, diğer üçünün Sınırlı çıktığını, uydurma dosyalarla dört düzeyin ve hata durumunun doğru seçildiğini sınar.
 - **"Çok yakın" cümlesi:** `app/sorgu.py` içindeki `YAKIN_ESIK = 0,9` ajanın koyduğu, kaynaksız bir sabittir; yalnızca kartta "nüfus sıralamasına çok yakın" cümlesinin seçilip seçilmeyeceğini belirler, ölçüt ya da karar değildir (yönetici notu, 2026-12-22).
 - **Kalite etiketinin kaynağı:** bölge katmanları (6.1, `data/uygulama/<sehir>/`) kalite etiketini içermez; uygulama etiketi her açılışta yukarıdaki sonuç dosyalarından okur.
-- **Sınırlılık notu** her sonuçta görünür (karar 51, aynen): "Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi); göreli, doğrulanmamış bir ön eleme göstergesidir." Buna karar 39'daki not, "kira ve bütçe bilgisi içermez" (karar 8), veri sürümü ve atıflar eklenir. Öneri (kullanıcıya sorulacak): Sakarya ekranına "bu test İstanbul'da yapıldı", spor salonuna "bu endeks teste girmedi" eki.
+- **Sınırlılık notu** (2026-12-22'den beri karar 56 geçerli: ekranda sade metin, tam metin "Ayrıntılar ve sınırlılıklar" bölümünde ve CSV/KML'de; aşağıdaki ilk kural tarihsel kayıttır) her sonuçta görünür (karar 51, aynen): "Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi); göreli, doğrulanmamış bir ön eleme göstergesidir." Buna karar 39'daki not, "kira ve bütçe bilgisi içermez" (karar 8), veri sürümü ve atıflar eklenir. Öneri (kullanıcıya sorulacak): Sakarya ekranına "bu test İstanbul'da yapıldı", spor salonuna "bu endeks teste girmedi" eki.
 - **Kullanım kaydı:** sorgular yalnızca yerelde, tarih, iş türü ve bölgeyle tutulur (ileriye dönük test için; `reports/rapor4.md` Bölüm 6). Öneri: varsayılan açık, git dışı, kişisel bilgi yok.
 - **Hazırlık kontrolü:** `streamlit` ve `streamlit-folium` kurulu değil (`folium` kurulu). Projenin Python sürümüyle (3.15) çalıştıkları kurulumdan önce denenir; çalışmazsa kullanıcıya bildirilir.
 - **Çıktı:** `app/uygulama.py`, `app/sorgu.py`, `app/harita.py`, `tests/test_sorgu.py`, `requirements.txt`, `reports/uygulama-ornekleri.md` (üç örnek sorgu).
@@ -95,6 +96,7 @@ En fazla üç soruluk mesajlar hâlinde sorulur (karar 33).
 - Endeks, ağırlık duyarlılığı, yaya sayımı Spearman'ı (aralığıyla birlikte; 20-30 nokta az olduğu için belirsizlik geniş olacaktır).
 - Öneri: şehirler arası aktarım yalnızca yerleşim modeli olan iş türünde (market) yapılır; diğerlerinde "yapılamadı" ve gerekçesi yazılır.
 - **Çıktı:** `data/uygulama/sakarya/`, `reports/sakarya-rapor.md`; uygulamada şehir listesine eklenir.
+- **Ekran notu (karar 58):** Sakarya sonuç ekranında görünür ve düz dilli bir veri eksikliği notu bulunur: "Bu şehirde kayıtlı mekân verisi İstanbul'dan daha eksik; sonuçlar daha az bilgiye dayanıyor." Dayanak sayılar (6.3 kapsam çıktısı, `tools/poi_kapsam.py`) veri dosyasından okunur. Sakarya'nın sınama cümlesi İstanbul'unkini tekrar etmez; 6.4 sonucuna göre yazılır.
 
 ## 6.5 İsteğe bağlı son iş: 3D altıgen görünümü (karar 46)
 - En sonda yapılır; diğer adımların hiçbiri buna bağlı değildir. Altıgen yüksekliği endeksi gösterir. Bina modeli yok (karar 19). Yeni bilgi eklemez; Kapı 6'nın koşulu değildir.

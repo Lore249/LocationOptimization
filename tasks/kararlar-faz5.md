@@ -157,6 +157,23 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - Spor salonu kartına not: "Bu endeks nüfus sıralamasına çok yakın (Spearman 0,939)." Değer sonuç dosyasından okunur.
     - Görev: `tasks/faz6-spor-salonu-bolge.md`.
 
+56. **Sade arayüz ve sınırlılık notunun görünen metni (kullanıcı, 2026-12-22):**
+    - Uygulama, teknik bilgisi olmayan bir kullanıcının anlayacağı biçimde sadeleşir (adım 6.2d, `tasks/faz6-sade-arayuz.md`). Karar 51'in metni değişmez; değişen, ekranda nerede ve nasıl gösterildiğidir.
+    - **Görünen metin** (her sonuç ekranında): "Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Gerçek yaya yoğunluğuyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez." Spor salonu için ek satır: "Bu iş türünün sıralaması büyük ölçüde nüfus sıralamasına yakın."
+    - **Tam metin:** karar 51 notu "Ayrıntılar ve sınırlılıklar" bölümünde (kapalı genişletici) aynen kalır. Karar 39 notu ve atıflar da orada bulunur. CSV ve KML'deki not tam metindir.
+    - **Teknik içerik** (endeks, Spearman ve aralıkları, bootstrap, H3, aday hücre, temel çizgi, ağırlık, özgü/ortak bileşen, istasyon sayıları, veri sürümü) varsayılan ekranda yer almaz; yalnızca kapalı "Teknik ayrıntılar" bölümünde bulunur.
+    - **Değişmeyenler:** Kapı 6'nın üç maddesi (sıra aralığı, kapsam uyarısı, iş türü kalite etiketi) her sonuç ekranında görünür kalır, ama düz dille ve kısa yazılır. Kalite düzeyi sonuç dosyasından okunmaya devam eder ve Zayıf görsel olarak ayrı kalır. Yasak ifadeler (karar 52) ve işletme adı kuralı aynen sürer.
+    - Bu karar, `tasks/faz6-gorevler.md` 6.2'deki "sınırlılık notu her sonuçta görünür (aynen)" kuralının ve Kapı 6 listesindeki ilgili satırın yerine geçer.
+
+57. **Kullanım kaydında yalnızca gerçek kullanım (kullanıcı, 2026-12-22):**
+    - İleriye dönük test yalnızca gerçek kullanımı sayar. Deneme ve kontrol satırları kullanım kaydından (`data/uygulama/kullanim/`) çıkarılır, silinmez; git dışı `gecici/kullanim-deneme/` altında açıklama notuyla (`NOT.md`) tutulur.
+    - Çıkarılanlar (2026-12-22): ajan denemesi 2 satır (2026-12-19, 2026-12-21); **kullanıcı tarayıcı kontrolü, gerçek kullanım değil**, 12 satır (2026-12-22 09:40-09:44). Bu tarihten sonra kullanım kaydı boş başlar.
+
+58. **Görünür kaynak satırı, sınama ifadesi ve Sakarya veri eksikliği notu (kullanıcı, 2026-12-22):**
+    - **Kaynak satırı:** sonuç ekranının altında, görünür ve tek satırlık, düz dilli bir veri kaynağı satırı bulunur. İçeriği `ATTRIBUTION.md`'den alınır ve atıf gerektiren bütün kaynakları kapsar: Overture Maps Foundation, WorldPop (CC BY 4.0), NOAA/EOG VIIRS gece ışığı, İBB Açık Veri. Harita zemini için "© OpenStreetMap contributors" da yer alır. Tam atıflar "Ayrıntılar ve sınırlılıklar" bölümünde kalır.
+    - **Sınama ifadesi:** karar 56'daki görünen metinde "Gerçek yaya yoğunluğuyla yaptığımız sınamada" yerine veriye uygun bir ifade kullanılır. Sınama, İBB raylı sistem istasyon yolcu sayılarıyla yapıldı. Sınamaya giren birimlerin hatları (`models/geriye_test_birimler_istanbul.csv`) metro ve tramvayın yanında Marmaray (TCDD), füniküler, teleferik ve Tünel'i de içerir. Bu yüzden yönetici, kullanıcının "veri setindeki hatlara göre eşdeğer doğru ifade" koşuluna göre şu metni seçti: "Raylı sistem (metro, tramvay, Marmaray ve diğer hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı". Görünen hiçbir metinde "gerçek yaya yoğunluğu" ifadesi kalmaz; bu testle sınanır. Karar 51 tam metni ayrıntıda aynen kalır.
+    - **Sakarya (6.4 için):** Sakarya sonuç ekranında veri eksikliği düz dille ve görünür biçimde yazılır: "Bu şehirde kayıtlı mekân verisi İstanbul'dan daha eksik; sonuçlar daha az bilgiye dayanıyor." Dayanak sayılar (kayıtlı mekânı olmayan nüfuslu hücre payı; 50 kişiden kalabalık hücrelerde Sakarya %32,2, İstanbul %9,0) veri dosyasından okunur, koda elle yazılmaz. Sakarya'nın sınama ifadesi 6.4 sonucuna göre ayrıca belirlenir (İstanbul raylı sistem sınaması Sakarya'yı kapsamaz).
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.

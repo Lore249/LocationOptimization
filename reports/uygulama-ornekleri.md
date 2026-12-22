@@ -1,293 +1,299 @@
-# Uygulama örnek sorguları (Faz 6.2, İstanbul)
+# Uygulama örnek sorguları (Faz 6.2d, sade arayüz, İstanbul)
 
-Tarih: 2026-12-22. Kaynak: `app/sorgu.py` `sorgula` çıktısı (uygulamanın ekran verisi), `data/uygulama/istanbul/` katmanları (git dışı). Bölge kimliği ve işletme adı yazılmaz; bölgeler ilçe adı ve sayılarla anlatılır. Bu dosya ekran metnini aynen aktarır; yeni sayı üretmez.
+Tarih: 2026-12-22. Kaynak: `app/uygulama.py` varsayılan ekranı; metinler uygulamanın test aracıyla (başsız) açılıp ekrandan okunarak aktarılmıştır, elle yazılmamıştır
+(üretici: git dışı `gecici/sade-arayuz/ornek_uret.py`). Bölge kimliği ve işletme adı yazılmaz; bölgeler ilçe adı ve numarayla anlatılır. Bu dosya yeni sayı üretmez.
+Kapalı bölümlerin (Ayrıntılar ve sınırlılıklar, Teknik ayrıntılar) içeriği burada tekrarlanmaz; her örneğin sonunda yalnızca ne içerdiği yazılmıştır.
 
 ## Uygulamayı açma
 
-Uygulama **proje klasöründen (depo kökünden)** başlatılır; `.streamlit/config.toml` (adres localhost, kullanım istatistiği kapalı) yalnızca oradan okunur:
+Uygulama **proje klasöründen (depo kökünden)** başlatılır:
 
 ```
 .venv/Scripts/python.exe -I -m streamlit run app/uygulama.py
 ```
 
-Başka klasörden başlatılırsa uygulama ekranda uyarı verir ve sonuç göstermez.
+Başka klasörden başlatılırsa uygulama düz bir uyarı verir ve sonuç göstermez.
 
-Uygulama, açıklanabilir ön eleme ve sıralama aracıdır: göreli bir endeks gösterir. Her örnekte aynı üç madde ve aynı notlar ekranda bulunur (sıra aralığı kartı, kapsam bilgisi, iş türü kalite etiketi; notlar en altta bir kez verilmiştir).
+Uygulama kesin bir öneri vermez; bölgeleri karşılaştırmak için kaba bir ön elemedir. Her sonuç ekranında şu üç şey görünür: her bölgenin sırası ve oynama aralığı,
+verinin eksik olup olmadığı ve iş türü için "sonuçların sağlamlığı" kutusu. Sınırlılık notu her sonuçta görünür.
 
-## Örnek 1: Market, İstanbul geneli, rakip toleransı yüksek
+## Örnek 1: Market, İstanbul geneli, rakip fark etmez
 
-- Seçim: İstanbul / Market. İlçe süzgeci yok (bütün şehir); Rakip toleransı yüksek (süzgeç yok).
-- Süzgeçten sonra sıralanan bölge sayısı: 2.600 (şehirde 2.600).
-- **İş türü kalite etiketi: Zayıf.** Yalnızca endeks. İstasyon yolcu sayısıyla uyumu şu basit temel çizgilerin altında kaldı: yalnızca nüfus ve yalnızca toplam mekân (POI) sayısı.
-  - İstasyon yolcu sayısıyla yaya akışı uyumu (Spearman katsayısı): 0,0797 (yüzde 95 aralığı: -0,062 ile 0,240); 0,4 eşiği: geçmedi.
-  - Bilgi (düzeyi belirlemez): yalnızca merkezilik temel çizgisinin Spearman katsayısı 0,4065; sonradan eklenen bilgi amaçlı karşılaştırma (yaya sonuçları bilindikten sonra hesaplandı).
-  - Yerleşim modeli nüfusa göre sıralamadan ayırt edilemedi. (fark aralığı: -0,006 ile 0,016)
-- Ağırlıklar: Varsayılan ağırlıklar (kalibre edilmedi).
-  - yürüme mesafesindeki nüfus: 0,35 (yüksek olması skoru artırır)
-  - gece ışığı (ekonomik faaliyet göstergesi): 0,15 (yüksek olması skoru artırır)
-  - yakındaki iş yeri ve hizmet noktası sayısı: 0,10 (yüksek olması skoru artırır)
-  - çevredeki market mağazası sayısı: 0,15 (düşük olması skoru artırır)
-  - beklenen çekim (nüfusun, uzaklığa göre mağazalara dağılımı; Huff yöntemi): 0,25 (yüksek olması skoru artırır)
+Yapılan seçimler: Ne açmak istiyorsunuz? Market; Nerede? İstanbul; İlçe: seçilmedi (bütün İstanbul); Çevrede ne kadar rakip olabilir? Fark etmez.
 
-### 1. öneri: Güngören
+### Varsayılan ekran metni (baştan sona)
 
-- **Sıra 1 (ağırlıklar değişince 1-2)**
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 99,8 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Güngören (bölge birden çok ilçeye uzanıyor: Güngören 6 hücre, Bahçelievler 1 hücre)
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Güngören: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Kapsam: Bahçelievler: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Rakip: veri kaynağında kayıtlı market mağazası: 11 (bölgedeki aday hücrelerin ortancası, 10 dk yürüme çevresi)
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Beklenen çekim (nüfusun, uzaklığa göre mağazalara dağılımı; Huff yöntemi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Gece ışığı (ekonomik faaliyet göstergesi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
+Kenar çubuğu:
 
-### 2. öneri: Güngören
+- (küçük yazı) Aramalarınız yalnızca bu bilgisayarda kaydedilir; kişisel bilgi tutulmaz.
+- Aç-kapa: Aramaları kaydet (açık)
 
-- **Sıra 2 (ağırlıklar değişince 2-3)**
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 99,7 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Güngören (bölge birden çok ilçeye uzanıyor: Güngören 5 hücre, Bahçelievler 2 hücre)
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Güngören: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Kapsam: Bahçelievler: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Rakip: veri kaynağında kayıtlı market mağazası: 10 (bölgedeki aday hücrelerin ortancası, 10 dk yürüme çevresi)
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Beklenen çekim (nüfusun, uzaklığa göre mağazalara dağılımı; Huff yöntemi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Gece ışığı (ekonomik faaliyet göstergesi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
+Ana alan:
 
-### 3. öneri: Küçükçekmece
+- **Yeni işletme için bölge karşılaştırma**
+- (küçük yazı) Üç soruyu yanıtlayın; size uygun görünen bölgeleri gösterelim.
+- Soru: Ne açmak istiyorsunuz? Seçili: Market (seçenekler: Market, Kafe/Restoran, Ofis, Yazılım ofisi, Spor salonu)
+- Soru: Nerede? Seçili: İstanbul (seçenekler: İstanbul)
+- Soru: İsterseniz ilçe seçin (seçmezseniz bütün İstanbul) Seçili: boş
+- (küçük yazı) Verisi olmadığı için seçilemeyen ilçe: Silivri.
+- Soru: Çevrede ne kadar rakip olabilir? Seçili: Fark etmez (seçenekler: Fark etmez, Orta düzeyde olabilir, Az olsun)
+- (küçük yazı) Çevresinde çok rakip bulunan bölgeleri listeden çıkarmak için "Az olsun" ya da "Orta düzeyde olabilir" seçeneğini seçin.
+- **İstanbul'da Market için sıralamada ilk 3 bölge**
+- [Kırmızı kutu] **Sonuçların sağlamlığı: Zayıf** / Bu iş türünün sıralaması, raylı sistem yolcu sayılarıyla yapılan sınamada yalnızca nüfusa bakmak ya da yalnızca iş yeri sayısına bakmak kadar bile iyi sonuç vermedi. Sonuçlara çok temkinli bakın.
+- [Mavi kutu] Gösterilen bölgelerin verisi tam.
+- Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
+- [Harita]
+- (küçük yazı) © OpenStreetMap contributors
+- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (sütun)
+  - ### 1. Güngören (Bahçelievler sınırında)
+  - (küçük yazı) Haritada 1 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
+  - Genel sıralamada 1. Varsayımlar değişirse 1.-2. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 11 market mağazası var.
+- (sütun)
+  - ### 2. Güngören (Bahçelievler sınırında)
+  - (küçük yazı) Haritada 2 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
+  - Genel sıralamada 2. Varsayımlar değişirse 2.-3. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 10 market mağazası var.
+- (sütun)
+  - ### 3. Küçükçekmece (Bağcılar sınırında)
+  - (küçük yazı) Haritada 3 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
+  - Genel sıralamada 3. Varsayımlar değişirse 3.-6. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 12 market mağazası var.
+- Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
+- ---
+- [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Raylı sistem (metro, tramvay, Marmaray ve diğer hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
+- (küçük yazı) Veri kaynakları: Overture Maps Foundation (mekânlar), WorldPop (nüfus, CC BY 4.0), NOAA/EOG VIIRS (gece ışığı), İBB Açık Veri (raylı sistem yolcu sayıları); harita © OpenStreetMap contributors. Ayrıntı aşağıda.
+- **İsterseniz sonuçları indirin**
+- (küçük yazı) Dosyalar, seçimlerinize uyan bütün sıralanan bölgeleri içerir (2.600 bölge).
+- (sütun)
+  - Düğme (indirme): Özet (sade CSV)
+- (sütun)
+  - Düğme (indirme): Ayrıntılı CSV
+- (sütun)
+  - Düğme (indirme): KML (Google Earth için)
+- [Kapalı bölüm: Ayrıntılar ve sınırlılıklar]
+- [Kapalı bölüm: Teknik ayrıntılar]
 
-- **Sıra 3 (ağırlıklar değişince 3-6)**
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 99,4 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Küçükçekmece (bölge birden çok ilçeye uzanıyor: Küçükçekmece 4 hücre, Bağcılar 3 hücre)
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Küçükçekmece: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Kapsam: Bağcılar: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Rakip: veri kaynağında kayıtlı market mağazası: 12 (bölgedeki aday hücrelerin ortancası, 10 dk yürüme çevresi)
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Beklenen çekim (nüfusun, uzaklığa göre mağazalara dağılımı; Huff yöntemi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Gece ışığı (ekonomik faaliyet göstergesi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
+### Kapalı bölümlerde ne var
 
-Rakip notu (karar 50): Rakip sayısı yalnızca veri kaynağındaki mağazaları sayar; 0, çevrede market olmadığı anlamına gelmez. İstanbul'da BİM için yalnızca 75 kayıt var; 3.593 mağazanın zinciri bilinmiyor.
+- **Ayrıntılar ve sınırlılıklar:** kararlaştırılmış tam sınırlılık metni (aynen), "bu sınamaya/teste girmedi" notu (varsa), kira ve bütçe notu, sıra aralığının neyi göstermediği, market için veri kaynağı notu ve veri kaynaklarının atıfları.
+- **Teknik ayrıntılar:** terimlerin açıklamaları, kalite etiketinin teknik metni ve ölçüm değerleri, varsayılan ağırlıklar ve yönleri, her bölgenin sayısal puanı, kesin kapsama oranları, rakip sayısının kesin değeri ve veri sürümü.
 
-## Örnek 2: Kafe-restoran, ilçe süzgeci Şile (kısmi kapsamlı ilçe)
+## Örnek 2: Kafe/Restoran, Şile (verisi eksik ilçe)
 
-- Seçim: İstanbul / Kafe-restoran. İlçe süzgeci: Şile (99 sıralanan bölge); Rakip toleransı bu iş türünde uygulanmaz.
-- Süzgeçten sonra sıralanan bölge sayısı: 99 (şehirde 2.600).
-- **İş türü kalite etiketi: Sınırlı.** Yalnızca endeks. İstasyon yolcu sayısıyla uyumu şu basit temel çizgilerden ayırt edilemedi: yalnızca nüfus ve yalnızca toplam mekân (POI) sayısı.
-  - İstasyon yolcu sayısıyla yaya akışı uyumu (Spearman katsayısı): 0,3926 (yüzde 95 aralığı: 0,268 ile 0,499); 0,4 eşiği: geçmedi.
-  - Bilgi (düzeyi belirlemez): yalnızca merkezilik temel çizgisinin Spearman katsayısı 0,4066; sonradan eklenen bilgi amaçlı karşılaştırma (yaya sonuçları bilindikten sonra hesaplandı).
-- Ağırlıklar: Varsayılan ağırlıklar (kalibre edilmedi).
-  - çevredeki ofis, okul ve üniversite yoğunluğu: 0,25 (yüksek olması skoru artırır)
-  - yürüme mesafesindeki nüfus: 0,20 (yüksek olması skoru artırır)
-  - gece ışığı (ekonomik faaliyet göstergesi): 0,10 (yüksek olması skoru artırır)
-  - toplu taşıma durakları (otobüs, tren, metro): 0,10 (yüksek olması skoru artırır)
-  - park, sahil ve alışveriş merkezi yakınlığı: 0,10 (yüksek olması skoru artırır)
-  - çevredeki kafe ve restoran kümelenmesi: 0,25 (yüksek olması skoru artırır)
+Yapılan seçimler: Ne açmak istiyorsunuz? Kafe/Restoran; Nerede? İstanbul; İlçe: Şile; Çevrede ne kadar rakip olabilir? (bu iş türünde sorulmaz).
 
-### 1. öneri: Şile
+### Varsayılan ekran metni (baştan sona)
 
-- **Sıra 1 (99 bölge içinde; ağırlıklar değişince 1-1)**
-- Şehir genelinde sıra 1.146 (2.600 bölge içinde; ağırlıklar değişince 1.123-1.177)
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 55,0 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Şile
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Şile: kısmi kapsam (kapsama oranı %29,5; ilçe alanının yalnızca bu kadarı analiz alanında). Bu ilçedeki sıralama eksik veriye dayanır.
-- Rakip: uygulanmaz
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Çevredeki ofis, okul ve üniversite yoğunluğu: bu bölgede düzeyi orta. Genel olarak yüksek olması skoru artırır.
-  - Çevredeki kafe ve restoran kümelenmesi: bu bölgede düzeyi orta. Genel olarak yüksek olması skoru artırır.
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi orta. Genel olarak yüksek olması skoru artırır.
+Kenar çubuğu:
 
-### 2. öneri: Şile
+- (küçük yazı) Aramalarınız yalnızca bu bilgisayarda kaydedilir; kişisel bilgi tutulmaz.
+- Aç-kapa: Aramaları kaydet (açık)
 
-- **Sıra 2 (99 bölge içinde; ağırlıklar değişince 2-3)**
-- Şehir genelinde sıra 1.459 (2.600 bölge içinde; ağırlıklar değişince 1.445-1.477)
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 43,0 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Şile
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Şile: kısmi kapsam (kapsama oranı %29,5; ilçe alanının yalnızca bu kadarı analiz alanında). Bu ilçedeki sıralama eksik veriye dayanır.
-- Rakip: uygulanmaz
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Çevredeki kafe ve restoran kümelenmesi: bu bölgede düzeyi orta. Genel olarak yüksek olması skoru artırır.
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi orta. Genel olarak yüksek olması skoru artırır.
-  - Çevredeki ofis, okul ve üniversite yoğunluğu: bu bölgede düzeyi düşük. Genel olarak yüksek olması skoru artırır.
+Ana alan:
 
-### 3. öneri: Şile
+- **Yeni işletme için bölge karşılaştırma**
+- (küçük yazı) Üç soruyu yanıtlayın; size uygun görünen bölgeleri gösterelim.
+- Soru: Ne açmak istiyorsunuz? Seçili: Kafe/Restoran (seçenekler: Market, Kafe/Restoran, Ofis, Yazılım ofisi, Spor salonu)
+- Soru: Nerede? Seçili: İstanbul (seçenekler: İstanbul)
+- Soru: İsterseniz ilçe seçin (seçmezseniz bütün İstanbul) Seçili: Şile
+- (küçük yazı) Verisi olmadığı için seçilemeyen ilçe: Silivri.
+- (küçük yazı) Bu iş türünde rakip sayısı hesaba katılmıyor.
+- **İstanbul'da Kafe/Restoran için sıralamada ilk 3 bölge**
+- (küçük yazı) Yalnızca şu ilçelere bakıldı: Şile.
+- [Turuncu kutu] **Sonuçların sağlamlığı: Sınırlı** / Bu sıralama, sınamada yalnızca nüfusa ya da iş yeri sayısına bakan basit bir sıralamadan belirgin biçimde iyi çıkmadı. Kaba bir ön eleme olarak kullanın.
+- [Turuncu kutu] Şile ilçesinin verisi eksik: yaklaşık %29'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+- Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
+- [Harita]
+- (küçük yazı) © OpenStreetMap contributors
+- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (sütun)
+  - ### 1. Şile
+  - (küçük yazı) Haritada 1 numaralı alan.
+  - Başlıca özellikleri: çevresinde orta sayıda ofis ve eğitim kurumu var, kafe ve restoranların orta sayıda olduğu bir yer, çevresinde nüfus orta düzeyde.
+  - Seçtiğiniz ilçedeki 99 bölge arasında 1. Varsayımlar değişse de sırası değişmiyor.
+  - Bütün İstanbul'da 1.146. sırada (2.600 bölge arasında); varsayımlar değişirse 1.123.-1.177. arasında oynar.
+  - Rakip sayısı bu iş türünde hesaba katılmıyor.
+  - [Turuncu kutu] Bu ilçenin verisi eksik: yaklaşık %29'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+- (sütun)
+  - ### 2. Şile
+  - (küçük yazı) Haritada 2 numaralı alan.
+  - Başlıca özellikleri: kafe ve restoranların orta sayıda olduğu bir yer, çevresinde nüfus orta düzeyde, çevresinde az ofis ve eğitim kurumu var.
+  - Seçtiğiniz ilçedeki 99 bölge arasında 2. Varsayımlar değişirse 2.-3. arasında oynar.
+  - Bütün İstanbul'da 1.459. sırada (2.600 bölge arasında); varsayımlar değişirse 1.445.-1.477. arasında oynar.
+  - Rakip sayısı bu iş türünde hesaba katılmıyor.
+  - [Turuncu kutu] Bu ilçenin verisi eksik: yaklaşık %29'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+- (sütun)
+  - ### 3. Şile
+  - (küçük yazı) Haritada 3 numaralı alan.
+  - Başlıca özellikleri: kafe ve restoranların orta sayıda olduğu bir yer, çevresinde az ofis ve eğitim kurumu var, park, sahil ya da AVM'ye yakın.
+  - Seçtiğiniz ilçedeki 99 bölge arasında 3. Varsayımlar değişirse 2.-3. arasında oynar.
+  - Bütün İstanbul'da 1.469. sırada (2.600 bölge arasında); varsayımlar değişirse 1.410.-1.534. arasında oynar.
+  - Rakip sayısı bu iş türünde hesaba katılmıyor.
+  - [Turuncu kutu] Bu ilçenin verisi eksik: yaklaşık %29'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+- Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
+- ---
+- [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Raylı sistem (metro, tramvay, Marmaray ve diğer hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
+- (küçük yazı) Veri kaynakları: Overture Maps Foundation (mekânlar), WorldPop (nüfus, CC BY 4.0), NOAA/EOG VIIRS (gece ışığı), İBB Açık Veri (raylı sistem yolcu sayıları); harita © OpenStreetMap contributors. Ayrıntı aşağıda.
+- **İsterseniz sonuçları indirin**
+- (küçük yazı) Dosyalar, seçimlerinize uyan bütün sıralanan bölgeleri içerir (99 bölge).
+- (sütun)
+  - Düğme (indirme): Özet (sade CSV)
+- (sütun)
+  - Düğme (indirme): Ayrıntılı CSV
+- (sütun)
+  - Düğme (indirme): KML (Google Earth için)
+- [Kapalı bölüm: Ayrıntılar ve sınırlılıklar]
+- [Kapalı bölüm: Teknik ayrıntılar]
 
-- **Sıra 3 (99 bölge içinde; ağırlıklar değişince 2-3)**
-- Şehir genelinde sıra 1.469 (2.600 bölge içinde; ağırlıklar değişince 1.410-1.534)
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 42,7 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Şile
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Şile: kısmi kapsam (kapsama oranı %29,5; ilçe alanının yalnızca bu kadarı analiz alanında). Bu ilçedeki sıralama eksik veriye dayanır.
-- Rakip: uygulanmaz
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Çevredeki kafe ve restoran kümelenmesi: bu bölgede düzeyi orta. Genel olarak yüksek olması skoru artırır.
-  - Çevredeki ofis, okul ve üniversite yoğunluğu: bu bölgede düzeyi düşük. Genel olarak yüksek olması skoru artırır.
-  - Park, sahil ve alışveriş merkezi yakınlığı: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
+### Kapalı bölümlerde ne var
 
-## Örnek 3: Market, ilçe süzgeci Esenyurt ve Pendik, rakip toleransı düşük
+- **Ayrıntılar ve sınırlılıklar:** kararlaştırılmış tam sınırlılık metni (aynen), "bu sınamaya/teste girmedi" notu (varsa), kira ve bütçe notu, sıra aralığının neyi göstermediği, market için veri kaynağı notu ve veri kaynaklarının atıfları.
+- **Teknik ayrıntılar:** terimlerin açıklamaları, kalite etiketinin teknik metni ve ölçüm değerleri, varsayılan ağırlıklar ve yönleri, her bölgenin sayısal puanı, kesin kapsama oranları, rakip sayısının kesin değeri ve veri sürümü.
 
-- Seçim: İstanbul / Market. İlçe süzgeci: Esenyurt, Pendik (196 sıralanan bölge); Rakip toleransı düşük: 71 bölge listelenmedi (aday hücrelerin ortanca market mağazası sayısı 7,0 değerini aşan bölgeler).
-- Süzgeçten sonra sıralanan bölge sayısı: 125 (şehirde 2.600).
-- **İş türü kalite etiketi: Zayıf.** Yalnızca endeks. İstasyon yolcu sayısıyla uyumu şu basit temel çizgilerin altında kaldı: yalnızca nüfus ve yalnızca toplam mekân (POI) sayısı.
-  - İstasyon yolcu sayısıyla yaya akışı uyumu (Spearman katsayısı): 0,0797 (yüzde 95 aralığı: -0,062 ile 0,240); 0,4 eşiği: geçmedi.
-  - Bilgi (düzeyi belirlemez): yalnızca merkezilik temel çizgisinin Spearman katsayısı 0,4065; sonradan eklenen bilgi amaçlı karşılaştırma (yaya sonuçları bilindikten sonra hesaplandı).
-  - Yerleşim modeli nüfusa göre sıralamadan ayırt edilemedi. (fark aralığı: -0,006 ile 0,016)
-- Ağırlıklar: Varsayılan ağırlıklar (kalibre edilmedi).
-  - yürüme mesafesindeki nüfus: 0,35 (yüksek olması skoru artırır)
-  - gece ışığı (ekonomik faaliyet göstergesi): 0,15 (yüksek olması skoru artırır)
-  - yakındaki iş yeri ve hizmet noktası sayısı: 0,10 (yüksek olması skoru artırır)
-  - çevredeki market mağazası sayısı: 0,15 (düşük olması skoru artırır)
-  - beklenen çekim (nüfusun, uzaklığa göre mağazalara dağılımı; Huff yöntemi): 0,25 (yüksek olması skoru artırır)
+## Örnek 3: Market, Esenyurt ve Pendik, rakip "Az olsun"
 
-### 1. öneri: Esenyurt
+Yapılan seçimler: Ne açmak istiyorsunuz? Market; Nerede? İstanbul; İlçe: Esenyurt, Pendik; Çevrede ne kadar rakip olabilir? Az olsun.
 
-- **Sıra 1 (125 bölge içinde; ağırlıklar değişince 1-1)**
-- Şehir genelinde sıra 7 (2.600 bölge içinde; ağırlıklar değişince 1-47)
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 99,3 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Esenyurt
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Esenyurt: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Rakip: veri kaynağında kayıtlı rakip yok (0, çevrede market mağazası olmadığı anlamına gelmez)
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Beklenen çekim (nüfusun, uzaklığa göre mağazalara dağılımı; Huff yöntemi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Çevredeki market mağazası sayısı: bu bölgede düzeyi düşük. Genel olarak düşük olması skoru artırır.
+### Varsayılan ekran metni (baştan sona)
 
-### 2. öneri: Esenyurt
+Kenar çubuğu:
 
-- **Sıra 2 (125 bölge içinde; ağırlıklar değişince 2-3)**
-- Şehir genelinde sıra 52 (2.600 bölge içinde; ağırlıklar değişince 36-72)
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 97,3 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Esenyurt
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Esenyurt: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Rakip: veri kaynağında kayıtlı market mağazası: 3 (bölgedeki aday hücrelerin ortancası, 10 dk yürüme çevresi)
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Beklenen çekim (nüfusun, uzaklığa göre mağazalara dağılımı; Huff yöntemi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Gece ışığı (ekonomik faaliyet göstergesi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
+- (küçük yazı) Aramalarınız yalnızca bu bilgisayarda kaydedilir; kişisel bilgi tutulmaz.
+- Aç-kapa: Aramaları kaydet (açık)
 
-### 3. öneri: Esenyurt
+Ana alan:
 
-- **Sıra 3 (125 bölge içinde; ağırlıklar değişince 2-3)**
-- Şehir genelinde sıra 66 (2.600 bölge içinde; ağırlıklar değişince 32-124)
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 96,7 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Esenyurt
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Esenyurt: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Rakip: veri kaynağında kayıtlı rakip yok (0, çevrede market mağazası olmadığı anlamına gelmez)
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Beklenen çekim (nüfusun, uzaklığa göre mağazalara dağılımı; Huff yöntemi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Gece ışığı (ekonomik faaliyet göstergesi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
+- **Yeni işletme için bölge karşılaştırma**
+- (küçük yazı) Üç soruyu yanıtlayın; size uygun görünen bölgeleri gösterelim.
+- Soru: Ne açmak istiyorsunuz? Seçili: Market (seçenekler: Market, Kafe/Restoran, Ofis, Yazılım ofisi, Spor salonu)
+- Soru: Nerede? Seçili: İstanbul (seçenekler: İstanbul)
+- Soru: İsterseniz ilçe seçin (seçmezseniz bütün İstanbul) Seçili: Esenyurt, Pendik
+- (küçük yazı) Verisi olmadığı için seçilemeyen ilçe: Silivri.
+- Soru: Çevrede ne kadar rakip olabilir? Seçili: Az olsun (seçenekler: Fark etmez, Orta düzeyde olabilir, Az olsun)
+- (küçük yazı) Çevresinde çok rakip bulunan bölgeleri listeden çıkarmak için "Az olsun" ya da "Orta düzeyde olabilir" seçeneğini seçin.
+- **İstanbul'da Market için sıralamada ilk 3 bölge**
+- (küçük yazı) Yalnızca şu ilçelere bakıldı: Esenyurt ve Pendik.
+- (küçük yazı) Çevresinde çok market mağazası bulunan 71 bölge listelenmedi.
+- [Kırmızı kutu] **Sonuçların sağlamlığı: Zayıf** / Bu iş türünün sıralaması, raylı sistem yolcu sayılarıyla yapılan sınamada yalnızca nüfusa bakmak ya da yalnızca iş yeri sayısına bakmak kadar bile iyi sonuç vermedi. Sonuçlara çok temkinli bakın.
+- [Turuncu kutu] Pendik ilçesinin verisi eksik: yaklaşık %99'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+- Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
+- [Harita]
+- (küçük yazı) © OpenStreetMap contributors
+- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (sütun)
+  - ### 1. Esenyurt
+  - (küçük yazı) Haritada 1 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, çevrede az market var.
+  - Seçimlerinize uyan 125 bölge arasında 1. Varsayımlar değişse de sırası değişmiyor.
+  - Bütün İstanbul'da 7. sırada (2.600 bölge arasında); varsayımlar değişirse 1.-47. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+- (sütun)
+  - ### 2. Esenyurt
+  - (küçük yazı) Haritada 2 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
+  - Seçimlerinize uyan 125 bölge arasında 2. Varsayımlar değişirse 2.-3. arasında oynar.
+  - Bütün İstanbul'da 52. sırada (2.600 bölge arasında); varsayımlar değişirse 36.-72. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 3 market mağazası var.
+- (sütun)
+  - ### 3. Esenyurt
+  - (küçük yazı) Haritada 3 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
+  - Seçimlerinize uyan 125 bölge arasında 3. Varsayımlar değişirse 2.-3. arasında oynar.
+  - Bütün İstanbul'da 66. sırada (2.600 bölge arasında); varsayımlar değişirse 32.-124. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+- Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
+- ---
+- [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Raylı sistem (metro, tramvay, Marmaray ve diğer hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
+- (küçük yazı) Veri kaynakları: Overture Maps Foundation (mekânlar), WorldPop (nüfus, CC BY 4.0), NOAA/EOG VIIRS (gece ışığı), İBB Açık Veri (raylı sistem yolcu sayıları); harita © OpenStreetMap contributors. Ayrıntı aşağıda.
+- **İsterseniz sonuçları indirin**
+- (küçük yazı) Dosyalar, seçimlerinize uyan bütün sıralanan bölgeleri içerir (125 bölge).
+- (sütun)
+  - Düğme (indirme): Özet (sade CSV)
+- (sütun)
+  - Düğme (indirme): Ayrıntılı CSV
+- (sütun)
+  - Düğme (indirme): KML (Google Earth için)
+- [Kapalı bölüm: Ayrıntılar ve sınırlılıklar]
+- [Kapalı bölüm: Teknik ayrıntılar]
 
-Rakip notu (karar 50): Rakip sayısı yalnızca veri kaynağındaki mağazaları sayar; 0, çevrede market olmadığı anlamına gelmez. İstanbul'da BİM için yalnızca 75 kayıt var; 3.593 mağazanın zinciri bilinmiyor.
+### Kapalı bölümlerde ne var
 
-## Örnek 4: Spor salonu, İstanbul geneli, rakip toleransı düşük
+- **Ayrıntılar ve sınırlılıklar:** kararlaştırılmış tam sınırlılık metni (aynen), "bu sınamaya/teste girmedi" notu (varsa), kira ve bütçe notu, sıra aralığının neyi göstermediği, market için veri kaynağı notu ve veri kaynaklarının atıfları.
+- **Teknik ayrıntılar:** terimlerin açıklamaları, kalite etiketinin teknik metni ve ölçüm değerleri, varsayılan ağırlıklar ve yönleri, her bölgenin sayısal puanı, kesin kapsama oranları, rakip sayısının kesin değeri ve veri sürümü.
 
-- Seçim: İstanbul / Spor salonu. İlçe süzgeci yok (bütün şehir); Rakip toleransı düşük: 558 bölge listelenmedi (aday hücrelerin ortanca spor salonu sayısı 3,0 değerini aşan bölgeler).
-- Süzgeçten sonra sıralanan bölge sayısı: 2.042 (şehirde 2.600).
-- **İş türü kalite etiketi: Zayıf.** Yalnızca endeks. Bu iş türünün veri tanımı kalite kontrolünde 40/50 eşiğini geçmedi (en çok 37/50).
-  - Kullanıcı adına vekil etiketi; insan elle kontrolü yapılmadı.
-  - Bu kontrol bir makullük testidir; sonuç ileride insan kontrolüyle değişebilir.
-  - Yaya akışı testi: henüz sınanmadı.
-- Ağırlıklar: Varsayılan ağırlıklar (kalibre edilmedi).
-  - yürüme mesafesindeki nüfus: 0,35 (yüksek olması skoru artırır)
-  - çevredeki ofis ve ortak çalışma alanı yoğunluğu: 0,15 (yüksek olması skoru artırır)
-  - toplu taşıma durakları (otobüs, tren, metro): 0,10 (yüksek olması skoru artırır)
-  - gece ışığı (ekonomik faaliyet göstergesi): 0,15 (yüksek olması skoru artırır)
-  - çevredeki spor salonu sayısı: 0,25 (düşük olması skoru artırır)
+## Örnek 4: Spor salonu, İstanbul geneli, rakip "Az olsun"
 
-### 1. öneri: Küçükçekmece
+Yapılan seçimler: Ne açmak istiyorsunuz? Spor salonu; Nerede? İstanbul; İlçe: seçilmedi (bütün İstanbul); Çevrede ne kadar rakip olabilir? Az olsun.
 
-- **Sıra 1 (2.042 bölge içinde; ağırlıklar değişince 1-2)**
-- Şehir genelinde sıra 1 (2.600 bölge içinde; ağırlıklar değişince 1-2)
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 99,2 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Küçükçekmece (bölge birden çok ilçeye uzanıyor: Küçükçekmece 4 hücre, Bağcılar 3 hücre)
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Küçükçekmece: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Kapsam: Bağcılar: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Rakip: veri kaynağında kayıtlı spor salonu: 3 (bölgedeki aday hücrelerin ortancası, 10 dk yürüme çevresi)
-- Bu endeks nüfus sıralamasına çok yakın (Spearman 0,939).
-- Spearman: iki sıralamanın benzerliği; 1'e yakınsa iki sıralama neredeyse aynıdır.
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Çevredeki ofis ve ortak çalışma alanı yoğunluğu: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Gece ışığı (ekonomik faaliyet göstergesi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
+### Varsayılan ekran metni (baştan sona)
 
-### 2. öneri: Zeytinburnu
+Kenar çubuğu:
 
-- **Sıra 2 (2.042 bölge içinde; ağırlıklar değişince 2-3)**
-- Şehir genelinde sıra 2 (2.600 bölge içinde; ağırlıklar değişince 2-3)
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 98,9 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Zeytinburnu
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Zeytinburnu: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Rakip: veri kaynağında kayıtlı spor salonu: 1 (bölgedeki aday hücrelerin ortancası, 10 dk yürüme çevresi)
-- Bu endeks nüfus sıralamasına çok yakın (Spearman 0,939).
-- Spearman: iki sıralamanın benzerliği; 1'e yakınsa iki sıralama neredeyse aynıdır.
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Çevredeki ofis ve ortak çalışma alanı yoğunluğu: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Gece ışığı (ekonomik faaliyet göstergesi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
+- (küçük yazı) Aramalarınız yalnızca bu bilgisayarda kaydedilir; kişisel bilgi tutulmaz.
+- Aç-kapa: Aramaları kaydet (açık)
 
-### 3. öneri: Bahçelievler
+Ana alan:
 
-- **Sıra 3 (2.042 bölge içinde; ağırlıklar değişince 3-5)**
-- Şehir genelinde sıra 4 (2.600 bölge içinde; ağırlıklar değişince 3-7)
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Bölge endeksi: 98,6 (0-100, göreli). Yüzde ya da başarı puanı değildir; yalnızca bölgeleri birbirine göre sıralamaya yarar.
-- İlçe: Bahçelievler
-- Bölge 7 aday hücreden oluşuyor (sıralanması için en az 4 gerekir).
-- Kapsam: Bahçelievler: ilçe analiz alanında tam kapsanıyor (kapsama oranı %100,0).
-- Rakip: veri kaynağında kayıtlı spor salonu: 3 (bölgedeki aday hücrelerin ortancası, 10 dk yürüme çevresi)
-- Bu endeks nüfus sıralamasına çok yakın (Spearman 0,939).
-- Spearman: iki sıralamanın benzerliği; 1'e yakınsa iki sıralama neredeyse aynıdır.
-- Neden önerildi (skora en çok katkı veren üç etken):
-  - Yürüme mesafesindeki nüfus: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Çevredeki ofis ve ortak çalışma alanı yoğunluğu: bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
-  - Gece ışığı (ekonomik faaliyet göstergesi): bu bölgede düzeyi yüksek. Genel olarak yüksek olması skoru artırır.
+- **Yeni işletme için bölge karşılaştırma**
+- (küçük yazı) Üç soruyu yanıtlayın; size uygun görünen bölgeleri gösterelim.
+- Soru: Ne açmak istiyorsunuz? Seçili: Spor salonu (seçenekler: Market, Kafe/Restoran, Ofis, Yazılım ofisi, Spor salonu)
+- Soru: Nerede? Seçili: İstanbul (seçenekler: İstanbul)
+- Soru: İsterseniz ilçe seçin (seçmezseniz bütün İstanbul) Seçili: boş
+- (küçük yazı) Verisi olmadığı için seçilemeyen ilçe: Silivri.
+- Soru: Çevrede ne kadar rakip olabilir? Seçili: Az olsun (seçenekler: Fark etmez, Orta düzeyde olabilir, Az olsun)
+- (küçük yazı) Çevresinde çok rakip bulunan bölgeleri listeden çıkarmak için "Az olsun" ya da "Orta düzeyde olabilir" seçeneğini seçin.
+- **İstanbul'da Spor salonu için sıralamada ilk 3 bölge**
+- (küçük yazı) Çevresinde çok spor salonu bulunan 558 bölge listelenmedi.
+- [Kırmızı kutu] **Sonuçların sağlamlığı: Zayıf** / Veri kaynağındaki spor salonu kayıtlarından kontrol edilen 50 kaydın en az 13'ü spor salonu değil gibi görünüyor. Bu kontrolü bir insan değil, yapay zekâ yaptı; ileride değişebilir. Sonuçlara çok temkinli bakın.
+- [Mavi kutu] Gösterilen bölgelerin verisi tam.
+- Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
+- [Harita]
+- (küçük yazı) © OpenStreetMap contributors
+- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (sütun)
+  - ### 1. Küçükçekmece (Bağcılar sınırında)
+  - (küçük yazı) Haritada 1 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevresinde çok ofis ve ortak çalışma alanı var, uydudan bakıldığında geceleri çok ışıklı.
+  - Rakip seçiminize uyan 2.042 bölge arasında 1. Varsayımlar değişirse 1.-2. arasında oynar.
+  - Bütün İstanbul'da 1. sırada (2.600 bölge arasında); varsayımlar değişirse 1.-2. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 3 spor salonu var.
+- (sütun)
+  - ### 2. Zeytinburnu
+  - (küçük yazı) Haritada 2 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevresinde çok ofis ve ortak çalışma alanı var, uydudan bakıldığında geceleri çok ışıklı.
+  - Rakip seçiminize uyan 2.042 bölge arasında 2. Varsayımlar değişirse 2.-3. arasında oynar.
+  - Bütün İstanbul'da 2. sırada (2.600 bölge arasında); varsayımlar değişirse 2.-3. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 1 spor salonu var.
+- (sütun)
+  - ### 3. Bahçelievler
+  - (küçük yazı) Haritada 3 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevresinde çok ofis ve ortak çalışma alanı var, uydudan bakıldığında geceleri çok ışıklı.
+  - Rakip seçiminize uyan 2.042 bölge arasında 3. Varsayımlar değişirse 3.-5. arasında oynar.
+  - Bütün İstanbul'da 4. sırada (2.600 bölge arasında); varsayımlar değişirse 3.-7. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 3 spor salonu var.
+- Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
+- ---
+- [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Raylı sistem (metro, tramvay, Marmaray ve diğer hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
+- (küçük yazı) Bu iş türünün sıralaması büyük ölçüde nüfus sıralamasına yakın.
+- (küçük yazı) Bu sınama spor salonu için yapılmadı; yukarıdaki cümle diğer iş türleri içindir.
+- (küçük yazı) Veri kaynakları: Overture Maps Foundation (mekânlar), WorldPop (nüfus, CC BY 4.0), NOAA/EOG VIIRS (gece ışığı), İBB Açık Veri (raylı sistem yolcu sayıları); harita © OpenStreetMap contributors. Ayrıntı aşağıda.
+- **İsterseniz sonuçları indirin**
+- (küçük yazı) Dosyalar, seçimlerinize uyan bütün sıralanan bölgeleri içerir (2.042 bölge).
+- (sütun)
+  - Düğme (indirme): Özet (sade CSV)
+- (sütun)
+  - Düğme (indirme): Ayrıntılı CSV
+- (sütun)
+  - Düğme (indirme): KML (Google Earth için)
+- [Kapalı bölüm: Ayrıntılar ve sınırlılıklar]
+- [Kapalı bölüm: Teknik ayrıntılar]
 
-## Her sonuç ekranında bulunan notlar
+### Kapalı bölümlerde ne var
 
-- Sınırlılık notu (karar 51, aynen): Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; iş türüne özgü ayrışma bu sürümde sınanamadı (yerleşim modeli kurulmadı). Endeks, istasyon yolcu sayısıyla yaya akışı testinde 0,4 eşiğini geçemedi (dört iş türünün hiçbiri: market, kafe-restoran, ticari ofis, yazılım ofisi); göreli, doğrulanmamış bir ön eleme göstergesidir.
-  - Yaya akışı testine girmeyen iş türünde yanına eklenir: "Spor salonu bu teste girmedi."
-- Endeks göreli bir "ilgili insan yoğunluğu" göstergesidir; market yerleşim modeli yalnızca nüfusa göre sıralamadan ayırt edilememiştir.
-- Kira ve bütçe bilgisi içermez. Göreli endekstir; gerçek yaya sayısı ya da satış tahmini değildir.
-- Bu aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
-- Veri sürümü: Overture Places 2026-11-18.0; WorldPop R2025A (2025); VIIRS gece ışığı Annual VNL V2.2 (2025); ilçe sınırları HDX COD-AB v01 (2022-01-01); bölge katmanı: 1.000 ağırlık denemesi (ağırlıklar 0,8-1,2 katı arasında rastgele değiştirildi; tohum 20261208); endeks dosyası özeti (SHA-256, ilk 12 hane): ff1f048c1f57.
-- Atıflar:
-  - Nüfus: WorldPop (www.worldpop.org), University of Southampton; Global2 R2025A v1, Türkiye 2025, 100 m; CC BY 4.0; DOI 10.5258/SOTON/WP00839. Bbox kırpma ve H3 hücrelerine indirgeme yapıldı.
-  - Mekânlar: Overture Maps Foundation, Places (overturemaps.org). Data from Meta, Microsoft, PinMeTo, Krick, RenderSEO, DAC, BrightQuery, Birdeye, Uberall, OpenTravel Alliance (CDLA Permissive 2.0); Foursquare (Copyright 2024 Foursquare Labs, Inc.; Apache 2.0; Overture şemasına dönüştürüldü); AllThePlaces (CC0 1.0). Ayrıntı: ATTRIBUTION.md ve NOTICE-Foursquare.txt.
-  - Gece ışığı: VIIRS Annual VNL V2.2 (2025), NOAA/EOG, Earth Observation Group, Payne Institute for Public Policy, Colorado School of Mines (Elvidge ve ark., 2021, Remote Sensing 13(5), 922). Lisans koşulları künyede (data/KUNYE.md) "doğrulanmadı" olarak kayıtlıdır.
-  - İlçe sınırları: HDX "Türkiye - Subnational Administrative Boundaries" (COD-AB; kaynak Harita Genel Komutanlığı, yayıncı OCHA), sürüm v01 (geçerlilik 2022-01-01). Lisans: künyede (data/KUNYE.md) belirsiz olarak kayıtlı (HDX sayfasında "Other"); kullanım ticari değil.
-  - Raylı sistem yolcu verisi (yalnızca kalite etiketi için): Bu çalışmada İstanbul Büyükşehir Belediyesi (İBB) Açık Veri Portalı'ndan alınan 'Raylı Sistemler İstasyon Bazlı Yolcu ve Yolculuk Sayıları' (2025) ve 'Raylı Sistem İstasyon Noktaları Verisi' veri setleri, İBB Açık Veri Lisansı kapsamında kullanılmıştır.
-  - Hücre sistemi: H3 (Uber Technologies, Apache 2.0).
-  - Harita zemini: © OpenStreetMap contributors (yalnızca görüntü karosu; veri olarak kullanılmadı).
-- Harita zemini: © OpenStreetMap contributors
-
-## Terimler (ekranda "Terimler" bölümü)
-
-- Aday hücre: yeni işletme için değerlendirilen, yaklaşık 0,1 km²'lik altıgen alan (H3 çözünürlük 9). Bölge, bu hücrelerden oluşan yaklaşık 0,7 km²'lik altıgen bir gruptur (çözünürlük 8); en az 4 aday hücresi olan bölge sıralanır.
-- Düzey (düşük, orta, yüksek): bölgenin bir etkendeki değerinin, aday hücreler arasındaki sıraya göre üçte birlik dilimi.
-- Temel çizgi: yalnızca nüfusa ya da yalnızca toplam mekân (POI: işyeri ve hizmet noktası) sayısına bakan basit bir sıralama; endeks bunlarla karşılaştırıldı.
-- Spearman katsayısı: iki sıralamanın benzerliği; 1 aynı sıra, 0 ilişkisiz demektir.
-- Huff yöntemi: nüfusun, uzaklığa ve mağaza çekiciliğine göre mağazalara nasıl dağılacağını gösteren hesap.
-- Tohum: ağırlık denemelerinin her seferinde aynı biçimde yeniden üretilmesi için sabit tutulan rastgele sayı başlangıcı. Dosya özeti (SHA-256): bir dosyanın değişip değişmediğini denetlemeye yarayan kısa kimlik.
+- **Ayrıntılar ve sınırlılıklar:** kararlaştırılmış tam sınırlılık metni (aynen), "bu sınamaya/teste girmedi" notu (varsa), kira ve bütçe notu, sıra aralığının neyi göstermediği, market için veri kaynağı notu ve veri kaynaklarının atıfları.
+- **Teknik ayrıntılar:** terimlerin açıklamaları, kalite etiketinin teknik metni ve ölçüm değerleri, varsayılan ağırlıklar ve yönleri, her bölgenin sayısal puanı, kesin kapsama oranları, rakip sayısının kesin değeri ve veri sürümü.

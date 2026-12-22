@@ -64,7 +64,8 @@ Kaynak: reports/rapor4.md Kapı 6 önerisi; karar 8 gereği bütçe maddeleri ç
 - Üç bilgi her sonuç ekranında görünüyor ve testi var: sıra aralığı, kapsam uyarısı (kısmi kapsamda), iş türü kalite etiketi (market tek sektör, karar 50).
 - "Doğrulandı", "güven", "olasılık", "doğruluk yüzdesi" ve "model destekli" ifadeleri sonuç ekranında, dışa aktarımda ve Faz 6'da yeni yazılan kullanıcıya dönük belgelerde yok; testi var (karar 52; kapsam `tasks/faz6-gorevler.md` 6.2).
 - Market kalite etiketi diğer iş türlerinden daha zayıf gösteriliyor ve sonuç dosyasından okunuyor (karar 52); testi var.
-- Her sonuçta sınırlılık notu, veri sürümü ve atıflar görünüyor; ciro ve siyasi veri yok.
+- Her sonuçta sade sınırlılık notu görünüyor. Karar 51'in tam metni, veri sürümü ve atıflar her sonuçta "Ayrıntılar" bölümünde bulunuyor; CSV ve KML'de tam metin var (karar 56). Ciro ve siyasi veri yok.
+- Sade arayüz (karar 56): varsayılan ekranda teknik terim yok; üç madde düz dille görünüyor; testi var.
 - Spor salonu: profil ağırlıkları kullanıcı onaylı; kalite kontrolü sonucu etikete yansımış. Yaş katmanı: ilçe içi ölçüm raporlanmış ve karar 45 uygulanmış.
 - Sakarya: POI kapsam eksikliği raporlanmış; yaya sayımı Spearman'ı var; şehirler arası aktarım sonucu ya da "yapılamadı" gerekçesi yazılı.
 - data/firma uygulamaya girmiyor.
