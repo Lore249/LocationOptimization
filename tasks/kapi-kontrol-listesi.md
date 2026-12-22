@@ -67,6 +67,6 @@ Kaynak: reports/rapor4.md Kapı 6 önerisi; karar 8 gereği bütçe maddeleri ç
 - Her sonuçta sade sınırlılık notu görünüyor. Karar 51'in tam metni, veri sürümü ve atıflar her sonuçta "Ayrıntılar" bölümünde bulunuyor; CSV ve KML'de tam metin var (karar 56). Ciro ve siyasi veri yok.
 - Sade arayüz (karar 56): varsayılan ekranda teknik terim yok; üç madde düz dille görünüyor; testi var.
 - Spor salonu: profil ağırlıkları kullanıcı onaylı; kalite kontrolü sonucu etikete yansımış. Yaş katmanı: ilçe içi ölçüm raporlanmış ve karar 45 uygulanmış.
-- Sakarya: POI kapsam eksikliği raporlanmış; yaya sayımı Spearman'ı var; şehirler arası aktarım sonucu ya da "yapılamadı" gerekçesi yazılı.
+- Sakarya: POI kapsam eksikliği raporlanmış; yaya akışı testi "yapılamadı" (saha sayımı yapılmadı, karar 59) diye raporlanmış ve yerine vekil ya da uydurma veri konmamış; Sakarya ekranında kalite etiketi "Henüz sınanmadı" (spor salonu Zayıf korunur) ve sınanmadı notu ekranda, CSV ve KML'de görünüyor; İstanbul sınama sonuçları Sakarya için geçerliymiş gibi gösterilmiyor; testi var. Şehirler arası aktarım sonucu ya da "yapılamadı" gerekçesi yazılı. (2026-12-22, karar 59 ile güncellendi; eski metin: "yaya sayımı Spearman'ı var".)
 - data/firma uygulamaya girmiyor.
 - Kullanıcının gözle bakacakları: her şehirde en az 5 bölgenin uydu görünümünde kontrolü; Sakarya'da yerel bilgiyle çelişen bölge var mı.

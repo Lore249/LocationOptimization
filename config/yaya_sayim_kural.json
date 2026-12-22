@@ -1,0 +1,79 @@
+{
+  "_durum": "UYGULANMADI (kullanici karari, 2026-12-22, karar 59): Sakarya yaya sayimi yapilmayacak; denetlenmedi, gercek veriyle calistirilmadi.",
+  "_not": "Faz 6.3b yaya sayimi nokta secme ve sayim plani parametreleri (sehir basina). Sakarya endeksi hesaplanmadan ve nokta listesi uretilmeden once sabitlendi (2026-12-22). Sonuclar goruldukten sonra degistirilmez; degisiklik gerekirse yeni dosya ve gerekce yazilir.",
+  "sakarya": {
+    "onek": "SK",
+    "tohum": 20261223,
+    "bootstrap_tohum": 20261224,
+    "benzetim_tohum": 20261225,
+    "nufus_esik": 50,
+    "durak_kategorileri": [
+      "bus_station",
+      "train_station"
+    ],
+    "komsu_halka_k": 1,
+    "en_az_mesafe_m": 500,
+    "dilim_adlari": [
+      "sakin",
+      "orta",
+      "yogun"
+    ],
+    "varsayilan_n": 20,
+    "varsayilan_secenek": "tam",
+    "merkez_ilceler": [
+      "TUR054001",
+      "TUR054003",
+      "TUR054004",
+      "TUR054014"
+    ],
+    "merkez_payi": 0.6,
+    "merkez_taban": 2,
+    "plan": {
+      "taban_ilce": "TUR054001",
+      "sayim_dk": 15,
+      "pencere_baslangic_dk": {
+        "sabah": 120,
+        "ogle": 120,
+        "aksam": 75
+      },
+      "hiz_kmsa": 30.0,
+      "dolambac": 1.4,
+      "bekleme_dk": 10.0,
+      "ilce_ici_katsayi": 0.5,
+      "ilce_ici_en_az_km": 1.5,
+      "ilce_ici_en_cok_km": 5.0,
+      "ilce_arasi_en_az_km": 2.0,
+      "duyarlilik": {
+        "iyimser": {
+          "hiz_kmsa": 40.0,
+          "bekleme_dk": 5.0
+        },
+        "kotumser": {
+          "hiz_kmsa": 20.0,
+          "bekleme_dk": 15.0
+        }
+      },
+      "nokta_sayilari": [
+        20,
+        25,
+        30
+      ]
+    },
+    "belirsizlik": {
+      "gercek_rho": [
+        0.2,
+        0.4,
+        0.6
+      ],
+      "n": [
+        20,
+        25,
+        30
+      ],
+      "esik": 0.4,
+      "tekrar": 20000,
+      "bootstrap_veri_sayisi": 400,
+      "bootstrap_cekim": 1000
+    }
+  }
+}

@@ -43,3 +43,6 @@ data/uygulama/
 reports/spor-salonu-kontrol-istanbul.md
 # Spor salonu kalite kontrolü örneği (ad içerir): git dışı; ad taraması bu dosyayı kaynak olarak okur (kural 14)
 models/spor_salonu_ornek_istanbul.csv
+
+# Yaya sayimi nokta listesi (6.3b): durak adi icerebilir, git disi (kural 14)
+reports/sakarya-yaya-noktalar.md
