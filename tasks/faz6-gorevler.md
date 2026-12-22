@@ -94,7 +94,7 @@ En fazla üç soruluk mesajlar hâlinde sorulur (karar 33).
 ## 6.4 Sakarya endeksi ve testleri
 - Market profili `models/profiller_v2/market.json`, araç `tools/market_tek.py` (karar 50); `endeks_calistir.py` eski üç biçimi ürettiği için market için kullanılmaz.
 - Endeks ve ağırlık duyarlılığı. Yaya sayımı Spearman'ı yok: Sakarya yaya akışı testi "yapılamadı" (karar 59). Başka bir ölçüm yaya akışı sınaması ya da doğrulama gibi sunulmaz.
-- Şehirler arası aktarım (İstanbul'da kurulan market yerleşim modelinin Sakarya'ya uygulanması): kullanıcı kararı bekliyor (2026-12-22; öneri "yapılamadı" ve gerekçesi). Karar gelene kadar 6.4'te yapılmaz. Yapılırsa yaya akışı sınaması ya da doğrulama gibi sunulmaz.
+- Şehirler arası aktarım: **yapılamadı** (karar 60). Test teknik olarak çalıştırılabilirdi; zincir bilgisi %48,7 eksik, BİM 2 kayıt ve model İstanbul'da da nüfus sıralamasından ayırt edilemediği için sonuca bakılmadan, kullanıcı kararıyla çalıştırılmadı. Gerekçe `reports/sakarya-rapor.md`'ye yazılır.
 - **Çıktı:** `data/uygulama/sakarya/`, `reports/sakarya-rapor.md`; uygulamada şehir listesine eklenir.
 - **Ekran notu (karar 58, görünen metni karar 59):** Sakarya sonuç ekranında görünür ve düz dilli not: "Sakarya sonuçları sahada ya da yolcu verisiyle sınanmadı. Bu şehirde kayıtlı mekân verisi de İstanbul'dan daha eksik." CSV ve KML aynı notu taşır. Dayanak sayılar (6.3 kapsam çıktısı, `tools/poi_kapsam.py`) veri dosyasından okunur ve Ayrıntılar'da yer alır. İstanbul'daki sınama sonuçları Sakarya için geçerliymiş gibi gösterilmez.
 

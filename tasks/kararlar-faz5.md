@@ -185,6 +185,16 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - **6.3b:** yazılan kural, araç ve form (`reports/sakarya-yaya-sayim-kurali.md`, `reports/sakarya-yaya-sayim-formu.md`, `config/sakarya_yaya_sayim_sablon.csv`, `config/yaya_sayim_kural.json`, `tools/yaya_nokta_sec.py`, `tools/yaya_sayim_plan.py` ve testleri) "uygulanmadı (kullanıcı kararı)" notuyla saklanır. Değerlendirici denetimi bu kararla kapatıldı (karar verilmedi, yeni tur açılmadı); bu dosyalar denetlenmemiştir. Araç gerçek veriyle hiç çalıştırılmadı.
     - Kapı 6'daki yaya sayımına bağlı madde bu karara göre değişti (`tasks/kapi-kontrol-listesi.md`). Kapı 6 geçmiş sayılmaz; kapıyı yalnızca kullanıcı geçirir.
 
+60. **Şehirler arası aktarım yapılmayacak (kullanıcı, 2026-12-22):**
+    - İstanbul'da kurulan market yerleşim modeli Sakarya'ya uygulanmaz. Sonuç: **yapılamadı**.
+    - **Gerekçe:** Test teknik olarak çalıştırılabilirdi, ancak şu üç nedenle sonuca bakılmadan, kullanıcı kararıyla çalıştırılmadı:
+      - Sakarya'da market zincir bilgisi %48,7 oranında eksik.
+      - BİM'in yalnızca 2 kaydı var.
+      - Model İstanbul'da da nüfus sıralamasından ayırt edilemedi (`models/yerlesim_istanbul_market.json`, `bootstrap.fark.ana_eksi_nufus`).
+      Sayıların kaynağı: `reports/sakarya-veri.md`.
+    - Sakarya raporunda (`reports/sakarya-rapor.md`) ve Sakarya ekranının Ayrıntılar bölümünde tek cümle görünür: "Sakarya'da ne yaya akışı sınaması (saha sayımı yapılmadı) ne de İstanbul modelinin Sakarya'ya aktarım sınaması (sonuca bakılmadan, kullanıcı kararıyla çalıştırılmadı) yapıldı."
+    - Kapı 6'daki "şehirler arası aktarım sonucu ya da 'yapılamadı' gerekçesi yazılı" maddesi, bu gerekçe `reports/sakarya-rapor.md`'ye yazıldığında karşılanır. Kapı 6 geçmiş sayılmaz.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
