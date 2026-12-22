@@ -1,0 +1,7 @@
+# Yerel kullanım: yalnızca bu bilgisayardan erişilir; kullanım istatistiği gönderilmez.
+[server]
+address = "localhost"
+headless = true
+
+[browser]
+gatherUsageStats = false
