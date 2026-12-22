@@ -104,3 +104,35 @@ Bu rapordaki her sıralama, yanında verilen sıra aralığıyla ve bu sınırl�
 - **Dokunulmayan dosyalar:** `tools/market_tek.py`, `tools/geriye_test_market_tek.py`, iki ileriye kayıt ve `features/` endeks dosyaları değişmedi (kayıt kontrolleri TAMAM; bu araç yalnızca okur).
 - **Yasak ifadeler (karar 52):** testte katman metinleri, sorgu çıktısı, uyarı ve aralık notu ile özet JSON, görev dosyasındaki beş yasak kökün küçük harfe çevrilmiş metinde aranmasıyla tarandı (bulgu yok); kökler bu raporda yazılmadı. Karar 51'in zorunlu "doğrulanmamış" ifadesi bu köklerle eşleşmez ve izinlidir.
 - Proje dışına dosya yazılmadı; geçici dosyalar `gecici/bolge/` altında.
+
+## Ek: spor salonu (Faz 6.2b 3. adım, karar 55; görev: `tasks/faz6-spor-salonu-bolge.md`)
+
+Bu ek, 6.1'in dört iş türüne spor salonunu beşinci iş türü olarak ekler. Yukarıdaki "Spor salonu bu görevde yoktur" satırı 6.1 anındaki durumdur; bu ek onu günceller. Spor salonu endeksi yaya akışı testine girmedi; göreli, doğrulanmamış bir ön eleme göstergesidir. Kalite kontrolü geçmedi: iş türü "yalnızca endeks" ve Zayıf etiketlidir (en çok 37/50; etiketler kullanıcı adına vekil etiketi, insan elle kontrolü yapılmadı; `reports/model-faz6-spor-salonu-endeks.md`).
+
+**Araç değişikliği (en küçük):** `tools/bolge_birlestir.py` içinde `EK_IS_TURLERI = ("spor_salonu",)` ve `TUM_IS_TURLERI` eklendi; `IS_TURLERI` (varsayılan dört iş türü) değişmedi. Profil yolu `models/profiller_v2/spor_salonu.json`, endeks `features/endeks_istanbul_spor_salonu.parquet`. 13 kural değişmedi. İş türüne özgü yalnızca iki şey var: etken adı ("çevredeki spor salonu sayısı"; `ETKEN_AD_IS_TURU`) ve rakip metni ("spor salonu"; market ve mağaza demez, BİM notu çıkmaz). Spor salonu katmanında ek `rakip_birimi` sütunu var; eski dört katmanda bu sütun yoktur ve `sorgu` o durumda eski market metnini aynen üretir. `--is-turu spor_salonu` yalnızca spor salonu katmanını yazar ve `models/bolge_ozet_istanbul.json` dosyasına bölüm ekler; dört eski bölümün içeriği değişmez.
+
+**Sayılar (`models/bolge_ozet_istanbul.json`, spor salonu bölümü):**
+
+| ölçü | değer |
+|---|---|
+| bölge / sıralanan / sıralanmayan | 3.395 / 2.600 / 795 (1 hücreli 270, 2 hücreli 285, 3 hücreli 240; dört iş türüyle aynı küme) |
+| aralık genişliği (p95 - p5) ortanca (p5-p95; en geniş) | 89 (11-259; 466); genişliği 100'ün üstünde olan bölge 1.154 |
+| ilk 10 bölgede aralık genişliği ortanca (en geniş) | 7 (26) |
+| nokta sıra aralık içinde | 2.600 / 2.600 |
+| çok ilçeli bölge / kısmi kapsamlı ilçede sıralanan bölge / ilçe sayısı | 377 / 995 / 38 |
+| ilk etken dağılımı (sıralanan bölgeler) | nüfus 1.377, rakip 1.223 |
+| rakip değeri (bölge aday hücrelerinin `ham_rakip` ortancası) | ortanca 0, p95 12, en çok 58; sıralanan bölgelerin %58,4'ünde 0 |
+| **tolerans eşikleri** (sıralanan bölgelerin rakip dağılımı) | orta = 7 (90. yüzdelik), düşük = 3 (75. yüzdelik) |
+| elenen bölge sayısı (şehir genelinde, 2.600 bölgeden) | orta 257, düşük 558 |
+
+Aralıklar dört iş türünden belirgin geniştir (market ortanca 53, diğerleri 33-36; spor salonu 89). Nedeni sınanmadı; rakip bileşeninin ağırlığı (0,25) ve rakip sayısının 0 olduğu çok sayıda bölgede küçük ağırlık değişimlerinin sıralamayı kaydırması olası açıklamalardır, ölçülmedi. Aralık yalnızca ağırlık belirsizliğini gösterir; veri hatasını ve işletme başarısını göstermez.
+
+**İlk 10 bölge:** ilçe dağılımı Zeytinburnu 2, Fatih 2, Küçükçekmece, Bahçelievler, Bağcılar, Bayrampaşa, Şişli ve Ümraniye 1'er. Bu 10 bölgenin rakip değeri (ortanca) 0 ile 17 arasındadır; yalnızca 1'inde 0'dır. Bu, hücre düzeyindeki "ilk 10 hücrenin hepsinde rakip 0" bulgusundan farklıdır: bölge değeri bölgedeki aday hücrelerin ortancasıdır ve bölge toplaması hücre düzeyindeki üst uç özelliğini taşımaz.
+
+**Örnek sorgu (bütün İstanbul, rakip toleransı yüksek):** küme 2.600 bölge. Sıra 1: ağırlıklar değişince 1-2, çoğunluk ilçesi Küçükçekmece, veri kaynağında kayıtlı spor salonu 3 (ortanca); Sıra 2: 2-3, Zeytinburnu, 1; Sıra 3: 1-6, Zeytinburnu, 6. En etkili üç etken: yürüme mesafesindeki nüfus, ofis ve ortak çalışma alanı yoğunluğu, gece ışığı (üçü de aday hücreler arasında yüksek düzeyde). Rakip toleransı orta seçilince küme 2.343 bölge (257 elenir), ilk üç bölge aynı kalır. Rakip değeri 0 olan bölgede metin "veri kaynağında kayıtlı rakip yok (0, çevrede spor salonu olmadığı anlamına gelmez)" der.
+
+**Sağlama (6.1 ile aynı; tuttu):** nokta hücre endeksi endeks dosyasıyla fark 0; ham skor fark 0; denemelerden hücre sıra p5 ve p95 dosyayla fark 0; `katki_*` fark 0; bölge skoru bağımsız `groupby` ile fark 4,3e-14; hücre ilçesi uyumsuzluğu 0; ilçe hücre toplamı = aday hücre toplamı. Tolerans 1e-9. Bağımsız betik (`gecici/spor_salonu/bagimsiz_bolge_kontrol.py`, endeksi üreten aracın bellek düzeniyle): bölge skoru farkı 4,3e-14, sıra birebir aynı, bölge sıra p5 ve p95 farkı 0. (Yukarıdaki "Sayısal gürültü ve eşitlikler" bellek düzeni notu burada da geçerlidir.)
+
+**Dört eski katmanın değişmediği (SHA-256):** 12 dosyanın (dört iş türü x parquet, deneme matrisi, meta) SHA-256 değerleri bu görevden önce ve sonra alındı ve aynı kümedir; dosya tarihleri 2026-12-19 11:55'tir (yeniden yazılmadı). Katman parquet dosyaları: market `a8b00624...2192cc`, kafe-restoran `b072c5b7...c846dd`, ticari ofis `3f2e95d6...39c25d`, yazılım ofisi `e1c17f33...797c84`; tam değerler `tests/test_bolge_spor_salonu.py` içindedir ve test onları denetler. Dört iş türü için 3'er sabit sorgunun (şehir geneli; ilk ilçe, orta tolerans; ilk üç ilçe, düşük tolerans) kanonik JSON SHA-256 değeri de testte sabittir; ayrıca eski araç sürümü (git HEAD) ile yeni sürüm 96 sorguda (4 iş türü x 8 ilçe seçimi x 3 tolerans) birebir aynı çıktı verdi. `models/bolge_ozet_istanbul.json` içinde dört eski bölüm ve `meta` bölümü git HEAD'deki dosyayla birebir aynıdır (yalnızca `spor_salonu` bölümü eklendi). Meta dosyalarındaki endeks ve profil SHA-256 değerleri disktekilerle eşleşir (beş iş türü).
+
+**Bilinmeyenler (ek):** spor salonu bölge sıralaması da rakip kapsamı eksikliğine (kaynakta kayıt yok, salon yok demek değildir) ve vekil nüfus, ışık ve ofis bileşenlerine bağlıdır; ağırlıklar varsayılan ve kaynaksızdır. Spor salonu endeksi nüfus sıralamasına çok yakındır (Spearman 0,939).

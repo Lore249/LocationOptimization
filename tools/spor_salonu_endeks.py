@@ -55,6 +55,7 @@ def yollar(sehir, kok=None):
             "ozellik": k / "features" / f"spor_salonu_ozellik_{sehir}.parquet",
             "endeks": k / "features" / f"endeks_{sehir}_spor_salonu.parquet",
             "ozet": k / "models" / f"endeks_ozet_spor_salonu_{sehir}.json",
+            "kalite": k / "models" / f"kalite_kontrol_spor_salonu_{sehir}.json",
             "ek": k / "models" / f"endeks_ek_olcum_spor_salonu_{sehir}.json",
             "hist": k / "reports" / f"endeks_hist_{sehir}_spor_salonu.png",
             "sayim": k / "models" / f"spor_salonu_sayim_{sehir}.json",
@@ -350,12 +351,53 @@ def kontrol_tablosu(sehir, kok=None):
     return {"sayim": sayim, "alt_ornek": alt}
 
 
+# ---------------------------------------------------------------- kalite sonucu (karar 55)
+VEKIL_SATIRLAR = (1, 10, 13, 14, 16, 19, 21, 24, 28, 32, 44, 47, 49)   # kullanıcı adına vekil etiketi: hepsi "uygun değil"
+ETIKET_KAYNAGI = "kullanıcı adına vekil etiketi; insan elle kontrolü yapılmadı"
+ORNEK_KIMLIK_SHA256 = "09fe901b319a198ff59bf14cab4cd0218035f594ac63c1da178127e4434d59b0"
+
+
+def kalite_sonuc_yaz(sehir, kok=None, tarih="2026-12-21"):
+    """models/kalite_kontrol_spor_salonu_<şehir>.json (ad ve kayıt kimliği yok; var olan dosyanın üzerine yazmaz).
+    `uygun` bilinmiyor (37 satır etiketlenmedi): null; yalnızca üst sınır (50 - uygun değil) yazılır."""
+    y = yollar(sehir, kok)
+    if y["kalite"].exists():
+        raise SporSalonuHatasi(f"çıktı var, üzerine yazılmaz: {y['kalite'].name}")
+    d = pd.read_csv(y["ornek"])
+    kimlik = hashlib.sha256("\n".join(sorted(d["id"].astype(str))).encode()).hexdigest()
+    if kimlik != ORNEK_KIMLIK_SHA256 or len(d) != ORNEK_N:
+        raise SporSalonuHatasi("örnek kimlik SHA-256 değeri kayıttakiyle aynı değil")
+    ozet = json.loads(y["ozet"].read_text(encoding="utf-8"))
+    sp = float(ozet["olcumler"]["yalniz_nufus_10dk"]["spearman"])
+    vekil = len(VEKIL_SATIRLAR)
+    sonuc = {"is_turu": IS_TURU, "sehir": sehir, "tarih": tarih, "karar": "karar 55 (tasks/kararlar-faz5.md)",
+             "ornek": ORNEK_N, "esik": yp.ESIK_UYGUN, "uygun": None, "uygun_en_cok": ORNEK_N - vekil, "uygun_degil": vekil,
+             "etiketlenmeyen": ORNEK_N - vekil, "gecti": False,
+             "etiket_kaynagi": ETIKET_KAYNAGI,
+             "etiket_aciklamasi": ("13 satırı kullanıcı adına Claude (sohbet asistanı) etiketledi; yalnızca ad, kategori ve confidence alanlarına baktı, "
+                                   "web araması yapılmadı. İnsan elle kontrolü yapılmadı; insan kontrolü gibi sunulmaz."),
+             "vekil_etiketli_satirlar": list(VEKIL_SATIRLAR), "vekil_etiket": "uygun değil",
+             "uygun_aciklamasi": "uygun sayısı bilinmiyor: 37 satır etiketlenmedi; yalnızca üst sınır (en çok 37) bilinir.",
+             "kural_dosyasi": "tasks/faz6-spor-salonu-kalite-kurali.md", "seed_ornek": SEED_ORNEK, "seed_uygun": SEED_UYGUN,
+             "ornek_kimlik_sha256": kimlik,
+             "is_turu_etiketi": "yalnızca endeks", "kalite_etiketi": "Zayıf",
+             "kalite_metni": ("Yalnızca endeks. Bu iş türünün veri tanımı kalite kontrolünde 40/50 eşiğini geçemedi "
+                              "(en çok 37/50; etiketler kullanıcı adına vekil etiketi, insan elle kontrolü yapılmadı)."),
+             "nufus_10dk_spearman": sp,
+             "kart_notu": f"Bu endeks nüfus sıralamasına çok yakın (Spearman {str(round(sp, 3)).replace('.', ',')}).",
+             "sinirlilik": ("Kalite kontrolü bir makullük testidir, kanıt değildir; sonuç ileride insan kontrolüyle değişebilir. "
+                            "Ön etiketleri de bir yapay zekâ ajanı verdi; vekil etiketi bağımsız bir insan görüşü değildir.")}
+    y["kalite"].write_text(json.dumps(sonuc, ensure_ascii=False, indent=1), encoding="utf-8")
+    return sonuc
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sh.arg_ekle(ap)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--hesapla", action="store_true")
     g.add_argument("--ek-olcum", action="store_true")
+    g.add_argument("--kalite-sonuc", action="store_true", help="karar 55 sonuç dosyası (models/kalite_kontrol_spor_salonu_<şehir>.json)")
     g.add_argument("--ornek", action="store_true")
     g.add_argument("--kontrol-tablosu", action="store_true")
     g.add_argument("--dogrula", action="store_true")
@@ -364,6 +406,8 @@ def main(argv=None):
         if a.hesapla:
             o = hesapla(a.sehir, a.kok, a.yapilandirma)
             print("tamam", o["meta"]["sayim_tutarliligi"])
+        elif a.kalite_sonuc:
+            print(json.dumps(kalite_sonuc_yaz(a.sehir, a.kok), ensure_ascii=False, indent=1))
         elif a.ek_olcum:
             print(json.dumps(ek_olcum(a.sehir, a.kok), ensure_ascii=False, indent=1))
         elif a.ornek:

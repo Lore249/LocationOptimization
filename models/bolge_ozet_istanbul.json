@@ -328,6 +328,89 @@
     "tolerans": 1e-09,
     "tuttu": true
    }
+  },
+  "spor_salonu": {
+   "profil": "models/profiller_v2/spor_salonu.json",
+   "profil_durumu": "onayli",
+   "agirliklar": {
+    "nufus": 0.35,
+    "ofis_yogunlugu": 0.15,
+    "ulasim": 0.1,
+    "isik": 0.15,
+    "rakip": 0.25
+   },
+   "bolge_sayisi": 3395,
+   "siralanan": 2600,
+   "siralanmayan": 795,
+   "aday_hucre_toplami": 18071,
+   "siralanan_aday_hucre_dagilimi": {
+    "min": 4.0,
+    "p5": 4.0,
+    "ortanca": 7.0,
+    "ortalama": 6.350384615384615,
+    "p95": 7.0,
+    "maks": 7.0
+   },
+   "siralanmayan_aday_hucre_dagilimi": {
+    "1": 270,
+    "2": 285,
+    "3": 240
+   },
+   "aralik_genisligi_p95_p5": {
+    "min": 0.0,
+    "p5": 11.0,
+    "ortanca": 89.04999999999995,
+    "ortalama": 104.65011538461536,
+    "p95": 259.1024999999999,
+    "maks": 466.14999999999986
+   },
+   "aralik_genisligi_ilk10": {
+    "min": 1.0,
+    "p5": 1.0,
+    "ortanca": 7.0,
+    "ortalama": 9.0,
+    "p95": 21.94999999999999,
+    "maks": 26.0
+   },
+   "nokta_sira_aralik_icinde": 2600,
+   "ilce_coklu_bolge": 377,
+   "kismi_kapsamli_ilcede_siralanan_bolge": 995,
+   "ilce_sayisi_siralanan_bolgeli": 38,
+   "ilk_etken_dagilimi": {
+    "nufus": 1377,
+    "rakip": 1223
+   },
+   "rakip_toleransi": "rakip bileşeni var: yuksek (süzgeç yok), orta (> 90. yüzdelik elenir), dusuk (> 75. yüzdelik elenir)",
+   "rakip_esikleri": {
+    "orta": 7.0,
+    "dusuk": 3.0
+   },
+   "rakip_degeri_dagilimi": {
+    "min": 0.0,
+    "p5": 0.0,
+    "ortanca": 0.0,
+    "ortalama": 2.350576923076923,
+    "p95": 12.0,
+    "maks": 58.0
+   },
+   "rakip_notu_sayilari": null,
+   "elenen_bolge_sayisi": {
+    "orta": 257,
+    "dusuk": 558
+   },
+   "saglama": {
+    "nokta_endeks_en_buyuk_fark": 0.0,
+    "nokta_ham_skor_en_buyuk_fark": 0.0,
+    "hucre_sira_p5_en_buyuk_fark": 0.0,
+    "hucre_sira_p95_en_buyuk_fark": 0.0,
+    "katki_en_buyuk_fark": 0.0,
+    "bolge_skor_groupby_en_buyuk_fark": 4.263256414560601e-14,
+    "ilce_uyumsuz_hucre": 0,
+    "ilce_hucre_toplami_tutuyor": true,
+    "hucre_toplami_aday": true,
+    "tolerans": 1e-09,
+    "tuttu": true
+   }
   }
  }
 }
