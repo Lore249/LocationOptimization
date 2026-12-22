@@ -112,3 +112,7 @@ Ajan raporundaki açık konular için kararlar:
 4. **"'da" eki:** sabit ek kaldırılır. Bulunma eki şehir kaydından okunur (`config/sehirler.json`, ör. `"bulunma_eki"`). Kayıt eksikse açık hata verilir. İstanbul metni birebir aynı kalır.
 5. **Git:** yeni `models/*sakarya*.json` ve `reports/endeks_hist_*sakarya*.png` dosyaları İstanbul'daki gibi git'e girer. Koşullar: ad taraması TEMİZ, JSON'larda hücre kimliği yok.
 6. Ajan raporundaki 6. madde (Sakarya market_tek `--yeniden`) kabul edildi. 1. madde gereği yeni araçla yeniden üretim yapılır.
+
+## Ertelenmiş küçük düzeltmeler (2026-12-22)
+1. **Kullanıcı kararı:** `tools/market_tek_sehir.py` satır 191'deki "Rakipsiz görünen hücreler" ifadesi şimdi düzeltilmez ve bunun için ayrı tur açılmaz. Araç bir sonraki değişiklikte "veri kaynağında kayıtlı rakibi olmayan hücreler" olarak değiştirilir ve `reports/model-faz6-market-tek-sakarya.md` yeniden üretilir; parquet dosyaları değişmez. Dondurulmuş `tools/market_tek.py` dosyasına dokunulmaz.
+2. **Yönetici gözlemi:** `reports/uygulama-ornekleri.md` Örnek 6'da (spor salonu, Sakarya) 2. ve 3. kartın "Başlıca özellikleri" satırında "çevrede orta sayıda spor salonu var" yazıyor. Aynı kartın rakip satırında ise "veri kaynağında kayıtlı rakip yok" yazıyor; ekranda çelişki görünüyor. Olası neden: Sakarya'da hücrelerin %96,5'inde rakip 0 olduğu için yüzdelik dilim sıfırı "orta" sayıyor olabilir. Kullanıcının tarayıcı kontrolünden sonra düzeltme görevi açılır ve değerlendirici denetler. İstanbul metinleri değişmemelidir.
