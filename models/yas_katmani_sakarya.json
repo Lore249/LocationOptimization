@@ -1,0 +1,371 @@
+{
+ "sehir": "sakarya",
+ "bbox": [
+  29.99231228000008,
+  40.2924069660001,
+  31.010803923000026,
+  41.18428960000011
+ ],
+ "h3_cozunurluk": 9,
+ "yil": 2025,
+ "kaynak": "WorldPop R2025A v1 yaş-cinsiyet, constrained (CN), 100 m; DOI 10.5258/SOTON/WP00841; CC BY 4.0",
+ "yas_gruplari": "20-24, 25-29, 30-34 (kadın + erkek); toplam = T_F + T_M",
+ "olcut": {
+  "esik_puan": 2.0,
+  "esik_kosulu": "genislik < esik (kesin)",
+  "yuzdelik": [
+   10,
+   90
+  ],
+  "min_hucre": 10,
+  "karar_kurali": "dar ilçe sayısı x 2 >= sayılan ilçe -> değişmiyor",
+  "yuzdelik_yontemi": "numpy.percentile doğrusal aradeğerleme",
+  "not": "2 puan keyfi bir varsayımdır, veriye bakmadan sabitlenmiştir ve kaynağı yoktur."
+ },
+ "aday_hucre_sayisi": 22849,
+ "dislanan_toplam_sifir_hucre": 97,
+ "kullanilan_hucre": 22752,
+ "sayilan_ilce": 16,
+ "dar_ilce": 16,
+ "karar": "değişmiyor",
+ "ilceler": [
+  {
+   "adm2_pcode": "TUR054001",
+   "hucre": 1920,
+   "p10": 21.179396672224264,
+   "p90": 21.179606224976393,
+   "genislik_puan": 0.00020955275212841684,
+   "dar": true,
+   "ilce": "Adapazari"
+  },
+  {
+   "adm2_pcode": "TUR054002",
+   "hucre": 2869,
+   "p10": 21.44404743960162,
+   "p90": 21.444262274193754,
+   "genislik_puan": 0.0002148345921355599,
+   "dar": true,
+   "ilce": "Akyazi"
+  },
+  {
+   "adm2_pcode": "TUR054003",
+   "hucre": 558,
+   "p10": 25.036437654925972,
+   "p90": 25.03655049263109,
+   "genislik_puan": 0.00011283770511738567,
+   "dar": true,
+   "ilce": "Arifiye"
+  },
+  {
+   "adm2_pcode": "TUR054004",
+   "hucre": 806,
+   "p10": 22.288285391129033,
+   "p90": 22.312782018808395,
+   "genislik_puan": 0.024496627679361893,
+   "dar": true,
+   "ilce": "Erenler"
+  },
+  {
+   "adm2_pcode": "TUR054005",
+   "hucre": 968,
+   "p10": 22.99380979655881,
+   "p90": 22.994141587489313,
+   "genislik_puan": 0.00033179093050250685,
+   "dar": true,
+   "ilce": "Ferizli"
+  },
+  {
+   "adm2_pcode": "TUR054006",
+   "hucre": 2482,
+   "p10": 20.86313707446329,
+   "p90": 20.86351254766161,
+   "genislik_puan": 0.0003754731983214299,
+   "dar": true,
+   "ilce": "Geyve"
+  },
+  {
+   "adm2_pcode": "TUR054007",
+   "hucre": 2872,
+   "p10": 22.4348984112216,
+   "p90": 22.435164057163142,
+   "genislik_puan": 0.0002656459415426582,
+   "dar": true,
+   "ilce": "Hendek"
+  },
+  {
+   "adm2_pcode": "TUR054008",
+   "hucre": 552,
+   "p10": 20.86319413885028,
+   "p90": 20.863601987569105,
+   "genislik_puan": 0.00040784871882593166,
+   "dar": true,
+   "ilce": "Karapurcek"
+  },
+  {
+   "adm2_pcode": "TUR054009",
+   "hucre": 2354,
+   "p10": 19.969120997367455,
+   "p90": 19.969436489215507,
+   "genislik_puan": 0.0003154918480525737,
+   "dar": true,
+   "ilce": "Karasu"
+  },
+  {
+   "adm2_pcode": "TUR054010",
+   "hucre": 1674,
+   "p10": 22.99388410819161,
+   "p90": 22.99417177125263,
+   "genislik_puan": 0.00028766306101957184,
+   "dar": true,
+   "ilce": "Kaynarca"
+  },
+  {
+   "adm2_pcode": "TUR054011",
+   "hucre": 1654,
+   "p10": 19.89173107187691,
+   "p90": 19.89198002035288,
+   "genislik_puan": 0.00024894847596712566,
+   "dar": true,
+   "ilce": "Kocaali"
+  },
+  {
+   "adm2_pcode": "TUR054012",
+   "hucre": 1238,
+   "p10": 20.172599965353616,
+   "p90": 20.173106924362084,
+   "genislik_puan": 0.0005069590084687547,
+   "dar": true,
+   "ilce": "Pamukova"
+  },
+  {
+   "adm2_pcode": "TUR054013",
+   "hucre": 616,
+   "p10": 21.483470651288002,
+   "p90": 21.483577321666488,
+   "genislik_puan": 0.00010667037848577365,
+   "dar": true,
+   "ilce": "Sapanca"
+  },
+  {
+   "adm2_pcode": "TUR054014",
+   "hucre": 807,
+   "p10": 27.30553296705845,
+   "p90": 27.30571939493442,
+   "genislik_puan": 0.00018642787597045185,
+   "dar": true,
+   "ilce": "Serdivan"
+  },
+  {
+   "adm2_pcode": "TUR054015",
+   "hucre": 751,
+   "p10": 20.044529687470494,
+   "p90": 20.045103909279053,
+   "genislik_puan": 0.000574221808559372,
+   "dar": true,
+   "ilce": "Sogutlu"
+  },
+  {
+   "adm2_pcode": "TUR054016",
+   "hucre": 631,
+   "p10": 19.718417033102757,
+   "p90": 19.718869218900636,
+   "genislik_puan": 0.00045218579787942303,
+   "dar": true,
+   "ilce": "Tarakli"
+  }
+ ],
+ "sayilmayan_ilceler": [],
+ "genel_pay_ozeti_yuzde": {
+  "hucre": 22752,
+  "min": 16.620617328540778,
+  "p10": 19.892157740042837,
+  "medyan": 21.179538457397385,
+  "p90": 22.99407156125505,
+  "maks": 27.306328080292797
+ },
+ "duyarlilik_toplam_50_alti_cikarildi": {
+  "esik_toplam": 50.0,
+  "not": "yalnızca bilgi; karar değişmez",
+  "kullanilan_hucre": 3140,
+  "sayilan_ilce": 16,
+  "dar_ilce": 16,
+  "karar": "değişmiyor",
+  "sayilmayan_ilceler": [],
+  "ilceler": [
+   {
+    "adm2_pcode": "TUR054001",
+    "hucre": 583,
+    "p10": 21.179477794168186,
+    "p90": 21.179484745546038,
+    "genislik_puan": 6.951377852004725e-06,
+    "dar": true,
+    "ilce": "Adapazari"
+   },
+   {
+    "adm2_pcode": "TUR054002",
+    "hucre": 383,
+    "p10": 21.444161660567282,
+    "p90": 21.444170160595206,
+    "genislik_puan": 8.50002792418536e-06,
+    "dar": true,
+    "ilce": "Akyazi"
+   },
+   {
+    "adm2_pcode": "TUR054003",
+    "hucre": 231,
+    "p10": 25.036519302767946,
+    "p90": 25.03652662745816,
+    "genislik_puan": 7.324690212584528e-06,
+    "dar": true,
+    "ilce": "Arifiye"
+   },
+   {
+    "adm2_pcode": "TUR054004",
+    "hucre": 232,
+    "p10": 22.312653980126964,
+    "p90": 22.312663677610804,
+    "genislik_puan": 9.697483839943288e-06,
+    "dar": true,
+    "ilce": "Erenler"
+   },
+   {
+    "adm2_pcode": "TUR054005",
+    "hucre": 125,
+    "p10": 22.99404623525832,
+    "p90": 22.9940540660299,
+    "genislik_puan": 7.830771579619977e-06,
+    "dar": true,
+    "ilce": "Ferizli"
+   },
+   {
+    "adm2_pcode": "TUR054006",
+    "hucre": 180,
+    "p10": 20.86330923940279,
+    "p90": 20.86331654827356,
+    "genislik_puan": 7.30887077082798e-06,
+    "dar": true,
+    "ilce": "Geyve"
+   },
+   {
+    "adm2_pcode": "TUR054007",
+    "hucre": 287,
+    "p10": 22.43505710885012,
+    "p90": 22.435064397126382,
+    "genislik_puan": 7.288276261618876e-06,
+    "dar": true,
+    "ilce": "Hendek"
+   },
+   {
+    "adm2_pcode": "TUR054008",
+    "hucre": 63,
+    "p10": 20.8633110005107,
+    "p90": 20.892174941956824,
+    "genislik_puan": 0.028863941446125807,
+    "dar": true,
+    "ilce": "Karapurcek"
+   },
+   {
+    "adm2_pcode": "TUR054009",
+    "hucre": 191,
+    "p10": 19.969287562219634,
+    "p90": 19.969294351635376,
+    "genislik_puan": 6.789415742503024e-06,
+    "dar": true,
+    "ilce": "Karasu"
+   },
+   {
+    "adm2_pcode": "TUR054010",
+    "hucre": 95,
+    "p10": 22.994045799984164,
+    "p90": 22.99405472215126,
+    "genislik_puan": 8.922167097580314e-06,
+    "dar": true,
+    "ilce": "Kaynarca"
+   },
+   {
+    "adm2_pcode": "TUR054011",
+    "hucre": 87,
+    "p10": 19.891843464656333,
+    "p90": 19.8918512328105,
+    "genislik_puan": 7.768154166143404e-06,
+    "dar": true,
+    "ilce": "Kocaali"
+   },
+   {
+    "adm2_pcode": "TUR054012",
+    "hucre": 115,
+    "p10": 20.172846438516068,
+    "p90": 20.17285453996135,
+    "genislik_puan": 8.101445281738506e-06,
+    "dar": true,
+    "ilce": "Pamukova"
+   },
+   {
+    "adm2_pcode": "TUR054013",
+    "hucre": 155,
+    "p10": 21.483508522717557,
+    "p90": 21.483514776130978,
+    "genislik_puan": 6.253413420864717e-06,
+    "dar": true,
+    "ilce": "Sapanca"
+   },
+   {
+    "adm2_pcode": "TUR054014",
+    "hucre": 305,
+    "p10": 27.305687106606364,
+    "p90": 27.305694468029678,
+    "genislik_puan": 7.361423314478088e-06,
+    "dar": true,
+    "ilce": "Serdivan"
+   },
+   {
+    "adm2_pcode": "TUR054015",
+    "hucre": 80,
+    "p10": 20.04465514331984,
+    "p90": 20.044662607774377,
+    "genislik_puan": 7.4644545371427284e-06,
+    "dar": true,
+    "ilce": "Sogutlu"
+   },
+   {
+    "adm2_pcode": "TUR054016",
+    "hucre": 28,
+    "p10": 19.718630165388337,
+    "p90": 19.718636993218677,
+    "genislik_puan": 6.827830340228047e-06,
+    "dar": true,
+    "ilce": "Tarakli"
+   }
+  ]
+ },
+ "nufus_karsilastirma": {
+  "bbox_nufus_mevcut_toplam": 1107711.0117760128,
+  "bbox_yas_dosyalari_toplam_T_F_T_M": 1107711.026202106,
+  "bbox_20_34_toplam": 248541.35495364497,
+  "aday_nufus_mevcut_toplam": 1107711.0117760128,
+  "aday_yas_dosyalari_toplam": 1107711.026202106,
+  "aday_goreli_fark_yuzde": 1.3023336348119715e-06,
+  "fark_esigi_yuzde": 2.0,
+  "fark_esigi_asildi": false,
+  "aday_20_34_toplam": 248541.354953645,
+  "aday_toplam_sifir_hucre": 97,
+  "aday_mevcut_nufus_sifir_hucre": 97,
+  "aday_toplam_ve_mevcut_nufus_ikisi_sifir": 97,
+  "aday_hucre_basi_korelasyon_mevcut_nufus_ve_yas_toplam": 1.0,
+  "aday_hucre_basi_mutlak_fark_maks": 8.96453857421875e-05,
+  "pay_yuzde_maks_tum_hucre": 27.306328080292797,
+  "yas_rasteri_kaynak_toplamlari_kirpik": {
+   "f_20": 51558.04537438873,
+   "f_25": 53565.21170640985,
+   "f_30": 51681.57517630061,
+   "m_20": 54019.946116760344,
+   "m_25": 57077.182950913695,
+   "m_30": 54376.159447733604
+  },
+  "toplam_rasteri_kaynak_toplamlari_kirpik": {
+   "T_F": 715781.1749871557,
+   "T_M": 722552.0365825425
+  },
+  "h3_tablosu_disina_dusen_hucre": 23696
+ }
+}
