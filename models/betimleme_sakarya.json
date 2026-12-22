@@ -1,0 +1,399 @@
+{
+ "hucre_sayisi": 22849,
+ "nufus_sirasi_spearman": {
+  "market": 0.96,
+  "kafe_restoran": 0.964,
+  "ticari_ofis": 0.944,
+  "yazilim_ofisi": 0.957,
+  "spor_salonu": 0.979
+ },
+ "is_turleri_arasi_spearman": {
+  "market - kafe_restoran": 0.956,
+  "market - ticari_ofis": 0.95,
+  "market - yazilim_ofisi": 0.96,
+  "market - spor_salonu": 0.966,
+  "kafe_restoran - ticari_ofis": 0.968,
+  "kafe_restoran - yazilim_ofisi": 0.984,
+  "kafe_restoran - spor_salonu": 0.972,
+  "ticari_ofis - yazilim_ofisi": 0.968,
+  "ticari_ofis - spor_salonu": 0.958,
+  "yazilim_ofisi - spor_salonu": 0.979
+ },
+ "ilk100_hucre_ortak": {
+  "market - kafe_restoran": 0,
+  "market - ticari_ofis": 0,
+  "market - yazilim_ofisi": 0,
+  "market - spor_salonu": 12,
+  "kafe_restoran - ticari_ofis": 73,
+  "kafe_restoran - yazilim_ofisi": 62,
+  "kafe_restoran - spor_salonu": 6,
+  "ticari_ofis - yazilim_ofisi": 55,
+  "ticari_ofis - spor_salonu": 9,
+  "yazilim_ofisi - spor_salonu": 1
+ },
+ "rakip_sifir_hucre": {
+  "market": {
+   "aday_pay": 0.8986,
+   "ilk10_hucre": 10,
+   "ilk100_hucre_pay": 1.0
+  },
+  "spor_salonu": {
+   "aday_pay": 0.9649,
+   "ilk10_hucre": 10,
+   "ilk100_hucre_pay": 1.0
+  }
+ },
+ "bolge_katmani": {
+  "market": {
+   "bolge": 5104,
+   "siralanan": 3281,
+   "siralanmayan": 1823,
+   "aralik_genisligi_ortanca": 71.0,
+   "aralik_genisligi_p90": 135.0,
+   "aralik_genisligi_ilk10_ortanca": 1.0,
+   "aralik_genisligi_ilk10_en_kucuk": 0.0,
+   "aralik_genisligi_ilk10_en_buyuk": 4.0,
+   "ilk10_bolge_ilk10_orani_en_kucuk": 0.99,
+   "ilk10_bolge_ilk10_orani_ortanca": 1.0,
+   "ilk10_bolge_ilk10_orani_en_buyuk": 1.0,
+   "ilk10_ilce_dagilimi": {
+    "Hendek": 2,
+    "Arifiye": 2,
+    "Erenler": 2,
+    "Akyazı": 1,
+    "Söğütlü": 1,
+    "Adapazarı": 1,
+    "Geyve": 1
+   },
+   "ilk10_sira_alt_ust_en_genis": [
+    1,
+    10
+   ],
+   "ilk10_en_az_bir_denemede_disinda": 3,
+   "siralanan_bolge_ilce_basina": {
+    "Adapazarı": 294,
+    "Akyazı": 410,
+    "Arifiye": 85,
+    "Erenler": 117,
+    "Ferizli": 148,
+    "Geyve": 339,
+    "Hendek": 408,
+    "Karapürçek": 69,
+    "Karasu": 364,
+    "Kaynarca": 240,
+    "Kocaali": 244,
+    "Pamukova": 175,
+    "Sapanca": 90,
+    "Serdivan": 123,
+    "Söğütlü": 107,
+    "Taraklı": 68
+   },
+   "siralanmayan_ilce_basina": {
+    "Adapazarı": 88,
+    "Akyazı": 242,
+    "Arifiye": 3,
+    "Erenler": 39,
+    "Ferizli": 54,
+    "Geyve": 358,
+    "Hendek": 251,
+    "Karapürçek": 58,
+    "Karasu": 106,
+    "Kaynarca": 134,
+    "Kocaali": 57,
+    "Pamukova": 142,
+    "Sapanca": 50,
+    "Serdivan": 31,
+    "Söğütlü": 59,
+    "Taraklı": 151
+   },
+   "rakip_sifir_siralanan_bolge_pay": 0.9,
+   "rakip_sifir_ilk10_bolge": 10
+  },
+  "kafe_restoran": {
+   "bolge": 5104,
+   "siralanan": 3281,
+   "siralanmayan": 1823,
+   "aralik_genisligi_ortanca": 33.05000000000001,
+   "aralik_genisligi_p90": 110.04999999999995,
+   "aralik_genisligi_ilk10_ortanca": 0.0,
+   "aralik_genisligi_ilk10_en_kucuk": 0.0,
+   "aralik_genisligi_ilk10_en_buyuk": 3.0,
+   "ilk10_bolge_ilk10_orani_en_kucuk": 1.0,
+   "ilk10_bolge_ilk10_orani_ortanca": 1.0,
+   "ilk10_bolge_ilk10_orani_en_buyuk": 1.0,
+   "ilk10_ilce_dagilimi": {
+    "Adapazarı": 6,
+    "Akyazı": 1,
+    "Karasu": 1,
+    "Sapanca": 1,
+    "Hendek": 1
+   },
+   "ilk10_sira_alt_ust_en_genis": [
+    1,
+    10
+   ],
+   "ilk10_en_az_bir_denemede_disinda": 0,
+   "siralanan_bolge_ilce_basina": {
+    "Adapazarı": 294,
+    "Akyazı": 410,
+    "Arifiye": 85,
+    "Erenler": 117,
+    "Ferizli": 148,
+    "Geyve": 339,
+    "Hendek": 408,
+    "Karapürçek": 69,
+    "Karasu": 364,
+    "Kaynarca": 240,
+    "Kocaali": 244,
+    "Pamukova": 175,
+    "Sapanca": 90,
+    "Serdivan": 123,
+    "Söğütlü": 107,
+    "Taraklı": 68
+   },
+   "siralanmayan_ilce_basina": {
+    "Adapazarı": 88,
+    "Akyazı": 242,
+    "Arifiye": 3,
+    "Erenler": 39,
+    "Ferizli": 54,
+    "Geyve": 358,
+    "Hendek": 251,
+    "Karapürçek": 58,
+    "Karasu": 106,
+    "Kaynarca": 134,
+    "Kocaali": 57,
+    "Pamukova": 142,
+    "Sapanca": 50,
+    "Serdivan": 31,
+    "Söğütlü": 59,
+    "Taraklı": 151
+   }
+  },
+  "ticari_ofis": {
+   "bolge": 5104,
+   "siralanan": 3281,
+   "siralanmayan": 1823,
+   "aralik_genisligi_ortanca": 52.0,
+   "aralik_genisligi_p90": 142.14999999999986,
+   "aralik_genisligi_ilk10_ortanca": 0.0,
+   "aralik_genisligi_ilk10_en_kucuk": 0.0,
+   "aralik_genisligi_ilk10_en_buyuk": 3.0,
+   "ilk10_bolge_ilk10_orani_en_kucuk": 0.61,
+   "ilk10_bolge_ilk10_orani_ortanca": 1.0,
+   "ilk10_bolge_ilk10_orani_en_buyuk": 1.0,
+   "ilk10_ilce_dagilimi": {
+    "Adapazarı": 6,
+    "Hendek": 1,
+    "Sapanca": 1,
+    "Serdivan": 1,
+    "Erenler": 1
+   },
+   "ilk10_sira_alt_ust_en_genis": [
+    1,
+    11
+   ],
+   "ilk10_en_az_bir_denemede_disinda": 3,
+   "siralanan_bolge_ilce_basina": {
+    "Adapazarı": 294,
+    "Akyazı": 410,
+    "Arifiye": 85,
+    "Erenler": 117,
+    "Ferizli": 148,
+    "Geyve": 339,
+    "Hendek": 408,
+    "Karapürçek": 69,
+    "Karasu": 364,
+    "Kaynarca": 240,
+    "Kocaali": 244,
+    "Pamukova": 175,
+    "Sapanca": 90,
+    "Serdivan": 123,
+    "Söğütlü": 107,
+    "Taraklı": 68
+   },
+   "siralanmayan_ilce_basina": {
+    "Adapazarı": 88,
+    "Akyazı": 242,
+    "Arifiye": 3,
+    "Erenler": 39,
+    "Ferizli": 54,
+    "Geyve": 358,
+    "Hendek": 251,
+    "Karapürçek": 58,
+    "Karasu": 106,
+    "Kaynarca": 134,
+    "Kocaali": 57,
+    "Pamukova": 142,
+    "Sapanca": 50,
+    "Serdivan": 31,
+    "Söğütlü": 59,
+    "Taraklı": 151
+   }
+  },
+  "yazilim_ofisi": {
+   "bolge": 5104,
+   "siralanan": 3281,
+   "siralanmayan": 1823,
+   "aralik_genisligi_ortanca": 36.049999999999955,
+   "aralik_genisligi_p90": 127.0,
+   "aralik_genisligi_ilk10_ortanca": 1.0,
+   "aralik_genisligi_ilk10_en_kucuk": 0.0,
+   "aralik_genisligi_ilk10_en_buyuk": 5.0,
+   "ilk10_bolge_ilk10_orani_en_kucuk": 0.78,
+   "ilk10_bolge_ilk10_orani_ortanca": 1.0,
+   "ilk10_bolge_ilk10_orani_en_buyuk": 1.0,
+   "ilk10_ilce_dagilimi": {
+    "Adapazarı": 5,
+    "Serdivan": 3,
+    "Akyazı": 1,
+    "Erenler": 1
+   },
+   "ilk10_sira_alt_ust_en_genis": [
+    1,
+    12
+   ],
+   "ilk10_en_az_bir_denemede_disinda": 3,
+   "siralanan_bolge_ilce_basina": {
+    "Adapazarı": 294,
+    "Akyazı": 410,
+    "Arifiye": 85,
+    "Erenler": 117,
+    "Ferizli": 148,
+    "Geyve": 339,
+    "Hendek": 408,
+    "Karapürçek": 69,
+    "Karasu": 364,
+    "Kaynarca": 240,
+    "Kocaali": 244,
+    "Pamukova": 175,
+    "Sapanca": 90,
+    "Serdivan": 123,
+    "Söğütlü": 107,
+    "Taraklı": 68
+   },
+   "siralanmayan_ilce_basina": {
+    "Adapazarı": 88,
+    "Akyazı": 242,
+    "Arifiye": 3,
+    "Erenler": 39,
+    "Ferizli": 54,
+    "Geyve": 358,
+    "Hendek": 251,
+    "Karapürçek": 58,
+    "Karasu": 106,
+    "Kaynarca": 134,
+    "Kocaali": 57,
+    "Pamukova": 142,
+    "Sapanca": 50,
+    "Serdivan": 31,
+    "Söğütlü": 59,
+    "Taraklı": 151
+   }
+  },
+  "spor_salonu": {
+   "bolge": 5104,
+   "siralanan": 3281,
+   "siralanmayan": 1823,
+   "aralik_genisligi_ortanca": 47.0,
+   "aralik_genisligi_p90": 126.0,
+   "aralik_genisligi_ilk10_ortanca": 4.0,
+   "aralik_genisligi_ilk10_en_kucuk": 1.0,
+   "aralik_genisligi_ilk10_en_buyuk": 68.0,
+   "ilk10_bolge_ilk10_orani_en_kucuk": 0.52,
+   "ilk10_bolge_ilk10_orani_ortanca": 0.98,
+   "ilk10_bolge_ilk10_orani_en_buyuk": 1.0,
+   "ilk10_ilce_dagilimi": {
+    "Adapazarı": 4,
+    "Hendek": 2,
+    "Arifiye": 2,
+    "Karasu": 2
+   },
+   "ilk10_sira_alt_ust_en_genis": [
+    1,
+    72
+   ],
+   "ilk10_en_az_bir_denemede_disinda": 6,
+   "siralanan_bolge_ilce_basina": {
+    "Adapazarı": 294,
+    "Akyazı": 410,
+    "Arifiye": 85,
+    "Erenler": 117,
+    "Ferizli": 148,
+    "Geyve": 339,
+    "Hendek": 408,
+    "Karapürçek": 69,
+    "Karasu": 364,
+    "Kaynarca": 240,
+    "Kocaali": 244,
+    "Pamukova": 175,
+    "Sapanca": 90,
+    "Serdivan": 123,
+    "Söğütlü": 107,
+    "Taraklı": 68
+   },
+   "siralanmayan_ilce_basina": {
+    "Adapazarı": 88,
+    "Akyazı": 242,
+    "Arifiye": 3,
+    "Erenler": 39,
+    "Ferizli": 54,
+    "Geyve": 358,
+    "Hendek": 251,
+    "Karapürçek": 58,
+    "Karasu": 106,
+    "Kaynarca": 134,
+    "Kocaali": 57,
+    "Pamukova": 142,
+    "Sapanca": 50,
+    "Serdivan": 31,
+    "Söğütlü": 59,
+    "Taraklı": 151
+   },
+   "rakip_sifir_siralanan_bolge_pay": 0.9646,
+   "rakip_sifir_ilk10_bolge": 9
+  }
+ },
+ "bolge_duzeyi_is_turleri_spearman_ve_ortak_bolge": {
+  "market - kafe_restoran": [
+   3281,
+   0.958
+  ],
+  "market - ticari_ofis": [
+   3281,
+   0.949
+  ],
+  "market - yazilim_ofisi": [
+   3281,
+   0.959
+  ],
+  "market - spor_salonu": [
+   3281,
+   0.97
+  ],
+  "kafe_restoran - ticari_ofis": [
+   3281,
+   0.972
+  ],
+  "kafe_restoran - yazilim_ofisi": [
+   3281,
+   0.985
+  ],
+  "kafe_restoran - spor_salonu": [
+   3281,
+   0.978
+  ],
+  "ticari_ofis - yazilim_ofisi": [
+   3281,
+   0.971
+  ],
+  "ticari_ofis - spor_salonu": [
+   3281,
+   0.962
+  ],
+  "yazilim_ofisi - spor_salonu": [
+   3281,
+   0.982
+  ]
+ }
+}

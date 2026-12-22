@@ -1,0 +1,234 @@
+{
+ "sakarya": {
+  "genel": {
+   "poi_toplam": {
+    "0": {
+     "nufuslu_hucre": 22752,
+     "nufus_toplam": 1107711.0117760128,
+     "nufuslu_hucre_sayi_toplami": 28913.0,
+     "nufussuz_sayi": 110.0,
+     "tum_hucre_sayi_toplami": 29023.0,
+     "kayitsiz_nufuslu_hucre_payi": 0.8462992264416315,
+     "toplu_oran": 26.101573147353,
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 0.0,
+     "p75": 0.0,
+     "p90": 19.77712922748685,
+     "ortanca": 0.0
+    },
+    "50": {
+     "nufuslu_hucre": 3140,
+     "nufus_toplam": 966144.6676726826,
+     "nufuslu_hucre_sayi_toplami": 26449.0,
+     "nufussuz_sayi": 2574.0,
+     "tum_hucre_sayi_toplami": 29023.0,
+     "kayitsiz_nufuslu_hucre_payi": 0.32229299363057323,
+     "toplu_oran": 27.375817395662096,
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 10.60947237885372,
+     "p75": 22.918063836726915,
+     "p90": 47.639653236211565,
+     "ortanca": 10.60947237885372
+    }
+   },
+   "market_toplam": {
+    "0": {
+     "nufuslu_hucre": 22752,
+     "nufus_toplam": 1107711.0117760128,
+     "nufuslu_hucre_sayi_toplami": 928.0,
+     "nufussuz_sayi": 1.0,
+     "tum_hucre_sayi_toplami": 929.0,
+     "kayitsiz_nufuslu_hucre_payi": 0.9760021097046413,
+     "toplu_oran": 0.8377636316101265,
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 0.0,
+     "p75": 0.0,
+     "p90": 0.0,
+     "ortanca": 0.0
+    },
+    "50": {
+     "nufuslu_hucre": 3140,
+     "nufus_toplam": 966144.6676726826,
+     "nufuslu_hucre_sayi_toplami": 904.0,
+     "nufussuz_sayi": 25.0,
+     "tum_hucre_sayi_toplami": 929.0,
+     "kayitsiz_nufuslu_hucre_payi": 0.8334394904458599,
+     "toplu_oran": 0.9356776787658715,
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 0.0,
+     "p75": 0.0,
+     "p90": 1.9540790370011218,
+     "ortanca": 0.0
+    }
+   }
+  },
+  "il_ici_market": {
+   "market_kayit": 929,
+   "zincir_bilinmiyor": 452,
+   "zincir_bilinmiyor_oran": 0.4865446716899892,
+   "bim_kayit": 2
+  },
+  "hucre_ilceli": 41555,
+  "hucre_ilcesiz": 0,
+  "ilcesiz_nufus": 0.0,
+  "ilcesiz_poi": 0,
+  "ilcesiz_market": 0,
+  "ilce_toplu_oran_ozeti": {
+   "poi_toplam": {
+    "0": {
+     "ilce_sayisi": 16,
+     "min": 13.300277935063592,
+     "ortanca": 22.798662194664463,
+     "maks": 62.52607693276041
+    },
+    "50": {
+     "ilce_sayisi": 16,
+     "min": 15.500576379570777,
+     "ortanca": 26.629613351328217,
+     "maks": 48.863350077827725
+    }
+   },
+   "market_toplam": {
+    "0": {
+     "ilce_sayisi": 16,
+     "min": 0.3575130944977081,
+     "ortanca": 0.7647895706920216,
+     "maks": 1.632990227378567
+    },
+    "50": {
+     "ilce_sayisi": 16,
+     "min": 0.624779508277059,
+     "ortanca": 0.9107567819019029,
+     "maks": 2.385867390036271
+    }
+   }
+  },
+  "market_dosyasi": {
+   "market_kayit": 931,
+   "zincir_bilinmiyor": 453,
+   "zincir_bilinmiyor_oran": 0.4865735767991407,
+   "bim_kayit": 2
+  },
+  "h3_hucre": 41555
+ },
+ "istanbul": {
+  "genel": {
+   "poi_toplam": {
+    "0": {
+     "nufuslu_hucre": 17823,
+     "nufus_toplam": 15951863.324734166,
+     "nufuslu_hucre_sayi_toplami": 420241.0,
+     "nufussuz_sayi": 309.0,
+     "tum_hucre_sayi_toplami": 420550.0,
+     "kayitsiz_nufuslu_hucre_payi": 0.39561241092969757,
+     "toplu_oran": 26.344320500063162,
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 7.371813328859766,
+     "p75": 24.5617000507444,
+     "p90": 66.51680266492356,
+     "ortanca": 7.371813328859766
+    },
+    "50": {
+     "nufuslu_hucre": 10195,
+     "nufus_toplam": 15869930.145455243,
+     "nufuslu_hucre_sayi_toplami": 417579.0,
+     "nufussuz_sayi": 2971.0,
+     "tum_hucre_sayi_toplami": 420550.0,
+     "kayitsiz_nufuslu_hucre_payi": 0.08984796468857283,
+     "toplu_oran": 26.31259218992746,
+     "p10": 1.5768176602122836,
+     "p25": 6.788862923244074,
+     "p50": 14.09285482425023,
+     "p75": 28.581617251655604,
+     "p90": 57.29651951662553,
+     "ortanca": 14.09285482425023
+    }
+   },
+   "market_toplam": {
+    "0": {
+     "nufuslu_hucre": 17823,
+     "nufus_toplam": 15951863.324734166,
+     "nufuslu_hucre_sayi_toplami": 9354.0,
+     "nufussuz_sayi": 6.0,
+     "tum_hucre_sayi_toplami": 9360.0,
+     "kayitsiz_nufuslu_hucre_payi": 0.7706895584357291,
+     "toplu_oran": 0.5863891765857944,
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 0.0,
+     "p75": 0.0,
+     "p90": 0.934121700493543,
+     "ortanca": 0.0
+    },
+    "50": {
+     "nufuslu_hucre": 10195,
+     "nufus_toplam": 15869930.145455243,
+     "nufuslu_hucre_sayi_toplami": 9322.0,
+     "nufussuz_sayi": 38.0,
+     "tum_hucre_sayi_toplami": 9360.0,
+     "kayitsiz_nufuslu_hucre_payi": 0.6021579205492888,
+     "toplu_oran": 0.5874001910884019,
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 0.0,
+     "p75": 0.6691826631208081,
+     "p90": 1.3545003258435035,
+     "ortanca": 0.0
+    }
+   }
+  },
+  "il_ici_market": {
+   "market_kayit": 9360,
+   "zincir_bilinmiyor": 3531,
+   "zincir_bilinmiyor_oran": 0.37724358974358974,
+   "bim_kayit": 75
+  },
+  "hucre_ilceli": 25045,
+  "hucre_ilcesiz": 15087,
+  "ilcesiz_nufus": 471957.5974420608,
+  "ilcesiz_poi": 11676,
+  "ilcesiz_market": 255,
+  "ilce_toplu_oran_ozeti": {
+   "poi_toplam": {
+    "0": {
+     "ilce_sayisi": 38,
+     "min": 10.035514718829916,
+     "ortanca": 24.991770555179208,
+     "maks": 95.49898142385244
+    },
+    "50": {
+     "ilce_sayisi": 38,
+     "min": 10.015218994624593,
+     "ortanca": 23.915135094888925,
+     "maks": 95.49898142385244
+    }
+   },
+   "market_toplam": {
+    "0": {
+     "ilce_sayisi": 38,
+     "min": 0.3733043943676525,
+     "ortanca": 0.6020562895994194,
+     "maks": 1.1301170984884321
+    },
+    "50": {
+     "ilce_sayisi": 38,
+     "min": 0.37390637295538914,
+     "ortanca": 0.604721731436926,
+     "maks": 1.6617386439568467
+    }
+   }
+  },
+  "market_dosyasi": {
+   "market_kayit": 9615,
+   "zincir_bilinmiyor": 3620,
+   "zincir_bilinmiyor_oran": 0.3764950598023921,
+   "bim_kayit": 75
+  },
+  "h3_hucre": 40132
+ }
+}

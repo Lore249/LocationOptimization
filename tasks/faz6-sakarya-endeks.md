@@ -99,3 +99,16 @@ Ayrıca yalnızca İstanbul'a özgü olan ya da Sakarya'da boş kalan sütunlar�
 - `data/uygulama/kullanim/` boş kalır.
 - Git'e girecek model JSON'larında hücre kimliği listesi yok.
 - Proje dışına yazılmaz. Geçici dosyalar `gecici/sakarya-endeks/` altına konur. Commit yapılmaz.
+
+## B/C sonrası yönetici kararları (2026-12-22, düzeltme turu öncesi)
+Ajan raporundaki açık konular için kararlar:
+1. **Dondurulmuş kod (karar 51):** `tools/market_tek.py` HEAD sürümüne geri döner. Hedef: `market_tek --sehir istanbul --dogrula` UYARI vermeden TAMAM.
+   - Karşılaştırmasız şehir modu ayrı bir araca taşınır: `tools/market_tek_sehir.py`. Bu araç `market_tek` fonksiyonlarını içe aktarır; gerekirse küçük kopyalarla çalışır. `market_tek.py` dosyasına tek bayt yazılmaz.
+   - Bayrak açık kalır: eksik dosya yüzünden karşılaştırma sessizce atlanmaz.
+   - Sakarya çıktıları yeni araçla yeniden üretilir. Parquet SHA'ları önceki çalıştırmayla aynı olmalıdır.
+   - `tests/test_market_tek_karsilastirmasiz.py` yeni araca göre uyarlanır.
+2. **Sakarya'da rakip eşiklerinin 0 çıkması:** seçenekler aynı kalır. Ekrandaki açık not yeterli. Yönetici kararı olarak raporlanır.
+3. **"Gösterilen bölgelerin verisi tam" cümlesi:** Sakarya'da kayıtlı mekân eksikliğiyle çelişir gibi okunmaması için cümle Sakarya'ya özel olarak daraltılır. Önerilen metin: "Gösterilen bölgelerde nüfus ve uydu verisi tam; kayıtlı mekân verisi eksik olabilir (yukarıdaki nota bakın)." İstanbul metni değişmez; testle gösterilir.
+4. **"'da" eki:** sabit ek kaldırılır. Bulunma eki şehir kaydından okunur (`config/sehirler.json`, ör. `"bulunma_eki"`). Kayıt eksikse açık hata verilir. İstanbul metni birebir aynı kalır.
+5. **Git:** yeni `models/*sakarya*.json` ve `reports/endeks_hist_*sakarya*.png` dosyaları İstanbul'daki gibi git'e girer. Koşullar: ad taraması TEMİZ, JSON'larda hücre kimliği yok.
+6. Ajan raporundaki 6. madde (Sakarya market_tek `--yeniden`) kabul edildi. 1. madde gereği yeni araçla yeniden üretim yapılır.

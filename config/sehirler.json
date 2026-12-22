@@ -1,16 +1,37 @@
 {
   "istanbul": {
     "ad": "İstanbul",
+    "bulunma_eki": "'da",
     "adm1_pcode": "TUR034",
     "alan_turu": "dikdortgen",
     "bbox": [28.5, 40.8, 29.5, 41.3],
-    "bbox_kaynagi": "Faz 1 (tools/h3_indirge.py:154, data/KUNYE.md)"
+    "bbox_kaynagi": "Faz 1 (tools/h3_indirge.py:154, data/KUNYE.md)",
+    "uygulama": {
+      "yaya_testi": "yapildi",
+      "yaya_testi_dosyasi": "models/geriye_test_market_tek_istanbul.json",
+      "kaynaklar": ["overture", "worldpop", "viirs", "ibb"],
+      "etken_adlari": {}
+    }
   },
   "sakarya": {
     "ad": "Sakarya",
+    "bulunma_eki": "'da",
     "adm1_pcode": "TUR054",
     "alan_turu": "ilce_birlesimi",
     "bbox": [29.99231228000008, 40.2924069660001, 31.010803923000026, 41.18428960000011],
-    "bbox_kaynagi": "HDX COD-AB tur_admin2, TUR054 ilçe birleşiminin sınırları (16 ilçe, yuvarlama yok), Adım 5.2b, 2026-12-08"
+    "bbox_kaynagi": "HDX COD-AB tur_admin2, TUR054 ilçe birleşiminin sınırları (16 ilçe, yuvarlama yok), Adım 5.2b, 2026-12-08",
+    "uygulama": {
+      "yaya_testi": "yapilamadi",
+      "yaya_testi_gerekcesi": "saha sayımı yapılmadı (karar 59)",
+      "aktarim_testi": "yapilamadi",
+      "aktarim_testi_gerekcesi": "sonuca bakılmadan, kullanıcı kararıyla çalıştırılmadı (karar 60)",
+      "gorunur_not": "Sakarya sonuçları sahada ya da yolcu verisiyle sınanmadı. Bu şehirde kayıtlı mekân verisi de İstanbul'dan daha eksik.",
+      "tek_cumle": "Sakarya'da ne yaya akışı sınaması (saha sayımı yapılmadı) ne de İstanbul modelinin Sakarya'ya aktarım sınaması (sonuca bakılmadan, kullanıcı kararıyla çalıştırılmadı) yapıldı.",
+      "referans_sehir": "istanbul",
+      "kalite_kontrolu": {"spor_salonu": "models/kalite_kontrol_spor_salonu_istanbul.json"},
+      "poi_kapsam_dosyasi": "models/poi_kapsam_sakarya.json",
+      "kaynaklar": ["overture", "worldpop", "viirs"],
+      "etken_adlari": {"ulasim": "toplu taşıma durakları (otobüs, tren)"}
+    }
   }
 }

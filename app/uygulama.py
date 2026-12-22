@@ -117,9 +117,18 @@ def teknik_bolumu(ekran):
 def ayrintilar_bolumu(ekran):
     n = ekran["notlar"]
     with st.expander("Ayrıntılar ve sınırlılıklar"):
-        st.markdown(n["sinirlilik"])
-        if n.get("sinirlilik_ek"):
+        if ekran.get("yaya_testi_yok"):
+            # yaya akışı testi yapılamayan şehir (karar 59, 60): not, tek cümle, veri eksikliği dayanakları; İstanbul sınaması başlığı altında
+            st.markdown(n["sinirlilik"])
             st.markdown(n["sinirlilik_ek"])
+            for satir in n["kapsam_eksikligi"]:
+                st.markdown(satir)
+            st.markdown(f"**{n['istanbul_sinama']['baslik']}**")
+            st.markdown(n["istanbul_sinama"]["metin"])
+        else:
+            st.markdown(n["sinirlilik"])
+            if n.get("sinirlilik_ek"):
+                st.markdown(n["sinirlilik_ek"])
         st.markdown(n["karar39"])
         st.markdown(n["kira_butce"])
         st.markdown(n["aralik"])

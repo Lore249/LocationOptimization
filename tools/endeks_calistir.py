@@ -36,6 +36,15 @@ def _dagilim(x):
             "ortalama": float(x.mean()), "p95": float(np.percentile(x, 95)), "maks": float(x.max())}
 
 
+def kimliksiz_yap(o):
+    """Özet sözlüğünden hücre kimliği ve konum (h3, lat, lng) çıkarılır; sayılar ve ilçe adları kalır (git'e girecek özet dosyaları; Faz 6.4)."""
+    if isinstance(o, dict):
+        return {k: kimliksiz_yap(v) for k, v in o.items() if k not in ("h3", "lat", "lng")}
+    if isinstance(o, (list, tuple)):
+        return [kimliksiz_yap(v) for v in o]
+    return o
+
+
 def kaynak_ad_duzelt(ad):
     """HDX COD-AB adm2_name1 kodlama duzeltmesi: kaynakta noktali i, "i" + birlesik nokta (U+0307) olarak, noktasiz
     (U+0131) ise duz "i" olarak yazilmis (ornek: Fati+U+0307+h = Fatih, Avcilar = Avc(U+0131)lar).
@@ -213,7 +222,7 @@ def calistir_profil(profil, fmt, ozel, ctx):
     return ad, out, ozet, (skor, endeks_)
 
 
-def main(sehir, is_turu=None, ozet_yol=None, kok=None, yapilandirma=None, histogram_yaz=True):
+def main(sehir, is_turu=None, ozet_yol=None, kok=None, yapilandirma=None, histogram_yaz=True, kimliksiz=False):
     sh.sehir_bilgi(sehir, yol=yapilandirma)
     kok = pathlib.Path(kok) if kok else sh.KOK
     h_yol = sh.ozellik("h3_ozellikler", sehir, kok)
@@ -248,7 +257,7 @@ def main(sehir, is_turu=None, ozet_yol=None, kok=None, yapilandirma=None, histog
             out.to_parquet(hedef, index=False)
             if histogram_yaz:
                 histogram(kok / "reports" / f"endeks_hist_{sehir}_{ad}.png", skor, endeks_, f"{sehir} {ad}")
-            ozet[ad] = oz
+            ozet[ad] = kimliksiz_yap(oz) if kimliksiz else oz       # kimliksiz: özet dosyasında hücre kimliği ve konum yok
             f = oz["faz2_saglama"]
             print(ad, "aday", oz["aday"], "ayirt", oz["ayirt_edilemez_sayisi"],
                   "genis_sp_ort", round(oz["duyarlilik_genis"]["spearman"]["ortanca"], 3),
@@ -389,6 +398,7 @@ if __name__ == "__main__":
     sh.arg_ekle(ap)
     ap.add_argument("--is-turu", default=None, help="yalnızca bu iş türü (varsayılan hepsi)")
     ap.add_argument("--ozet", default=None, help="özet JSON yolu (varsayılan models/endeks_ozet_<sehir>.json)")
+    ap.add_argument("--kimliksiz", action="store_true", help="özet JSON'a hücre kimliği ve konum yazma (git'e girecek özet; hücre düzeyi çıktı features/ altında kalır)")
     ap.add_argument("--form-karsilastir", action="store_true",
                     help="yalnızca kümeleşme tanısı ve A/B/C/D form karşılaştırması (models/endeks_form_karsilastirma_<sehir>.json); ana çıktılara yazmaz")
     a = ap.parse_args()
@@ -396,6 +406,6 @@ if __name__ == "__main__":
         if a.form_karsilastir:
             form_karsilastir(a.sehir, kok=a.kok)
         else:
-            main(a.sehir, a.is_turu, a.ozet, a.kok, a.yapilandirma)
+            main(a.sehir, a.is_turu, a.ozet, a.kok, a.yapilandirma, kimliksiz=a.kimliksiz)
     except (sh.SehirHatasi, FileNotFoundError, en.EndeksHatasi) as hata:
         sh.hata_cik(hata)

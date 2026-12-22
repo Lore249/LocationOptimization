@@ -45,6 +45,37 @@ def sehir_bilgi(sehir, yapilandirma=None, yol=None):
     return kayit
 
 
+def bulunma_eki(sehir, yapilandirma=None, yol=None):
+    """Şehir adına bulunma eki ('da, 'de, 'ta, 'te): config/sehirler.json şehir kaydındaki `bulunma_eki` alanından OKUNUR; kodda varsayılan yoktur.
+    Kayıt eksik ya da biçimi geçersizse SehirHatasi (ses uyumu kuralı elle tahmin edilmez)."""
+    e = sehir_bilgi(sehir, yapilandirma, yol).get("bulunma_eki")
+    if not isinstance(e, str) or e not in ("'da", "'de", "'ta", "'te"):
+        raise SehirHatasi(f"{sehir}: yapılandırmada geçerli 'bulunma_eki' yok (beklenen: 'da, 'de, 'ta ya da 'te; gelen {e!r})")
+    return e
+
+
+YAYA_TESTI_DURUMLARI = ("yapildi", "yapilamadi")
+# yaya_testi "yapilamadi" olan şehirde kayıtta bulunması zorunlu alanlar (Faz 6.4, karar 59, 60)
+YAYA_TESTI_YOK_ALANLARI = ("yaya_testi_gerekcesi", "aktarim_testi_gerekcesi", "gorunur_not", "tek_cumle", "referans_sehir", "poi_kapsam_dosyasi", "kaynaklar")
+
+
+def uygulama_kaydi(sehir, yapilandirma=None, yol=None):
+    """Şehrin uygulama kaydı (config/sehirler.json 'uygulama'): yaya akışı testinin durumu AÇIK yazılır. Kayıt yoksa ya da eksikse SehirHatasi
+    (sessizce varsayılan bir duruma düşülmez). yaya_testi: 'yapildi' (sonuç dosyası yolu 'yaya_testi_dosyasi') ya da 'yapilamadi' (gerekçe ve
+    görünür not alanlarıyla)."""
+    kayit = sehir_bilgi(sehir, yapilandirma, yol)
+    u = kayit.get("uygulama")
+    if not isinstance(u, dict):
+        raise SehirHatasi(f"{sehir}: yapılandırmada 'uygulama' kaydı yok; yaya akışı testinin durumu (yapildi / yapilamadi) açıkça yazılmalı")
+    if u.get("yaya_testi") not in YAYA_TESTI_DURUMLARI:
+        raise SehirHatasi(f"{sehir}: uygulama.yaya_testi {u.get('yaya_testi')!r} geçersiz {YAYA_TESTI_DURUMLARI}")
+    if u["yaya_testi"] == "yapilamadi":
+        eksik = [a for a in YAYA_TESTI_YOK_ALANLARI if not u.get(a)]
+        if eksik:
+            raise SehirHatasi(f"{sehir}: yaya_testi 'yapilamadi' kaydında eksik alan: {', '.join(eksik)}")
+    return u
+
+
 def _bbox_denetle(bbox, kaynak):
     try:
         b, g, d, k = (float(x) for x in bbox)

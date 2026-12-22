@@ -3,6 +3,8 @@
 Bu modül HESAP YAPMAZ: 6.1'in hazır katmanlarını (data/uygulama/<şehir>/bolge_<iş türü>.parquet, _deneme.npy, _meta.json) ve sonuç
 JSON'larını okur; sorgu mantığı tools/bolge_birlestir.py'deki `sorgu` ve `ilce_coz` fonksiyonlarıdır (yeniden yazılmadı).
 Kalite etiketi her çağrıda models/geriye_test_market_tek_<şehir>.json dosyasından çıkarılır; koda elle yazılmaz.
+Faz 6.4 (karar 59, 60): yaya akışı testinin durumu şehir başına config/sehirler.json 'uygulama' kaydında AÇIK yazılır (tools/sehir.py `uygulama_kaydi`).
+Testi yapılamayan şehirde (Sakarya) etiket "Henüz sınanmadı" olur, İstanbul'un sınama sonuçları okunmaz ve gösterilmez.
 Göreli endekstir; yaya sayısı ya da satış tahmini değildir. Kira ve bütçe bilgisi içermez.
 
 Her sonuç ekranında üç madde bulunmak zorundadır (sıra aralığı kartı, kapsam bilgisi, iş türü kalite etiketi): `ucmadde_denetle`
@@ -56,6 +58,24 @@ ATIF_SATIRLARI = (
     "Harita zemini: " + OSM_ATFI + " (yalnızca görüntü karosu; veri olarak kullanılmadı).",
 )
 
+ATIF_IBB = ATIF_SATIRLARI[4]            # yalnızca İBB verisinin kullanıldığı şehirde (kaynaklar listesinde "ibb")
+KAYNAK_ADLARI = {"overture": "Overture Maps Foundation (mekânlar)", "worldpop": "WorldPop (nüfus, CC BY 4.0)",
+                 "viirs": "NOAA/EOG VIIRS (gece ışığı)", "ibb": "İBB Açık Veri (raylı sistem yolcu sayıları)"}
+
+
+def kaynak_satiri(kaynaklar):
+    """Görünür kaynak satırı (karar 58), şehir kaydındaki 'kaynaklar' listesine göre: yalnızca o şehrin ekranında kullanılan kaynaklar."""
+    bilinmeyen = [k for k in kaynaklar if k not in KAYNAK_ADLARI]
+    if bilinmeyen:
+        raise UygulamaHatasi(f"bilinmeyen kaynak anahtarı: {bilinmeyen}")
+    return "Veri kaynakları: " + ", ".join(KAYNAK_ADLARI[k] for k in kaynaklar) + f"; harita {OSM_ATFI}. Ayrıntı aşağıda."
+
+
+def atif_satirlari(kaynaklar):
+    """Tam atıf satırları; İBB satırı yalnızca kaynaklarda 'ibb' varsa."""
+    return [s for s in ATIF_SATIRLARI if s != ATIF_IBB or "ibb" in kaynaklar]
+
+
 IS_TURU_AD = {"market": "Market", "kafe_restoran": "Kafe/Restoran", "ticari_ofis": "Ofis", "yazilim_ofisi": "Yazılım ofisi",
               "spor_salonu": "Spor salonu"}                # sade adlar (karar 56, ilke a); kodlar değişmedi
 IS_TURU_SIRA = list(IS_TURU_AD)
@@ -94,11 +114,22 @@ SADE_NOT = ("Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak
             "hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.")
 # karar 58: görünür kaynak satırı (içerik ATTRIBUTION.md'deki dört veri kaynağı bölümü + harita zemini; testle karşılaştırılır)
 KAYNAK_SATIRI = ("Veri kaynakları: Overture Maps Foundation (mekânlar), WorldPop (nüfus, CC BY 4.0), NOAA/EOG VIIRS (gece ışığı), İBB Açık Veri "
-                 "(raylı sistem yolcu sayıları); harita © OpenStreetMap contributors. Ayrıntı aşağıda.")
+                 "(raylı sistem yolcu sayıları); harita © OpenStreetMap contributors. Ayrıntı aşağıda.")     # İstanbul; şehre göre kaynak_satiri(...)
+# yaya akışı testi yapılamayan şehirde sade not (karar 59): ilk cümle + şehrin görünür notu (config) + son cümle
+SADE_ILK = "Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir."
+SADE_SON = "Son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez."
+KARAR39_NOTU_KISA = 'Endeks göreli bir "ilgili insan yoğunluğu" göstergesidir; bu şehir için yerleşim modeli kurulmadı.'
+YAYA_YOK_KALITE_METNI = "Yalnızca endeks. Bu şehirde yaya akışı testi yapılamadı ({gerekce}); göreli, doğrulanmamış bir ön eleme göstergesidir."
+YAYA_YOK_ACIKLAMA = "Bu şehirde yaya akışı testi yapılamadı; sonuçlar yalnızca kaba bir ön elemedir."
 SADE_NOT_NUFUS = "Bu iş türünün sıralaması büyük ölçüde nüfus sıralamasına yakın."
 YONLENDIRME = "Başlamak için yukarıdan ne açmak istediğinizi seçin."
 KAPSAM_TAM_SUZGECLI = "Seçilen yerin verisi tam."
 KAPSAM_TAM_SUZGECSIZ = "Gösterilen bölgelerin verisi tam."
+# Kayıtlı mekân verisi eksik olduğu bilinen şehirde (şehir kaydında poi_kapsam_dosyasi; Sakarya) "verisi tam" cümlesi daraltılır: ilçe kapsamı tanım gereği
+# tamdır, kayıtlı mekân verisi için bunu söylemek yanlış okunur. Cümle, notun ekranda sonuçların altında durduğu düzene göre "aşağıdaki nota" der.
+KAPSAM_TAM_MEKAN_EKSIK_SUZGECLI = "Seçilen yerde nüfus ve uydu verisi tam; kayıtlı mekân verisi eksik olabilir (aşağıdaki nota bakın)."
+KAPSAM_TAM_MEKAN_EKSIK_SUZGECSIZ = "Gösterilen bölgelerde nüfus ve uydu verisi tam; kayıtlı mekân verisi eksik olabilir (aşağıdaki nota bakın)."
+KAPSAM_TAM_MEKAN_EKSIK_DOSYA = "Dosyadaki bölgelerde nüfus ve uydu verisi tam; kayıtlı mekân verisi eksik olabilir (dosyadaki sınırlılık notuna bakın)."
 RAKIP_YOK_CUMLESI = "Rakip sayısı bu iş türünde hesaba katılmıyor."
 RAKIP_SORUSU_YOK = "Bu iş türünde rakip sayısı hesaba katılmıyor."
 HATA_BOS = "Bu seçimlere uyan bölge bulunamadı. Ne yapabilirsiniz: rakip sorusunda 'Fark etmez'i seçin ya da başka bir ilçe ekleyin."
@@ -369,12 +400,36 @@ def _oku_json(yol):
     return json.loads(pathlib.Path(yol).read_text(encoding="utf-8"))
 
 
-def _kalite_kontrolu(anahtar, sehir, kok):
+def sehir_kaydi(sehir, kok=None):
+    """Şehrin uygulama kaydı (config/sehirler.json 'uygulama'; tools/sehir.py `uygulama_kaydi`). Yaya akışı testinin durumu şehir başına AÇIK yazılır:
+    yapılandırma dosyası varken şehirde kayıt yoksa ya da eksikse KaliteHatasi (sessizce varsayılana düşülmez). Yapılandırma dosyası hiç yoksa
+    (yalnızca uydurma test kökleri) None döner ve etiket, dosya adı kuralıyla (geriye_test_market_tek_<şehir>.json) eskisi gibi okunur."""
+    yol = _kok(kok) / "config" / "sehirler.json"
+    if not yol.is_file():
+        return None
+    try:
+        return sh.uygulama_kaydi(sehir, yol=yol)
+    except sh.SehirHatasi as h:
+        raise KaliteHatasi(f"şehir kaydı okunamadı: {h}") from h
+
+
+def yaya_testi_yok(kayit):
+    return kayit is not None and kayit["yaya_testi"] == "yapilamadi"
+
+
+def sehir_ad(sehir, kok=None):
+    try:
+        return sh.sehir_bilgi(sehir, yol=_kok(kok) / "config" / "sehirler.json")["ad"]
+    except Exception:
+        return sehir.capitalize()
+
+
+def _kalite_kontrolu(anahtar, sehir, kok, yol=None):
     """İsteğe bağlı veri tanımı kalite kontrolü sonucu (6.2b; karar 53, 55): models/kalite_kontrol_<anahtar>_<şehir>.json.
     Zorunlu: ornek, esik. 'uygun' sayısı varsa tam sonuçtur; 'uygun' null ise yalnızca üst sınır ('uygun_en_cok') bilinir (etiketlenmeyen satır
     var). Üst sınır eşiğe ulaşıyorsa (ya da 'gecti' true ise) geçip geçmediği bilinmiyor demektir: açık hata. İsteğe bağlı: etiket_kaynagi.
     Dosya yoksa None."""
-    yol = kok / "models" / f"kalite_kontrol_{anahtar}_{sehir}.json"
+    yol = pathlib.Path(yol) if yol is not None else kok / "models" / f"kalite_kontrol_{anahtar}_{sehir}.json"
     if not yol.is_file():
         return None
     d = _oku_json(yol)
@@ -428,7 +483,7 @@ def _spearman_satiri(e, esik):
             f"(yüzde 95 aralığı: {tr_ondalik(a['alt'], 3)} ile {tr_ondalik(a['ust'], 3)}); {tr_ondalik(esik, 1)} eşiği: {e['karar']}.")
 
 
-def _zayif_kontrol_aciklamasi(kk, is_turu):
+def _zayif_kontrol_aciklamasi(kk, is_turu, ek_not=None):
     """Zayıf (veri tanımı kalite kontrolü geçmedi) düz açıklaması; sayılar kalite kontrolü dosyasından gelir. Tam sayı biliniyorsa 'en az'
     yazılmaz. Dosyada etiket kaynağı varsa 'bir insan yapmadı' cümlesi eklenir."""
     ad = tr_kucuk(is_turu_adi(is_turu))
@@ -437,8 +492,44 @@ def _zayif_kontrol_aciklamasi(kk, is_turu):
     cumleler = [f"Veri kaynağındaki {ad} kayıtlarından kontrol edilen {kk['ornek']} kaydın {en_az}{sayi_iyelik(yanlis)} {ad} değil gibi görünüyor."]
     if kk["etiket_kaynagi"]:
         cumleler.append("Bu kontrolü bir insan değil, yapay zekâ yaptı; ileride değişebilir.")
+    if ek_not:
+        cumleler.append(ek_not)
     cumleler.append("Sonuçlara çok temkinli bakın.")
     return " ".join(cumleler)
+
+
+def _kalite_yaya_testi_yok(is_turu, sehir, kok, kayit, anahtar):
+    """Yaya akışı testi yapılamayan şehir (karar 59): bütün iş türleri 'Henüz sınanmadı'. Daha zayıf etiket gerektiren veri tanımı kalite kontrolü
+    (ör. spor salonu) varsa o korunur; kontrolün hangi şehir dosyasından okunacağı şehir kaydında açık yazılır ('kalite_kontrolu': {anahtar: yol}),
+    kayıtta olmayan iş türü için kontrol aranmaz. İstanbul'un yaya sonuç dosyaları (geriye_test, merkezilik, yerleşim modeli) okunmaz."""
+    eslem = kayit.get("kalite_kontrolu") or {}
+    kk = _kalite_kontrolu(anahtar, sehir, kok, kok / eslem[anahtar]) if anahtar in eslem else None
+    if anahtar in eslem and kk is None:
+        raise KaliteHatasi(f"kalite kontrolü dosyası yok: {eslem[anahtar]} (şehir kaydında belirtilmiş)")
+    ref_ad = sehir_ad(kayit["referans_sehir"], kok)
+    ek = [f"Yaya akışı testi: yapılamadı ({kayit['yaya_testi_gerekcesi'].split(' (')[0]}).",
+          f"Şehirler arası aktarım sınaması: yapılamadı ({kayit['aktarim_testi_gerekcesi'].split(' (')[0]})."]
+    kaynaklar = []
+    if kk is not None and kk["en_cok"] < kk["esik"]:
+        duzey = ZAYIF
+        not_ = f"Bu kontrol {ref_ad} örneğinde yapıldı; {sehir_ad(sehir, kok)} için yeniden yapılmadı."
+        aciklama = _zayif_kontrol_aciklamasi(kk, is_turu, not_)
+        sonuc = f"{kk['uygun']}/{kk['ornek']}" if kk["uygun"] is not None else f"en çok {kk['en_cok']}/{kk['ornek']}"
+        metin = (f"Yalnızca endeks. Bu iş türünün veri tanımı kalite kontrolünde {kk['esik']}/{kk['ornek']} eşiğini geçmedi ({sonuc}); "
+                 f"kontrol {ref_ad} örneğinde yapıldı.")
+        ek.append(f"Veri tanımı kalite kontrolü {ref_ad} örneğinde yapıldı; aynı Overture kategorisini sınadığı için bu şehirde de geçerli sayıldı, yeniden yapılmadı.")
+        ek.extend(_kontrol_satirlari(kk))
+        kaynaklar.append(kk["dosya"])
+    else:
+        duzey = SINANMADI
+        metin = YAYA_YOK_KALITE_METNI.format(gerekce=kayit["yaya_testi_gerekcesi"].split(" (")[0])
+        aciklama = YAYA_YOK_ACIKLAMA
+        if kk is not None:
+            ek.append(f"Veri tanımı kalite kontrolü ({ref_ad} örneği): {kk['uygun']}/{kk['ornek']} (eşik {kk['esik']}); bu sonuç endeksin iyi olduğunu göstermez.")
+            ek.extend(_kontrol_satirlari(kk))
+            kaynaklar.append(kk["dosya"])
+    return {"anahtar": anahtar, "duzey": duzey, "renk": RENKLER[duzey], "metin": metin, "ek_satirlar": ek, "spearman": None,
+            "kaynaklar": kaynaklar, "baslik": f"Sonuçların sağlamlığı: {duzey}", "aciklama": aciklama}
 
 
 def kalite_etiketi(is_turu, sehir="istanbul", kok=None):
@@ -446,6 +537,9 @@ def kalite_etiketi(is_turu, sehir="istanbul", kok=None):
     Dönüş: {'anahtar','duzey','renk','metin','ek_satirlar','spearman','kaynaklar'}. Dosya yoksa ya da tanınmayan değer gelirse KaliteHatasi."""
     kok = _kok(kok)
     anahtar = kalite_anahtari(is_turu)
+    kayit = sehir_kaydi(sehir, kok)
+    if yaya_testi_yok(kayit):
+        return _kalite_yaya_testi_yok(is_turu, sehir, kok, kayit, anahtar)       # İstanbul'un sonuç dosyaları okunmaz
     gy_yol = kok / "models" / f"geriye_test_market_tek_{sehir}.json"
     if not gy_yol.is_file():
         raise KaliteHatasi(f"kalite etiketi için sonuç dosyası yok: {gy_yol.name}")
@@ -764,12 +858,14 @@ def kismi_ilceler(kartlar, ilce_durum, secili_pcodes=None):
     return out
 
 
-def _kapsam_sade_satirlari(kartlar, ilce_durum, secili_pcodes):
+def _kapsam_sade_satirlari(kartlar, ilce_durum, secili_pcodes, mekan_eksik=False):
     """Ekranın kapsam satırı (Kapı 6 maddesi, hep bulunur): seçili ya da gösterilen bölgelerde kısmi kapsamlı ilçe varsa uyarı satırları,
     yoksa (gerçekten tamsa) tek bilgi satırı."""
     kismi = kismi_ilceler(kartlar, ilce_durum, secili_pcodes)
     if kismi:
         return [f"{ad} ilçesinin verisi eksik: yaklaşık {yuzde_iyelik(y)} kapsanıyor. Buradaki sıralama eksik veriye dayanır." for ad, y in kismi], True
+    if mekan_eksik:
+        return [KAPSAM_TAM_MEKAN_EKSIK_SUZGECLI if secili_pcodes else KAPSAM_TAM_MEKAN_EKSIK_SUZGECSIZ], False
     return [KAPSAM_TAM_SUZGECLI if secili_pcodes else KAPSAM_TAM_SUZGECSIZ], False
 
 
@@ -778,14 +874,52 @@ def dosya_kapsam_notu(ekran):
     Kısmi kapsamlı ilçeler oranlarıyla yazılır."""
     kismi = kismi_ilceler(ekran["tum_kartlar"], ekran["ilce_durum"], ekran["secili_pcodes"])
     if not kismi:
-        return "Dosyadaki bölgelerin verisi tam."
+        return KAPSAM_TAM_MEKAN_EKSIK_DOSYA if ekran.get("yaya_testi_yok") else "Dosyadaki bölgelerin verisi tam."
     liste = ", ".join(f"{ad} (yaklaşık {yuzde_iyelik(y)} kapsanıyor)" for ad, y in kismi)
     return (f"Bu dosyadaki {'şu ilçelerin' if len(kismi) > 1 else 'şu ilçenin'} verisi eksik: {liste}. "
             f"{'Bu ilçelerdeki' if len(kismi) > 1 else 'Bu ilçedeki'} sıralama eksik veriye dayanır.")
 
 
+POI_ESIK_ANAHTARI = "50"      # poi_kapsam çıktısında nüfusu 50 kişiden fazla olan hücreler (anahtar dosyadaki eşik adıdır)
+
+
+def kapsam_eksikligi_satirlari(kayit, sehir, kok):
+    """Sakarya'nın kayıtlı mekân eksikliğini gösteren dayanak satırları: 6.3 kapsam çıktısından (şehir kaydındaki poi_kapsam_dosyasi) OKUNUR, koda
+    yazılmaz. Dosyadaki sayılar 'daha eksik' ifadesini desteklemiyorsa (şehrin kayıtsız hücre payı, referans şehrinkinden büyük değilse) açık hata.
+    Dönüş: ['Bu şehirde kayıtlı mekân verisi ... ', 'Nüfusu 50 kişiden fazla olan hücrelerde ...']."""
+    yol = _kok(kok) / kayit["poi_kapsam_dosyasi"]
+    if not yol.is_file():
+        raise KaliteHatasi(f"POI kapsam dosyası yok: {kayit['poi_kapsam_dosyasi']}")
+    d = _oku_json(yol)
+    ref = kayit["referans_sehir"]
+    try:
+        a = d[sehir]["genel"]["poi_toplam"][POI_ESIK_ANAHTARI]
+        r = d[ref]["genel"]["poi_toplam"][POI_ESIK_ANAHTARI]
+        pa, pr = float(a["kayitsiz_nufuslu_hucre_payi"]), float(r["kayitsiz_nufuslu_hucre_payi"])
+        na, nr = int(a["nufuslu_hucre"]), int(r["nufuslu_hucre"])
+    except (KeyError, TypeError, ValueError) as h:
+        raise KaliteHatasi(f"POI kapsam dosyası okunamadı ({yol.name}): {sehir} ve {ref} için genel.poi_toplam.{POI_ESIK_ANAHTARI} gerekli") from h
+    if not pa > pr:
+        raise KaliteHatasi(f"{yol.name}: {sehir} kayıtsız hücre payı ({pa:.3f}) {ref} payından ({pr:.3f}) büyük değil; 'daha eksik' ifadesi desteklenmiyor")
+    ad, ref_ad = sehir_ad(sehir, kok), sehir_ad(ref, kok)
+
+    def yuzde(x):
+        return "%" + tr_ondalik(100 * x, 1)
+    return [f"Bu şehirde kayıtlı mekân verisi {ref_ad}'dan daha eksik; sonuçlar daha az bilgiye dayanıyor.",
+            (f"Nüfusu {POI_ESIK_ANAHTARI} kişiden fazla olan hücrelerde kayıtlı mekânı olmayan hücre payı: {ad} {yuzde(pa)} "
+             f"({tr_sayi(round(pa * na))} / {tr_sayi(na)} hücre); {ref_ad} {yuzde(pr)} ({tr_sayi(round(pr * nr))} / {tr_sayi(nr)} hücre).")]
+
+
+def istanbul_sinama_baslik(kayit, sehir, kok):
+    """Karar 51 tam metninin Sakarya Ayrıntılar bölümündeki başlığı: "İstanbul'da yapılan sınama; Sakarya için geçerli değildir"."""
+    return f"{bulunma_eki(sehir_ad(kayit['referans_sehir'], kok))} yapılan sınama; {sehir_ad(sehir, kok)} için geçerli değildir"
+
+
 def ekran_olustur(s, meta, sehir, is_turu, ilce_adlari, kok=None, ilk=bb.ILK_N):
     kok = _kok(kok)
+    kayit = sehir_kaydi(sehir, kok)
+    yok = yaya_testi_yok(kayit)
+    kaynaklar = list(kayit["kaynaklar"]) if kayit and kayit.get("kaynaklar") else ["overture", "worldpop", "viirs", "ibb"]
     kalite = kalite_etiketi(is_turu, sehir, kok)
     ilce_durum = {r["pcode"]: r for r in meta["ilceler"]}
     filtre_var = bool(s["ilceler"]) or s["rakip_toleransi_durumu"] == "uygulandı"
@@ -796,10 +930,7 @@ def ekran_olustur(s, meta, sehir, is_turu, ilce_adlari, kok=None, ilk=bb.ILK_N):
         ozel.append(f"Bu endeks nüfus sıralamasına çok yakın (Spearman {v})." if yak[0] >= YAKIN_ESIK
                     else f"Bu endeksin yalnızca nüfusa göre sıralamayla benzerliği: Spearman {v}.")
         ozel.append("Spearman: iki sıralamanın benzerliği; 1'e yakınsa iki sıralama neredeyse aynıdır.")
-    try:
-        sehir_adi = sh.sehir_bilgi(sehir, yol=kok / "config" / "sehirler.json")["ad"]
-    except Exception:
-        sehir_adi = sehir.capitalize()
+    sehir_adi = sehir_ad(sehir, kok)
     tum_kartlar = [_kart(i, b, s, meta, filtre_var, ilce_durum, is_turu, ozel, sehir_adi) for i, b in enumerate(s["bolgeler"], 1)]
     kartlar = tum_kartlar[:max(int(ilk), 0)]
     kapsam_ozet = []
@@ -807,18 +938,23 @@ def ekran_olustur(s, meta, sehir, is_turu, ilce_adlari, kok=None, ilk=bb.ILK_N):
         for satir in k["kapsam"]:
             if satir not in kapsam_ozet:
                 kapsam_ozet.append(satir)
-    kapsam_sade, kapsam_eksik = _kapsam_sade_satirlari(kartlar, ilce_durum, s["ilceler"])
+    kapsam_sade, kapsam_eksik = _kapsam_sade_satirlari(kartlar, ilce_durum, s["ilceler"], yaya_testi_yok(kayit))
     tur_ad = is_turu_adi(is_turu)
     sade_ek = []                                     # sade notun altındaki ek satırlar (karar 56)
     if yak and yak[0] >= YAKIN_ESIK:
         sade_ek.append(SADE_NOT_NUFUS)
-    if kalite["spearman"] is None:
+    if kalite["spearman"] is None and not yok:
         sade_ek.append(f"Bu sınama {tr_kucuk(tur_ad)} için yapılmadı; yukarıdaki cümle diğer iş türleri içindir.")
     filtre_sade = []
     if s["ilceler"]:
         filtre_sade.append(f"Yalnızca şu ilçelere bakıldı: {_virgullu(ilce_adlari)}.")
     if meta["rakip_bileseni_var"] and s["rakip_toleransi_durumu"] == "uygulandı" and s["elenen_bolge_sayisi"] > 0:
-        filtre_sade.append(f"Çevresinde çok {rakip_adi(is_turu)} bulunan {tr_sayi(s['elenen_bolge_sayisi'])} bölge listelenmedi.")
+        if s["rakip_esigi"] == 0:
+            # eşik 0: şehirde bölgelerin çoğunda kayıtlı rakip yok; "çok" demek doğru olmaz ve "Orta" ile "Az olsun" aynı sonucu verir (Sakarya, 6.4)
+            filtre_sade.append(f"Çevresinde kayıtlı {rakip_adi(is_turu)} bulunan {tr_sayi(s['elenen_bolge_sayisi'])} bölge listelenmedi "
+                               "(bu şehirde bölgelerin çoğunda hiç kayıtlı rakip yok; bu yüzden 'Orta düzeyde olabilir' ile 'Az olsun' aynı sonucu verir).")
+        else:
+            filtre_sade.append(f"Çevresinde çok {rakip_adi(is_turu)} bulunan {tr_sayi(s['elenen_bolge_sayisi'])} bölge listelenmedi.")
     baslik = (f"{bulunma_eki(sehir_adi)} {tur_ad} için sıralamada ilk {len(kartlar)} bölge" if kartlar
               else f"{bulunma_eki(sehir_adi)} {tur_ad} için uygun bölge bulunamadı")
     ekran = {
@@ -835,14 +971,25 @@ def ekran_olustur(s, meta, sehir, is_turu, ilce_adlari, kok=None, ilk=bb.ILK_N):
         "agirlik_etiketi": AGIRLIK_ETIKETI,
         "agirliklar": [{"bilesen": b["ad"], "ad": gosterim_adi(b["ad"], b["sade_ad"], is_turu), "isaret": b["isaret"], "agirlik": b["agirlik"],
                         "yon": yon_adi(b["isaret"]), "yon_metni": f"{yon_adi(b['isaret'])} olması skoru artırır"} for b in meta["bilesenler"]],
-        "terimler": list(TERIMLER),
+        "terimler": [x for x in TERIMLER if not (yok and x.startswith("Temel çizgi:"))],       # Sakarya'da temel çizgi karşılaştırması yok
+        "yaya_testi_yok": yok,
         "rakip_notu": (meta.get("rakip_notu") or {}).get("metin") if is_turu == "market" else None,     # BİM notu yalnızca market (karar 50)
         "ozel_notlar": ozel,
-        "notlar": {"sade": SADE_NOT, "sade_ek": sade_ek, "kaynak": KAYNAK_SATIRI,
+        "notlar": {"sade": SADE_NOT, "sade_ek": sade_ek, "kaynak": kaynak_satiri(kaynaklar),
                    "sinirlilik": SINIRLILIK_NOTU, "sinirlilik_ek": (f"{tur_ad} bu teste girmedi." if kalite["spearman"] is None else None),
                    "karar39": KARAR39_NOTU, "kira_butce": KIRA_BUTCE_NOTU, "aralik": ARALIK_NOTU,
-                   "veri_surumu": _veri_surumu(meta, sehir), "atif": list(ATIF_SATIRLARI), "osm": OSM_ATFI},
+                   "veri_surumu": _veri_surumu(meta, sehir), "atif": atif_satirlari(kaynaklar), "osm": OSM_ATFI},
     }
+    if yok:
+        # Karar 59 ve 60: görünür not ve tek cümle şehir kaydından aynen; İstanbul'un sınama metni yalnızca Ayrıntılar'da, başlığı altında
+        n = ekran["notlar"]
+        n["gorunur_not"], n["tek_cumle"] = kayit["gorunur_not"], kayit["tek_cumle"]
+        n["sade"] = f"{SADE_ILK} {kayit['gorunur_not']} {SADE_SON}"
+        n["sinirlilik"] = kayit["gorunur_not"]
+        n["sinirlilik_ek"] = kayit["tek_cumle"]
+        n["karar39"] = KARAR39_NOTU_KISA
+        n["kapsam_eksikligi"] = kapsam_eksikligi_satirlari(kayit, sehir, kok)
+        n["istanbul_sinama"] = {"baslik": istanbul_sinama_baslik(kayit, sehir, kok), "metin": SINIRLILIK_NOTU}
     ucmadde_denetle(ekran)
     return ekran
 
@@ -857,14 +1004,25 @@ def ucmadde_denetle(ekran):
     for ad in ("sade", "kaynak", "sinirlilik", "karar39", "kira_butce", "aralik", "veri_surumu", "atif", "osm"):
         if not n.get(ad):
             raise EksikMaddeHatasi(f"zorunlu not eksik: {ad}")
-    if n["sade"] != SADE_NOT:
-        raise EksikMaddeHatasi("sade sınırlılık notu aynen yazılmalı")
-    if n["sinirlilik"] != SINIRLILIK_NOTU:
-        raise EksikMaddeHatasi("sınırlılık notu aynen yazılmalı")
-    if k.get("spearman") is None and not n.get("sinirlilik_ek"):
-        raise EksikMaddeHatasi("yaya akışı testine girmeyen iş türünde 'bu teste girmedi' notu eksik")
-    if k.get("spearman") is None and not any("için yapılmadı" in x for x in n.get("sade_ek") or []):
-        raise EksikMaddeHatasi("yaya akışı testine girmeyen iş türünde sade 'için yapılmadı' satırı eksik")
+    if ekran.get("yaya_testi_yok"):
+        # yaya akışı testi yapılamayan şehir (karar 59, 60): görünür not, tek cümle ve İstanbul sınamasının başlıklı bloğu zorunlu; İstanbul'un
+        # karar 56 sade notu ve "bu teste girmedi" satırları bu şehirde kullanılmaz
+        gn, tc, ist = n.get("gorunur_not"), n.get("tek_cumle"), n.get("istanbul_sinama") or {}
+        if not gn or not tc or n["sade"] != f"{SADE_ILK} {gn} {SADE_SON}" or n["sinirlilik"] != gn or n["sinirlilik_ek"] != tc:
+            raise EksikMaddeHatasi("yaya testi yapılamayan şehirde görünür not (karar 59) ve tek cümle (karar 60) aynen yazılmalı")
+        if ist.get("metin") != SINIRLILIK_NOTU or not ist.get("baslik") or not n.get("kapsam_eksikligi"):
+            raise EksikMaddeHatasi("İstanbul sınaması başlıklı blok ya da POI eksikliği dayanak sayıları eksik")
+        if k.get("duzey") not in (SINANMADI, ZAYIF):
+            raise EksikMaddeHatasi("yaya testi yapılamayan şehirde etiket 'Henüz sınanmadı' ya da daha zayıf olmalı")
+    else:
+        if n["sade"] != SADE_NOT:
+            raise EksikMaddeHatasi("sade sınırlılık notu aynen yazılmalı")
+        if n["sinirlilik"] != SINIRLILIK_NOTU:
+            raise EksikMaddeHatasi("sınırlılık notu aynen yazılmalı")
+        if k.get("spearman") is None and not n.get("sinirlilik_ek"):
+            raise EksikMaddeHatasi("yaya akışı testine girmeyen iş türünde 'bu teste girmedi' notu eksik")
+        if k.get("spearman") is None and not any("için yapılmadı" in x for x in n.get("sade_ek") or []):
+            raise EksikMaddeHatasi("yaya akışı testine girmeyen iş türünde sade 'için yapılmadı' satırı eksik")
     if not ekran.get("agirlik_etiketi"):
         raise EksikMaddeHatasi("ağırlık etiketi eksik")
     if ekran.get("bos"):
@@ -910,6 +1068,8 @@ def dis_aktarim_notlari(ekran):
     ]
     if ekran.get("rakip_notu"):
         satirlar.append(ekran["rakip_notu"])
+    if n.get("kapsam_eksikligi"):
+        satirlar.extend(n["kapsam_eksikligi"])
     return satirlar
 
 
@@ -950,7 +1110,7 @@ def sade_csv_olustur(ekran):
     w.writerow([n["sade"]])
     for x in n["sade_ek"]:
         w.writerow([x])
-    w.writerow([n["sinirlilik"]])
+    w.writerow([n["sinirlilik_ek"] if ekran.get("yaya_testi_yok") else n["sinirlilik"]])      # Sakarya: karar 59 notu sade notun içinde; burada karar 60 cümlesi
     w.writerow([f"{k['baslik']}. {k['aciklama']}"])
     w.writerow([n["aralik"]])
     if ekran["filtre_var"]:

@@ -145,7 +145,10 @@ def _sayi_tr(x):
 
 
 # ---------------------------------------------------------------- etkenler
-def etken_adi(bilesen, is_turu=None):
+def etken_adi(bilesen, is_turu=None, sehir_adlari=None):
+    """sehir_adlari: şehir kaydındaki (config/sehirler.json uygulama.etken_adlari) bileşen adı geçersiz kılmaları; ör. Sakarya'da metro kaydı yok."""
+    if sehir_adlari and bilesen in sehir_adlari:
+        return sehir_adlari[bilesen]
     ozel = ETKEN_AD_IS_TURU.get(is_turu, {})
     if bilesen in ozel:
         return ozel[bilesen]
@@ -159,7 +162,7 @@ def seviye_adi(d):
     return "düşük" if d < 1 / 3 else ("orta" if d < 2 / 3 else "yüksek")
 
 
-def en_etkili_uc(katki, duzey, adlar, isaretler, n=3, is_turu=None):
+def en_etkili_uc(katki, duzey, adlar, isaretler, n=3, is_turu=None, sehir_adlari=None):
     """katki, duzey: bileşen sırasıyla bölgenin aday hücre ortalamaları (katki = ağırlık x bileşen değeri >= 0; duzey = bileşen değeri, 0-1,
     skor yönünde). Mutlak değerce en büyük n bileşen (eşitlikte profil sırası). 'yon': değişkenin hangi değerinin skoru artırdığı (profil işareti:
     '+' yüksek, '-' düşük, kümeleşme yüksek). 'seviye': bölgedeki ham değişkenin aday hücreler içindeki düzeyi (ters işaretli bileşende 1 - duzey);
@@ -168,7 +171,7 @@ def en_etkili_uc(katki, duzey, adlar, isaretler, n=3, is_turu=None):
     sira = np.argsort(-np.abs(katki), kind="stable")[:n]
     out = []
     for j in sira:
-        ad = etken_adi(adlar[j], is_turu)
+        ad = etken_adi(adlar[j], is_turu, sehir_adlari)
         yon = YON_AD[isaretler[j]]
         ham_duzey = 1.0 - float(duzey[j]) if isaretler[j] == "-" else float(duzey[j])
         sev = seviye_adi(ham_duzey)
@@ -201,7 +204,8 @@ def _ilce_atama(kod, pcode, nb):
     return [liste.get(i, []) for i in range(nb)]
 
 
-def birlestir(hucre, B, w0, adlar, isaretler, ilce_bilgi, *, n_deneme, seed, aralik, rakip_var=False, res=BOLGE_COZUNURLUGU, asgari=ASGARI_HUCRE, is_turu=None):
+def birlestir(hucre, B, w0, adlar, isaretler, ilce_bilgi, *, n_deneme, seed, aralik, rakip_var=False, res=BOLGE_COZUNURLUGU, asgari=ASGARI_HUCRE, is_turu=None,
+              sehir_adlari=None):
     """hucre: DataFrame [h3, ilce_pcode (boş olabilir), ham_rakip (yalnızca rakip_var)]; B: (n, k) bileşen matrisi (p_*); w0: varsayılan ağırlıklar.
     ilce_bilgi: {pcode: {'ad', 'ad_ascii', 'kapsama_orani', 'durum'}}. Döner dict: katman (DataFrame, bölge kimliğine göre sözlük sırası),
     deneme (deneme x sıralanan bölge skor matrisi, katmandaki sıralananlarla aynı sırada), hucre (sağlama için hücre düzeyi çıktılar), sagl (bağımsız denetimler)."""
@@ -259,7 +263,7 @@ def birlestir(hucre, B, w0, adlar, isaretler, ilce_bilgi, *, n_deneme, seed, ara
             "ilce_kapsama_orani": float(bilgi["kapsama_orani"]) if bilgi else np.nan,
             "ilce_kapsam_durumu": bilgi["durum"] if bilgi else None,
             "kismi_ilce_var": any(ilce_bilgi[p]["durum"] == "kismi" for p, _ in il),
-            "etkenler_json": json.dumps(en_etkili_uc(katki_b[i], duzey_b[i], adlar, isaretler, is_turu=is_turu), ensure_ascii=False)})
+            "etkenler_json": json.dumps(en_etkili_uc(katki_b[i], duzey_b[i], adlar, isaretler, is_turu=is_turu, sehir_adlari=sehir_adlari), ensure_ascii=False)})
     kat = pd.DataFrame(satirlar)
     if is_turu in RAKIP_BIRIMI:   # yalnızca iş türüne özgü birimi olan katmanlarda sütun var; market ve diğer katmanlar değişmez
         kat["rakip_birimi"] = RAKIP_BIRIMI[is_turu]
@@ -421,11 +425,11 @@ def market_rakip_notu_sayilari(sehir, kok, surum=sh.VARSAYILAN_OVERTURE_SURUM):
             "magaza": int(len(m)), "veri_surumu": surum}
 
 
-def rakip_notu_metni(s, sehir_adi):
-    """Karar 50 rakip notu; sayılar şehrin verisinden (market_rakip_notu_sayilari)."""
+def rakip_notu_metni(s, sehir_adi, bulunma_eki):
+    """Karar 50 rakip notu; sayılar şehrin verisinden (market_rakip_notu_sayilari); bulunma eki şehir kaydından (sehir.bulunma_eki), sabit ek yok."""
     bilinmeyen = f"{s['zinciri_bilinmeyen_magaza']:,}".replace(",", ".")
     return (f"Rakip sayısı yalnızca veri kaynağındaki mağazaları sayar; 0, çevrede market olmadığı anlamına gelmez. "
-            f"{sehir_adi}'da BİM için yalnızca {s['bim_kayit']} kayıt var; {bilinmeyen} mağazanın zinciri bilinmiyor.")
+            f"{sehir_adi}{bulunma_eki} BİM için yalnızca {s['bim_kayit']} kayıt var; {bilinmeyen} mağazanın zinciri bilinmiyor.")
 
 
 def _dagilim(x):
@@ -434,6 +438,13 @@ def _dagilim(x):
         return None
     return {"min": float(x.min()), "p5": float(np.percentile(x, 5)), "ortanca": float(np.median(x)), "ortalama": float(x.mean()),
             "p95": float(np.percentile(x, 95)), "maks": float(x.max())}
+
+
+def sinirlilik_notu_sehir(sehir):
+    """Katman meta ve özetindeki sınırlılık notu, şehir kaydına göre: yaya akışı testi yapıldıysa karar 51 metni; yapılamadıysa o şehrin görünür notu
+    (İstanbul'un sınama cümlesi başka şehrin katmanına yazılmaz; karar 59)."""
+    u = sh.uygulama_kaydi(sehir)
+    return SINIRLILIK_NOTU if u["yaya_testi"] == "yapildi" else u["gorunur_not"]
 
 
 def hesapla_is_turu(sehir, is_turu, kok=None):
@@ -462,8 +473,9 @@ def hesapla_is_turu(sehir, is_turu, kok=None):
     ilce_uyumsuz = int((hucre["ilce_pcode"].fillna("-").to_numpy() != e["adm2_pcode"].fillna("-").to_numpy()).sum())
     B = np.ascontiguousarray(e[pc].to_numpy(dtype=float))   # endeksi üreten araçla aynı bellek düzeni (BLAS toplama sırası eşitlikleri etkiler)
     ib = ilce_bilgisi(sehir, kok)
+    sehir_adlari = sh.uygulama_kaydi(sehir).get("etken_adlari") or {}
     s = birlestir(hucre, B, w0, adlar, isaretler, ib, n_deneme=ec.N_DENEME, seed=ec.SEED, aralik=ec.ARALIK_ANA, rakip_var=rakip_var,
-                  is_turu=is_turu)
+                  is_turu=is_turu, sehir_adlari=sehir_adlari)
     kat, hs = s["katman"], s["hucre"]
     # sağlama 1: nokta hücre skoru endeks dosyasıyla; sağlama 2: denemeler yeniden üretildi (hücre sıra aralığı dosyayla)
     fark_e = float(np.abs(hs["endeks"] - e["endeks"].to_numpy()).max())
@@ -487,7 +499,7 @@ def hesapla_is_turu(sehir, is_turu, kok=None):
     notu = None
     if is_turu == "market":
         notu = market_rakip_notu_sayilari(sehir, kok)
-        notu["metin"] = rakip_notu_metni(notu, "İstanbul" if sehir == "istanbul" else sehir.capitalize())
+        notu["metin"] = rakip_notu_metni(notu, sh.sehir_bilgi(sehir).get("ad") or sehir.capitalize(), sh.bulunma_eki(sehir))
     ilce_tab = []
     for p, b in sorted(ib.items()):
         sub = kat[kat["ilce_pcode"] == p]
@@ -497,12 +509,12 @@ def hesapla_is_turu(sehir, is_turu, kok=None):
             "deneme": ec.N_DENEME, "seed": ec.SEED, "agirlik_araligi": list(ec.ARALIK_ANA), "yuvarlama_ondalik": YUVARLAMA,
             "profil": py.relative_to(kok).as_posix(), "profil_sha256": _sha(py), "profil_durumu": profil["durum"],
             "endeks_dosyasi": ey.relative_to(kok).as_posix(), "endeks_sha256": _sha(ey),
-            "bilesenler": [{"ad": a, "isaret": i, "agirlik": float(w), "sade_ad": etken_adi(a, is_turu)} for a, i, w in zip(adlar, isaretler, w0)],
+            "bilesenler": [{"ad": a, "isaret": i, "agirlik": float(w), "sade_ad": etken_adi(a, is_turu, sehir_adlari)} for a, i, w in zip(adlar, isaretler, w0)],
             "agirliklar_notu": "Varsayılan ağırlıklar (profil dosyası); kalibre edilmedi.",
             "rakip_bileseni_var": bool(rakip_var), "rakip_toleransi": ("rakip bileşeni var: yuksek (süzgeç yok), orta (> 90. yüzdelik elenir), dusuk (> 75. yüzdelik elenir)"
                                                                          if rakip_var else "uygulanmaz (profilde rakip bileşeni yok)"),
             "rakip_esikleri": esik, "rakip_notu": notu, "ilceler": ilce_tab,
-            "aralik_notu": ARALIK_NOTU, "sinirlilik_notu": SINIRLILIK_NOTU, "uyari": UYARI,
+            "aralik_notu": ARALIK_NOTU, "sinirlilik_notu": sinirlilik_notu_sehir(sehir), "uyari": UYARI,
             "sayilar": {"bolge": int(len(kat)), "siralanan": int(len(sir)), "siralanmayan": int(len(kat) - len(sir))},
             "sagl_tuttu": True}
     if is_turu in RAKIP_BIRIMI:
@@ -585,7 +597,7 @@ def calistir(sehir, is_turleri=IS_TURLERI, kok=None, yeniden=False):
         return sonuc
     ozet = {"meta": {"sehir": sehir, "bolge_cozunurlugu": BOLGE_COZUNURLUGU, "asgari_aday_hucre": ASGARI_HUCRE, "deneme": ec.N_DENEME, "seed": ec.SEED,
                      "agirlik_araligi": list(ec.ARALIK_ANA), "yuvarlama_ondalik": YUVARLAMA, "uyari": UYARI, "aralik_notu": ARALIK_NOTU,
-                     "sinirlilik_notu": SINIRLILIK_NOTU,
+                     "sinirlilik_notu": sinirlilik_notu_sehir(sehir),
                      "not": "Yalnızca özet: bölge ya da hücre kimliği listesi içermez. Katmanlar data/uygulama/<şehir>/ altındadır (git dışı)."},
              "is_turleri": {t: ozet_bolumu(r) for t, r in sonuc.items()}}
     oz_yol.write_text(json.dumps(_json_hazirla(ozet), ensure_ascii=False, indent=1), encoding="utf-8")

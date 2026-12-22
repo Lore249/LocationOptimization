@@ -297,3 +297,150 @@ Ana alan:
 
 - **Ayrıntılar ve sınırlılıklar:** kararlaştırılmış tam sınırlılık metni (aynen), "bu sınamaya/teste girmedi" notu (varsa), kira ve bütçe notu, sıra aralığının neyi göstermediği, market için veri kaynağı notu ve veri kaynaklarının atıfları.
 - **Teknik ayrıntılar:** terimlerin açıklamaları, kalite etiketinin teknik metni ve ölçüm değerleri, varsayılan ağırlıklar ve yönleri, her bölgenin sayısal puanı, kesin kapsama oranları, rakip sayısının kesin değeri ve veri sürümü.
+
+---
+
+# Sakarya örnekleri (Faz 6.4-C)
+
+Tarih: 2026-12-22. Yukarıdaki dört örnek uygulamada yalnızca İstanbul varken alındı (o zaman "Nerede?" sorusunun tek seçeneği İstanbul'du); aşağıdaki iki örnek Sakarya
+eklendikten sonra, aynı yöntemle (uygulamanın başsız test aracıyla açılıp ekrandan okunarak; üretici git dışı `gecici/sakarya-endeks/ornek_uret.py`) alındı. Yalnızca
+varsayılan ekran metinleri yazılmıştır; bölge kimliği ve işletme adı yoktur. Bu dosya yeni sayı üretmez. Kullanım kaydı bu örneklerde yazılmadı.
+
+Sakarya'da dikkat edilecekler: etiket "Henüz sınanmadı" (spor salonunda "Zayıf"); uyarı notu (karar 59) ekranda görünür; yaya akışı sınaması ve şehirler arası aktarım sınaması
+yapılmadığı, kapalı "Ayrıntılar ve sınırlılıklar" bölümünde tek cümleyle yazılır; ekranda İstanbul'a özgü raylı sistem ya da İBB ifadesi yoktur.
+
+## Örnek 5: Market, bütün Sakarya, rakip fark etmez
+
+Yapılan seçimler: Ne açmak istiyorsunuz? Market; Nerede? Sakarya; İlçe: seçilmedi (bütün Sakarya); Çevrede ne kadar rakip olabilir? Fark etmez.
+
+### Varsayılan ekran metni (baştan sona)
+
+Kenar çubuğu:
+- (küçük yazı) Aramalarınız yalnızca bu bilgisayarda kaydedilir; kişisel bilgi tutulmaz.
+- Aç-kapa: Aramaları kaydet (açık)
+Ana alan:
+- **Yeni işletme için bölge karşılaştırma**
+- (küçük yazı) Üç soruyu yanıtlayın; size uygun görünen bölgeleri gösterelim.
+- (sütun)
+  - Soru: Ne açmak istiyorsunuz? Seçili: Market (seçenekler: Market, Kafe/Restoran, Ofis, Yazılım ofisi, Spor salonu)
+- (sütun)
+  - Soru: Nerede? Seçili: Sakarya (seçenekler: İstanbul, Sakarya)
+  - Soru: İsterseniz ilçe seçin (seçmezseniz bütün Sakarya) Seçili: boş
+- (sütun)
+  - Soru: Çevrede ne kadar rakip olabilir? Seçili: Fark etmez (seçenekler: Fark etmez, Orta düzeyde olabilir, Az olsun)
+  - (küçük yazı) Çevresinde çok rakip bulunan bölgeleri listeden çıkarmak için "Az olsun" ya da "Orta düzeyde olabilir" seçeneğini seçin.
+- **Sakarya'da Market için sıralamada ilk 3 bölge**
+- [Mavi kutu] **Sonuçların sağlamlığı: Henüz sınanmadı** / Bu şehirde yaya akışı testi yapılamadı; sonuçlar yalnızca kaba bir ön elemedir.
+- [Mavi kutu] Gösterilen bölgelerde nüfus ve uydu verisi tam; kayıtlı mekân verisi eksik olabilir (aşağıdaki nota bakın).
+- Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
+- [Harita]
+- (küçük yazı) © OpenStreetMap contributors
+- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (sütun)
+  - ### 1. Hendek
+  - (küçük yazı) Haritada 1 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
+  - Genel sıralamada 1. Varsayımlar değişse de sırası değişmiyor.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+- (sütun)
+  - ### 2. Akyazı (Karapürçek sınırında)
+  - (küçük yazı) Haritada 2 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
+  - Genel sıralamada 2. Varsayımlar değişirse 2.-3. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+- (sütun)
+  - ### 3. Arifiye
+  - (küçük yazı) Haritada 3 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
+  - Genel sıralamada 3. Varsayımlar değişirse 2.-3. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+- Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
+- ---
+- [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Sakarya sonuçları sahada ya da yolcu verisiyle sınanmadı. Bu şehirde kayıtlı mekân verisi de İstanbul'dan daha eksik. Son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
+- (küçük yazı) Veri kaynakları: Overture Maps Foundation (mekânlar), WorldPop (nüfus, CC BY 4.0), NOAA/EOG VIIRS (gece ışığı); harita © OpenStreetMap contributors. Ayrıntı aşağıda.
+- **İsterseniz sonuçları indirin**
+- (küçük yazı) Dosyalar, seçimlerinize uyan bütün sıralanan bölgeleri içerir (3.281 bölge).
+- (sütun)
+  - Düğme (indirme): Özet (sade CSV)
+- (sütun)
+  - Düğme (indirme): Ayrıntılı CSV
+- (sütun)
+  - Düğme (indirme): KML (Google Earth için)
+- [Kapalı bölüm: Ayrıntılar ve sınırlılıklar]
+- [Kapalı bölüm: Teknik ayrıntılar]
+
+### Kapalı bölümlerde ne var
+
+- **Ayrıntılar ve sınırlılıklar:** Sakarya notu (karar 59), yaya akışı ve şehirler arası aktarım sınamalarının yapılmadığını söyleyen tek cümle (karar 60), kayıtlı mekân verisinin İstanbul'dan daha eksik olduğunu gösteren iki satır (sayılar veri dosyasından okunur), "İstanbul'da yapılan sınama; Sakarya için geçerli değildir" başlığı altında İstanbul sınamasının tam metni (karar 51), kira ve bütçe notu, sıra aralığının neyi göstermediği, market rakip notu (Sakarya sayılarıyla) ve veri kaynaklarının atıfları (İBB yok).
+- **Teknik ayrıntılar:** terimlerin açıklamaları, kalite etiketinin teknik metni, varsayılan ağırlıklar ve yönleri, her bölgenin sayısal puanı, kesin kapsama oranları, rakip sayısının kesin değeri ve veri sürümü.
+
+## Örnek 6: Spor salonu, bütün Sakarya, rakip "Az olsun"
+
+Yapılan seçimler: Ne açmak istiyorsunuz? Spor salonu; Nerede? Sakarya; İlçe: seçilmedi; Çevrede ne kadar rakip olabilir? Az olsun.
+
+Bu örnek ayrıca şunu gösterir: Sakarya'da bölgelerin çoğunda kayıtlı spor salonu olmadığı için "Orta düzeyde olabilir" ve "Az olsun" aynı bölgeleri eler; ekran bunu açıkça yazar.
+
+### Varsayılan ekran metni (baştan sona)
+
+Kenar çubuğu:
+- (küçük yazı) Aramalarınız yalnızca bu bilgisayarda kaydedilir; kişisel bilgi tutulmaz.
+- Aç-kapa: Aramaları kaydet (açık)
+Ana alan:
+- **Yeni işletme için bölge karşılaştırma**
+- (küçük yazı) Üç soruyu yanıtlayın; size uygun görünen bölgeleri gösterelim.
+- (sütun)
+  - Soru: Ne açmak istiyorsunuz? Seçili: Spor salonu (seçenekler: Market, Kafe/Restoran, Ofis, Yazılım ofisi, Spor salonu)
+- (sütun)
+  - Soru: Nerede? Seçili: Sakarya (seçenekler: İstanbul, Sakarya)
+  - Soru: İsterseniz ilçe seçin (seçmezseniz bütün Sakarya) Seçili: boş
+- (sütun)
+  - Soru: Çevrede ne kadar rakip olabilir? Seçili: Az olsun (seçenekler: Fark etmez, Orta düzeyde olabilir, Az olsun)
+  - (küçük yazı) Çevresinde çok rakip bulunan bölgeleri listeden çıkarmak için "Az olsun" ya da "Orta düzeyde olabilir" seçeneğini seçin.
+- **Sakarya'da Spor salonu için sıralamada ilk 3 bölge**
+- (küçük yazı) Çevresinde kayıtlı spor salonu bulunan 116 bölge listelenmedi (bu şehirde bölgelerin çoğunda hiç kayıtlı rakip yok; bu yüzden 'Orta düzeyde olabilir' ile 'Az olsun' aynı sonucu verir).
+- [Kırmızı kutu] **Sonuçların sağlamlığı: Zayıf** / Veri kaynağındaki spor salonu kayıtlarından kontrol edilen 50 kaydın en az 13'ü spor salonu değil gibi görünüyor. Bu kontrolü bir insan değil, yapay zekâ yaptı; ileride değişebilir. Bu kontrol İstanbul örneğinde yapıldı; Sakarya için yeniden yapılmadı. Sonuçlara çok temkinli bakın.
+- [Mavi kutu] Gösterilen bölgelerde nüfus ve uydu verisi tam; kayıtlı mekân verisi eksik olabilir (aşağıdaki nota bakın).
+- Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
+- [Harita]
+- (küçük yazı) © OpenStreetMap contributors
+- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (sütun)
+  - ### 1. Hendek
+  - (küçük yazı) Haritada 1 numaralı alan.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevresinde çok ofis ve ortak çalışma alanı var, uydudan bakıldığında geceleri çok ışıklı.
+  - Rakip seçiminize uyan 3.165 bölge arasında 1. Varsayımlar değişirse 1.-2. arasında oynar.
+  - Bütün Sakarya'da 1. sırada (3.281 bölge arasında); varsayımlar değişirse 1.-2. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç spor salonu olmadığı anlamına gelmez).
+- (sütun)
+  - ### 2. Arifiye
+  - (küçük yazı) Haritada 2 numaralı alan.
+  - Başlıca özellikleri: çevresinde nüfus yoğun, uydudan bakıldığında geceleri çok ışıklı, çevrede orta sayıda spor salonu var.
+  - Rakip seçiminize uyan 3.165 bölge arasında 2. Varsayımlar değişirse 1.-2. arasında oynar.
+  - Bütün Sakarya'da 2. sırada (3.281 bölge arasında); varsayımlar değişirse 1.-2. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç spor salonu olmadığı anlamına gelmez).
+- (sütun)
+  - ### 3. Arifiye
+  - (küçük yazı) Haritada 3 numaralı alan.
+  - Başlıca özellikleri: çevresinde nüfus yoğun, uydudan bakıldığında geceleri çok ışıklı, çevrede orta sayıda spor salonu var.
+  - Rakip seçiminize uyan 3.165 bölge arasında 3. Varsayımlar değişirse 3.-6. arasında oynar.
+  - Bütün Sakarya'da 3. sırada (3.281 bölge arasında); varsayımlar değişirse 3.-7. arasında oynar.
+  - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç spor salonu olmadığı anlamına gelmez).
+- Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
+- ---
+- [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Sakarya sonuçları sahada ya da yolcu verisiyle sınanmadı. Bu şehirde kayıtlı mekân verisi de İstanbul'dan daha eksik. Son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
+- (küçük yazı) Bu iş türünün sıralaması büyük ölçüde nüfus sıralamasına yakın.
+- (küçük yazı) Veri kaynakları: Overture Maps Foundation (mekânlar), WorldPop (nüfus, CC BY 4.0), NOAA/EOG VIIRS (gece ışığı); harita © OpenStreetMap contributors. Ayrıntı aşağıda.
+- **İsterseniz sonuçları indirin**
+- (küçük yazı) Dosyalar, seçimlerinize uyan bütün sıralanan bölgeleri içerir (3.165 bölge).
+- (sütun)
+  - Düğme (indirme): Özet (sade CSV)
+- (sütun)
+  - Düğme (indirme): Ayrıntılı CSV
+- (sütun)
+  - Düğme (indirme): KML (Google Earth için)
+- [Kapalı bölüm: Ayrıntılar ve sınırlılıklar]
+- [Kapalı bölüm: Teknik ayrıntılar]
+
+### Kapalı bölümlerde ne var
+
+Örnek 5 ile aynı türden içerik; spor salonu için kalite etiketi "Zayıf"tır ve kontrolün İstanbul örneğinde yapıldığı, Sakarya için yeniden yapılmadığı yazılır.

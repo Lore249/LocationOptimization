@@ -332,7 +332,7 @@ def test_market_rakip_notu_sayilari_veriden(tmp_path):
         yol / "marketler_istanbul_bbox_2026-11-18.parquet")
     s = bb.market_rakip_notu_sayilari("istanbul", tmp_path)
     assert s["bim_kayit"] == 2 and s["zinciri_bilinmeyen_magaza"] == 3 and s["magaza"] == 7
-    assert "yalnızca 2 kayıt" in bb.rakip_notu_metni(dict(s, zinciri_bilinmeyen_magaza=3593), "İstanbul") and "3.593 mağazanın" in bb.rakip_notu_metni(dict(s, zinciri_bilinmeyen_magaza=3593), "İstanbul")
+    assert "yalnızca 2 kayıt" in bb.rakip_notu_metni(dict(s, zinciri_bilinmeyen_magaza=3593), "İstanbul", "'da") and "3.593 mağazanın" in bb.rakip_notu_metni(dict(s, zinciri_bilinmeyen_magaza=3593), "İstanbul", "'da")
     with pytest.raises(bb.BolgeHatasi):
         bb.market_rakip_notu_sayilari("sakarya", tmp_path)
 

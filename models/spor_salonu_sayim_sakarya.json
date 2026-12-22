@@ -1,0 +1,48 @@
+{
+ "hedef_kategori": "gym",
+ "kayit": 193,
+ "operating_status": {
+  "bos": 193
+ },
+ "yakin_kategori_kayit": {
+  "fitness_center": 0,
+  "sports_club": 0,
+  "sport_or_fitness_facility": 46,
+  "pilates_studio": 22,
+  "yoga_studio": 4,
+  "martial_arts_club": 7,
+  "boxing_gym": 0,
+  "boxing_class": 4,
+  "fitness_trainer": 5,
+  "health_and_wellness_club": 0,
+  "gymnastics_center": 1,
+  "dance_studio": 5,
+  "swimming_pool": 41,
+  "sport_or_recreation_club": 0,
+  "sports_school": 0
+ },
+ "aday_hucre": 22849,
+ "aday_10dk_sifir": 22046,
+ "aday_10dk_sifir_orani": 0.9648562300319489,
+ "aday_10dk_ortalama": 0.0857367937327673,
+ "aday_10dk_medyan": 0.0,
+ "aday_10dk_maks": 26,
+ "aday_10dk_yuzdelik": {
+  "50": 0.0,
+  "75": 0.0,
+  "90": 0.0,
+  "95": 0.0
+ },
+ "aday_10dk_pozitif_75_yuzdelik": 3.0,
+ "sehir": "sakarya",
+ "overture_surum": "2026-11-18.0",
+ "esik_m": 615.3846153846154,
+ "poi_kaynak": 29078,
+ "hucre": 41555,
+ "ad_sutunu_okundu": false,
+ "kapali_olmayan_kayit": 193,
+ "kayit_h3_tabloda": 193,
+ "kayit_aday_hucrede": 193,
+ "kayit_dolu_hucre": 152,
+ "kayit_hucre_basina_en_cok": 6
+}

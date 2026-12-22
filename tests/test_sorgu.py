@@ -336,7 +336,7 @@ def test_rakip_market_sayisi_ve_diger_is_turleri_uygulanmaz():
 
 @gercek
 def test_sehir_ve_is_turu_listesi_katmanlardan():
-    assert sorgu.sehir_listesi() == [("istanbul", "İstanbul")]
+    assert sorgu.sehir_listesi() == [("istanbul", "İstanbul")] + ([("sakarya", "Sakarya")] if (KOK / "data/uygulama/sakarya/bolge_market_meta.json").is_file() else [])
     # ilk dördü sabit sırada; spor salonu katmanı (6.2b) eklenirse kod değişmeden beşinci olarak girer
     assert sorgu.is_turu_listesi("istanbul")[:4] == [("market", "Market"), ("kafe_restoran", "Kafe/Restoran"), ("ticari_ofis", "Ofis"),
                                                       ("yazilim_ofisi", "Yazılım ofisi")]
@@ -535,13 +535,18 @@ def test_uygulama_dosyalari_hesap_yapmaz_ve_egitim_yok():
             assert yasak not in kaynak, (ad, yasak)
 
 
+SAKARYA_ORNEK_BASLIK = "# Sakarya örnekleri (Faz 6.4-C)"
+
+
 def test_ornek_rapor_yasak_ifade_jargon_ve_kimlik_yok():
     yol = KOK / "reports/uygulama-ornekleri.md"
     if not yol.is_file():
         pytest.skip("örnek raporu yok")
-    m = yol.read_text(encoding="utf-8")
-    assert sorgu.yasak_bul(m) == [] and sorgu.SADE_NOT in m
-    assert not re.search(r"\b8[0-9a-f]{14}\b", m)                 # H3 bölge kimliği yok
+    tam = yol.read_text(encoding="utf-8")
+    assert sorgu.yasak_bul(tam) == [] and not re.search(r"\b8[0-9a-f]{14}\b", tam)                 # H3 bölge kimliği yok
+    # İstanbul örnekleri (Faz 6.2d); Sakarya bölümü (6.4-C) ayrı başlıkla eklenir ve aşağıda ayrıca sınanır
+    m, _, sakarya = tam.partition(SAKARYA_ORNEK_BASLIK)
+    assert sorgu.SADE_NOT in m
     assert not re.search(r"\bciro\b|siyasi", m.lower().replace(sorgu.tr_kucuk(sorgu.SADE_NOT), ""))
     assert m.count("## Örnek ") == 4 and m.count("### 1. ") >= 4 and "Sonuçların sağlamlığı: Zayıf" in m and "Sonuçların sağlamlığı: Sınırlı" in m
     assert "Örnek 4: Spor salonu" in m and sorgu.BASLATMA_KOMUTU in m and sorgu.SADE_NOT_NUFUS in m
@@ -549,6 +554,14 @@ def test_ornek_rapor_yasak_ifade_jargon_ve_kimlik_yok():
     varsayilan = re.sub(r"### Kapalı bölümlerde ne var\n.*?(?=\n## |\Z)", "", m, flags=re.S)
     varsayilan = varsayilan.replace(sorgu.BASLATMA_KOMUTU, "")
     assert _jargon(varsayilan) == [], _jargon(varsayilan)
+    if sakarya:
+        assert sakarya.count("## Örnek ") == 2 and "Örnek 5: Market, bütün Sakarya" in sakarya and "Örnek 6: Spor salonu" in sakarya
+        gorunen = re.sub(r"### Kapalı bölümlerde ne var\n.*?(?=\n## |\Z)", "", sakarya, flags=re.S)
+        assert "Sonuçların sağlamlığı: Henüz sınanmadı" in gorunen and "Sonuçların sağlamlığı: Zayıf" in gorunen
+        assert "Sakarya sonuçları sahada ya da yolcu verisiyle sınanmadı. Bu şehirde kayıtlı mekân verisi de İstanbul'dan daha eksik." in gorunen
+        assert sorgu.SADE_NOT not in sakarya and not re.search(r"raylı sistem \(|marmaray|metro,|istasyon", gorunen.lower().replace("İstanbul'a özgü raylı sistem ya da İBB ifadesi".lower(), ""))
+        assert not re.search(r"\bciro\b|siyasi", gorunen.lower().replace("kira, bütçe ve ciro bilgisi içermez", ""))
+        assert "İBB Açık Veri" not in gorunen
 
 
 # ---------------------------------------------------------------- yön (işaret), sade metin, atıflar, çalıştırma denetimi
