@@ -194,6 +194,17 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
       Sayıların kaynağı: `reports/sakarya-veri.md`.
     - Sakarya raporunda (`reports/sakarya-rapor.md`) ve Sakarya ekranının Ayrıntılar bölümünde tek cümle görünür: "Sakarya'da ne yaya akışı sınaması (saha sayımı yapılmadı) ne de İstanbul modelinin Sakarya'ya aktarım sınaması (sonuca bakılmadan, kullanıcı kararıyla çalıştırılmadı) yapıldı."
     - Kapı 6'daki "şehirler arası aktarım sonucu ya da 'yapılamadı' gerekçesi yazılı" maddesi, bu gerekçe `reports/sakarya-rapor.md`'ye yazıldığında karşılanır. Kapı 6 geçmiş sayılmaz.
+61. **Rakip sorusunun tanımı olduğu gibi kalır (kullanıcı, 2026-12-22):**
+    - Seçenekler değişmez:
+      - "Orta düzeyde olabilir": şehirdeki sıralanan bölgelerin rakip değerinin 90. yüzdeliğini aşanlar elenir.
+      - "Az olsun": 75. yüzdeliği aşanlar elenir.
+    - Eşik, ilçe seçiliyken de şehir dağılımından gelir. Ağırlıklar değişmez; süzgeç yalnızca eler.
+    - Ekrana "bu seçim ilk 3'ü değiştirmedi" türü ek metin konmaz.
+    - Dayanak: `reports/model-faz6-rakip-suzgeci.md`.
+      - Kod hatası yok.
+      - İlk 3'ün çoğu zaman değişmemesi tanımdan gelir: İstanbul "Orta" seçeneği ilk 3'ü değiştirmez, "Az" market ilk 3'ünü değiştirir.
+      - Sakarya'da market ilk 20'sinin hepsinde kayıtlı rakip yok.
+      - İncelenen diğer seçenekler (A.6 bölümünde 2-4) uygulanmadı.
 
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.

@@ -5,7 +5,7 @@
 Market için tek bir göreli sıralama kuruldu: veri kaynağındaki 929 market mağazasının hepsi (dört market kategorisi; toptan noktalar hariç) rakip sayıldı; biçim ya da zincir ayrımı yapılmadı. Sonuç, aday hücreleri birbirine göre dizen bir sıralamadır; ciro ya da yaya sayısı tahmini değildir.
 
 - **Sıralamanın en üstü:** 22.849 aday hücre arasında ilk 10 hücrenin ilçeleri: Hendek 6; Serdivan 2; Adapazarı 1; Erenler 1. Ağırlıklar biraz oynatılınca (0,8-1,2 katı) bu 10 hücrenin sırası 1 ile 12 arasında değişiyor; hücrelerin ilk 10'da kalma oranı 0,64 ile 1,00 arasında. İlk 10 kesin bir liste olarak okunmamalıdır.
-- **Rakipsiz görünen hücreler:** aday hücrelerin %89,9'inde, ilk %10'un %62,4'unda ve ilk 10'un 10/10'unda 10 dk yürüme çevresinde kaynakta hiç market kaydı yok. Bu, orada market olmadığı anlamına gelmez; nedeni bu veriyle ayırt edilemiyor.
+- **Veri kaynağında kayıtlı rakibi olmayan hücreler:** aday hücrelerin %89,9'inde, ilk %10'un %62,4'unda ve ilk 10'un 10/10'unda 10 dk yürüme çevresinde kaynakta hiç market kaydı yok. Bu, orada market olmadığı anlamına gelmez; nedeni bu veriyle ayırt edilemiyor.
 - **Sağlama:** üretilen sonuç, bellekte yeniden kurulan S2 hesabıyla birebir aynı çıktı: **TUTTU** (en büyük mutlak fark 0 (birebir aynı)).
 - **Karşılaştırma:** Karşılaştırma yapılmadı: bu şehirde eski üç market biçimi, market yerleşim modeli ve biçim inceleme dosyası yoktur. Eski biçimler karar 50 ile bırakıldı; yerleşim modeli aktarımı karar 60 ile çalıştırılmadı.
 - Yaya akışı sınaması ve şehirler arası aktarım sınaması yapılmadı (karar 59, 60); bu raporda başarı ya da kalite hükmü verilmez.

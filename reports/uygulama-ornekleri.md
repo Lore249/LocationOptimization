@@ -188,7 +188,7 @@ Ana alan:
 - (sütun)
   - ### 1. Esenyurt
   - (küçük yazı) Haritada 1 numaralı alan.
-  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, çevrede az market var.
+  - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, çevrede veri kaynağında kayıtlı market yok.
   - Seçimlerinize uyan 125 bölge arasında 1. Varsayımlar değişse de sırası değişmiyor.
   - Bütün İstanbul'da 7. sırada (2.600 bölge arasında); varsayımlar değişirse 1.-47. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
@@ -414,14 +414,14 @@ Ana alan:
 - (sütun)
   - ### 2. Arifiye
   - (küçük yazı) Haritada 2 numaralı alan.
-  - Başlıca özellikleri: çevresinde nüfus yoğun, uydudan bakıldığında geceleri çok ışıklı, çevrede orta sayıda spor salonu var.
+  - Öne çıkanlar: çevresinde nüfus yoğun, uydudan bakıldığında geceleri çok ışıklı, çevrede veri kaynağında kayıtlı spor salonu yok.
   - Rakip seçiminize uyan 3.165 bölge arasında 2. Varsayımlar değişirse 1.-2. arasında oynar.
   - Bütün Sakarya'da 2. sırada (3.281 bölge arasında); varsayımlar değişirse 1.-2. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç spor salonu olmadığı anlamına gelmez).
 - (sütun)
   - ### 3. Arifiye
   - (küçük yazı) Haritada 3 numaralı alan.
-  - Başlıca özellikleri: çevresinde nüfus yoğun, uydudan bakıldığında geceleri çok ışıklı, çevrede orta sayıda spor salonu var.
+  - Öne çıkanlar: çevresinde nüfus yoğun, uydudan bakıldığında geceleri çok ışıklı, çevrede veri kaynağında kayıtlı spor salonu yok.
   - Rakip seçiminize uyan 3.165 bölge arasında 3. Varsayımlar değişirse 3.-6. arasında oynar.
   - Bütün Sakarya'da 3. sırada (3.281 bölge arasında); varsayımlar değişirse 3.-7. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç spor salonu olmadığı anlamına gelmez).

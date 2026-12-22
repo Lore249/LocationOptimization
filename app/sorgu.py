@@ -677,10 +677,18 @@ def kapsam_satirlari(b, ilce_durum):
     return satirlar, uyari
 
 
-def etken_metni(e, is_turu=None):
-    """Neden önerildi satırı: düzey (bölgedeki durum) ve yön (genel kural) ayrı cümleler. bolge_birlestir etkeninden okunur."""
+RAKIP_DUZEY_ACIKLAMA = ("(Bu bölgede kayıtlı rakip yok. Düzey, aday hücrelerin yüzdelik sırasından hesaplanır; sıfır değerleri ortalama sıra aldığı ve "
+                        "bölgenin bazı hücrelerinde kayıtlı rakip bulunabildiği için, rakip değeri 0 olsa da düzey ortada çıkabilir.)")
+
+
+def etken_metni(e, is_turu=None, rakip_yok=False):
+    """Neden önerildi satırı: düzey (bölgedeki durum) ve yön (genel kural) ayrı cümleler. bolge_birlestir etkeninden okunur.
+    rakip_yok: bölgenin rakip değeri 0 ve düzey 'düşük' değilse satırın yanına kısa açıklama eklenir (düzey metni değişmez; 6.4-D)."""
     ad = gosterim_adi(e["bilesen"], e["ad"], is_turu)
-    return f"{bb._buyuk_ilk(ad)}: bu bölgede düzeyi {e['seviye']}. Genel olarak {yon_adi(e['isaret'])} olması skoru artırır."
+    m = f"{bb._buyuk_ilk(ad)}: bu bölgede düzeyi {e['seviye']}. Genel olarak {yon_adi(e['isaret'])} olması skoru artırır."
+    if rakip_yok and e["bilesen"] == "rakip" and e["seviye"] != "düşük":
+        m += " " + RAKIP_DUZEY_ACIKLAMA
+    return m
 
 
 # ---------------------------------------------------------------- sade kart metinleri (6.2d)
@@ -702,11 +710,25 @@ def _olumlu(e):
     return e["seviye"] == ("düşük" if e["isaret"] == "-" else "yüksek")
 
 
-def gerekce_cumlesi(etkenler, is_turu=None):
+RAKIP_YOK_IFADESI = "çevrede veri kaynağında kayıtlı {rakip} yok"
+
+
+def rakip_yok_mu(rakip_degeri):
+    """Kartın rakip etkeni 'kayıtlı rakip yok' diye yazılmalı mı (6.4-D). Ölçüt kartın rakip satırıyla aynıdır: bölgenin rakip değeri (aday hücrelerin
+    ortancası) 0 ise. Gerekçe cümlesi yüzdelik düzeyden (sıfırlar ortalama sıra alır; bölgenin bazı hücrelerinde kayıt bulunabilir) geldiğinden
+    'çevrede orta sayıda ... var' ile 'kayıtlı rakip yok' satırı aynı kartta çelişebiliyordu; artık iki satır aynı değerden beslenir."""
+    return not (rakip_degeri is None or rakip_degeri != rakip_degeri or float(rakip_degeri) != 0.0)
+
+
+def gerekce_cumlesi(etkenler, is_turu=None, rakip_yok=False):
     """Tek cümlelik gerekçe, kartın üç etkeninden. Üçü de olumlu düzeydeyse 'Öne çıkanlar:', değilse 'Başlıca özellikleri:' (düşük düzeyi
-    'öne çıkan' diye sunmamak için)."""
-    ifadeler = [etken_ifadesi(e["bilesen"], e["seviye"], is_turu) for e in etkenler]
-    giris = "Öne çıkanlar" if all(_olumlu(e) for e in etkenler) else "Başlıca özellikleri"
+    'öne çıkan' diye sunmamak için). rakip_yok: rakip etkeni 'kayıtlı rakip yok' olarak yazılır (olumlu sayılır; bkz. rakip_yok_mu)."""
+    def ifade(e):
+        if rakip_yok and e["bilesen"] == "rakip":
+            return RAKIP_YOK_IFADESI.format(rakip=RAKIP_KISA.get(is_turu, "aynı türden işletme"))
+        return etken_ifadesi(e["bilesen"], e["seviye"], is_turu)
+    ifadeler = [ifade(e) for e in etkenler]
+    giris = "Öne çıkanlar" if all(_olumlu(e) or (rakip_yok and e["bilesen"] == "rakip") for e in etkenler) else "Başlıca özellikleri"
     return f"{giris}: {', '.join(ifadeler)}."
 
 
@@ -767,7 +789,7 @@ def _kart(i, b, s, meta, filtre_var, ilce_durum, is_turu, ozel_notlar, sehir_adi
         ilce_metni += " (bölge birden çok ilçeye uzanıyor: " + ", ".join(f"{x['ad']} {x['hucre']} hücre" for x in b["ilceler"]) + ")"
     return {
         "no": i, "bolge": b["bolge"], "lat": b["lat"], "lng": b["lng"], "skor": b["skor"], "aday_hucre": b["aday_hucre"],
-        "baslik": sade_baslik(i, b), "harita_cumlesi": f"Haritada {i} numaralı alan.", "gerekce": gerekce_cumlesi(b["etkenler"], is_turu),
+        "baslik": sade_baslik(i, b), "harita_cumlesi": f"Haritada {i} numaralı alan.", "gerekce": gerekce_cumlesi(b["etkenler"], is_turu, rakip_yok_mu(b["rakip_degeri"])),
         "sira_cumleleri": sira_cumleleri(b, filtre_var, sehir_adi, s["sehir_bolge_sayisi"], len(s["ilceler"] or []),
                                          s["rakip_toleransi_durumu"] == "uygulandı"),
         "rakip_cumlesi": rakip_cumlesi(b["rakip_degeri"], meta["rakip_bileseni_var"], is_turu),
@@ -786,7 +808,7 @@ def _kart(i, b, s, meta, filtre_var, ilce_durum, is_turu, ozel_notlar, sehir_adi
         "kapsam": kapsam, "kapsam_uyarisi": uyari,
         "rakip_metni": rakip_satiri(b["rakip_degeri"], meta["rakip_bileseni_var"], is_turu),
         "ozel_notlar": list(ozel_notlar),
-        "etkenler": [etken_metni(e, is_turu) for e in b["etkenler"]],
+        "etkenler": [etken_metni(e, is_turu, rakip_yok_mu(b["rakip_degeri"])) for e in b["etkenler"]],
         "etken_ayrinti": [{"bilesen": e["bilesen"], "ad": e["ad"], "seviye": e["seviye"], "isaret": e["isaret"], "yon": yon_adi(e["isaret"])}
                           for e in b["etkenler"]],
     }

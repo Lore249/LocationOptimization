@@ -188,7 +188,7 @@ def rapor_yaz_karsilastirmasiz(s, dis=None):
     w(f"- **Sıralamanın en üstü:** {_n(n_aday)} aday hücre arasında ilk 10 hücrenin ilçeleri: {_ilce_metni(s['ilk10_ilce'])}. Ağırlıklar biraz oynatılınca (0,8-1,2 katı) bu 10 hücrenin sırası "
       f"{_n(p5min)} ile {_n(p95max)} arasında değişiyor; hücrelerin ilk 10'da kalma oranı {_f(min(r['p_ilk10'] for r in ilk[:K10]), 2)} ile {_f(max(r['p_ilk10'] for r in ilk[:K10]), 2)} arasında. "
       "İlk 10 kesin bir liste olarak okunmamalıdır.")
-    w(f"- **Rakipsiz görünen hücreler:** aday hücrelerin {_o(sg['aday']['oran'])}'inde, ilk %10'un {_o(sg['ilk_yuzde10']['oran'])}'unda ve ilk 10'un {sg['ilk10']['rakip_sifir']}/10'unda "
+    w(f"- **Veri kaynağında kayıtlı rakibi olmayan hücreler:** aday hücrelerin {_o(sg['aday']['oran'])}'inde, ilk %10'un {_o(sg['ilk_yuzde10']['oran'])}'unda ve ilk 10'un {sg['ilk10']['rakip_sifir']}/10'unda "
       "10 dk yürüme çevresinde kaynakta hiç market kaydı yok. Bu, orada market olmadığı anlamına gelmez; nedeni bu veriyle ayırt edilemiyor.")
     w(f"- **Sağlama:** üretilen sonuç, bellekte yeniden kurulan S2 hesabıyla birebir aynı çıktı: **{'TUTTU' if sag['tuttu'] else 'TUTMADI'}** (en büyük mutlak fark {_fark(sag['bellek_s2_en_buyuk_mutlak_fark'])}).")
     w("- **Karşılaştırma:** " + meta["karsilastirma_gerekcesi"])
