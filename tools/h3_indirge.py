@@ -5,7 +5,12 @@ Kullanım:
       [--cikti CIKTI.parquet] [--isik ISIK.tif] [--bbox 28.5 40.8 29.5 41.3] [--res 9] \
       [--worldpop-yil 2025] [--overture-surum 2026-11-18.0]
 --sehir zorunlu; --bbox verilmezse config/sehirler.json'daki bbox okunur (null ise çıkış kodu 2).
-Verilmeyen --nufus/--poi/--market yolları sehir.py'nin standart şehirli adlarından gelir (--worldpop-yil, --overture-surum).
+alan_turu: dikdortgen (İstanbul) -> evren bbox hücreleri + veri hücreleri (davranış değişmez);
+  ilce_birlesimi (Sakarya) -> aynı evren, ek olarak YALNIZCA merkezi ilçe birleşimi poligonunda (sınır dahil) kalan
+  hücreler tutulur (data/islenmis/alan_<sehir>.gpkg; --alan ile değiştirilir). Poligon dışı hücrelerin nüfus, POI ve
+  market toplamı özette ayrıca yazılır; tabloya girmez.
+Verilmeyen --nufus/--poi/--market yolları sehir.py'nin standart şehirli adlarından gelir (--worldpop-yil, --overture-surum);
+ilce_birlesimi şehirde --poi/--market varsayılanı ilçe birleşimiyle kırpılmış dosyadır (tools/poi_kirp.py üretir).
 --cikti verilmezse data/islenmis/h3_<sehir>.parquet; bu dosya zaten varsa --ustune-yaz olmadan durur (çıkış kodu 2).
 bbox sırası: batı güney doğu kuzey (derece). Sütun adları argümandır.
 """
@@ -20,6 +25,7 @@ import h3
 import numpy as np
 import pandas as pd
 import rasterio
+import shapely
 
 import sehir as sh
 
@@ -102,24 +108,41 @@ def market_kirilim(yol, res=9, geom="geometry", zincir="zincir", format_="format
     return pd.concat(parcalar, axis=1), len(gdf)
 
 
-def evren(bbox, res, *hucre_kumeleri):
+def poligon_icinde(hucreler, poligon):
+    """Hücre merkezi poligonla kesişiyor mu (sınır dahil). Döner: bool dizisi (girdi sırası)."""
+    hucreler = list(hucreler)
+    if not hucreler:
+        return np.zeros(0, dtype=bool)
+    merkez = [h3.cell_to_latlng(h) for h in hucreler]
+    lat = np.array([m[0] for m in merkez])
+    lng = np.array([m[1] for m in merkez])
+    return np.asarray(shapely.intersects_xy(poligon, lng, lat), dtype=bool)
+
+
+def evren(bbox, res, *hucre_kumeleri, poligon=None):
+    """Hücre evreni: bbox hücreleri + veri hücreleri. poligon verilirse (ilce_birlesimi) merkezi poligon dışında
+    kalan hücreler çıkarılır; poligon None ise davranış önceki gibidir."""
     b, g, d, k = bbox
     poly = h3.LatLngPoly([(g, b), (g, d), (k, d), (k, b)])
     kume = set(h3.geo_to_cells(poly, res))
     for h in hucre_kumeleri:
         kume |= set(h)
-    return sorted(kume)
+    kume = sorted(kume)
+    if poligon is not None:
+        ic = poligon_icinde(kume, poligon)
+        kume = [h for h, i in zip(kume, ic) if i]
+    return kume
 
 
 def tablo_olustur(bbox, nufus_tif, poi_pq, market_pq, isik_tif=None, res=9,
                   poi_geom="geometry", market_geom="geometry",
-                  zincir="zincir", format_="format"):
+                  zincir="zincir", format_="format", poligon=None):
     nufus, kaynak_nufus = nufus_hucre(nufus_tif, res)
     poi, n_poi = poi_say(poi_pq, res, poi_geom)
     mar, n_mar = market_kirilim(market_pq, res, market_geom, zincir, format_)
 
     kumeler = [nufus.index, poi.index, mar.index]
-    idx = evren(bbox, res, *kumeler)
+    idx = evren(bbox, res, *kumeler, poligon=poligon)
     df = pd.DataFrame(index=pd.Index(idx, name="h3"))
     df["nufus"] = nufus.reindex(idx).fillna(0.0)
     df["poi_toplam"] = poi.reindex(idx).fillna(0).astype("int64")
@@ -147,6 +170,12 @@ def tablo_olustur(bbox, nufus_tif, poi_pq, market_pq, isik_tif=None, res=9,
         ozet.update({"isik_nan_hucre": n_nan, "isik_nan_oran": n_nan / len(df),
                      "isik_min": float(df["isik"].min()), "isik_ort": float(df["isik"].mean()),
                      "isik_maks": float(df["isik"].max())})
+    if poligon is not None:
+        # poligon dışında kalan (tabloya girmeyen) veri: kaynak toplam - tablo toplam
+        ozet.update({"alan_suzgeci": "hucre_merkezi_poligon_icinde",
+                     "nufus_poligon_disi": ozet["kaynak_nufus_toplam"] - ozet["tablo_nufus_toplam"],
+                     "poi_poligon_disi": ozet["kaynak_poi_toplam"] - ozet["tablo_poi_toplam"],
+                     "market_poligon_disi": ozet["kaynak_market_toplam"] - ozet["tablo_market_toplam"]})
     return df, ozet
 
 
@@ -162,6 +191,7 @@ def cli(argv=None):
     p.add_argument("--worldpop-yil", type=int, default=sh.VARSAYILAN_WORLDPOP_YIL)
     p.add_argument("--overture-surum", default=sh.VARSAYILAN_OVERTURE_SURUM)
     p.add_argument("--bbox", nargs=4, type=float, default=None, help="verilmezse şehir yapılandırmasından")
+    p.add_argument("--alan", default=None, help="ilce_birlesimi şehirleri için poligon (varsayılan data/islenmis/alan_<sehir>.gpkg)")
     p.add_argument("--res", type=int, default=9)
     p.add_argument("--poi-geom-sutun", default="geometry")
     p.add_argument("--market-geom-sutun", default="geometry")
@@ -172,9 +202,18 @@ def cli(argv=None):
         bbox = sh.bbox_coz(a.sehir, a.bbox, yol=a.yapilandirma)
     except sh.SehirHatasi as e:
         sh.hata_cik(e)
+    poligon = None
+    if sh.sehir_bilgi(a.sehir, yol=a.yapilandirma)["alan_turu"] == "ilce_birlesimi":
+        import poi_kirp
+        alan = pathlib.Path(a.alan) if a.alan else sh.alan_gpkg(a.sehir, a.kok)
+        try:
+            sh.girdi_denetle(alan)
+            poligon = poi_kirp.poligon_oku(alan)
+        except (FileNotFoundError, poi_kirp.KirpmaHatasi) as e:
+            sh.hata_cik(e)
     nufus = a.nufus or sh.nufus_tif(a.sehir, a.worldpop_yil, a.kok)
-    poi = a.poi or sh.places_parquet(a.sehir, a.overture_surum, a.kok)
-    market = a.market or sh.marketler_parquet(a.sehir, a.overture_surum, a.kok)
+    poi = a.poi or sh.places_parquet(a.sehir, a.overture_surum, a.kok, yol=a.yapilandirma)
+    market = a.market or sh.marketler_parquet(a.sehir, a.overture_surum, a.kok, yol=a.yapilandirma)
     if a.cikti:
         yol = pathlib.Path(a.cikti)
     else:
@@ -182,7 +221,7 @@ def cli(argv=None):
         if yol.exists() and not a.ustune_yaz:
             sh.hata_cik(f"{yol} zaten var; üzerine yazmak için --ustune-yaz verin veya --cikti ile başka yol seçin")
     df, ozet = tablo_olustur(bbox, nufus, poi, market, a.isik, a.res,
-                             a.poi_geom_sutun, a.market_geom_sutun, a.zincir_sutun, a.format_sutun)
+                             a.poi_geom_sutun, a.market_geom_sutun, a.zincir_sutun, a.format_sutun, poligon)
     yol.parent.mkdir(parents=True, exist_ok=True)
     df.to_parquet(yol, index=False)
     ozet["cikti"] = str(yol)

@@ -99,12 +99,46 @@ def nufus_tif(sehir, yil, kok=None):
     return _k(kok) / "data/ham/worldpop" / nufus_dosya_adi(sehir, yil)
 
 
-def places_parquet(sehir, surum, kok=None):
+def places_ham_parquet(sehir, surum, kok=None):
+    """Ham bbox POI dosyası (data/ham/overture/places_<sehir>_bbox_<tarih>.parquet); hiçbir şehirde değişmez."""
     return _k(kok) / "data/ham/overture" / places_dosya_adi(sehir, surum)
 
 
-def marketler_parquet(sehir, surum, kok=None):
+def marketler_ham_parquet(sehir, surum, kok=None):
     return _k(kok) / "data/ham/overture" / marketler_dosya_adi(sehir, surum)
+
+
+def kirpik_poi_mi(sehir, yapilandirma=None, yol=None):
+    """alan_turu ilce_birlesimi ise True (POI dosyaları ilçe birleşimiyle kırpılır).
+    Yapılandırmada olmayan şehir adı için False döner (eski davranış: ham yol). Yapılandırma dosyası yoksa, okunamıyorsa
+    ya da şehir kaydı geçersizse SehirHatasi fırlatır (sessizce ham yola düşmez)."""
+    if yapilandirma is not None:
+        y = yapilandirma
+    else:
+        try:
+            y = yukle(yol)
+        except ValueError as e:  # json.JSONDecodeError de ValueError'dır; SehirHatasi da
+            if isinstance(e, SehirHatasi):
+                raise
+            raise SehirHatasi(f"şehir yapılandırması okunamadı: {e}") from e
+    if not isinstance(sehir, str) or sehir not in y:
+        return False
+    return sehir_bilgi(sehir, y)["alan_turu"] == "ilce_birlesimi"
+
+
+def places_parquet(sehir, surum, kok=None, yapilandirma=None, yol=None):
+    """Analizde kullanılan places dosyası. dikdortgen şehir (İstanbul): ham bbox dosyası (eski yol, değişmez).
+    ilce_birlesimi şehir (Sakarya): ilçe birleşimiyle kırpılmış dosya data/islenmis/overture/places_<sehir>_<tarih>.parquet."""
+    if kirpik_poi_mi(sehir, yapilandirma, yol):
+        return _k(kok) / "data/islenmis/overture" / f"places_{sehir}_{surum_tarih(surum)}.parquet"
+    return places_ham_parquet(sehir, surum, kok)
+
+
+def marketler_parquet(sehir, surum, kok=None, yapilandirma=None, yol=None):
+    """places_parquet ile aynı kural; kırpılmış ad marketler_<sehir>_<tarih>.parquet."""
+    if kirpik_poi_mi(sehir, yapilandirma, yol):
+        return _k(kok) / "data/islenmis/overture" / f"marketler_{sehir}_{surum_tarih(surum)}.parquet"
+    return marketler_ham_parquet(sehir, surum, kok)
 
 
 def viirs_tif(sehir, yil, kok=None):
@@ -113,6 +147,11 @@ def viirs_tif(sehir, yil, kok=None):
 
 def h3_tablo(sehir, kok=None):
     return _k(kok) / "data/islenmis" / f"h3_{sehir}.parquet"
+
+
+def alan_gpkg(sehir, kok=None):
+    """İlçe birleşimi poligonu (alan_turu ilce_birlesimi şehirleri): data/islenmis/alan_<sehir>.gpkg."""
+    return _k(kok) / "data/islenmis" / f"alan_{sehir}.gpkg"
 
 
 def ozellik(ad, sehir, kok=None):
