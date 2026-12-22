@@ -56,6 +56,15 @@ Ayrıca yalnızca İstanbul'a özgü olan ya da Sakarya'da boş kalan sütunlar�
    - bilinmeyenler ve riskler.
    Her sıralama iddiasının yanında sıra aralığı ve sınırlılık yazılır. Ciro yazılmaz.
 
+### B için yönetici kararları (A raporundan sonra, 2026-12-22; karar 33 A)
+1. **`tools/market_tek.py` girdi denetimi (satır 243-248):** Sakarya'da eski üç market biçimi, yerleşim modeli ve biçim inceleme dosyası yoktur. Bunlar üretilmez: yerleşim modeli için karar 60, eski biçimler için karar 50. Karşılaştırma bölümü, açık bir bayrakla (ör. `--karsilastirma-yok`) ya da şehir kaydındaki açık bir alanla atlanır; dosya eksik diye sessizce atlanmaz. Özet JSON'da "karşılaştırma yapılmadı" ve gerekçesi yazılır. İstanbul çıktısı ve `market_tek --sehir istanbul --dogrula` aynen kalır; testle gösterilir.
+2. **`RAKIP_NOTU` (market_tek.py satır 50-51):** şehir parametreli olur; sayılar o şehrin verisinden üretilir (`bolge_birlestir.py`'deki gibi). İstanbul metni birebir aynı kalır; testle gösterilir.
+3. **`models/profiller_v2/spor_salonu.json` `ozellik_dosyasi` üst verisi:** profile dokunulmaz (karar 54, onaylı profil). Kodda okunmadığı raporda yazılır.
+4. **Sınırlılıklar** `reports/sakarya-rapor.md`'ye yazılır: A raporundaki seyreklik oranları, kenar etkisi (827 aday hücre), raster kenarı, "kayıt yok" ile "mekân yok" ayrımı, İstanbul'dan alınan kalibrasyon (615,4 m, alfa 1,8, d_max 1.500 m), ilçe kapsamının tanım gereği "tam" olması, Sakarya'da metro kaydının olmaması ve Huff'ta rakipsiz hücre payının yüksekliği.
+
+5. **Karar 48 metni (`market_tek.py` satır 46-48, rapora satır 499'da yazılıyor):** bu metin İstanbul'un istasyon yolcu sınaması cümlesini içeriyor. Sakarya çıktısına (özet JSON, rapor) girmez; yerine karar 59 ve 60 ifadesi kullanılır. İstanbul çıktısı birebir aynı kalır, bu testle gösterilir.
+6. Kenar etkisi sayısı raporda tanımıyla birlikte yazılır: nüfuslu adaylarda 827, `aday_f5` tanımıyla 830.
+
 ## C. Uygulamaya Sakarya'yı ekle (model-ajani; B ile birlikte)
 1. **Şehir listesi:** Sakarya `data/uygulama/sakarya/` katmanlarından kod değişmeden listeye girer. "Nerede?" sorusunda İstanbul ve Sakarya görünür. İlçe listesi şehre göre değişir.
 2. **Kalite etiketi (karar 59):**
