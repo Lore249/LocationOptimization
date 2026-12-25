@@ -405,6 +405,7 @@ def test_git_kod_durumu_crlf_ve_degisiklik(tmp_path):
     g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.autocrlf=true", *a],
                                   cwd=tmp_path, check=True, capture_output=True)
     g("init", "-q")
+    g("config", "core.autocrlf", "true")   # denetlenen işlev git'i -c olmadan çağırır: ayar testin kendi geçici deposunda durmalı
     (tmp_path / "k.py").write_bytes(b"a = 1\r\n")        # çalışma kopyası CRLF; blob LF'ye normalize edilir
     g("add", "k.py")
     g("commit", "-q", "-m", "x")

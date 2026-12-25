@@ -22,7 +22,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import endeks as en
 import sehir as sh
 from siralama import spearman, yuzdelik_sira
-from skor import agirlik_oynat, sira_min
+from skor import agirlik_oynat, agirlikli_toplam, sira_min
 
 # Metin karar 51 ile güncellendi (karar 48 metninin yerine geçer; karar 29'un eski cümlesi de değişmişti).
 KARAR29_CUMLE = ("Kafe, ofis ve yazılım endeksleri büyük ölçüde ortak kentsel yoğunluk bileşenine dayanıyor ve birbirine yakın; "
@@ -65,7 +65,7 @@ def ozgu_alt_skor(P, w, idx):
     if w[idx].sum() <= 0:
         raise en.EndeksHatasi("özgü bileşenlerin ağırlık toplamı sıfır")
     ws = w[idx] / w[idx].sum()
-    ham = P[:, idx] @ ws
+    ham = agirlikli_toplam(P[:, idx], ws)
     return ws, ham, 100.0 * yuzdelik_sira(ham), sira_min(ham)
 
 
@@ -143,7 +143,7 @@ def hesapla(kok, sehir, profiller=UC, n=N_DENEME, seed=SEED, aralik=ARALIK, k=K)
         if not (D[ad]["h3"].to_numpy() == h3).all():
             raise en.EndeksHatasi("endeks dosyalarında hücre sırası farklı")
         # profil ağırlığı/normalize bileşenden yeniden kurulan endeks parquet ile uyuşmalı (okuma tutarlılığı)
-        yeni = 100.0 * yuzdelik_sira(P[ad] @ W[ad])
+        yeni = 100.0 * yuzdelik_sira(agirlikli_toplam(P[ad], W[ad]))
         if not np.allclose(yeni, D[ad]["endeks"].to_numpy(), atol=1e-9):
             raise en.EndeksHatasi(f"{ad}: profil ağırlıkları ile endeks parquet'i uyuşmuyor")
     ayrim = ortak_ozgu_ayrimi(ham)
@@ -205,7 +205,7 @@ def hesapla(kok, sehir, profiller=UC, n=N_DENEME, seed=SEED, aralik=ARALIK, k=K)
     Wt = [agirlik_oynat(W[ad], n, seed + i, aralik[0], aralik[1]) for i, ad in enumerate(profiller)]
     R = [np.empty((k, n), dtype=np.int32) for _ in range(nP)]
     for t in range(n):
-        Et = np.vstack([100.0 * yuzdelik_sira(P[ad] @ Wt[i][t]) for i, ad in enumerate(profiller)])
+        Et = np.vstack([100.0 * yuzdelik_sira(agirlikli_toplam(P[ad], Wt[i][t])) for i, ad in enumerate(profiller)])
         for i in range(nP):
             R[i][:, t] = sira_min(goreli_fark(Et, i))[secili[i]]
     for i, ad in enumerate(profiller):

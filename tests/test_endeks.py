@@ -515,13 +515,14 @@ def test_ortak_ozgu_ayrimi_deger_esitligi():
 
 def test_ozgu_alt_skor_normalize_agirlik_ve_hata():
     o = _ozgu()
-    P = np.array([[0.1, 0.9, 0.5], [0.8, 0.2, 0.5], [0.4, 0.4, 0.5], [0.9, 0.9, 0.5]])
-    w = np.array([0.5, 0.3, 0.2])
+    # değerler ikili kesirdir: 0. ve 2. satırın skoru tam olarak 7/16 (yuvarlama yok, her toplama sırasında eşit)
+    P = np.array([[0.25, 1.0, 0.5], [0.875, 0.5, 0.5], [0.5, 0.25, 0.5], [1.0, 1.0, 0.5]])
+    w = np.array([0.375, 0.125, 0.5])
     ws, ham, skor, sira = o.ozgu_alt_skor(P, w, [0, 1])
-    assert ws == pytest.approx([0.625, 0.375]) and ws.sum() == pytest.approx(1.0)
-    assert ham == pytest.approx(P[:, :2] @ ws)
-    assert skor.min() == pytest.approx(0.0) and skor.max() == pytest.approx(100.0)
-    assert sira[3] == 1
+    assert ws.tolist() == [0.75, 0.25]
+    assert ham.tolist() == [0.4375, 0.78125, 0.4375, 1.0]
+    assert skor == pytest.approx([100 / 6, 200 / 3, 100 / 6, 100.0])   # bağlı iki satır ortalama yüzdelik alır
+    assert sira.tolist() == [3, 2, 3, 1]                               # bağda en küçük sıra
     with pytest.raises(e.EndeksHatasi, match="özgü bileşen yok"):
         o.ozgu_alt_skor(P, w, [])
 

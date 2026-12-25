@@ -19,7 +19,7 @@ import endeks as en
 import endeks_ozgu
 from endeks_ozgu import KARAR29_CUMLE
 import sehir as sh
-from skor import sira_min
+from skor import agirlikli_toplam, sira_min
 from siralama import spearman
 
 K = 20
@@ -86,7 +86,7 @@ def esik_olcutleri(kok, sehir, ad, ozet_p, profil, yuzdelikler=(60, 75, 90)):
         T = en.kumelesme_esik(x, ayar, q)
         Pq = P.copy()
         Pq[:, ayar_j] = en.yuzdelik_sira(en.kumelesme_form(x, "C", T))
-        ham = Pq @ w
+        ham = agirlikli_toplam(Pq, w)
         if q == ayar["yuzdelik"]:
             if not np.allclose(ham, d["ham_skor"].to_numpy(), atol=1e-12):
                 raise en.EndeksHatasi("yeniden kurulan T=profil yüzdeliği ham skoru parquet ile uyuşmuyor")
