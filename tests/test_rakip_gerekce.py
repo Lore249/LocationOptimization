@@ -74,8 +74,7 @@ def test_uydurma_veride_rakip_sifir_kartta_celiski_yok(tmp_path):
 
 
 def _csv_satirlari(e):
-    import csv
-    return list(csv.reader(l for l in sorgu.csv_olustur(e).splitlines() if not l.startswith("#")))
+    return ts.csv_oku(sorgu.csv_olustur(e))[1]
 
 
 def _karsilastir(sehir, tur, rk, monkeypatch, kok=None):

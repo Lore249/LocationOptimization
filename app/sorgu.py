@@ -1118,13 +1118,19 @@ def _dis_aktarim_kartlari(ekran):
     return ekran.get("tum_kartlar") or ekran["kartlar"]
 
 
+def _virgullu_sayi(x, basamak):
+    """Sayıyı verilen basamağa yuvarlar ve ondalık işaretini virgülle yazar (binlik ayracı yok)."""
+    return str(float(round(x, basamak))).replace(".", ",")
+
+
 def csv_olustur(ekran):
-    """Ayrıntılı CSV metni (UTF-8; '#' ile başlayan başlık satırları tam notları taşır). Süzgece uyan bütün sıralanan bölgeler; ad içeren sütun yok.
-    'gerekce' (6.2d) sütunundan sonra, en sonda 'uydu_baglantisi' (karar 62); önceki sütunlar ve notlar değişmedi."""
+    """Ayrıntılı CSV metni, Türkçe Excel biçimi (karar 63): ayraç ';', ondalık sayılar (bölge endeksi, enlem, boylam) virgüllü; uydu bağlantısındaki
+    koordinat noktalı kalır. Baştaki '# ' satırları tam notları taşır; her not tek hücredir (';' ya da tırnak içeren not tırnaklanır). Süzgece uyan bütün
+    sıralanan bölgeler; ad içeren sütun yok. İndirirken UTF-8 BOM'lu kodlanır. Sütunlar: ..., 'gerekce' (6.2d), en sonda 'uydu_baglantisi' (karar 62)."""
     o = io.StringIO()
+    w = csv.writer(o, delimiter=";", lineterminator="\n")
     for s in dis_aktarim_notlari(ekran):
-        o.write("# " + s + "\n")
-    w = csv.writer(o, lineterminator="\n")
+        w.writerow(["# " + s])
     w.writerow(["suzgec_ici_sira", "suzgec_ici_sira_alt", "suzgec_ici_sira_ust", "suzgec_ici_bolge_sayisi",
                 "sehir_sira", "sehir_sira_alt", "sehir_sira_ust", "sehir_bolge_sayisi", "ilce", "kapsam", "aday_hucre",
                 "bolge_endeksi_0_100", "enlem", "boylam", "bolge_kodu_h3", "rakip", "etken_1", "etken_2", "etken_3", "aralik_notu", "gerekce",
@@ -1132,8 +1138,8 @@ def csv_olustur(ekran):
     for k in _dis_aktarim_kartlari(ekran):
         et = (k["etkenler"] + ["", "", ""])[:3]
         w.writerow([k["sira"], k["sira_alt"], k["sira_ust"], k["kume_bolge_sayisi"], k["sehir_sira"], k["sehir_sira_alt"], k["sehir_sira_ust"],
-                    k["sehir_bolge_sayisi"], k["ilce"], " | ".join(k["kapsam"]), k["aday_hucre"], round(k["skor"], 2), round(k["lat"], 6),
-                    round(k["lng"], 6), k["bolge"], k["rakip_metni"], *et, ARALIK_NOTU, k["gerekce"], k["uydu"]])
+                    k["sehir_bolge_sayisi"], k["ilce"], " | ".join(k["kapsam"]), k["aday_hucre"], _virgullu_sayi(k["skor"], 2),
+                    _virgullu_sayi(k["lat"], 6), _virgullu_sayi(k["lng"], 6), k["bolge"], k["rakip_metni"], *et, ARALIK_NOTU, k["gerekce"], k["uydu"]])
     return o.getvalue()
 
 

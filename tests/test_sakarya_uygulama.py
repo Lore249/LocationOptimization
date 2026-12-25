@@ -18,6 +18,7 @@ sys.path.insert(0, str(KOK))
 sys.path.insert(0, str(KOK / "tools"))
 from app import sorgu  # noqa: E402
 import sehir as sh  # noqa: E402
+from test_sorgu import csv_metni  # noqa: E402
 
 bb = sorgu.bb
 SAKARYA = (KOK / "data/uygulama/sakarya/bolge_market_meta.json").is_file() and (KOK / "models/poi_kapsam_sakarya.json").is_file()
@@ -147,7 +148,7 @@ def test_karar59_notu_ekranda_ve_uc_dosyada(t):
     assert n["sade"].startswith("Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Sakarya sonuçları sahada")
     assert n["sade"].endswith("Son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.")
     sade = sorgu.sade_csv_olustur(e)
-    ayrinti = sorgu.csv_olustur(e)
+    ayrinti = csv_metni(sorgu.csv_olustur(e))
     kml = sorgu.kml_olustur(e)
     assert KARAR59 in sade and KARAR59 in ayrinti
     assert KARAR59.replace("'", "&apos;") in kml or KARAR59 in kml
@@ -162,7 +163,7 @@ def test_sakarya_gorunen_metin_csv_kml_yasak_kelimesiz(t):
     # İstanbul sınama bloğu yalnızca Ayrıntılar bölümünde gösterilir; ekran verisinden çıkarılıp ayrı denetlenir
     sade_ekran = {k: v for k, v in e.items() if k != "notlar"}
     n = {k: v for k, v in e["notlar"].items() if k != "istanbul_sinama"}
-    metinler = {"ekran": sorgu.tum_metin(sade_ekran) + "\n" + sorgu.tum_metin(n), "sade_csv": sorgu.sade_csv_olustur(e), "csv": sorgu.csv_olustur(e),
+    metinler = {"ekran": sorgu.tum_metin(sade_ekran) + "\n" + sorgu.tum_metin(n), "sade_csv": sorgu.sade_csv_olustur(e), "csv": csv_metni(sorgu.csv_olustur(e)),
                 "kml": sorgu.kml_olustur(e)}
     for ad, m in metinler.items():
         k = _kucuk(m)

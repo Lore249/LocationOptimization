@@ -1,12 +1,11 @@
 """Karar 62: görünür sanayi alanı notu, kartlarda 'Uydu görünümünde bak' bağlantısı ve ayrıntılı CSV sütunu. Gerçek katmanlar yoksa atlanır.
 Uygulama dış bağlantıya istek yapmaz (ağ bağlantısı kapatılarak sınanır)."""
-import csv
-import io
 import socket
 
 import pytest
 
 from test_uygulama_metin import KOK, _bolum, _gez, _karar_metni, _metin, _sec, _uygulama, kayitlar  # noqa: F401
+from test_sorgu import csv_oku
 from app import sorgu
 
 SEHIRLER = {"istanbul": "İstanbul", "sakarya": "Sakarya"}
@@ -84,7 +83,7 @@ def test_ekranda_not_gorunur_ve_kart_basina_bir_dogru_baglanti(kayitlar, monkeyp
 def test_ayrintili_csv_son_sutun_baglanti_digerleri_degismez(sehir, tur):
     e = sorgu.sorgula(sehir, tur)
     c = sorgu.csv_olustur(e).encode("utf-8-sig").decode("utf-8-sig")
-    satirlar = list(csv.reader(io.StringIO("\n".join(s for s in c.splitlines() if not s.startswith("# ")))))
+    satirlar = csv_oku(c)[1]
     baslik, veri = satirlar[0], satirlar[1:]
     assert baslik[-2:] == ["gerekce", "uydu_baglantisi"] and len(veri) == len(e["tum_kartlar"])
     assert {len(s) for s in veri} == {len(baslik)}

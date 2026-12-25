@@ -45,6 +45,27 @@ def _etken_sozlugu(monkeypatch):
     sorgu._yukle.cache_clear()
 
 
+def csv_oku(c):
+    """Ayrıntılı CSV (karar 63, ';' ayraçlı): (not metinleri, veri satırları). Notlar dosyanın başında tek hücreli '# ' satırlarıdır."""
+    satirlar = list(csv.reader(io.StringIO(c), delimiter=";"))
+    notlar = [r for r in satirlar if r and r[0].startswith("# ")]
+    assert all(len(r) == 1 for r in notlar) and satirlar[:len(notlar)] == notlar
+    return [r[0][2:] for r in notlar], satirlar[len(notlar):]
+
+
+def csv_metni(c):
+    """CSV'nin hücre içerikleri (tırnaklama çözülmüş); metin içerme denetimleri bunun üzerinde yapılır. Üç sayı sütunu noktalı ondalığa çevrilir:
+    virgüllü koordinat ya da endeks, aranan metin sayılarıyla (ör. '0,939') rastlantıyla eşleşmesin; diğer bütün hücreler aynen kalır."""
+    notlar, veri = csv_oku(c)
+    sayi = [veri[0].index(a) for a in ("bolge_endeksi_0_100", "enlem", "boylam")]
+    veri = [veri[0]] + [[h.replace(",", ".") if i in sayi else h for i, h in enumerate(r)] for r in veri[1:]]
+    return "\n".join(notlar + [h for r in veri for h in r])
+
+
+def csv_tablo(c):
+    return pd.read_csv(io.StringIO(c[c.index("\nsuzgec_ici_sira;") + 1:]), sep=";", decimal=",")
+
+
 # ---------------------------------------------------------------- uydurma kök
 def _gy(girdiler, esik=0.4):
     """girdiler: {anahtar: (spearman, {çizgi: fark_yorumu})} -> geriye test sonuç dosyası (yalnızca kullanılan alanlar)."""
@@ -403,7 +424,7 @@ def test_sinirlilik_notu_karar51_aynen():
 def test_yasak_ifade_ekran_csv_kml_yok_ve_notlar_var(t, ilceler, tol):
     e = sorgu.sorgula("istanbul", t, ilce_adlari=ilceler, rakip_toleransi=tol)
     metin_ekran = sorgu.tum_metin(e)
-    c, k, sade = sorgu.csv_olustur(e), sorgu.kml_olustur(e), sorgu.sade_csv_olustur(e)
+    c, k, sade = csv_metni(sorgu.csv_olustur(e)), sorgu.kml_olustur(e), sorgu.sade_csv_olustur(e)
     assert sorgu.yasak_bul(sade) == [] and sorgu.SADE_NOT in sade and sorgu.SINIRLILIK_NOTU in sade and e["kalite"]["aciklama"] in sade
     for ad, m in (("ekran", metin_ekran), ("csv", c), ("kml", k)):
         kucuk = m.replace("İ", "i").replace("I", "ı").lower()
@@ -423,10 +444,10 @@ def test_yasak_ifade_ekran_csv_kml_yok_ve_notlar_var(t, ilceler, tol):
 def test_csv_ve_kml_yapisi():
     e = sorgu.sorgula("istanbul", "market", ilce_adlari=["Şile"])
     c = sorgu.csv_olustur(e)
-    ust = [s for s in c.splitlines() if s.startswith("# ")]
+    ust, veri = csv_oku(c)
     assert any("İş türü kalite etiketi: Zayıf" in s for s in ust) and any(sorgu.SINIRLILIK_NOTU in s for s in ust)
     assert any("Veri sürümü" in s and "2026-11-18.0" in s for s in ust) and any("WP00839" in s for s in ust)
-    df = pd.read_csv(io.StringIO(c), comment="#")
+    df = csv_tablo(c)
     # ayrıntılı CSV: süzgece uyan BÜTÜN sıralanan bölgeler (yalnızca ilk 3 değil), önceki sütunlar korunur, sona 'gerekce' eklenir
     assert len(df) == 99 == e["kume_bolge_sayisi"] and df["suzgec_ici_sira"].tolist() == list(range(1, 100))
     assert {"suzgec_ici_sira", "suzgec_ici_sira_alt", "suzgec_ici_sira_ust", "suzgec_ici_bolge_sayisi", "sehir_sira", "sehir_sira_alt",
@@ -436,7 +457,7 @@ def test_csv_ve_kml_yapisi():
     assert df.loc[0, "gerekce"] == e["kartlar"][0]["gerekce"] and df["gerekce"].str.startswith(("Öne çıkanlar:", "Başlıca özellikleri:")).all()
     assert any("Yüzde ya da başarı puanı değildir" in s for s in ust)
     # süzgeçsiz sorguda da şehir sütunları dolu ve bütün şehir
-    d0 = pd.read_csv(io.StringIO(sorgu.csv_olustur(sorgu.sorgula("istanbul", "market"))), comment="#")
+    d0 = csv_tablo(sorgu.csv_olustur(sorgu.sorgula("istanbul", "market")))
     assert len(d0) == 2600 and d0[["sehir_sira", "sehir_sira_alt", "sehir_sira_ust", "sehir_bolge_sayisi", "suzgec_ici_bolge_sayisi"]].notna().all().all()
     assert (d0["sehir_sira"] == d0["suzgec_ici_sira"]).all() and (d0["sehir_bolge_sayisi"] == 2600).all()
     assert "ad" not in df.columns and "isletme" not in "".join(df.columns)
@@ -450,8 +471,7 @@ def test_csv_ve_kml_yapisi():
         d = p.find("k:description", ns).text
         assert "ağırlıklar değişince" in d and ("Varsayımlar değişirse" in d or "Varsayımlar değişse de" in d) and ("Öne çıkanlar:" in d or "Başlıca özellikleri:" in d)
     # CSV'yi csv modülü de okur (tırnaklama sağlam)
-    satirlar = list(csv.reader(io.StringIO("\n".join(s for s in c.splitlines() if not s.startswith("# ")))))
-    assert len(satirlar) == 100 and len(set(len(s) for s in satirlar)) == 1
+    assert len(veri) == 100 and len(set(len(s) for s in veri)) == 1
 
 
 @gercek
@@ -612,7 +632,7 @@ def test_skor_notu_terimler_ve_veri_kaynaklari_ekranda_csv_kml():
     terimler = "\n".join(e["terimler"])
     for sozcuk in ("Aday hücre:", "Spearman katsayısı:", "Huff yöntemi:", "Tohum:", "Temel çizgi:", "Düzey"):
         assert sozcuk in terimler
-    m = sorgu.csv_olustur(e)
+    m = csv_metni(sorgu.csv_olustur(e))
     assert "Aday hücre:" in m and "Tohum:" in m
     assert " seed " not in sorgu.tum_metin(e)
     n = e["notlar"]
@@ -719,7 +739,7 @@ def test_spor_salonu_ekrani_notlar_rakip_metni_ve_disa_aktarim(tmp_path):
     d = sorgu.sorgula("deneme", "spor_salonu", rakip_toleransi="dusuk", kok=kok)       # rakip toleransı spor salonunda uygulanır
     assert d["rakip_bileseni_var"] and "ortanca spor salonu sayısı" in d["filtre_ozeti"] or d["elenen_bolge_sayisi"] == 0
     # CSV ve KML aynı notları taşır
-    c, k = sorgu.csv_olustur(e), sorgu.kml_olustur(e)
+    c, k = csv_metni(sorgu.csv_olustur(e)), sorgu.kml_olustur(e)
     for m in (c, k):
         for parca in ("Bu endeks nüfus sıralamasına çok yakın (Spearman 0,939).", "Spor salonu bu teste girmedi.", "Yaya akışı testi: henüz sınanmadı.",
                       "Kullanıcı adına vekil etiketi; insan elle kontrolü yapılmadı.", "makullük testidir", "(en çok 37/50)", sorgu.SINIRLILIK_NOTU):
@@ -771,7 +791,7 @@ def test_gercek_spor_salonu_zayif_notlar_ve_bolge_birlestir_ayni(ilceler, tol):
     assert [k["bolge"] for k in e["kartlar"]] == [b["bolge"] for b in s["bolgeler"]]
     isaret = {b["ad"]: b["isaret"] for b in meta["bilesenler"]}
     assert all(a["yon_metni"] == f"{bb.YON_AD[isaret[a['bilesen']]]} olması skoru artırır" for a in e["agirliklar"])
-    metin = sorgu.tum_metin(e) + sorgu.csv_olustur(e) + sorgu.kml_olustur(e)
+    metin = sorgu.tum_metin(e) + csv_metni(sorgu.csv_olustur(e)) + sorgu.kml_olustur(e)
     assert sorgu.yasak_bul(metin) == [] and "BİM" not in metin.replace(sorgu.SINIRLILIK_NOTU, "")
 
 
@@ -1061,7 +1081,7 @@ def test_gercek_sehir_sirasi_her_yerde_araligiyla(t, ilceler, tol):
         assert len(k["sira_cumleleri"]) == 2 and SEHIR_SIRA_RE.fullmatch(k["sira_cumleleri"][1]), k["sira_cumleleri"]
         lo, hi = sorgu.tr_sayi(k["sehir_sira_alt"]), sorgu.tr_sayi(k["sehir_sira_ust"])
         assert (f"{lo}.-{hi}. arasında oynar" in k["sira_cumleleri"][1]) == (k["sehir_sira_alt"] != k["sehir_sira_ust"])
-    df = pd.read_csv(io.StringIO(sorgu.csv_olustur(e)), comment="#")                                     # ayrıntılı CSV: aralık sütunları dolu
+    df = csv_tablo(sorgu.csv_olustur(e))                                                                 # ayrıntılı CSV: aralık sütunları dolu
     assert df[["sehir_sira", "sehir_sira_alt", "sehir_sira_ust"]].notna().all().all() and (df["sehir_sira_alt"] <= df["sehir_sira"]).all()
     kml = sorgu.kml_olustur(e)
     assert len(re.findall(r"Bütün İstanbul&apos;da|Bütün İstanbul'da", kml)) == len(e["tum_kartlar"])

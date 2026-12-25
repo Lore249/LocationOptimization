@@ -217,6 +217,10 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - **Gelecek iş (yapılmadı, başlamak için kullanıcı onayı ister):** seçenek B, yani sanayi alanı ölçütünün sonuçlara bakmadan sabitlenmesi, sınanması ve uyarı işareti.
     - Kapı 6 geçmiş sayılmaz.
 
+63. **Ayrıntılı CSV Türkçe Excel'e uyumlu (kullanıcı, 2026-12-25):**
+    - Ayraç ";" olur (sade CSV ile aynı). Ondalık sayılar (enlem, boylam, bölge endeksi) virgüllüdür. "#" ile başlayan not satırları tek hücrede kalır. Uydu bağlantısındaki koordinat noktalı kalır.
+    - Sütun adları, sırası, değerler ve sıralama değişmez; sade CSV ve KML değişmez. Görev: `tasks/faz6-csv-excel.md`.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
