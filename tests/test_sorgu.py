@@ -430,7 +430,7 @@ def test_csv_ve_kml_yapisi():
     # ayrıntılı CSV: süzgece uyan BÜTÜN sıralanan bölgeler (yalnızca ilk 3 değil), önceki sütunlar korunur, sona 'gerekce' eklenir
     assert len(df) == 99 == e["kume_bolge_sayisi"] and df["suzgec_ici_sira"].tolist() == list(range(1, 100))
     assert {"suzgec_ici_sira", "suzgec_ici_sira_alt", "suzgec_ici_sira_ust", "suzgec_ici_bolge_sayisi", "sehir_sira", "sehir_sira_alt",
-            "sehir_sira_ust", "sehir_bolge_sayisi", "ilce", "kapsam"} <= set(df.columns) and df.columns[-1] == "gerekce" and df.columns[-2] == "aralik_notu"
+            "sehir_sira_ust", "sehir_bolge_sayisi", "ilce", "kapsam"} <= set(df.columns) and df.columns[-1] == "uydu_baglantisi" and df.columns[-2] == "gerekce" and df.columns[-3] == "aralik_notu"
     assert df.loc[0, ["suzgec_ici_sira", "suzgec_ici_sira_alt", "suzgec_ici_sira_ust", "suzgec_ici_bolge_sayisi"]].tolist() == [1, 1, 1, 99]
     assert df.loc[0, "sehir_sira"] == 1731 and df.loc[0, "sehir_bolge_sayisi"] == 2600 and df.loc[0, "sehir_sira_alt"] < 1731 < df.loc[0, "sehir_sira_ust"]
     assert df.loc[0, "gerekce"] == e["kartlar"][0]["gerekce"] and df["gerekce"].str.startswith(("Öne çıkanlar:", "Başlıca özellikleri:")).all()
@@ -1089,7 +1089,7 @@ def test_okunabilirlik_ifadeleri_huff_isik_kumelesme_cekim_noktalari():
 
 
 def test_okunabilirlik_baslik_alan_cumlesi_ve_hata_metinleri():
-    assert sorgu.bolge_alan_cumlesi() == "Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir."
+    assert sorgu.bolge_alan_cumlesi() == "Her bölge haritada yaklaşık 0,8 km²'lik bir altıgendir."
     assert sorgu.HATA_VERI_YOK == ("Bu seçim için veriler henüz hazır değil. Ne yapabilirsiniz: başka bir iş türü seçin; sorun sürerse bu ekranı proje "
                                    "sorumlusuna gösterin.")
     assert sorgu.HATA_KLASOR.endswith(sorgu.BASLATMA_KOMUTU + " ya da bu ekranı proje sorumlusuna gösterin.")

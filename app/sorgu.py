@@ -93,7 +93,7 @@ TUR_GOSTERIM_AD = {("spor_salonu", "rakip"): "çevredeki spor salonu sayısı"}
 RAKIP_AD = {"market": "market mağazası", "spor_salonu": "spor salonu"}
 TERIMLER = (
     "Aday hücre: yeni işletme için değerlendirilen, yaklaşık 0,1 km²'lik altıgen alan (H3 çözünürlük 9). Bölge, bu hücrelerden oluşan yaklaşık "
-    "0,7 km²'lik altıgen bir gruptur (çözünürlük 8); en az 4 aday hücresi olan bölge sıralanır.",
+    "0,8 km²'lik altıgen bir gruptur (çözünürlük 8); en az 4 aday hücresi olan bölge sıralanır.",
     "Düzey (düşük, orta, yüksek): bölgenin bir etkendeki değerinin, aday hücreler arasındaki sıraya göre üçte birlik dilimi.",
     "Temel çizgi: yalnızca nüfusa ya da yalnızca toplam mekân (POI: işyeri ve hizmet noktası) sayısına bakan basit bir sıralama; "
     "endeks bunlarla karşılaştırıldı.",
@@ -143,6 +143,12 @@ HATA_GIRDI = "Seçimleriniz işlenemedi. Ne yapabilirsiniz: seçimlerinizi deği
 HATA_KLASOR = ("Uygulama doğru klasörden başlatılmadı; bu yüzden sonuç gösterilmiyor. Ne yapabilirsiniz: uygulamayı kapatın ve proje klasöründe "
                "şu komutla yeniden açın: " + BASLATMA_KOMUTU + " ya da bu ekranı proje sorumlusuna gösterin.")
 KAYIT_CUMLESI = "Aramalarınız yalnızca bu bilgisayarda kaydedilir; kişisel bilgi tutulmaz."
+# karar 62: sonuç ekranında görünür sanayi alanı notu (aynen) ve iş türüne göre ek cümle
+SANAYI_NOTU = ("Bu liste tahmini nüfus verisine dayanır. Tahmin, fabrika ve depo alanlarında da insan yaşıyor gibi gösterebilir. Karar vermeden "
+               "önce yeri uydu görünümünden ya da yerinde kontrol edin.")
+SANAYI_EK = {"market": "Kayıtlı market görünmemesi puanı yükseltir; bu, orada market olmadığı anlamına gelmez.",
+             "spor_salonu": "Kayıtlı spor salonu görünmemesi puanı yükseltir; bu, orada spor salonu olmadığı anlamına gelmez."}
+UYDU_METNI = "Uydu görünümünde bak"
 
 # kalite etiketindeki temel çizgi adları, düz dille: (yalın, "-den" hâli)
 CIZGI_SADE = {"nufus_10dk": ("yalnızca nüfusa bakmak", "nüfusa"),
@@ -318,6 +324,16 @@ def bolge_alan_cumlesi():
     if not m:
         raise UygulamaHatasi("bölge alanı terim metninde bulunamadı")
     return f"Her bölge haritada yaklaşık {m.group(1)} km²'lik bir altıgendir."
+
+
+def sanayi_notu(is_turu):
+    """Karar 62'nin görünür notu; ek cümle yalnızca SANAYI_EK'teki iş türlerinde."""
+    return " ".join(x for x in (SANAYI_NOTU, SANAYI_EK.get(is_turu)) if x)
+
+
+def uydu_baglantisi(lat, lng):
+    """Bölge merkezini uydu görünümünde açan dış bağlantı (karar 62). Uygulama bu adrese istek yapmaz."""
+    return f"https://www.google.com/maps/@?api=1&map_action=map&center={lat:.6f},{lng:.6f}&zoom=16&basemap=satellite"
 
 
 def hata_sade(h):
@@ -678,7 +694,7 @@ def kapsam_satirlari(b, ilce_durum):
 
 
 RAKIP_DUZEY_ACIKLAMA = ("(Bu bölgede kayıtlı rakip yok. Düzey, aday hücrelerin yüzdelik sırasından hesaplanır; sıfır değerleri ortalama sıra aldığı ve "
-                        "bölgenin bazı hücrelerinde kayıtlı rakip bulunabildiği için, rakip değeri 0 olsa da düzey ortada çıkabilir.)")
+                        "bölgenin bazı hücrelerinde kayıtlı rakip bulunabildiği için, rakip değeri 0 olsa da düzey orta ya da yüksek çıkabilir.)")
 
 
 def etken_metni(e, is_turu=None, rakip_yok=False):
@@ -789,6 +805,7 @@ def _kart(i, b, s, meta, filtre_var, ilce_durum, is_turu, ozel_notlar, sehir_adi
         ilce_metni += " (bölge birden çok ilçeye uzanıyor: " + ", ".join(f"{x['ad']} {x['hucre']} hücre" for x in b["ilceler"]) + ")"
     return {
         "no": i, "bolge": b["bolge"], "lat": b["lat"], "lng": b["lng"], "skor": b["skor"], "aday_hucre": b["aday_hucre"],
+        "uydu": uydu_baglantisi(b["lat"], b["lng"]),
         "baslik": sade_baslik(i, b), "harita_cumlesi": f"Haritada {i} numaralı alan.", "gerekce": gerekce_cumlesi(b["etkenler"], is_turu, rakip_yok_mu(b["rakip_degeri"])),
         "sira_cumleleri": sira_cumleleri(b, filtre_var, sehir_adi, s["sehir_bolge_sayisi"], len(s["ilceler"] or []),
                                          s["rakip_toleransi_durumu"] == "uygulandı"),
@@ -984,6 +1001,7 @@ def ekran_olustur(s, meta, sehir, is_turu, ilce_adlari, kok=None, ilk=bb.ILK_N):
         "baslik": baslik, "filtre_sade": filtre_sade,
         "ilce_adlari": list(ilce_adlari), "rakip_toleransi": s["rakip_toleransi"], "rakip_bileseni_var": bool(meta["rakip_bileseni_var"]),
         "bos": bool(s["bos"]), "mesaj": s["mesaj"], "bos_mesaji": HATA_BOS,
+        "sanayi_notu": None if s["bos"] else sanayi_notu(is_turu),       # karar 62: boş listede "Bu liste" denmez
         "kume_bolge_sayisi": s["kume_bolge_sayisi"], "sehir_bolge_sayisi": s["sehir_bolge_sayisi"],
         "elenen_bolge_sayisi": s["elenen_bolge_sayisi"], "filtre_var": filtre_var,
         "filtre_ozeti": filtre_ozeti(s, meta, ilce_adlari, is_turu),
@@ -1102,19 +1120,20 @@ def _dis_aktarim_kartlari(ekran):
 
 def csv_olustur(ekran):
     """Ayrıntılı CSV metni (UTF-8; '#' ile başlayan başlık satırları tam notları taşır). Süzgece uyan bütün sıralanan bölgeler; ad içeren sütun yok.
-    Son sütun 'gerekce' (6.2d); önceki sütunlar ve notlar değişmedi."""
+    'gerekce' (6.2d) sütunundan sonra, en sonda 'uydu_baglantisi' (karar 62); önceki sütunlar ve notlar değişmedi."""
     o = io.StringIO()
     for s in dis_aktarim_notlari(ekran):
         o.write("# " + s + "\n")
     w = csv.writer(o, lineterminator="\n")
     w.writerow(["suzgec_ici_sira", "suzgec_ici_sira_alt", "suzgec_ici_sira_ust", "suzgec_ici_bolge_sayisi",
                 "sehir_sira", "sehir_sira_alt", "sehir_sira_ust", "sehir_bolge_sayisi", "ilce", "kapsam", "aday_hucre",
-                "bolge_endeksi_0_100", "enlem", "boylam", "bolge_kodu_h3", "rakip", "etken_1", "etken_2", "etken_3", "aralik_notu", "gerekce"])
+                "bolge_endeksi_0_100", "enlem", "boylam", "bolge_kodu_h3", "rakip", "etken_1", "etken_2", "etken_3", "aralik_notu", "gerekce",
+                "uydu_baglantisi"])
     for k in _dis_aktarim_kartlari(ekran):
         et = (k["etkenler"] + ["", "", ""])[:3]
         w.writerow([k["sira"], k["sira_alt"], k["sira_ust"], k["kume_bolge_sayisi"], k["sehir_sira"], k["sehir_sira_alt"], k["sehir_sira_ust"],
                     k["sehir_bolge_sayisi"], k["ilce"], " | ".join(k["kapsam"]), k["aday_hucre"], round(k["skor"], 2), round(k["lat"], 6),
-                    round(k["lng"], 6), k["bolge"], k["rakip_metni"], *et, ARALIK_NOTU, k["gerekce"]])
+                    round(k["lng"], 6), k["bolge"], k["rakip_metni"], *et, ARALIK_NOTU, k["gerekce"], k["uydu"]])
     return o.getvalue()
 
 

@@ -47,6 +47,11 @@ def kalite_kutusu(k):
         st.info(govde)
 
 
+def uydu_ciz(k):
+    """Karar 62: düz dış bağlantı (Streamlit markdown bağlantıları yeni sekmede açılır); uygulama adrese istek yapmaz."""
+    st.markdown(f"[{sorgu.UYDU_METNI}]({k['uydu']})")
+
+
 def kart_ciz(k):
     with st.container(border=True):
         st.markdown(f"### {k['baslik']}")
@@ -57,6 +62,7 @@ def kart_ciz(k):
         st.markdown(k["rakip_cumlesi"])
         for u in k["kapsam_uyarilari"]:
             st.warning(u)
+        uydu_ciz(k)
 
 
 def kisa_ciz(k):
@@ -64,6 +70,7 @@ def kisa_ciz(k):
     st.markdown(f"**{k['baslik']}**  \n{k['harita_cumlesi']}  \n{k['gerekce']}  \n" + "  \n".join(k["sira_cumleleri"]) + f"  \n{k['rakip_cumlesi']}")
     for u in k["kapsam_uyarilari"]:
         st.warning(u)
+    uydu_ciz(k)
 
 
 def _secili(anahtar, secenekler):
@@ -212,6 +219,7 @@ def main():
         st.warning(ekran["bos_mesaji"])
     else:
         (st.warning if ekran["kapsam_eksik"] else st.info)("\n\n".join(ekran["kapsam_sade"]))
+        st.warning(ekran["sanayi_notu"])                  # karar 62: görünür, haritadan ve kartlardan önce
         kartlar = ekran["kartlar"]
         diger_goster = st.checkbox("Diğer sıralanan bölgeleri de göster", value=False, key="harita_diger")
         diger = ekran["tum_kartlar"][len(kartlar):] if diger_goster else None

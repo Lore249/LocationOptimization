@@ -41,28 +41,32 @@ Ana alan:
 - **İstanbul'da Market için sıralamada ilk 3 bölge**
 - [Kırmızı kutu] **Sonuçların sağlamlığı: Zayıf** / Bu iş türünün sıralaması, raylı sistem yolcu sayılarıyla yapılan sınamada yalnızca nüfusa bakmak ya da yalnızca iş yeri sayısına bakmak kadar bile iyi sonuç vermedi. Sonuçlara çok temkinli bakın.
 - [Mavi kutu] Gösterilen bölgelerin verisi tam.
+- [Turuncu kutu] Bu liste tahmini nüfus verisine dayanır. Tahmin, fabrika ve depo alanlarında da insan yaşıyor gibi gösterebilir. Karar vermeden önce yeri uydu görünümünden ya da yerinde kontrol edin. Kayıtlı market görünmemesi puanı yükseltir; bu, orada market olmadığı anlamına gelmez.
 - Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
 - [Harita]
 - (küçük yazı) © OpenStreetMap contributors
-- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (küçük yazı) Her bölge haritada yaklaşık 0,8 km²'lik bir altıgendir.
 - (sütun)
   - ### 1. Güngören (Bahçelievler sınırında)
   - (küçük yazı) Haritada 1 numaralı alan.
   - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
   - Genel sıralamada 1. Varsayımlar değişirse 1.-2. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 11 market mağazası var.
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 2. Güngören (Bahçelievler sınırında)
   - (küçük yazı) Haritada 2 numaralı alan.
   - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
   - Genel sıralamada 2. Varsayımlar değişirse 2.-3. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 10 market mağazası var.
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 3. Küçükçekmece (Bağcılar sınırında)
   - (küçük yazı) Haritada 3 numaralı alan.
   - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
   - Genel sıralamada 3. Varsayımlar değişirse 3.-6. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 12 market mağazası var.
+  - [Bağlantı] Uydu görünümünde bak
 - Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
 - ---
 - [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Raylı sistem (metro, tramvay, Marmaray ve diğer hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
@@ -107,10 +111,11 @@ Ana alan:
 - (küçük yazı) Yalnızca şu ilçelere bakıldı: Şile.
 - [Turuncu kutu] **Sonuçların sağlamlığı: Sınırlı** / Bu sıralama, sınamada yalnızca nüfusa ya da iş yeri sayısına bakan basit bir sıralamadan belirgin biçimde iyi çıkmadı. Kaba bir ön eleme olarak kullanın.
 - [Turuncu kutu] Şile ilçesinin verisi eksik: yaklaşık %29'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+- [Turuncu kutu] Bu liste tahmini nüfus verisine dayanır. Tahmin, fabrika ve depo alanlarında da insan yaşıyor gibi gösterebilir. Karar vermeden önce yeri uydu görünümünden ya da yerinde kontrol edin.
 - Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
 - [Harita]
 - (küçük yazı) © OpenStreetMap contributors
-- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (küçük yazı) Her bölge haritada yaklaşık 0,8 km²'lik bir altıgendir.
 - (sütun)
   - ### 1. Şile
   - (küçük yazı) Haritada 1 numaralı alan.
@@ -119,6 +124,7 @@ Ana alan:
   - Bütün İstanbul'da 1.146. sırada (2.600 bölge arasında); varsayımlar değişirse 1.123.-1.177. arasında oynar.
   - Rakip sayısı bu iş türünde hesaba katılmıyor.
   - [Turuncu kutu] Bu ilçenin verisi eksik: yaklaşık %29'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 2. Şile
   - (küçük yazı) Haritada 2 numaralı alan.
@@ -127,6 +133,7 @@ Ana alan:
   - Bütün İstanbul'da 1.459. sırada (2.600 bölge arasında); varsayımlar değişirse 1.445.-1.477. arasında oynar.
   - Rakip sayısı bu iş türünde hesaba katılmıyor.
   - [Turuncu kutu] Bu ilçenin verisi eksik: yaklaşık %29'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 3. Şile
   - (küçük yazı) Haritada 3 numaralı alan.
@@ -135,6 +142,7 @@ Ana alan:
   - Bütün İstanbul'da 1.469. sırada (2.600 bölge arasında); varsayımlar değişirse 1.410.-1.534. arasında oynar.
   - Rakip sayısı bu iş türünde hesaba katılmıyor.
   - [Turuncu kutu] Bu ilçenin verisi eksik: yaklaşık %29'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+  - [Bağlantı] Uydu görünümünde bak
 - Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
 - ---
 - [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Raylı sistem (metro, tramvay, Marmaray ve diğer hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
@@ -181,10 +189,11 @@ Ana alan:
 - (küçük yazı) Çevresinde çok market mağazası bulunan 71 bölge listelenmedi.
 - [Kırmızı kutu] **Sonuçların sağlamlığı: Zayıf** / Bu iş türünün sıralaması, raylı sistem yolcu sayılarıyla yapılan sınamada yalnızca nüfusa bakmak ya da yalnızca iş yeri sayısına bakmak kadar bile iyi sonuç vermedi. Sonuçlara çok temkinli bakın.
 - [Turuncu kutu] Pendik ilçesinin verisi eksik: yaklaşık %99'u kapsanıyor. Buradaki sıralama eksik veriye dayanır.
+- [Turuncu kutu] Bu liste tahmini nüfus verisine dayanır. Tahmin, fabrika ve depo alanlarında da insan yaşıyor gibi gösterebilir. Karar vermeden önce yeri uydu görünümünden ya da yerinde kontrol edin. Kayıtlı market görünmemesi puanı yükseltir; bu, orada market olmadığı anlamına gelmez.
 - Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
 - [Harita]
 - (küçük yazı) © OpenStreetMap contributors
-- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (küçük yazı) Her bölge haritada yaklaşık 0,8 km²'lik bir altıgendir.
 - (sütun)
   - ### 1. Esenyurt
   - (küçük yazı) Haritada 1 numaralı alan.
@@ -192,6 +201,7 @@ Ana alan:
   - Seçimlerinize uyan 125 bölge arasında 1. Varsayımlar değişse de sırası değişmiyor.
   - Bütün İstanbul'da 7. sırada (2.600 bölge arasında); varsayımlar değişirse 1.-47. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 2. Esenyurt
   - (küçük yazı) Haritada 2 numaralı alan.
@@ -199,6 +209,7 @@ Ana alan:
   - Seçimlerinize uyan 125 bölge arasında 2. Varsayımlar değişirse 2.-3. arasında oynar.
   - Bütün İstanbul'da 52. sırada (2.600 bölge arasında); varsayımlar değişirse 36.-72. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 3 market mağazası var.
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 3. Esenyurt
   - (küçük yazı) Haritada 3 numaralı alan.
@@ -206,6 +217,7 @@ Ana alan:
   - Seçimlerinize uyan 125 bölge arasında 3. Varsayımlar değişirse 2.-3. arasında oynar.
   - Bütün İstanbul'da 66. sırada (2.600 bölge arasında); varsayımlar değişirse 32.-124. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+  - [Bağlantı] Uydu görünümünde bak
 - Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
 - ---
 - [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Raylı sistem (metro, tramvay, Marmaray ve diğer hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
@@ -251,10 +263,11 @@ Ana alan:
 - (küçük yazı) Çevresinde çok spor salonu bulunan 558 bölge listelenmedi.
 - [Kırmızı kutu] **Sonuçların sağlamlığı: Zayıf** / Veri kaynağındaki spor salonu kayıtlarından kontrol edilen 50 kaydın en az 13'ü spor salonu değil gibi görünüyor. Bu kontrolü bir insan değil, yapay zekâ yaptı; ileride değişebilir. Sonuçlara çok temkinli bakın.
 - [Mavi kutu] Gösterilen bölgelerin verisi tam.
+- [Turuncu kutu] Bu liste tahmini nüfus verisine dayanır. Tahmin, fabrika ve depo alanlarında da insan yaşıyor gibi gösterebilir. Karar vermeden önce yeri uydu görünümünden ya da yerinde kontrol edin. Kayıtlı spor salonu görünmemesi puanı yükseltir; bu, orada spor salonu olmadığı anlamına gelmez.
 - Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
 - [Harita]
 - (küçük yazı) © OpenStreetMap contributors
-- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (küçük yazı) Her bölge haritada yaklaşık 0,8 km²'lik bir altıgendir.
 - (sütun)
   - ### 1. Küçükçekmece (Bağcılar sınırında)
   - (küçük yazı) Haritada 1 numaralı alan.
@@ -262,6 +275,7 @@ Ana alan:
   - Rakip seçiminize uyan 2.042 bölge arasında 1. Varsayımlar değişirse 1.-2. arasında oynar.
   - Bütün İstanbul'da 1. sırada (2.600 bölge arasında); varsayımlar değişirse 1.-2. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 3 spor salonu var.
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 2. Zeytinburnu
   - (küçük yazı) Haritada 2 numaralı alan.
@@ -269,6 +283,7 @@ Ana alan:
   - Rakip seçiminize uyan 2.042 bölge arasında 2. Varsayımlar değişirse 2.-3. arasında oynar.
   - Bütün İstanbul'da 2. sırada (2.600 bölge arasında); varsayımlar değişirse 2.-3. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 1 spor salonu var.
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 3. Bahçelievler
   - (küçük yazı) Haritada 3 numaralı alan.
@@ -276,6 +291,7 @@ Ana alan:
   - Rakip seçiminize uyan 2.042 bölge arasında 3. Varsayımlar değişirse 3.-5. arasında oynar.
   - Bütün İstanbul'da 4. sırada (2.600 bölge arasında); varsayımlar değişirse 3.-7. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı 3 spor salonu var.
+  - [Bağlantı] Uydu görünümünde bak
 - Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
 - ---
 - [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Raylı sistem (metro, tramvay, Marmaray ve diğer hatlar) yolcu sayılarıyla yaptığımız sınamada yeterli uyum çıkmadı; son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
@@ -332,28 +348,32 @@ Ana alan:
 - **Sakarya'da Market için sıralamada ilk 3 bölge**
 - [Mavi kutu] **Sonuçların sağlamlığı: Henüz sınanmadı** / Bu şehirde yaya akışı testi yapılamadı; sonuçlar yalnızca kaba bir ön elemedir.
 - [Mavi kutu] Gösterilen bölgelerde nüfus ve uydu verisi tam; kayıtlı mekân verisi eksik olabilir (aşağıdaki nota bakın).
+- [Turuncu kutu] Bu liste tahmini nüfus verisine dayanır. Tahmin, fabrika ve depo alanlarında da insan yaşıyor gibi gösterebilir. Karar vermeden önce yeri uydu görünümünden ya da yerinde kontrol edin. Kayıtlı market görünmemesi puanı yükseltir; bu, orada market olmadığı anlamına gelmez.
 - Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
 - [Harita]
 - (küçük yazı) © OpenStreetMap contributors
-- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (küçük yazı) Her bölge haritada yaklaşık 0,8 km²'lik bir altıgendir.
 - (sütun)
   - ### 1. Hendek
   - (küçük yazı) Haritada 1 numaralı alan.
   - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
   - Genel sıralamada 1. Varsayımlar değişse de sırası değişmiyor.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 2. Akyazı (Karapürçek sınırında)
   - (küçük yazı) Haritada 2 numaralı alan.
   - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
   - Genel sıralamada 2. Varsayımlar değişirse 2.-3. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 3. Arifiye
   - (küçük yazı) Haritada 3 numaralı alan.
   - Öne çıkanlar: çevresinde nüfus yoğun, çevredeki market başına düşen nüfus fazla, uydudan bakıldığında geceleri çok ışıklı.
   - Genel sıralamada 3. Varsayımlar değişirse 2.-3. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç market mağazası olmadığı anlamına gelmez).
+  - [Bağlantı] Uydu görünümünde bak
 - Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
 - ---
 - [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Sakarya sonuçları sahada ya da yolcu verisiyle sınanmadı. Bu şehirde kayıtlı mekân verisi de İstanbul'dan daha eksik. Son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.
@@ -400,10 +420,11 @@ Ana alan:
 - (küçük yazı) Çevresinde kayıtlı spor salonu bulunan 116 bölge listelenmedi (bu şehirde bölgelerin çoğunda hiç kayıtlı rakip yok; bu yüzden 'Orta düzeyde olabilir' ile 'Az olsun' aynı sonucu verir).
 - [Kırmızı kutu] **Sonuçların sağlamlığı: Zayıf** / Veri kaynağındaki spor salonu kayıtlarından kontrol edilen 50 kaydın en az 13'ü spor salonu değil gibi görünüyor. Bu kontrolü bir insan değil, yapay zekâ yaptı; ileride değişebilir. Bu kontrol İstanbul örneğinde yapıldı; Sakarya için yeniden yapılmadı. Sonuçlara çok temkinli bakın.
 - [Mavi kutu] Gösterilen bölgelerde nüfus ve uydu verisi tam; kayıtlı mekân verisi eksik olabilir (aşağıdaki nota bakın).
+- [Turuncu kutu] Bu liste tahmini nüfus verisine dayanır. Tahmin, fabrika ve depo alanlarında da insan yaşıyor gibi gösterebilir. Karar vermeden önce yeri uydu görünümünden ya da yerinde kontrol edin. Kayıtlı spor salonu görünmemesi puanı yükseltir; bu, orada spor salonu olmadığı anlamına gelmez.
 - Onay kutusu: Diğer sıralanan bölgeleri de göster (kapalı)
 - [Harita]
 - (küçük yazı) © OpenStreetMap contributors
-- (küçük yazı) Her bölge haritada yaklaşık 0,7 km²'lik bir altıgendir.
+- (küçük yazı) Her bölge haritada yaklaşık 0,8 km²'lik bir altıgendir.
 - (sütun)
   - ### 1. Hendek
   - (küçük yazı) Haritada 1 numaralı alan.
@@ -411,6 +432,7 @@ Ana alan:
   - Rakip seçiminize uyan 3.165 bölge arasında 1. Varsayımlar değişirse 1.-2. arasında oynar.
   - Bütün Sakarya'da 1. sırada (3.281 bölge arasında); varsayımlar değişirse 1.-2. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç spor salonu olmadığı anlamına gelmez).
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 2. Arifiye
   - (küçük yazı) Haritada 2 numaralı alan.
@@ -418,6 +440,7 @@ Ana alan:
   - Rakip seçiminize uyan 3.165 bölge arasında 2. Varsayımlar değişirse 1.-2. arasında oynar.
   - Bütün Sakarya'da 2. sırada (3.281 bölge arasında); varsayımlar değişirse 1.-2. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç spor salonu olmadığı anlamına gelmez).
+  - [Bağlantı] Uydu görünümünde bak
 - (sütun)
   - ### 3. Arifiye
   - (küçük yazı) Haritada 3 numaralı alan.
@@ -425,6 +448,7 @@ Ana alan:
   - Rakip seçiminize uyan 3.165 bölge arasında 3. Varsayımlar değişirse 3.-6. arasında oynar.
   - Bütün Sakarya'da 3. sırada (3.281 bölge arasında); varsayımlar değişirse 3.-7. arasında oynar.
   - Çevrede (10 dakika yürüme) veri kaynağında kayıtlı rakip yok (bu, hiç spor salonu olmadığı anlamına gelmez).
+  - [Bağlantı] Uydu görünümünde bak
 - Soru: Daha fazla bölge göster Seçili: 3 bölge (seçenekler: 3 bölge, 10 bölge, 20 bölge)
 - ---
 - [Turuncu kutu] Bu sonuçlar kesin bir öneri değil, bölgeleri karşılaştırmak için kaba bir ön elemedir. Sakarya sonuçları sahada ya da yolcu verisiyle sınanmadı. Bu şehirde kayıtlı mekân verisi de İstanbul'dan daha eksik. Son kararı sahada bakarak verin. Kira, bütçe ve ciro bilgisi içermez.

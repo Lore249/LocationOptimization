@@ -206,11 +206,23 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
       - Sakarya'da market ilk 20'sinin hepsinde kayıtlı rakip yok.
       - İncelenen diğer seçenekler (A.6 bölümünde 2-4) uygulanmadı.
 
+62. **Sanayi alanı sınırlılığı: ekran notu ve uydu bağlantısı (kullanıcı, 2026-12-25; seçenek A):**
+    - Sıralama, skor, ağırlık, eşik ve tanım değişmez. Dayanak: `reports/model-faz6-sanayi-inceleme.md`.
+    - **Görünür not** (sonuç ekranında, kapalı bölümde değil, iki şehirde ve bütün iş türlerinde), aynen: "Bu liste tahmini nüfus verisine dayanır. Tahmin, fabrika ve depo alanlarında da insan yaşıyor gibi gösterebilir. Karar vermeden önce yeri uydu görünümünden ya da yerinde kontrol edin."
+      - Market'te ek cümle: "Kayıtlı market görünmemesi puanı yükseltir; bu, orada market olmadığı anlamına gelmez."
+      - Spor salonunda ek cümle: "Kayıtlı spor salonu görünmemesi puanı yükseltir; bu, orada spor salonu olmadığı anlamına gelmez."
+      - Diğer iş türlerinde ek cümle yok.
+    - **Uydu bağlantısı:** her sonuç kartında bölge merkezini açan "Uydu görünümünde bak" bağlantısı bulunur. Yalnızca dış bağlantıdır; Google'dan veri okunmaz. Ayrıntılı CSV'de de bağlantı sütunu vardır.
+    - **Sakarya raporu:** inceleme özeti ve bilinen sorun yazılır: Sakarya market 1. ve 2. sırası sanayi alanında görünüyor (Claude'un vekil kontrolü; insan kontrolü değil); nedeni kanıtlanmadı.
+    - **Gelecek iş (yapılmadı, başlamak için kullanıcı onayı ister):** seçenek B, yani sanayi alanı ölçütünün sonuçlara bakmadan sabitlenmesi, sınanması ve uyarı işareti.
+    - Kapı 6 geçmiş sayılmaz.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
 
 ## Bu kararlardan doğan açık işler (karar değil, kayıt)
+- Karar 62: seçenek B (sanayi alanı ölçütü, sınama ve uyarı işareti) gelecek iştir; yöntem taslağı `reports/model-faz6-sanayi-inceleme.md` bölüm 3-4.
 - Karar 1: OSM'siz yol/bina/zaman verisi için kaynak seçilmedi (bilmiyorum).
 - Karar 2: sınır dosyası okundu ve kontrol edildi: `reports/sinir-kontrol.md`.
 - Karar 3: res 9 → res 8 toplama kuralı (ör. ebeveyn hücre içinde toplama/ortalama) henüz tanımlı değil.

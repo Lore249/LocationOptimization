@@ -235,6 +235,24 @@ Kapı 6'daki "şehirler arası aktarım sonucu ya da 'yapılamadı' gerekçesi y
 9. **Nüfusa yakınlık.** Beş endeksin de nüfus sıralamasıyla çok yüksek benzerliği (bölüm 5.1) sıralamanın büyük ölçüde nüfusu yansıttığını gösterir; diğer bileşenler Sakarya'da ayrıştırıcı değildir.
 10. **Bölge sıralanamayan alan.** Bölgelerin %35,7'si (4 aday hücreden az) sıralanamaz; seyrek yerleşimli ilçelerde sıralı bölge payı düşüktür (bölüm 5.3).
 
+## Bilinen sorun: sanayi alanı
+
+Tarih: 2026-12-25 (karar 62). Ayrıntı ve sayıların kaynağı: `reports/model-faz6-sanayi-inceleme.md`. Sıralama, skor, ağırlık, eşik ve tanım değişmedi.
+
+**Sorun.** Sakarya market sıralamasında 1. bölge (Hendek; sıra aralığı 1-1) ve 2. bölge (Akyazı; 2-3) uydu görüntüsünde sanayi alanında görünüyor ve belirgin konut seçilmiyor. Bu, Claude'un vekil kontrolüdür; insan kontrolü değildir.
+
+**İnceleme özeti.** Aralıklar yalnızca ağırlık oynatmasını (0,8-1,2 katı, 1.000 deneme) gösterir; veri hatasını göstermez.
+
+- Nüfus verisi (WorldPop) bu iki bölgenin içine 2.425 ve 2.639 kişi yazıyor.
+- İç nüfus sıfır sayılırsa sıralar 19 (11-21) ve 24 (17-30); dış nüfus sıfır sayılırsa 3 (3-3) ve 4 (4-4) olur.
+- İki bölgede kayıtlı market yok; her bölge merkezine bir market konsaydı sıralar 77 (59-102) ve 117 (97-147) olurdu. Kayıt olmaması orada market olmadığı anlamına gelmez.
+- **Neden kanıtlanmadı.** Nüfusun sanayi yapılarına yanlış yazıldığı bir tahmindir; dışarıdaki nüfusun gerçek yerleşim olup olmadığı bilinmiyor.
+- Diğer iş türleri ve İstanbul bu açıdan incelenmedi. Sanayi alanının başka bölgelerde ne sıklıkta üst sıraya çıktığı bilinmiyor.
+
+**Uygulamada ne yapıldı.** İki şehirde ve beş iş türünde, sonuç listesinin üstünde görünür bir not vardır (tahmini nüfus verisinin fabrika ve depo alanlarını da insan yaşıyor gibi gösterebileceği; markette ve spor salonunda ayrıca kayıtlı rakip görünmemesinin puanı yükselttiği). Her sonuç kartında ve ayrıntılı CSV'de bölge merkezini açan "Uydu görünümünde bak" bağlantısı vardır. Bağlantı yalnızca dış bağlantıdır; uygulama Google'dan veri okumaz.
+
+**Gelecek iş (yapılmadı; başlamak için kullanıcı onayı ister).** Seçenek B: sanayi alanı ölçütünün sonuçlara bakmadan sabitlenmesi, sınanması ve uyarı işareti (yöntem taslağı inceleme raporunda, bölüm 3-4).
+
 ## 9. Bilinmeyenler ve riskler
 
 - **Doğrulama yok.** Sakarya'da ne saha sayımı ne yolcu verisi ne de şube verisi var; endeksin gerçek ilgili-insan yoğunluğuyla ilişkisi **bilinmiyor**. Vekil doğrulama (yerleşim modeli) Sakarya'da kurulmadı (karar 60). Hiçbir sonuç "doğru" ya da "iyi" diye sunulamaz.

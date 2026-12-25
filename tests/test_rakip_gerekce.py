@@ -1,6 +1,6 @@
-"""Faz 6.4-D: kart gerekçesi ile rakip cümlesi çelişmez. Rakip değeri 0 olan kartta (şehirde bölgelerin çoğunda kayıtlı rakip yoksa) gerekçe
-'çevrede orta/çok sayıda <rakip> var' demez; İstanbul metinleri değişmez. Gerçek katmanlar yoksa o testler atlanır; uydurma testler yalnızca
-uydurma veri kullanır. Kullanım kaydı yazılmaz (conftest.py)."""
+"""Faz 6.4-D: kart gerekçesi ile rakip cümlesi çelişmez. Bölgenin rakip değeri (ortanca) 0 ise gerekçe 'çevrede orta/çok sayıda <rakip> var'
+demez (İstanbul ve Sakarya; şehir eşiği şartı yoktur). Düzeyi 'düşük' olmayan böyle kartlarda düzey satırının yanına kısa açıklama eklenir.
+Gerçek katmanlar yoksa o testler atlanır; uydurma testler yalnızca uydurma veri kullanır. Kullanım kaydı yazılmaz (conftest.py)."""
 import re
 import sys
 
@@ -40,6 +40,7 @@ def test_etken_metni_rakip_sifirda_aciklama_ekler_duzey_metni_degismez():
     yeni = sorgu.etken_metni(e, "market", rakip_yok=True)
     assert yeni.startswith(eski) and yeni[len(eski):] == " " + sorgu.RAKIP_DUZEY_ACIKLAMA        # düzey metni aynen durur, yanına açıklama
     assert "düzeyi orta" in yeni
+    assert "rakip değeri 0 olsa da düzey orta ya da yüksek çıkabilir" in yeni
     assert sorgu.etken_metni({**e, "seviye": "düşük"}, "market", rakip_yok=True) == sorgu.etken_metni({**e, "seviye": "düşük"}, "market")   # düşükte çelişki yok
     n = {"bilesen": "nufus", "ad": "x", "seviye": "orta", "isaret": "+"}
     assert sorgu.etken_metni(n, "market", rakip_yok=True) == sorgu.etken_metni(n, "market")        # rakip dışı etken etkilenmez
