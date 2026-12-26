@@ -44,14 +44,14 @@ Sakarya'da market ve spor salonu gösterilmiyor, çünkü listenin başındaki b
 | 1 | Veri | Tamamlandı — Kapı 1 onaylandı (2026-11-29) |
 | 2 | Skorlama | Tamamlandı — Kapı 2 onaylandı (2026-11-29) |
 | 3 | Vekil doğrulama | Tamamlandı — Kapı 3 onaylandı (2026-11-30) |
-| 4 | Rapor ve teslim | Tamamlandı — Kapı 4 onaylandı (2026-11-30); uzman değerlendirmesi proje sonunda |
+| 4 | Rapor ve teslim | Tamamlandı — Kapı 4 onaylandı (2026-11-30); insan uzman değerlendirmesi yapılmadı (karar 67) |
 | 5 | Model | Tamamlandı — Kapı 5 sınırlı kapsamla geçti (2026-12-19, karar 52): açıklanabilir ön eleme ve sıralama aracı |
 | 6 | Uygulama ve Sakarya | Tamamlandı — Kapı 6 geçti (2026-12-26, karar 66); sınırlar karar 66'da |
 
 Kapı, bir fazın kullanıcı onayıyla kapanmasıdır. İlk dört faz yalnızca İstanbul marketleri içindi ve [danışmanlık raporuyla](reports/rapor-taslak.md) bitti; uygulama Faz 6'da eklendi. Kapı kontrol listeleri: [tasks/kapi-kontrol-listesi.md](tasks/kapi-kontrol-listesi.md).
 
 ## YZ uzman paneli (yapay zekâ çıktısı)
-`reports/uzman-yz-*.md` dosyaları **yapay zekâ (Claude) tarafından üretilmiştir**: kör uzman paketi (mahalle market) üç rolle (perakende gayrimenkul danışmanı, market zinciri saha müdürü, şehir plancısı) bir YZ alt ajanına doldurtulmuş, uyum hesabı ve denetimi de YZ ajanlarınca yapılmıştır ([reports/uzman-yz-uyum.md](reports/uzman-yz-uyum.md)). Bu bir **insan uzman doğrulaması değildir** ve onun yerine geçmez; insan uzman değerlendirmesi ayrıca beklenmektedir. Sonuç: üç YZ sıralaması ile sistem sırası arasında anlamlı uyum yok (küçük n); paket haritalarındaki yürüme nüfusu gölgesi kısmi bir ipucu olarak sınırlılıklarda yazılıdır.
+`reports/uzman-yz-*.md` dosyaları **yapay zekâ (Claude) tarafından üretilmiştir**: kör uzman paketi (mahalle market) üç rolle (perakende gayrimenkul danışmanı, market zinciri saha müdürü, şehir plancısı) bir YZ alt ajanına doldurtulmuş, uyum hesabı ve denetimi de YZ ajanlarınca yapılmıştır ([reports/uzman-yz-uyum.md](reports/uzman-yz-uyum.md)). Bu bir **insan uzman doğrulaması değildir** ve onun yerine geçmez; insan uzman değerlendirmesi yapılmadı ve kapatıldı ([karar 67](tasks/kararlar-faz5.md)). Sonuç: üç YZ sıralaması ile sistem sırası arasında anlamlı uyum yok (küçük n); paket haritalarındaki yürüme nüfusu gölgesi kısmi bir ipucu olarak sınırlılıklarda yazılıdır.
 
 ## Klasörler
 | Klasör | İçerik |
@@ -75,7 +75,7 @@ Uygulama proje klasöründen açılır:
 python -m streamlit run app/uygulama.py
 ```
 
-Hazır katmanlar depoda olmadığı için yalnızca depoyu indiren biri sonuç göremez; uygulama "hazır verileri bulunamadı" der. Katmanlar `tools/` araçlarıyla, ham veriden başlayarak üretilir. Ham veriyi `tools/nufus_cek.py`, `tools/poi_cek.py` ve `tools/viirs_cek.py` indirir; sonuncusu Earth Engine hesabı ve `EE_PROJECT` ortam değişkeni ister.
+Hazır katmanlar depoda olmadığı için yalnızca depoyu indiren biri sonuç göremez; uygulama "hazır verileri bulunamadı" der. Katmanlar `tools/` araçlarıyla, ham veriden başlayarak üretilir. Nüfus, mekân ve gece ışığı verisini `tools/nufus_cek.py`, `tools/poi_cek.py` ve `tools/viirs_cek.py` indirir; sonuncusu Earth Engine hesabı ve `EE_PROJECT` ortam değişkeni ister.
 
 Python 3.15 ile geliştirildi; paket sürümleri [requirements.txt](requirements.txt) içindedir. Uygulama Mac'te denendi; son sürüm Windows'ta çalıştırılmadı.
 

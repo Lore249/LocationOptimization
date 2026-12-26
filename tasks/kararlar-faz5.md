@@ -248,6 +248,11 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - **İstanbul'da sanayi:** kullanıcıya üç bölgenin uydu bağlantısı verildi: Zeytinburnu (spor salonu 2. sıra, aralık 2-3), Bayrampaşa (spor salonu 6. sıra, 3-12), Esenyurt (market 7. sıra, 1-47). Üçü de önceki sınamada "sanayi" etiketi almıştı (yapay zekâ kontrolü). Soru: "Üç bölgede, en azından Zeytinburnu'nda ne görüyorsunuz?" Kullanıcının yanıtı (insan kontrolü), aynen: "genel oalrak sanayi böglesi görüyorum daha çok üretime dayalı iş yerleri". Üçüne de bakıp bakmadığı sorulunca yanıtı, aynen: "hepsine baktım hepsi okay". Gözlem bölge bölge ayrılmadı.
     - Kullanıcı kapıyı ilk yanıtıyla aynı mesajda geçirdi. "Bu İstanbul bölgeleri uygulamada görünmeye devam etsin mi?" sorusuna yanıtı, aynen: "etsin". Uygulama değişmedi; genel sanayi notu ve uydu bağlantısı ekrandadır.
 
+67. **İnsan uzman değerlendirmesi kapatıldı (kullanıcı, 2026-12-26; sözü: "tamamen kapat"):**
+    - Proje sonuna bırakılmış olan insan uzman değerlendirmesi yapılmayacak. Sonuç "yapılmadı" diye yazılır; yerine başka bir sonuç konmaz.
+    - Yapay zekâ uzman paneli (`reports/uzman-yz-uyum.md`) insan uzman değerlendirmesinin yerine geçmez; bu değişmez.
+    - Hazır form paketleri ve eski raporlardaki "beklenmektedir" ifadeleri silinmez; yazıldıkları güne aittir.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.

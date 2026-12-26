@@ -2,7 +2,7 @@ Karar: KABUL
 
 # Değerlendirme: README.md yeniden yazımı
 
-İlk satır son karardır (Tur 2, en alttaki bölüm). Bu satırdan Tur 2 başlığına kadar olan metin Tur 1 kaydıdır; Tur 1 kararı RED idi.
+İlk satır son karardır (en alttaki "Ek: karar 67"). Bu satırdan Tur 2 başlığına kadar olan metin Tur 1 kaydıdır; Tur 1 kararı RED idi.
 
 Tarih: 2026-12-26. HEAD a63cbf0; denetlenen: commit edilmemiş `README.md`. Bu iş için ayrı görev dosyası yok; ölçütler yöneticinin mesajından alındı.
 
@@ -80,3 +80,16 @@ Beş öneri de uygulanmış. Yeni cümleler kaynaklarla uyuşuyor: Çatalca %12,
 **Öneriler (engel değil)**
 - README satır 78: "Ham veriyi ... indirir" cümlesi "Nüfus, mekân ve gece ışığı verisini ... indirir" diye daraltılabilir. İlçe sınırı dosyasını bu üç araç indirmiyor.
 - İlçe sınırı atfının `ATTRIBUTION.md`'de bulunduğunu denetleyen kısa bir test ileride eklenebilir.
+
+## Ek: karar 67 (2026-12-26)
+
+**Karar: KABUL** (`README.md` ve `tasks/kararlar-faz5.md`). HEAD 008822e üzerindeki commit edilmemiş değişiklik denetlendi. Soru ve yanıt yöneticinin ilettiği metinden alındı.
+
+- **Karar 67 kullanıcının yanıtını aşmıyor.** Yanıt "tamamen kapat, README'yi düzelt ve gönder" idi. Kapatma, "yapılmadı" yazılması ve paketlerin dosyalarda durması, yanıtlanan sorudaki öneride vardı. Alıntı ("tamamen kapat") aynen.
+- **Yapay zekâ paneli** iki dosyada da insan uzman değerlendirmesinin yerine konmuyor.
+- **README'de çelişki kalmadı:** Faz 4 satırı ve panel paragrafı aynı şeyi söylüyor; "beklenmektedir" ve "proje sonunda" ifadeleri kalktı.
+- **Eski belgeler:** `reports/rapor-taslak.md` ve `reports/uzman-yz-uyum.md` hâlâ değerlendirmenin proje sonunda yapılacağını yazıyor. Karar 67 yalnızca "beklenmektedir" ifadelerini anıyor, ama kapsadığı açık. Form paketleri depoda duruyor.
+- **Veri indirme cümlesi** (satır 78) üç aracın gerçekten indirdiği veriyle sınırlandı.
+- Bağlantıların hepsi geçerli; yasak ifade yok. Belgeleri okuyan 5 test dosyasında 364 test geçti, kalan yok; ad taraması TEMİZ.
+
+Öneri (engel değil): karar 67'ye kullanıcıya sorulan soru da eklenebilir; o zaman paketlerin neden silinmediği kayıttan anlaşılır. Geçici dosyalar: `gecici/degerlendirme-readme/k67_test_*.txt`.
