@@ -47,6 +47,11 @@ Proje şimdilik ticari olmayan (akademik) amaçla yürütülmektedir.
 - Atıf metni: "Bu çalışmada İstanbul Büyükşehir Belediyesi (İBB) Açık Veri Portalı'ndan alınan 'Raylı Sistemler İstasyon Bazlı Yolcu ve Yolculuk Sayıları' (2025) ve 'Raylı Sistem İstasyon Noktaları Verisi' veri setleri, İBB Açık Veri Lisansı kapsamında kullanılmıştır."
 - Yapılan değişiklikler: istasyon adı eşleme tablosu, istasyon birimlerinin kurulması (aynı adlı yakın noktaların birleştirilmesi), günlük ortalamaların hesaplanması ve H3 hücresine atama. Ham veri depoda yoktur (data/ham/ibb/, git dışı); depoda yalnızca türetilmiş birim listesi ve eşleme tablosu bulunur.
 
+## İlçe sınırları (HDX COD-AB)
+- Veri seti: "Türkiye - Subnational Administrative Boundaries" (COD-AB); kaynak Harita Genel Komutanlığı, yayıncı OCHA (HDX); sürüm v01 (geçerlilik 2022-01-01).
+- Lisans: BELİRSİZ. HDX sayfasında "Other" yazar; bu projede ticari olmayan amaçla kullanılır. Kayıt: data/KUNYE.md.
+- Kullanım: hücre ve bölgelerin ilçelere eşlenmesi, Sakarya'da analiz alanının sınırı. Ham sınır dosyası depoda yoktur (data/ham/, git dışı).
+
 ## Uygulamada kullanılmayan inceleme kaynağı: uydu görüntüsü (Copernicus Sentinel-2)
 - Ürün: Sentinel-2 L2A gerçek renk (10 m), 2026-09-05 ile 2026-09-25 arası sahneler; erişim: Element84 Earth Search ve AWS açık veri. Sahne listesi: data/KUNYE.md.
 - Atıf: Contains modified Copernicus Sentinel data 2026.
