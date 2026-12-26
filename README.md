@@ -16,6 +16,8 @@
 | 2 | Skorlama | Tamamlandı — Kapı 2 onaylandı (2026-11-29) |
 | 3 | Vekil doğrulama | Tamamlandı — Kapı 3 onaylandı (2026-11-30) |
 | 4 | Rapor ve teslim | Tamamlandı — Kapı 4 onaylandı (2026-11-30); uzman değerlendirmesi proje sonunda |
+| 5 | Model | Tamamlandı — Kapı 5 sınırlı kapsamla geçti (2026-12-19, karar 52): açıklanabilir ön eleme ve sıralama aracı |
+| 6 | Uygulama ve Sakarya | Tamamlandı — Kapı 6 geçti (2026-12-26, karar 66); sınırlar karar 66'da |
 
 Kapı kontrol listeleri: [tasks/kapi-kontrol-listesi.md](tasks/kapi-kontrol-listesi.md).
 

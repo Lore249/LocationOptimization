@@ -61,6 +61,8 @@ Yönetici notu (kullanıcının sözü değil): soru, listede baktığı Sakarya
 
 Karar 65 (2026-12-26): Sakarya spor salonu sonucu da uygulamada gösterilmez. Bu yüzden listedeki Sakarya 1 ve 3 uygulamada artık görülemez; liste, kontrolün yapıldığı hâliyle bırakıldı.
 
+**Ek gözlem (2026-12-26, insan kontrolü).** Listede olmayan üç İstanbul bölgesinin uydu bağlantısı ayrıca verildi: Zeytinburnu (41.022614, 28.912550; spor salonu 2. sıra, aralık 2-3), Bayrampaşa (41.027545, 28.922009; spor salonu 6. sıra, aralık 3-12), Esenyurt (41.057650, 28.643290; market 7. sıra, aralık 1-47). Soru: "Üç bölgede, en azından Zeytinburnu'nda ne görüyorsunuz?" Kullanıcının yanıtı, aynen: "genel oalrak sanayi böglesi görüyorum daha çok üretime dayalı iş yerleri". Üçüne de bakıp bakmadığı sorulunca yanıtı, aynen: "hepsine baktım hepsi okay". Gözlem bölge bölge ayrılmadı. Yukarıdaki "İstanbul'daki 5 bölgede sanayi görülmedi" yorumu yalnızca tablodaki 5 bölge içindir.
+
 ## Uydu kontrolü kaydı (2026-12-25)
 
 **Bu, Claude'un vekil kontrolüdür; insan kontrolü değildir.** Listenin ilk hâli içindir (Sakarya 1: Hendek, Market 1. sıra; Sakarya 3: Akyazı, Market 2. sıra). Kullanıcının ilettiği sonuç:
@@ -73,4 +75,4 @@ Karar 65 (2026-12-26): Sakarya spor salonu sonucu da uygulamada gösterilmez. Bu
 
 **Ek kontrol (2026-12-25, yine Claude'un vekil kontrolü):** Sakarya market 3. sırası (Arifiye, 40.719895, 30.398454; aralık 2-3) de ağırlıklı sanayi alanı. Bu bölge yukarıdaki 10'luk listede yoktur; listedeki Arifiye bölgesi başka bir yerdir. Böylece Sakarya market ilk 3'ünün üçü de sanayi alanında görünüyor.
 
-Hendek ve Akyazı'nın nedeni ayrıca incelendi (`reports/model-faz6-sanayi-inceleme.md`); neden kanıtlanmadı. Kapı 6 geçmiş sayılmaz.
+Hendek ve Akyazı'nın nedeni ayrıca incelendi (`reports/model-faz6-sanayi-inceleme.md`); neden kanıtlanmadı. (2026-12-25 tarihli not. Kapı 6'yı kullanıcı 2026-12-26'da geçirdi; karar 66.)

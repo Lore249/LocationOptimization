@@ -57,6 +57,7 @@ Kaynak: reports/rapor4.md Kapı 5 önerisi; tasks/kararlar-faz5.md karar 8 gere�
 - **Durum: GEÇTİ, sınırlı kapsamla (kullanıcı, 2026-12-19; karar 52).** Endeks açıklanabilir ön eleme ve sıralama aracı olarak geçti; doğrulanmış tahmin ya da yaya akışı doğrulaması olarak değil. Yaya akışı uyumu dört iş türünde de 0,4'ün altında (Market 0,0797; Kafe-restoran 0,3926; Ticari ofis 0,3642; Yazılım ofisi 0,3524); endeks yalnızca toplam POI ve yalnızca merkezilik çizgilerinden ayrışmıyor, Market bu çizgilerin açıkça altında. Merkezilik çizgisinin 0,4 üstünde olması bir geçme sonucu değildir. Model "yalnızca endeks" etiketiyle kalır (karar 40, 48, 51 değişmez).
 
 ## Kapı 6 — Uygulama ve Sakarya (Faz 6)
+**Durum: GEÇTİ (kullanıcı, 2026-12-26; karar 66).** Aşağıdaki "Kapı 6 geçilmedi" ifadeleri yazıldıkları güne aittir.
 Kaynak: reports/rapor4.md Kapı 6 önerisi; karar 8 gereği bütçe maddeleri çıkarıldı, karar 43-45 maddeleri eklendi (2026-12-15), market maddesi karar 50 ile güncellendi (2026-12-16).
 - python -m pytest -q geçiyor.
 - streamlit run app/uygulama.py çalışıyor; üç örnek sorgu reports/uygulama-ornekleri.md içinde.

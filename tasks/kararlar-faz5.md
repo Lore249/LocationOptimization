@@ -241,6 +241,13 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - Karar 64'teki ek cümle kullanılmaz. Sakarya market metni değişmez. Sıralama ve veri dosyaları değişmez.
     - Görev: `tasks/faz6-sakarya-market-gizleme.md`, "Ek (karar 65)". Kapı 6 geçmiş sayılmaz.
 
+66. **Kapı 6 GEÇTİ (kullanıcı, 2026-12-26; sözü: "geçiriyorum"):**
+    - Dayanak: `reports/degerlendirme-kapi6-2.md` (yayımlanan kod a375350; 13 maddenin 13'ü karşılandı, 1412 test geçti; KABUL).
+    - Kapsam karar 52'deki gibi kalır: açıklanabilir ön eleme ve sıralama aracı; yaya akışı sınamasını geçmiş bir tahmin değildir.
+    - **Karardan önce bildirilen sınırlar:** İstanbul'da dört iş türü yaya akışı sınamasında 0,4'ü geçmedi, spor salonu bu sınamaya girmedi; Sakarya sınanmadı; Sakarya'da görünen üç iş türünün ilk 3'ü aynı üç bölge (sıra aralıkları 1-1 ile 3-3 arasında); yeni kod Windows'ta çalıştırılmadı.
+    - **İstanbul'da sanayi:** kullanıcıya üç bölgenin uydu bağlantısı verildi: Zeytinburnu (spor salonu 2. sıra, aralık 2-3), Bayrampaşa (spor salonu 6. sıra, 3-12), Esenyurt (market 7. sıra, 1-47). Üçü de önceki sınamada "sanayi" etiketi almıştı (yapay zekâ kontrolü). Soru: "Üç bölgede, en azından Zeytinburnu'nda ne görüyorsunuz?" Kullanıcının yanıtı (insan kontrolü), aynen: "genel oalrak sanayi böglesi görüyorum daha çok üretime dayalı iş yerleri". Üçüne de bakıp bakmadığı sorulunca yanıtı, aynen: "hepsine baktım hepsi okay". Gözlem bölge bölge ayrılmadı.
+    - Kullanıcı kapıyı ilk yanıtıyla aynı mesajda geçirdi. "Bu İstanbul bölgeleri uygulamada görünmeye devam etsin mi?" sorusuna yanıtı, aynen: "etsin". Uygulama değişmedi; genel sanayi notu ve uydu bağlantısı ekrandadır.
+
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.

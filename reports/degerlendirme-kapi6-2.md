@@ -110,3 +110,45 @@ Geçici dosyalar (`gecici/degerlendirme-kapi6-2/`): `kos.sh`, `toplama.txt`, `t/
 1. İstanbul spor salonu 2. sırası (Zeytinburnu, aralık 2-3) uydu görünümünde sanayi mi; öyleyse görünmeye devam etsin mi?
 2. Sakarya'da görünen üç iş türü ve baktığınız üç bölge kapı için yeterli mi?
 3. Harita ve kartlar tarayıcıda düzgün görünüyor mu?
+
+## Ek: karar 66 kaydı
+
+**Bu ekin kararı: RED (yalnızca kaydın yazımı için).** İlk satırdaki karar 2. ön denetime aittir ve değişmedi. Kullanıcının kapı kararı bu RED'den etkilenmez.
+
+Tarih: 2026-12-26. Denetlenen: ec5bb3c üzerindeki commit edilmemiş değişiklik (`tasks/kararlar-faz5.md`, `tasks/kapi-kontrol-listesi.md`, `reports/kapi6-bolgeler.md`, `tasks/faz6-gorevler.md`, `README.md`). Kullanıcının soru ve yanıtları yöneticinin ilettiği metinle karşılaştırıldı.
+
+**Düzeltilecekler**
+1. **Sorunun sınırı yazılmamış** (`tasks/kararlar-faz5.md` satır 248; `reports/kapi6-bolgeler.md` satır 64). Soru "Üç bölgede, en azından Zeytinburnu'nda ne görüyorsunuz?" idi; yani yalnızca Zeytinburnu'na bakarak da yanıtlanabilirdi. Kayıt ise üç bölgenin de insan kontrolünden geçtiği izlenimini veriyor. İki yere de sorunun kendisi ve şu cümle eklensin: "Kullanıcının üç bölgenin üçüne de bakıp bakmadığı bilinmiyor."
+2. **Kullanıcıya söylemediği bir tercih yazılmış** (`tasks/kararlar-faz5.md` satır 249). "İstanbul için gizleme istemedi", gizlemeye karşı çıktığı biçiminde okunabilir; iletilen yanıtlarda gizleme hiç geçmiyor. Şöyle yazılsın: "Kullanıcı gizleme hakkında bir şey yazmadı. Uygulama değişmedi; bu bölgeler görünmeye devam ediyor (yönetici notu)."
+3. **Sıra aralığı eksik** (`tasks/kararlar-faz5.md` satır 247). "Görünen üç iş türünün ilk 3'ü aynı üç bölge" cümlesine aralık eklensin: "(sıra aralıkları 1-1 ile 3-3 arasında)" (CLAUDE.md kural 8).
+
+**Doğru bulunanlar**
+- Gözlem iki dosyada ve "geçiriyorum" sözü karar 66'da aynen yazılmış. İnsan gözlemi ile yapay zekâ etiketi ayrı.
+- Üç bölgenin ilçe, sıra, aralık ve koordinatları hazır katmanlarla aynı: Zeytinburnu spor salonu 2 (2-3), Bayrampaşa spor salonu 6 (3-12), Esenyurt market 7 (1-47). Üçünün "sanayi" etiketi kaynak raporda var.
+- Karar 66'daki sayılar ve sınırlar bu raporla uyuşuyor. Kapsam karar 52 ile aynı.
+- Beş belge kapı durumunda çelişmiyor; eski "geçilmedi" ifadelerinin tarihli olduğu kontrol listesinde yazılı. "İstanbul'daki 5 bölgede sanayi görülmedi" yorumunun yalnızca tablodaki 5 bölge için olduğu belirtilmiş.
+- Eklenen satırlarda yasak ifade, ciro tahmini ya da siyasi veri yok.
+
+**Testler:** belgeleri okuyan 5 test dosyasında 364 test geçti, kalan yok. Ad taraması TEMİZ. Kod değişmediği için tam takım yinelenmedi. Geçici dosyalar: `gecici/degerlendirme-kapi6-2/ek/`.
+
+### Tur 2 (2026-12-26)
+
+**Bu turun kararı: KABUL.** Tur 1'deki üç düzeltme yapılmış:
+
+1. Soru iki dosyaya da aynen eklendi; "üç bölgenin üçüne de bakıp bakmadığı bilinmiyor" cümlesi iki yerde de var.
+2. "Gizleme istemedi" ifadesi kalktı; yerine "gizleme hakkında bir şey yazmadı" ve yönetici notu geldi.
+3. İlk 3 cümlesine sıra aralıkları eklendi (1-1 ile 3-3 arasında); bölüm 5'teki tabloyla aynı.
+
+Kullanıcının sözleri, bölgelerin sıraları, aralıkları ve koordinatları değişmedi. Yeni bir çelişki, yasak ifade, ciro tahmini ya da siyasi veri yok. Belgeleri okuyan aynı 5 test dosyasında 364 test geçti, kalan yok; ad taraması TEMİZ.
+
+Doğrulanamayan: kayıttaki "uydu bağlantısı verildi" bilgisi yöneticinin beyanıdır; sohbet kaydı bu denetimde görülmedi. Geçici dosyalar: `gecici/degerlendirme-kapi6-2/ek/tur2_*.txt`.
+
+### Tur 2 eki (2026-12-26, son hâl)
+
+**Karar: KABUL.** Tur 2 yazılırken kullanıcı iki soruyu daha yanıtladı ve kayıt değişti (`tasks/kararlar-faz5.md` satır 248-249, `reports/kapi6-bolgeler.md` satır 64). Karar bu son hâl içindir.
+
+- "Hepsine baktım hepsi okay" iki dosyada, "etsin" karar 66'da, yöneticinin ilettiği biçimde aynen yazılmış. Tur 2'deki 1. ve 2. maddede anılan "bilinmiyor" ve "gizleme hakkında bir şey yazmadı" cümleleri bu yanıtlarla geçersiz kaldı; kaldırılmaları doğru.
+- Bölgelerin görünmeye devam etmesi artık kullanıcının kendi yanıtına dayanıyor.
+- "Hepsi okay" sözünün neyi anlattığı açık değil. Kayıt bunu yorumlamadan aktarıyor; bu doğru. Söz "sanayi yok" diye okunmamalıdır, çünkü kullanıcının önceki gözlemi sanayi yönündedir.
+- Sıra, aralık ve koordinatlar değişmedi. Yasak ifade, ciro ya da siyasi veri yok.
+- Belgeleri okuyan aynı 5 test dosyasında 364 test geçti, kalan yok; ad taraması TEMİZ. Geçici dosyalar: `gecici/degerlendirme-kapi6-2/ek/tur2ek_*.txt`.

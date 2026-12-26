@@ -1,6 +1,6 @@
 # Faz 6 — Görev taslağı (uygulama ve Sakarya)
 
-Tarih: 2026-12-15; görev düzeyinde genişletildi 2026-12-16; Kapı 5 sonrası güncellendi 2026-12-19. **Durum: Kapı 5 GEÇTİ, sınırlı kapsamla (karar 52); Faz 6 başladı.** Kapsam onayı: karar 44-46, 52. "Yönetici kararı" diye işaretli satırlar teknik ayrıntıdır (karar 33 A); yanında karar numarası ya da bu işaret olmayan satır önerdir.
+Tarih: 2026-12-15; görev düzeyinde genişletildi 2026-12-16; Kapı 5 sonrası güncellendi 2026-12-19. **Durum: Kapı 5 GEÇTİ, sınırlı kapsamla (karar 52); Faz 6 başladı. Kapı 6 GEÇTİ (kullanıcı, 2026-12-26; karar 66).** Kapsam onayı: karar 44-46, 52. "Yönetici kararı" diye işaretli satırlar teknik ayrıntıdır (karar 33 A); yanında karar numarası ya da bu işaret olmayan satır önerdir.
 Endeks, açıklanabilir ön eleme ve sıralama aracıdır; doğrulanmış tahmin ya da yaya akışı doğrulaması değildir (karar 52). Her adım başlarken kendi `tasks/faz6-<ad>.md` dosyası yazılır; bu dosya sıra ve kapsam içindir.
 Dayanak: `reports/rapor4.md` Bölüm 5 ve Faz 6; çelişen yerde `tasks/kararlar-faz5.md` geçerlidir (kira ve bütçe yok: karar 8; market sıralaması endeksten: karar 39).
 
