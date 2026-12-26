@@ -223,6 +223,8 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
 63. **Ayrıntılı CSV Türkçe Excel'e uyumlu (kullanıcı, 2026-12-25):**
     - Ayraç ";" olur (sade CSV ile aynı). Ondalık sayılar (enlem, boylam, bölge endeksi) virgüllüdür. "#" ile başlayan not satırları tek hücrede kalır. Uydu bağlantısındaki koordinat noktalı kalır.
     - Sütun adları, sırası, değerler ve sıralama değişmez; sade CSV ve KML değişmez. Görev: `tasks/faz6-csv-excel.md`.
+    - **CSV kontrolü (2026-12-26, push'tan sonra yazıldı).** Kullanıcının sözü: "Ayrıntılı CSV'yi (İstanbul / Market) indirip ______ (Excel / Numbers) ile açtım; her şey düzgün görünüyor." Boş kalan program adı sorulunca kullanıcının yanıtı (2026-12-26): "ikisiyle de açtım", yani Excel ve Numbers. Bu bir insan kontrolüdür ve yalnızca bu dosya içindir; Excel'in sürümü ve dil ayarı yazılmadı.
+    - Kullanıcının ilettiği yapay zekâ kontrolü (insan kontrolü değil): UTF-8 BOM'lu, ayraç ";", 27 not satırının hiçbiri bölünmüyor, 22 sütun, 2600 veri satırında bozuk satır ve boş hücre yok, ondalıklar virgüllü, şehir sırası 1-2600 kesintisiz. Bu, Excel'de açılış sınaması değildir.
 
 64. **Sakarya market sonucu gösterilmez; bölgelere uyarı işareti eklenmez (kullanıcı, 2026-12-25):**
     - Seçenek B'nin sınamasından sonra bölgeye özel uyarı işareti eklenmez; ölçüt geliştirilmez. Sıralama, skor, ağırlık, eşik, tanım ve veri dosyaları değişmez.
