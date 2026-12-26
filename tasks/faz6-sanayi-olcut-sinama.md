@@ -41,3 +41,9 @@ Tarih: 2026-12-25. Bu dosya, ölçüt ve gözle bakış sonuçlarına **bakılma
 - iki etiketleyici (birbirini, anahtarı ve bayrakları görmez) → `gecici/sanayi-sinama/etiket/`.
 - model-ajani: birleştirme ve `reports/model-faz6-sanayi-sinama.md`. Denetim: degerlendirici.
 - İşletme adı, ciro, siyasi veri yok. Bölge kimliği rapora yazılmaz; ilçe, iş türü ve sıra (aralığıyla) yazılır.
+
+## Tarihli notlar (1-5. bölümler değişmedi)
+- 2026-12-25, etiketler ve bayrak sonuçları görülmeden: bölüm 2'deki dosya yolu İstanbul için yoktur. İstanbul'da projenin kuralı (`tools/sehir.py`) gereği `data/ham/overture/places_istanbul_bbox_2026-11-18.parquet` kullanıldı; bu sürümün tek İstanbul places dosyasıdır. Ölçüt ve eşik kuralı aynıdır.
+- 2026-12-25: `basic_category` alanı kayıtların yaklaşık %3'ünde boştur. "Bütün kayıtlar" kuralı gereği bunlar paydada sayılır, sanayi sayılmaz.
+- 2026-12-25, etiketler görülmeden: "bulutsuz" tanımı görüntü hazırlanırken konuldu: pencerede Sentinel-2 SCL 3/8/9/10 payı en fazla %0,5 ve boş veri yok. 65 görüntü, 2026-09-05 ile 2026-09-25 arası; en yüksek pay %0,33.
+- 2026-12-25, bayraklar görülmeden: iki etiketleyici 65 görüntünün 60'ında uyuştu. Üçüncü kör bakışa uyuşmayan 5 görüntü, hangisinin uyuşmadığı belli olmasın diye 5 başka görüntüyle birlikte verildi; bu 5 ek görüntünün üçüncü etiketi sayıma girmez.

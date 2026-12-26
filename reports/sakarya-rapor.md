@@ -11,6 +11,8 @@ Tarih: 2026-12-22. Hazırlayan: model-ajani (görev `tasks/faz6-sakarya-endeks.m
 - Sakarya'da kayıtlı mekân verisi İstanbul'dan daha eksiktir; sonuçlar daha az bilgiye dayanır (bölüm 7 ve 8).
 - **Yaya akışı testi: yapılamadı** (saha sayımı yapılmadı, karar 59). **Şehirler arası aktarım: yapılamadı** (karar 60). Ayrıntı bölüm 6'da.
 
+- **Market ve spor salonu sıralaması uygulamada gösterilmiyor (karar 64 ve 65, 2026-12-26).** Uydu görüntüsünde market ilk 10'unun (sıra aralığı 1-10) 9'u sanayi alanı gibi görünüyor (yapay zekâ kontrolü, insan kontrolü değil). Spor salonunda bu sayı 10'da 4'tür (ilk 10'un sıra aralığı 1-72); kullanıcı da 1. (1-2) ve 2. (1-2) sıradaki bölgelerde sanayi gördü (insan kontrolü). Bu rapordaki market ve spor salonu sayıları kayıt için durur; bölge önerisi olarak kullanılmamalıdır. Ayrıntı: "Bilinen sorun: sanayi alanı".
+
 ## 2. Ne yapıldı
 
 - Sakarya özellikleri (A bölümü, `reports/hesaplama-faz6-sakarya-ozellik.md`; değerlendirici KABUL) üzerinde beş endeks kuruldu: market `tools/market_tek_sehir.py` (dondurulmuş `market_tek.py`'nin hesap parçalarını kullanan karşılaştırmasız şehir modu), kafe/restoran, ofis ve yazılım ofisi `tools/endeks_calistir.py`, spor salonu `tools/spor_salonu_endeks.py --hesapla`. İstanbul'daki profiller, varsayılan ağırlıklar ve parametreler değiştirilmeden kullanıldı; yüzdelikler Sakarya içinde hesaplandı.
@@ -220,6 +222,7 @@ Kapı 6'daki "şehirler arası aktarım sonucu ya da 'yapılamadı' gerekçesi y
 - Kayıtlı mekân eksikliği düz dille ve görünür: "Bu şehirde kayıtlı mekân verisi İstanbul'dan daha eksik; sonuçlar daha az bilgiye dayanıyor." Dayanak sayıları ayrıntıda ve dosyalarda, kapsam dosyasından okunarak yazılır: nüfusu 50 kişiden fazla hücrelerde kayıtlı mekânı olmayan hücre payı Sakarya %32,2 (1.012 / 3.140 hücre), İstanbul %9,0 (916 / 10.195 hücre).
 - Veri kaynağı satırı şehre göre yazılır; Sakarya satırında İBB yoktur (Overture, WorldPop CC BY 4.0, NOAA/EOG VIIRS, harita © OpenStreetMap contributors).
 - Eşik sıfırsa (Sakarya) rakip süzgeci cümlesi "çok" demez; "Orta düzeyde olabilir" ile "Az olsun" aynı sonucu verdiğini açıkça yazar.
+- Karar 64 ve 65 (2026-12-26): market ve spor salonu sonucu, haritası, etiketi ve dosyaları artık gösterilmez; bu bölümde bu iki iş türü için yazılanlar 2026-12-22 tarihli hâli anlatır.
 - Örnek ekranlar: `reports/uygulama-ornekleri.md` (Örnek 5 ve 6).
 
 ## 8. Sınırlılıklar
@@ -241,17 +244,23 @@ Tarih: 2026-12-25 (karar 62). Ayrıntı ve sayıların kaynağı: `reports/model
 
 **Sorun.** Sakarya market sıralamasında 1. bölge (Hendek; sıra aralığı 1-1) ve 2. bölge (Akyazı; 2-3) uydu görüntüsünde sanayi alanında görünüyor ve belirgin konut seçilmiyor. Bu, Claude'un vekil kontrolüdür; insan kontrolü değildir.
 
+**Ek (2026-12-25).** 3. bölge de (Arifiye; sıra aralığı 2-3) uydu görüntüsünde ağırlıklı sanayi alanı görünüyor; yani market ilk 3'ünün üçü de öyle. Bu da Claude'un vekil kontrolüdür; insan kontrolü değildir. Aşağıdaki nüfus ve market hesapları yalnızca ilk iki bölge için yapıldı; 3. bölgenin nedeni incelenmedi.
+
 **İnceleme özeti.** Aralıklar yalnızca ağırlık oynatmasını (0,8-1,2 katı, 1.000 deneme) gösterir; veri hatasını göstermez.
 
 - Nüfus verisi (WorldPop) bu iki bölgenin içine 2.425 ve 2.639 kişi yazıyor.
 - İç nüfus sıfır sayılırsa sıralar 19 (11-21) ve 24 (17-30); dış nüfus sıfır sayılırsa 3 (3-3) ve 4 (4-4) olur.
 - İki bölgede kayıtlı market yok; her bölge merkezine bir market konsaydı sıralar 77 (59-102) ve 117 (97-147) olurdu. Kayıt olmaması orada market olmadığı anlamına gelmez.
 - **Neden kanıtlanmadı.** Nüfusun sanayi yapılarına yanlış yazıldığı bir tahmindir; dışarıdaki nüfusun gerçek yerleşim olup olmadığı bilinmiyor.
-- Diğer iş türleri ve İstanbul bu açıdan incelenmedi. Sanayi alanının başka bölgelerde ne sıklıkta üst sıraya çıktığı bilinmiyor.
+- **Sonraki sınama (2026-12-25, `reports/model-faz6-sanayi-sinama.md`).** İki şehirde beş iş türünün ilk 10'undaki bölgelere uydu görüntüsünden bakıldı (Claude'un vekil kontrolü; insan kontrolü değil). Sakarya market ilk 10'unun 9'u (Hendek ve Akyazı dahil) sanayi alanı görünüyor. Kayıtlara dayalı ölçüt, Hendek ve Akyazı dışındaki 63 bölgede 7 sanayi bölgesini yakaladı, 6'sını kaçırdı, 2 yanlış alarm verdi. İlk 10 dışındaki bölgelere bakılmadı.
 
-**Uygulamada ne yapıldı.** İki şehirde ve beş iş türünde, sonuç listesinin üstünde görünür bir not vardır (tahmini nüfus verisinin fabrika ve depo alanlarını da insan yaşıyor gibi gösterebileceği; markette ve spor salonunda ayrıca kayıtlı rakip görünmemesinin puanı yükselttiği). Her sonuç kartında ve ayrıntılı CSV'de bölge merkezini açan "Uydu görünümünde bak" bağlantısı vardır. Bağlantı yalnızca dış bağlantıdır; uygulama Google'dan veri okumaz.
+**Uygulamada ne yapıldı.** İki şehirde ve beş iş türünde (2026-12-26'dan beri Sakarya market ve spor salonu hariç; karar 64, 65), sonuç listesinin üstünde görünür bir not vardır (tahmini nüfus verisinin fabrika ve depo alanlarını da insan yaşıyor gibi gösterebileceği; markette ve spor salonunda ayrıca kayıtlı rakip görünmemesinin puanı yükselttiği). Her sonuç kartında ve ayrıntılı CSV'de bölge merkezini açan "Uydu görünümünde bak" bağlantısı vardır. Bağlantı yalnızca dış bağlantıdır; uygulama Google'dan veri okumaz.
 
-**Gelecek iş (yapılmadı; başlamak için kullanıcı onayı ister).** Seçenek B: sanayi alanı ölçütünün sonuçlara bakmadan sabitlenmesi, sınanması ve uyarı işareti (yöntem taslağı inceleme raporunda, bölüm 3-4).
+**Süren ve gelecek iş.** Seçenek B'nin sınaması kullanıcı isteğiyle yapıldı: ölçüt sonuçlara bakılmadan sabitlendi (`tasks/faz6-sanayi-olcut-sinama.md`). Ölçüt 13 sanayi bölgesinin 6'sını kaçırdı; bölgelere uyarı işareti eklenmedi (kullanıcı, karar 64).
+
+**Karar 64 (2026-12-25).** Uygulamada Sakarya ve Market seçilince sonuç, harita ve indirme gösterilmez; yerine nedeni ve ne yapılabileceğini anlatan kısa bir metin çıkar. Sıralama, skor, ağırlık ve veri dosyaları değişmedi. Metindeki sayı bütün Sakarya'nın süzgeçsiz ilk 10'u içindir; sıralama yeniden üretilirse yeniden sayılmalıdır.
+
+**Karar 65 (2026-12-26).** Kullanıcı 10 bölgeye uydu görünümünden baktı (insan kontrolü; `reports/kapi6-bolgeler.md`). Sakarya'da sanayi gördüğü iki bölge spor salonu 1. (Hendek, aralık 1-2) ve 2. (Arifiye, aralık 1-2) sırasıdır; İstanbul'daki 5 bölgede sanayi görmedi. Bu yüzden Sakarya spor salonu sonucu da market gibi gösterilmez. Sakarya'da kafe/restoran, ofis ve yazılım ofisi gösterilmeye devam eder.
 
 ## 9. Bilinmeyenler ve riskler
 

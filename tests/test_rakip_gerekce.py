@@ -124,7 +124,8 @@ def test_uydurma_veride_yalnizca_rakip_sifir_kartlar_degisir(tmp_path, monkeypat
 
 @sakarya_gercek
 @pytest.mark.parametrize("tur", ["market", "spor_salonu"])
-def test_sakarya_gercek_katmanda_rakip_sifir_kartlarda_celiski_yok(tur):
+def test_sakarya_gercek_katmanda_rakip_sifir_kartlarda_celiski_yok(tur, gizlemeyi_kapat):
+    gizlemeyi_kapat()                                                # karar 64
     e = sorgu.sorgula("sakarya", tur, ilk=10**6)
     sifir = [k for k in e["tum_kartlar"] if k["rakip_cumlesi"].startswith(SIFIR_CUMLE)]
     assert len(sifir) > 1000

@@ -6,6 +6,7 @@ import pytest
 
 from test_uygulama_metin import KOK, _bolum, _gez, _karar_metni, _metin, _sec, _uygulama, kayitlar  # noqa: F401
 from test_sorgu import csv_oku
+from test_sakarya_gizleme import GIZLI_METIN, gizli_ekran_denetle
 from app import sorgu
 
 SEHIRLER = {"istanbul": "İstanbul", "sakarya": "Sakarya"}
@@ -57,12 +58,17 @@ def _baglantilar(at):
 
 @gercek
 @pytest.mark.parametrize("sehir,tur", KOMBO)
-def test_ekranda_not_gorunur_ve_kart_basina_bir_dogru_baglanti(kayitlar, monkeypatch, sehir, tur):
+def test_ekranda_not_gorunur_ve_kart_basina_bir_dogru_baglanti(kayitlar, monkeypatch, gizlemeyi_kapat, sehir, tur):
     denemeler = _dis_ag_kapat(monkeypatch)
-    e = sorgu.sorgula(sehir, tur, ilk=10)
     at = _uygulama().run()
     at.radio(key="soru_sehir").set_value(SEHIRLER[sehir]).run()
     _sec(at, TUR[tur])
+    if sehir == "sakarya" and tur in GIZLI_METIN:                              # karar 64, 65: ekranda not ve bağlantı yok; altı kural kapalıyken
+        gizli_ekran_denetle(at, tur)
+        assert _baglantilar(at) == []
+        gizlemeyi_kapat()
+        at.run()
+    e = sorgu.sorgula(sehir, tur, ilk=10)
     not_ = sorgu.sanayi_notu(tur)
     assert [w.value for w in at.warning].count(not_) == 1
     gorunen = _metin(at)                                                       # kapalı bölümler dahil değil
@@ -80,7 +86,8 @@ def test_ekranda_not_gorunur_ve_kart_basina_bir_dogru_baglanti(kayitlar, monkeyp
 
 @gercek
 @pytest.mark.parametrize("sehir,tur", KOMBO)
-def test_ayrintili_csv_son_sutun_baglanti_digerleri_degismez(sehir, tur):
+def test_ayrintili_csv_son_sutun_baglanti_digerleri_degismez(sehir, tur, gizlemeyi_kapat):
+    gizlemeyi_kapat()
     e = sorgu.sorgula(sehir, tur)
     c = sorgu.csv_olustur(e).encode("utf-8-sig").decode("utf-8-sig")
     satirlar = csv_oku(c)[1]

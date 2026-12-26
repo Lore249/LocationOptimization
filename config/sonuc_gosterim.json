@@ -1,0 +1,34 @@
+{
+  "kurallar": [
+    {
+      "sehir": "sakarya",
+      "is_turu": "market",
+      "davranis": "gizle",
+      "sanayi_bolge_sayisi": 9,
+      "metin": "Sakarya'da market için bölge sıralaması şu an gösterilmiyor. Uydu görüntüsüne bakıldığında ilk {ilk_n} bölgenin {sanayi_iyelik} sanayi alanı gibi görünüyor (yapay zekâ kontrolü, insan kontrolü değil). Ne yapabilirsiniz: başka bir iş türü ya da İstanbul'u seçin.",
+      "ilk_n": 10,
+      "kaynak": {
+        "dosya": "reports/model-faz6-sanayi-sinama.md",
+        "tablo": "İlk 10'daki sanayi bölgesi sayısı (iş türüne göre)",
+        "sutun": "ana, tasarım dahil"
+      },
+      "tarih": "2026-12-25",
+      "karar_no": 64,
+      "kontrol_turu": "yapay zekâ kontrolü, insan kontrolü değil"
+    },
+    {
+      "sehir": "sakarya",
+      "is_turu": "spor_salonu",
+      "davranis": "gizle",
+      "metin": "Sakarya'da spor salonu için bölge sıralaması şu an gösterilmiyor. Listenin başındaki bölgeler uydu görüntüsünde sanayi alanı gibi görünüyor. Ne yapabilirsiniz: başka bir iş türü ya da İstanbul'u seçin.",
+      "kaynak": {
+        "dosya": "reports/kapi6-bolgeler.md",
+        "tablo": "Sakarya",
+        "sutun": "Gördüğüm"
+      },
+      "tarih": "2026-12-26",
+      "karar_no": 65,
+      "kontrol_turu": "insan kontrolü"
+    }
+  ]
+}

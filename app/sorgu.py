@@ -2,6 +2,7 @@
 
 Bu modül HESAP YAPMAZ: 6.1'in hazır katmanlarını (data/uygulama/<şehir>/bolge_<iş türü>.parquet, _deneme.npy, _meta.json) ve sonuç
 JSON'larını okur; sorgu mantığı tools/bolge_birlestir.py'deki `sorgu` ve `ilce_coz` fonksiyonlarıdır (yeniden yazılmadı).
+Karar 64, 65: hangi şehir ve iş türü sonucunun gizleneceği config/sonuc_gosterim.json dosyasından okunur (`sonuc_kurali`).
 Kalite etiketi her çağrıda models/geriye_test_market_tek_<şehir>.json dosyasından çıkarılır; koda elle yazılmaz.
 Faz 6.4 (karar 59, 60): yaya akışı testinin durumu şehir başına config/sehirler.json 'uygulama' kaydında AÇIK yazılır (tools/sehir.py `uygulama_kaydi`).
 Testi yapılamayan şehirde (Sakarya) etiket "Henüz sınanmadı" olur, İstanbul'un sınama sonuçları okunmaz ve gösterilmez.
@@ -150,6 +151,13 @@ SANAYI_EK = {"market": "Kayıtlı market görünmemesi puanı yükseltir; bu, or
              "spor_salonu": "Kayıtlı spor salonu görünmemesi puanı yükseltir; bu, orada spor salonu olmadığı anlamına gelmez."}
 UYDU_METNI = "Uydu görünümünde bak"
 
+# karar 64, 65: sonuç gösterim kuralı (şehir, iş türü, sayılar ve metinler yalnızca bu dosyada)
+SONUC_KURAL_DOSYASI = "config/sonuc_gosterim.json"
+GIZLE = "gizle"
+KURAL_YAZI_ALANLARI = ("sehir", "is_turu", "davranis", "metin", "tarih", "kontrol_turu")
+KURAL_SAYI_ALANLARI = ("sanayi_bolge_sayisi", "ilk_n")            # yalnızca metinde yer tutucu varsa; ikisi ve iki yer tutucu birlikte
+KURAL_YER_TUTUCULARI = ("{sanayi_iyelik}", "{ilk_n}")
+
 # kalite etiketindeki temel çizgi adları, düz dille: (yalın, "-den" hâli)
 CIZGI_SADE = {"nufus_10dk": ("yalnızca nüfusa bakmak", "nüfusa"),
               "poi_10dk": ("yalnızca iş yeri sayısına bakmak", "iş yeri sayısına")}
@@ -203,6 +211,14 @@ class KaliteHatasi(UygulamaHatasi):
 
 class EksikMaddeHatasi(UygulamaHatasi):
     """Üç maddeden (sıra aralığı, kapsam, kalite etiketi) biri eksik; ekran sonuç göstermez."""
+
+
+class KuralHatasi(UygulamaHatasi):
+    """Sonuç gösterim kuralı dosyası yok ya da bozuk (karar 64, 65); hiçbir sonuç gösterilmez."""
+
+
+class SonucGizliHatasi(UygulamaHatasi):
+    """Seçimin sonucu gösterim kuralıyla gizli (karar 64, 65): ekran verisi üretilmez. str(hata) ekranda gösterilecek metindir."""
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -336,6 +352,73 @@ def uydu_baglantisi(lat, lng):
     return f"https://www.google.com/maps/@?api=1&map_action=map&center={lat:.6f},{lng:.6f}&zoom=16&basemap=satellite"
 
 
+def sonuc_kurallari(kok=None):
+    """config/sonuc_gosterim.json -> {(şehir, iş türü): {'davranis', 'metin'}}; her çağrıda dosyadan okunur. Dosya yoksa, bozuksa, alan eksikse ya da
+    geçersizse, davranış, şehir ya da iş türü tanınmıyorsa, aynı seçim iki kez yazılmışsa veya liste boşsa KuralHatasi (sessizce "kural yok" sayılmaz).
+    Sayı alanları yalnızca metinde yer tutucu varsa yazılır; biri olup öteki olmazsa hatadır. Tek istisna,
+    config/sehirler.json'u da olmayan uydurma test kökleridir (`sehir_kaydi` ile aynı): kural yoktur."""
+    kok = _kok(kok)
+    yol = kok / SONUC_KURAL_DOSYASI
+    sehir_yolu = kok / "config" / "sehirler.json"
+    if not yol.is_file():
+        if kok.resolve() != KOK and not sehir_yolu.is_file():
+            return {}
+        raise KuralHatasi(f"sonuç gösterim kuralı dosyası yok: {SONUC_KURAL_DOSYASI}")
+    try:
+        kayitlar = _oku_json(yol)["kurallar"]
+        sehirler = set(_oku_json(sehir_yolu)) if sehir_yolu.is_file() else None
+        if not isinstance(kayitlar, list):
+            raise ValueError("'kurallar' bir liste olmalı")
+        out = {}
+        for r in kayitlar:
+            if not all(isinstance(r[a], str) and r[a].strip() for a in KURAL_YAZI_ALANLARI):
+                raise ValueError(f"boş ya da yazı olmayan alan ({', '.join(KURAL_YAZI_ALANLARI)})")
+            if type(r["karar_no"]) is not int:
+                raise ValueError("karar_no tam sayı olmalı")
+            if not all(isinstance(r["kaynak"][a], str) and r["kaynak"][a].strip() for a in ("dosya", "sutun")):
+                raise ValueError("sayıların kaynağı (dosya, sutun) boş")
+            if r["davranis"] != GIZLE:
+                raise ValueError(f"tanınmayan davranış: {r['davranis']!r}")
+            if r["is_turu"] not in IS_TURU_AD or (sehirler is not None and r["sehir"] not in sehirler):
+                raise ValueError(f"tanınmayan şehir ya da iş türü: {r['sehir']!r}, {r['is_turu']!r}")
+            sayilar = [a for a in KURAL_SAYI_ALANLARI if a in r]
+            yer_tutucular = [y for y in KURAL_YER_TUTUCULARI if y in r["metin"]]
+            degerler = {}
+            if sayilar or yer_tutucular:
+                if len(sayilar) != len(KURAL_SAYI_ALANLARI) or len(yer_tutucular) != len(KURAL_YER_TUTUCULARI):
+                    raise ValueError(f"sayı alanları ({', '.join(KURAL_SAYI_ALANLARI)}) ile yer tutucular ({', '.join(KURAL_YER_TUTUCULARI)}) "
+                                     "birlikte ve eksiksiz yazılmalı")
+                if not all(type(r[a]) is int for a in KURAL_SAYI_ALANLARI):
+                    raise ValueError(f"tam sayı olmayan alan ({', '.join(KURAL_SAYI_ALANLARI)})")
+                if not 0 <= r["sanayi_bolge_sayisi"] <= r["ilk_n"] or r["ilk_n"] < 1:
+                    raise ValueError("sanayi_bolge_sayisi 0 ile ilk_n arasında olmalı")
+                degerler = {"sanayi_iyelik": sayi_iyelik(r["sanayi_bolge_sayisi"]), "ilk_n": r["ilk_n"]}
+            anahtar = (r["sehir"], r["is_turu"])
+            if anahtar in out:
+                raise ValueError(f"aynı seçim iki kez yazılmış: {anahtar}")
+            out[anahtar] = {"davranis": GIZLE, "metin": r["metin"].format(**degerler)}
+        if not out:
+            raise ValueError("'kurallar' listesi boş")
+        return out
+    except (OSError, KeyError, TypeError, ValueError, IndexError, AttributeError) as h:
+        raise KuralHatasi(f"sonuç gösterim kuralı dosyası okunamadı ({SONUC_KURAL_DOSYASI}): {type(h).__name__}: {h}") from h
+
+
+def sonuc_kurali(sehir, is_turu, kok=None):
+    """Seçimin kuralı ya da None."""
+    return sonuc_kurallari(kok).get((sehir, is_turu))
+
+
+def _gizli_ise_reddet(sehir, is_turu, kok):
+    # Kodun biçimi kuraldan ve veriden önce denetlenir: Mac ve Windows dosya sistemi harf ayırmadığı için "Market" kuralda bulunmaz ama katmanı açar.
+    for ad, kod in (("şehir", sehir), ("iş türü", is_turu)):
+        if not isinstance(kod, str) or not sh._AD.fullmatch(kod):              # tools/sehir.py şehir kodu kuralı: küçük harf ASCII, rakam, '_'
+            raise GirdiHatasi(f"geçersiz {ad} kodu: {kod!r}")
+    kural = sonuc_kurali(sehir, is_turu, kok)
+    if kural is not None:
+        raise SonucGizliHatasi(kural["metin"])
+
+
 def hata_sade(h):
     """Hata nesnesinden düz dille mesaj ('Ne yapabilirsiniz' ile). Teknik metin (str(h)) ekranda yalnızca kapalı 'Teknik ayrıntılar'da gösterilir.
     Girdi hatası: seçimler işlenemedi; veri katmanı yok: veriler hazır değil; kalite, eksik madde ve diğer dosya hataları: açıklama dosyası okunamadı."""
@@ -343,6 +426,8 @@ def hata_sade(h):
         return HATA_GIRDI
     if isinstance(h, VeriYokHatasi):
         return HATA_VERI_YOK
+    if isinstance(h, SonucGizliHatasi):
+        return str(h)
     return HATA_DOSYA
 
 
@@ -860,8 +945,10 @@ def sorgula(sehir, is_turu, *, ilce_adlari=None, rakip_toleransi="yuksek", kok=N
     """Seçimden ekran verisine. bolge_birlestir.sorgu'nun sonucunu aynen kullanır. `ilk`: ekranda gösterilecek bölge sayısı (3, 10, 20);
     ekran['kartlar'] ilk `ilk` bölgedir, ekran['tum_kartlar'] süzgece uyan bütün sıralanan bölgelerdir (dışa aktarım ve harita için).
     Hata durumları: GirdiHatasi (kapsanmayan ya da bilinmeyen ilçe), VeriYokHatasi (katman yok), BolgeHatasi (toleransın tanınmaması),
-    KaliteHatasi, EksikMaddeHatasi (hepsi UygulamaHatasi ya da BolgeHatasi). Boş sonuç hata değildir."""
+    KaliteHatasi, EksikMaddeHatasi, KuralHatasi, SonucGizliHatasi (hepsi UygulamaHatasi ya da BolgeHatasi). Boş sonuç hata değildir.
+    Gizli seçim (karar 64, 65) veri okunmadan, ilçe ve rakip seçiminden bağımsız reddedilir."""
     kok = _kok(kok)
+    _gizli_ise_reddet(sehir, is_turu, kok)
     kat, den, meta = katman_yukle(sehir, is_turu, kok)
     ilce_adlari = [a for a in (ilce_adlari or []) if a]
     pcodes = None
@@ -956,6 +1043,7 @@ def istanbul_sinama_baslik(kayit, sehir, kok):
 
 def ekran_olustur(s, meta, sehir, is_turu, ilce_adlari, kok=None, ilk=bb.ILK_N):
     kok = _kok(kok)
+    _gizli_ise_reddet(sehir, is_turu, kok)
     kayit = sehir_kaydi(sehir, kok)
     yok = yaya_testi_yok(kayit)
     kaynaklar = list(kayit["kaynaklar"]) if kayit and kayit.get("kaynaklar") else ["overture", "worldpop", "viirs", "ibb"]

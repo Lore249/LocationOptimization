@@ -327,6 +327,8 @@ yapılmadığı, kapalı "Ayrıntılar ve sınırlılıklar" bölümünde tek c�
 
 ## Örnek 5: Market, bütün Sakarya, rakip fark etmez
 
+**Not (2026-12-25, karar 64): bu ekran artık gösterilmiyor.** Sakarya + Market seçilince sonuç, harita, kartlar, kalite kutusu, indirme düğmeleri, "Ayrıntılar ve sınırlılıklar" ve "Teknik ayrıntılar" bölümleri gösterilmez, arama kaydı yazılmaz. Güncel ekran bu örneğin sonundaki "Yeni ekran" başlığı altındadır; aradaki metin 2026-12-22 tarihli eski ekrandır ve kayıt olarak durur.
+
 Yapılan seçimler: Ne açmak istiyorsunuz? Market; Nerede? Sakarya; İlçe: seçilmedi (bütün Sakarya); Çevrede ne kadar rakip olabilir? Fark etmez.
 
 ### Varsayılan ekran metni (baştan sona)
@@ -394,7 +396,29 @@ Ana alan:
 - **Ayrıntılar ve sınırlılıklar:** Sakarya notu (karar 59), yaya akışı ve şehirler arası aktarım sınamalarının yapılmadığını söyleyen tek cümle (karar 60), kayıtlı mekân verisinin İstanbul'dan daha eksik olduğunu gösteren iki satır (sayılar veri dosyasından okunur), "İstanbul'da yapılan sınama; Sakarya için geçerli değildir" başlığı altında İstanbul sınamasının tam metni (karar 51), kira ve bütçe notu, sıra aralığının neyi göstermediği, market rakip notu (Sakarya sayılarıyla) ve veri kaynaklarının atıfları (İBB yok).
 - **Teknik ayrıntılar:** terimlerin açıklamaları, kalite etiketinin teknik metni, varsayılan ağırlıklar ve yönleri, her bölgenin sayısal puanı, kesin kapsama oranları, rakip sayısının kesin değeri ve veri sürümü.
 
+### Yeni ekran (2026-12-25, karar 64)
+
+Uygulamanın başsız test aracıyla açılıp ekrandan okundu (git dışı `gecici/gizleme/ekran.py`). İlçe ve rakip seçimi ne olursa olsun aynıdır.
+
+Kenar çubuğu:
+- (küçük yazı) Aramalarınız yalnızca bu bilgisayarda kaydedilir; kişisel bilgi tutulmaz.
+- Aç-kapa: Aramaları kaydet (açık)
+Ana alan:
+- **Yeni işletme için bölge karşılaştırma**
+- (küçük yazı) Üç soruyu yanıtlayın; size uygun görünen bölgeleri gösterelim.
+- (sütun)
+  - Soru: Ne açmak istiyorsunuz? Seçili: Market (seçenekler: Market, Kafe/Restoran, Ofis, Yazılım ofisi, Spor salonu)
+- (sütun)
+  - Soru: Nerede? Seçili: Sakarya (seçenekler: İstanbul, Sakarya)
+  - Soru: İsterseniz ilçe seçin (seçmezseniz bütün Sakarya) Seçili: boş
+- (sütun)
+  - Soru: Çevrede ne kadar rakip olabilir? Seçili: Fark etmez (seçenekler: Fark etmez, Orta düzeyde olabilir, Az olsun)
+  - (küçük yazı) Çevresinde çok rakip bulunan bölgeleri listeden çıkarmak için "Az olsun" ya da "Orta düzeyde olabilir" seçeneğini seçin.
+- [Turuncu kutu] Sakarya'da market için bölge sıralaması şu an gösterilmiyor. Uydu görüntüsüne bakıldığında ilk 10 bölgenin 9'u sanayi alanı gibi görünüyor (yapay zekâ kontrolü, insan kontrolü değil). Ne yapabilirsiniz: başka bir iş türü ya da İstanbul'u seçin.
+
 ## Örnek 6: Spor salonu, bütün Sakarya, rakip "Az olsun"
+
+**Not (2026-12-26, karar 65): bu ekran artık gösterilmiyor.** Sakarya + Spor salonu seçilince sonuç, harita, kartlar, kalite kutusu, indirme düğmeleri, "Ayrıntılar ve sınırlılıklar" ve "Teknik ayrıntılar" bölümleri gösterilmez, arama kaydı yazılmaz. Güncel ekran bu örneğin sonundaki "Yeni ekran" başlığı altındadır; aradaki metin 2026-12-22 tarihli eski ekrandır ve kayıt olarak durur.
 
 Yapılan seçimler: Ne açmak istiyorsunuz? Spor salonu; Nerede? Sakarya; İlçe: seçilmedi; Çevrede ne kadar rakip olabilir? Az olsun.
 
@@ -468,3 +492,23 @@ Ana alan:
 ### Kapalı bölümlerde ne var
 
 Örnek 5 ile aynı türden içerik; spor salonu için kalite etiketi "Zayıf"tır ve kontrolün İstanbul örneğinde yapıldığı, Sakarya için yeniden yapılmadığı yazılır.
+
+### Yeni ekran (2026-12-26, karar 65)
+
+Uygulamanın başsız test aracıyla açılıp ekrandan okundu (git dışı `gecici/gizleme/ekran.py`). İlçe ve rakip seçimi ne olursa olsun aynıdır.
+
+Kenar çubuğu:
+- (küçük yazı) Aramalarınız yalnızca bu bilgisayarda kaydedilir; kişisel bilgi tutulmaz.
+- Aç-kapa: Aramaları kaydet (açık)
+Ana alan:
+- **Yeni işletme için bölge karşılaştırma**
+- (küçük yazı) Üç soruyu yanıtlayın; size uygun görünen bölgeleri gösterelim.
+- (sütun)
+  - Soru: Ne açmak istiyorsunuz? Seçili: Spor salonu (seçenekler: Market, Kafe/Restoran, Ofis, Yazılım ofisi, Spor salonu)
+- (sütun)
+  - Soru: Nerede? Seçili: Sakarya (seçenekler: İstanbul, Sakarya)
+  - Soru: İsterseniz ilçe seçin (seçmezseniz bütün Sakarya) Seçili: boş
+- (sütun)
+  - Soru: Çevrede ne kadar rakip olabilir? Seçili: Az olsun (seçenekler: Fark etmez, Orta düzeyde olabilir, Az olsun)
+  - (küçük yazı) Çevresinde çok rakip bulunan bölgeleri listeden çıkarmak için "Az olsun" ya da "Orta düzeyde olabilir" seçeneğini seçin.
+- [Turuncu kutu] Sakarya'da spor salonu için bölge sıralaması şu an gösterilmiyor. Listenin başındaki bölgeler uydu görüntüsünde sanayi alanı gibi görünüyor. Ne yapabilirsiniz: başka bir iş türü ya da İstanbul'u seçin.

@@ -36,3 +36,11 @@ def _kullanim_kaydi_gecici_klasore(monkeypatch, tmp_path_factory):
     def yonlendir(kok=None):
         return gecici if kok is None else gercek(kok)
     monkeypatch.setattr(sorgu, "kullanim_yolu", yonlendir)
+
+
+@pytest.fixture
+def gizlemeyi_kapat(monkeypatch):
+    """Karar 64, 65: gizli sonucun altındaki metin ve sıra denetimleri sürsün diye gizleme kuralını yalnızca test içinde devre dışı bırakan
+    çağrılabilir döner. Uygulama kodunda böyle bir parametre yoktur."""
+    from app import sorgu
+    return lambda: monkeypatch.setattr(sorgu, "sonuc_kurali", lambda *a, **k: None)

@@ -217,16 +217,34 @@ Kaynak: kullanıcının 2026-12-08 yazılı onayı ("Önerilerini uygula, devam 
     - **Gelecek iş (yapılmadı, başlamak için kullanıcı onayı ister):** seçenek B, yani sanayi alanı ölçütünün sonuçlara bakmadan sabitlenmesi, sınanması ve uyarı işareti.
     - Kapı 6 geçmiş sayılmaz.
 
+    - **Ek (kullanıcı, 2026-12-25):** Sakarya market 3. sırası da (Arifiye, 40.719895, 30.398454; sıra aralığı 2-3) ağırlıklı sanayi alanı görünüyor (Claude'un vekil kontrolü; insan kontrolü değil). Yani Sakarya market ilk 3'ünün üçü de sanayi alanında görünüyor.
+    - **Ek (kullanıcı, 2026-12-25):** seçenek B'nin sınaması Kapı 6'dan önce yapılır. Ölçüt ve kural sonuçlara bakılmadan commit edildi (e354788, `tasks/faz6-sanayi-olcut-sinama.md`). Uygulamaya hiçbir şey eklenmez; yakalanan, kaçan ve yanlış alarm sayıları kullanıcıya getirilir. **Sonuç (63 bölge):** yakalanan 7, kaçan 6, yanlış alarm 2, doğru boş 48; Sakarya market ilk 10'unun 9'u sanayi alanı görünüyor (`reports/model-faz6-sanayi-sinama.md`; Claude'un vekil kontrolü). Uygulamada ne yapılacağı karar 64'tedir.
+
 63. **Ayrıntılı CSV Türkçe Excel'e uyumlu (kullanıcı, 2026-12-25):**
     - Ayraç ";" olur (sade CSV ile aynı). Ondalık sayılar (enlem, boylam, bölge endeksi) virgüllüdür. "#" ile başlayan not satırları tek hücrede kalır. Uydu bağlantısındaki koordinat noktalı kalır.
     - Sütun adları, sırası, değerler ve sıralama değişmez; sade CSV ve KML değişmez. Görev: `tasks/faz6-csv-excel.md`.
+
+64. **Sakarya market sonucu gösterilmez; bölgelere uyarı işareti eklenmez (kullanıcı, 2026-12-25):**
+    - Seçenek B'nin sınamasından sonra bölgeye özel uyarı işareti eklenmez; ölçüt geliştirilmez. Sıralama, skor, ağırlık, eşik, tanım ve veri dosyaları değişmez.
+    - **Sakarya + Market:** sonuç, harita ve indirme gösterilmez. Yerine aynen: "Sakarya'da market için bölge sıralaması şu an gösterilmiyor. Uydu görüntüsüne bakıldığında ilk 10 bölgenin 9'u sanayi alanı gibi görünüyor (yapay zekâ kontrolü, insan kontrolü değil). Ne yapabilirsiniz: başka bir iş türü ya da İstanbul'u seçin."
+    - **Sakarya + Spor salonu (2026-12-26'da karar 65 ile değişti, uygulanmıyor):** sonuç ekranına ek cümle, aynen: "Sakarya'da spor salonu için ilk 10 bölgenin 4'ü sanayi alanı gibi görünüyor (yapay zekâ kontrolü)."
+    - Gizleme kuralı ve sayılar bir dosyadan okunur, koda elle yazılmaz. Sayıların kaynağı: `reports/model-faz6-sanayi-sinama.md` (ana sayım, tasarım bölgeleri dahil).
+    - Sakarya market endeksi dosyalarda ve raporda kalır; yalnızca uygulamada gösterilmez.
+    - **Ek (kullanıcı, 2026-12-25):** Kapı 6 gözle kontrol listesinde Akyazı'nın yerine market dışından bir bölge konur. Listenin seçim kuralı market olmadan uygulandı: Arifiye, spor salonu 2. sıra (aralık 1-2).
+    - Görev: `tasks/faz6-sakarya-market-gizleme.md`. Kapı 6 geçmiş sayılmaz.
+
+65. **Sakarya spor salonu sonucu da gösterilmez (kullanıcı, 2026-12-26; karar 64'ün spor salonu maddesinin yerine):**
+    - Dayanak: kullanıcının gözle kontrolü (insan kontrolü, `reports/kapi6-bolgeler.md`). Sakarya'da sanayi görülen iki bölge spor salonu 1. (aralık 1-2) ve 2. (aralık 1-2) sırasıdır; İstanbul'daki 5 bölgede sanayi görülmedi.
+    - **Sakarya + Spor salonu:** Market gibi sonuç, harita ve indirme gösterilmez. Yerine aynen: "Sakarya'da spor salonu için bölge sıralaması şu an gösterilmiyor. Listenin başındaki bölgeler uydu görüntüsünde sanayi alanı gibi görünüyor. Ne yapabilirsiniz: başka bir iş türü ya da İstanbul'u seçin."
+    - Karar 64'teki ek cümle kullanılmaz. Sakarya market metni değişmez. Sıralama ve veri dosyaları değişmez.
+    - Görev: `tasks/faz6-sakarya-market-gizleme.md`, "Ek (karar 65)". Kapı 6 geçmiş sayılmaz.
 
 ## Değişmeyenler (hatırlatma)
 - Ciro tahmini yok; siyasi değişken kapalı; kapıları yalnızca kullanıcı geçirir; `data/firma/` kullanılmaz.
 - Faz 5 başladı (Adım 5.1, 2026-12-02); bu dosya karar kaydıdır.
 
 ## Bu kararlardan doğan açık işler (karar değil, kayıt)
-- Karar 62: seçenek B (sanayi alanı ölçütü, sınama ve uyarı işareti) gelecek iştir; yöntem taslağı `reports/model-faz6-sanayi-inceleme.md` bölüm 3-4.
+- Karar 62: seçenek B sınandı (`reports/model-faz6-sanayi-sinama.md`) ve uyarı işareti eklenmemesine karar verildi (karar 64); açık iş değildir.
 - Karar 1: OSM'siz yol/bina/zaman verisi için kaynak seçilmedi (bilmiyorum).
 - Karar 2: sınır dosyası okundu ve kontrol edildi: `reports/sinir-kontrol.md`.
 - Karar 3: res 9 → res 8 toplama kuralı (ör. ebeveyn hücre içinde toplama/ortalama) henüz tanımlı değil.

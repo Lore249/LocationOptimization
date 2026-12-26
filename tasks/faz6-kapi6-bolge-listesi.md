@@ -30,3 +30,6 @@ Geçici dosyalar yalnızca `gecici/kapi6-bolgeler/`. Başka dosya değişmez, a�
 3. Zayıf, Sınırlı ve Henüz sınanmadı etiketlerinin anlamı birer kısa cümleyle eklenir.
 4. Bağlantı açılınca ekranın ortasının bölge merkezi olduğu yazılır.
 Bölgeler, sıralar, aralıklar ve bağlantılar değişmez.
+
+## Ek (2026-12-25; karar 64)
+Sakarya'da seçim kuralı market olmadan yeniden uygulanır, çünkü Sakarya market sonucu gösterilmiyor. Beklenen 5 bölge: kafe/restoran 1, spor salonu 1, kafe/restoran 2, yazılım ofisi 2, spor salonu 2. İstanbul listesi değişmez.

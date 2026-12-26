@@ -206,6 +206,9 @@ def main():
 
     try:
         ekran = sorgu.sorgula(sehir, is_turu, ilce_adlari=ilceler, rakip_toleransi=rakip, ilk=_adet())
+    except sorgu.SonucGizliHatasi as h:      # karar 64, 65: yalnızca kural dosyasındaki metin; sonuç, indirme, bölümler ve arama kaydı yok
+        st.warning(str(h))
+        return
     except (sorgu.UygulamaHatasi, sorgu.BolgeHatasi) as h:      # kalite, eksik madde ve girdi hataları: sonuç gösterilmez
         hata_goster(sorgu.hata_sade(h), f"{type(h).__name__}: {h}")
         return

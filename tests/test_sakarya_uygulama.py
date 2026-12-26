@@ -19,6 +19,7 @@ sys.path.insert(0, str(KOK / "tools"))
 from app import sorgu  # noqa: E402
 import sehir as sh  # noqa: E402
 from test_sorgu import csv_metni  # noqa: E402
+from test_sakarya_gizleme import GIZLI_METIN, gizli_ekran_denetle  # noqa: E402
 
 bb = sorgu.bb
 SAKARYA = (KOK / "data/uygulama/sakarya/bolge_market_meta.json").is_file() and (KOK / "models/poi_kapsam_sakarya.json").is_file()
@@ -115,7 +116,8 @@ def test_kaynak_satiri_sehre_gore_ibb_yalniz_istanbulda():
 # ---------------------------------------------------------------- etiketler
 @gercek
 @pytest.mark.parametrize("t", TURLER)
-def test_sakarya_bes_is_turunun_etiketi(t):
+def test_sakarya_bes_is_turunun_etiketi(t, gizlemeyi_kapat):
+    gizlemeyi_kapat()
     e = sorgu.sorgula("sakarya", t, ilk=3)
     k = e["kalite"]
     if t == "spor_salonu":
@@ -140,7 +142,8 @@ def test_istanbul_etiketleri_degismedi():
 # ---------------------------------------------------------------- karar 59 notu: ekran, CSV, KML; karar 60 tek cümle
 @gercek
 @pytest.mark.parametrize("t", TURLER)
-def test_karar59_notu_ekranda_ve_uc_dosyada(t):
+def test_karar59_notu_ekranda_ve_uc_dosyada(t, gizlemeyi_kapat):
+    gizlemeyi_kapat()
     e = sorgu.sorgula("sakarya", t, ilk=10)
     n = e["notlar"]
     assert n["gorunur_not"] == KARAR59 == n["sinirlilik"] and n["tek_cumle"] == KARAR60 == n["sinirlilik_ek"]
@@ -158,7 +161,8 @@ def test_karar59_notu_ekranda_ve_uc_dosyada(t):
 
 @gercek
 @pytest.mark.parametrize("t", TURLER)
-def test_sakarya_gorunen_metin_csv_kml_yasak_kelimesiz(t):
+def test_sakarya_gorunen_metin_csv_kml_yasak_kelimesiz(t, gizlemeyi_kapat):
+    gizlemeyi_kapat()
     e = sorgu.sorgula("sakarya", t, ilk=20)
     # İstanbul sınama bloğu yalnızca Ayrıntılar bölümünde gösterilir; ekran verisinden çıkarılıp ayrı denetlenir
     sade_ekran = {k: v for k, v in e.items() if k != "notlar"}
@@ -176,7 +180,8 @@ def test_sakarya_gorunen_metin_csv_kml_yasak_kelimesiz(t):
 
 
 @gercek
-def test_kml_gecerli_xml_ve_sade_csv_bolge_sayisi():
+def test_kml_gecerli_xml_ve_sade_csv_bolge_sayisi(gizlemeyi_kapat):
+    gizlemeyi_kapat()
     e = sorgu.sorgula("sakarya", "market", ilk=3)
     ET.fromstring(sorgu.kml_olustur(e).encode("utf-8"))
     satirlar = list(csv.reader(io.StringIO(sorgu.sade_csv_olustur(e)), delimiter=";"))
@@ -185,8 +190,9 @@ def test_kml_gecerli_xml_ve_sade_csv_bolge_sayisi():
 
 
 @gercek
-def test_sakarya_ilk_3_10_20_bolge_araciyla_ayni():
+def test_sakarya_ilk_3_10_20_bolge_araciyla_ayni(gizlemeyi_kapat):
     """Ekrandaki ilk 3, 10 ve 20 bölge (sıra ve aralık dahil) doğrudan bölge aracının (bolge_birlestir.sorgu) sonucuyla aynıdır."""
+    gizlemeyi_kapat()
     for t in ("market", "spor_salonu"):
         kat, den, meta = sorgu.katman_yukle("sakarya", t)
         for n in (3, 10, 20):
@@ -200,7 +206,8 @@ def test_sakarya_ilk_3_10_20_bolge_araciyla_ayni():
 
 @gercek
 @pytest.mark.parametrize("t", TURLER)
-def test_sakarya_sade_alanlarda_jargon_ve_yasak_ifade_yok(t):
+def test_sakarya_sade_alanlarda_jargon_ve_yasak_ifade_yok(t, gizlemeyi_kapat):
+    gizlemeyi_kapat()
     for ilceler in (None, ["Hendek"], ["Adapazarı", "Serdivan"]):
         e = sorgu.sorgula("sakarya", t, ilce_adlari=ilceler, ilk=20)
         metin = [e["baslik"], *e["filtre_sade"], e["kalite"]["baslik"], e["kalite"]["aciklama"], *e["kapsam_sade"], e["notlar"]["sade"],
@@ -216,7 +223,8 @@ def test_sakarya_sade_alanlarda_jargon_ve_yasak_ifade_yok(t):
 
 
 @gercek
-def test_kapsam_eksikligi_sayilari_dosyadan_okunur_ve_istanbuldan_buyuk():
+def test_kapsam_eksikligi_sayilari_dosyadan_okunur_ve_istanbuldan_buyuk(gizlemeyi_kapat):
+    gizlemeyi_kapat()
     e = sorgu.sorgula("sakarya", "market", ilk=3)
     satirlar = e["notlar"]["kapsam_eksikligi"]
     d = json.loads((KOK / "models/poi_kapsam_sakarya.json").read_text(encoding="utf-8"))
@@ -233,13 +241,15 @@ def test_kapsam_eksikligi_sayilari_dosyadan_okunur_ve_istanbuldan_buyuk():
 
 
 @gercek
-def test_sakarya_rakip_notu_sakarya_sayilariyla_ve_istanbul_metni_degismedi():
+def test_sakarya_rakip_notu_sakarya_sayilariyla_ve_istanbul_metni_degismedi(gizlemeyi_kapat):
+    gizlemeyi_kapat()
     e = sorgu.sorgula("sakarya", "market", ilk=3)
     assert e["rakip_notu"] and "Sakarya" in e["rakip_notu"] and "İstanbul" not in e["rakip_notu"]
 
 
 @gercek
-def test_sakarya_kullanim_kaydi_gercek_klasore_yazmaz(tmp_path):
+def test_sakarya_kullanim_kaydi_gercek_klasore_yazmaz(tmp_path, gizlemeyi_kapat):
+    gizlemeyi_kapat()
     import datetime
     sys.path.insert(0, str(KOK / "tests"))
     import conftest
@@ -334,8 +344,13 @@ def test_nerede_listesinde_sakarya_ve_ilce_listesi_sehre_baglı(kayitlar):
 
 @gercek
 @pytest.mark.parametrize("t", TURLER)
-def test_ekranda_etiket_not_ve_kaynak_satiri(kayitlar, t):
+def test_ekranda_etiket_not_ve_kaynak_satiri(kayitlar, t, gizlemeyi_kapat):
     at = _sakarya(_uygulama().run(), AD[t])
+    if t in GIZLI_METIN:                                                       # karar 64, 65: ekranda gizleme metni; alttakiler kural kapalıyken
+        gizli_ekran_denetle(at, t)
+        assert kayitlar == []
+        gizlemeyi_kapat()
+        at.run()
     assert at.header[0].value == f"Sakarya'da {AD[t]} için sıralamada ilk 3 bölge"
     m = _metin(at)
     if t == "spor_salonu":
@@ -358,9 +373,13 @@ def test_ekranda_etiket_not_ve_kaynak_satiri(kayitlar, t):
 
 
 @gercek
-def test_uc_tik_en_fazla_uc_secim_sakaryada(kayitlar):
+def test_uc_tik_en_fazla_uc_secim_sakaryada(kayitlar, gizlemeyi_kapat):
     at = _sakarya(_uygulama().run())                                  # tık 1: şehir (isteğe bağlı)
     at.radio(key="soru_is_turu").set_value("Market").run()            # tık 2
+    gizli_ekran_denetle(at)                                           # karar 64
+    assert len(at.button) == 0
+    gizlemeyi_kapat()
+    at.run()
     assert not at.exception and len(at.button) == 0 and at.header[0].value.startswith("Sakarya'da Market")
     at.multiselect(key="soru_ilce").set_value(["Hendek"]).run()
     assert not at.exception and "Yalnızca şu ilçelere bakıldı: Hendek." in _metin(at) and len(at.button) == 0
@@ -368,8 +387,12 @@ def test_uc_tik_en_fazla_uc_secim_sakaryada(kayitlar):
 
 @gercek
 @pytest.mark.parametrize("t", TURLER)
-def test_ayrintilar_karar60_tek_cumle_ve_istanbul_sinamasi_basligi_altinda(kayitlar, t):
+def test_ayrintilar_karar60_tek_cumle_ve_istanbul_sinamasi_basligi_altinda(kayitlar, t, gizlemeyi_kapat):
     at = _sakarya(_uygulama().run(), AD[t])
+    if t in GIZLI_METIN:                                                       # karar 64, 65: bölümler gösterilmez; metinleri kural kapalıyken
+        gizli_ekran_denetle(at, t)
+        gizlemeyi_kapat()
+        at.run()
     ay = _bolum(at, "Ayrıntılar ve sınırlılıklar")
     assert KARAR60 in ay and KARAR59 in ay
     assert "İstanbul'da yapılan sınama; Sakarya için geçerli değildir" in ay
@@ -384,9 +407,12 @@ def test_ayrintilar_karar60_tek_cumle_ve_istanbul_sinamasi_basligi_altinda(kayit
 
 
 @gercek
-def test_yasak_ifade_tum_ekranda_sakarya(kayitlar):
+def test_yasak_ifade_tum_ekranda_sakarya(kayitlar, gizlemeyi_kapat):
     at = _uygulama().run()
-    for t in AD.values():
+    for t in [*AD.values(), None, *AD.values()]:                      # ilk tur gerçek ekran (market, spor: gizleme metni), None'dan sonra kural kapalı
+        if t is None:
+            gizlemeyi_kapat()
+            continue
         _sakarya(at, t)
         k = _kucuk(_metin(at, True))
         assert [x for x in sorgu.YASAK_KOKLER if x in k] == [], (t, [x for x in sorgu.YASAK_KOKLER if x in k])
@@ -406,8 +432,9 @@ def test_istanbul_ekrani_sakarya_eklenince_degismedi(kayitlar):
 
 @gercek
 @pytest.mark.parametrize("t,ad", [("market", "market mağazası"), ("spor_salonu", "spor salonu")])
-def test_rakip_esigi_sifirsa_cok_denmez_orta_ve_az_ayni_sonuc(t, ad):
+def test_rakip_esigi_sifirsa_cok_denmez_orta_ve_az_ayni_sonuc(t, ad, gizlemeyi_kapat):
     """Sakarya'da bölgelerin çoğunda kayıtlı rakip yok: yüzdelik eşik 0 olur; 'Orta' ve 'Az olsun' aynı bölgeleri eler ve ekran bunu açık yazar."""
+    gizlemeyi_kapat()
     orta = sorgu.sorgula("sakarya", t, rakip_toleransi="orta")
     az = sorgu.sorgula("sakarya", t, rakip_toleransi="dusuk")
     assert orta["elenen_bolge_sayisi"] == az["elenen_bolge_sayisi"] > 0 and [k["bolge"] for k in orta["kartlar"]] == [k["bolge"] for k in az["kartlar"]]
@@ -428,7 +455,8 @@ MEKAN_EKSIK_SUZGECSIZ = "Gösterilen bölgelerde nüfus ve uydu verisi tam; kay�
 
 @gercek
 @pytest.mark.parametrize("t", TURLER)
-def test_sakarya_kapsam_cumlesi_daraltildi_ekranda_ve_dosyada(t):
+def test_sakarya_kapsam_cumlesi_daraltildi_ekranda_ve_dosyada(t, gizlemeyi_kapat):
+    gizlemeyi_kapat()
     e = sorgu.sorgula("sakarya", t, ilk=3)
     assert e["kapsam_sade"] == [MEKAN_EKSIK_SUZGECSIZ] and not e["kapsam_eksik"]
     assert sorgu.KAPSAM_TAM_SUZGECSIZ not in sorgu.tum_metin(e["kapsam_sade"])
@@ -450,6 +478,9 @@ def test_istanbul_kapsam_cumlesi_degismedi():
 
 
 @gercek
-def test_ekranda_sakarya_kapsam_kutusu_daraltilmis(kayitlar):
+def test_ekranda_sakarya_kapsam_kutusu_daraltilmis(kayitlar, gizlemeyi_kapat):
     at = _sakarya(_uygulama().run(), "Market")
+    gizli_ekran_denetle(at)                                                     # karar 64
+    gizlemeyi_kapat()
+    at.run()
     assert MEKAN_EKSIK_SUZGECSIZ in "\n".join(x.value for x in at.info) and "Gösterilen bölgelerin verisi tam." not in _metin(at)

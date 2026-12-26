@@ -70,3 +70,12 @@ Kaynak: reports/rapor4.md Kapı 6 önerisi; karar 8 gereği bütçe maddeleri ç
 - Sakarya: POI kapsam eksikliği raporlanmış; yaya akışı testi "yapılamadı" (saha sayımı yapılmadı, karar 59) diye raporlanmış ve yerine vekil ya da uydurma veri konmamış; Sakarya ekranında kalite etiketi "Henüz sınanmadı" (spor salonu Zayıf korunur) ve sınanmadı notu ekranda, CSV ve KML'de görünüyor; İstanbul sınama sonuçları Sakarya için geçerliymiş gibi gösterilmiyor; testi var. Şehirler arası aktarım sonucu ya da "yapılamadı" gerekçesi yazılı. (2026-12-22, karar 59 ile güncellendi; eski metin: "yaya sayımı Spearman'ı var".)
 - data/firma uygulamaya girmiyor.
 - Kullanıcının gözle bakacakları: her şehirde en az 5 bölgenin uydu görünümünde kontrolü; Sakarya'da yerel bilgiyle çelişen bölge var mı.
+- Sakarya market ve Sakarya spor salonu (karar 64 ve 65 ile eklendi, 2026-12-26): sonuç, harita, indirme ve arama kaydı yok; yerine karar 64'ün (market) ve karar 65'in (spor salonu) metni aynen görünüyor; ilçe ve rakip seçimi bunu değiştirmiyor; kural ve sayılar dosyadan okunuyor; testi var.
+
+Karar 64 ve 65'in yukarıdaki maddelere etkisi (2026-12-26; maddelerin metni değişmedi, Kapı 6 geçilmedi):
+- "Üç örnek sorgu": Sakarya market ve spor salonu örnekleri artık eski ekranı gösterir; örnek dosyasına tarihli not ve yeni ekranlar eklendi. İstanbul örnekleri geçerlidir.
+- "Üç bilgi her sonuç ekranında", "Her sonuçta sade sınırlılık notu" ve "Sade arayüz": Sakarya market ve spor salonunda sonuç ekranı olmadığı için bu bilgiler orada aranmaz; diğer sekiz seçimde aynen aranır.
+- "Market kalite etiketi daha zayıf gösteriliyor": yalnızca İstanbul market ekranında görülür.
+- "Spor salonu" maddesi: "Zayıf" etiketi yalnızca İstanbul spor salonu ekranında görülür.
+- "Sakarya" maddesi: "Henüz sınanmadı" etiketi kafe/restoran, ofis ve yazılım ofisinde görünür. Sakarya market ve spor salonunda etiket, CSV ve KML yoktur.
+- "Gözle bakılacaklar": `reports/kapi6-bolgeler.md` listesindeki Akyazı bölgesi yalnızca market sırasıyla seçilmişti ve artık görünmez. Kullanıcı onayıyla yerine Arifiye (spor salonu 2. sıra, aralık 1-2) kondu; Hendek spor salonu 1. sırasıyla (1-2) yazıldı. Kullanıcı 10 bölgeye 2026-12-26'da baktı (insan kontrolü): İstanbul'daki 5 bölgede sanayi görmedi; Sakarya'da sanayi gördüğü iki bölge spor salonu 1. (1-2) ve 2. (1-2) sırasıdır. Bu ikisi karar 65'ten sonra uygulamada görünmez; görülebilen 3 Sakarya bölgesi kalır. Kullanıcı, Sakarya'da yerel bilgisiyle çelişen bölge olmadığını yazdı (2026-12-26; listedeki 5 bölge için).

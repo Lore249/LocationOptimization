@@ -43,7 +43,8 @@ def _bicim_denetle(e):
 @gercek
 @pytest.mark.parametrize("tur", TURLER)
 @pytest.mark.parametrize("sehir", SEHIRLER)
-def test_bicim_ve_degerler_katmanla_ayni(sehir, tur):
+def test_bicim_ve_degerler_katmanla_ayni(sehir, tur, gizlemeyi_kapat):
+    gizlemeyi_kapat()                                                # karar 64: gizli seçimin dosya biçimi de denetlenmeye devam eder
     e = sorgu.sorgula(sehir, tur)
     _, baslik, veri = _bicim_denetle(e)
     kat = bb.katman_oku(sehir, tur)[0].set_index("bolge")
